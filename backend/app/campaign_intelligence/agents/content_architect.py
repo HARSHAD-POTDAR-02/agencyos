@@ -314,7 +314,7 @@ class ContentArchitectAgent:
                 if s.allowed_proof_points == ["NONE_USE_PLACEHOLDER"]
                 else f"Allowed verified proof points: {', '.join(s.allowed_proof_points)}"
             )
-            buyer_lang = f"Verbatim buyer voice: {', '.join(f'\"{b}\"' for b in s.buyer_language_refs)}" if s.buyer_language_refs else "Tone: Authentic voice of customer"
+            buyer_lang = "Verbatim buyer voice: " + ", ".join(f'"{b}"' for b in s.buyer_language_refs) if s.buyer_language_refs else "Tone: Authentic voice of customer"
             constraints = f"Negative boundaries: {'; '.join(s.factual_boundary_constraints)}" if s.factual_boundary_constraints else "None"
 
             slot_blocks.append(
