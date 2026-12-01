@@ -40,7 +40,7 @@ function MarketingRouteSync({
 }
 
 export function ThemeProvider({ children }: { children: React.ReactNode }) {
-  const [theme, setThemeState] = useState<Theme>("dark");
+  const [theme, setThemeState] = useState<Theme>("light");
   const [mounted, setMounted] = useState(false);
 
   const applyAppTheme = (newTheme: Theme) => {
@@ -58,14 +58,14 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   };
 
   useEffect(() => {
-    let activeTheme: Theme = "dark";
+    let activeTheme: Theme = "light";
     try {
       const savedTheme = localStorage.getItem("agencyos-theme") as Theme | null;
       if (savedTheme === "light" || savedTheme === "dark") {
         activeTheme = savedTheme;
       }
     } catch {
-      // Fallback to dark default
+      // Fallback to light default
     }
     setThemeState(activeTheme);
     setMounted(true);
