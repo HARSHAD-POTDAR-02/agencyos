@@ -136,7 +136,7 @@ function SocialCallbackContent() {
   const selectedPage = pages.find((p) => p.page_id === selectedPageId);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-6">
+    <div className="min-h-screen bg-[#FBFBFA] dark:bg-[#101014] text-[#191919] dark:text-[#F2F0F7] flex items-center justify-center p-6">
       <div className="w-full max-w-xl bg-white dark:bg-[#17171E] border border-black/[0.08] dark:border-white/[0.08] rounded-2xl p-8 shadow-xl relative overflow-hidden">
         {/* Decorative background glow */}
         <div className="absolute -top-24 -right-24 w-60 h-60 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
@@ -215,18 +215,18 @@ function SocialCallbackContent() {
                     onClick={() => setSelectedPageId(p.page_id)}
                     className={`p-4 rounded-xl border transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer ${
                       isSelected
-                        ? "bg-slate-800/90 border-blue-500 shadow-md shadow-blue-500/10"
-                        : "bg-slate-900 border-slate-800 hover:border-slate-700"
+                        ? "bg-blue-50/70 dark:bg-slate-800/90 border-blue-500 shadow-md shadow-blue-500/10"
+                        : "bg-[#FAF9F6] dark:bg-slate-900 border-black/[0.08] dark:border-slate-800 hover:border-black/[0.16] dark:hover:border-slate-700"
                     }`}
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-lg bg-blue-600/20 border border-blue-500/30 flex items-center justify-center font-bold text-blue-400">
+                        <div className="w-10 h-10 rounded-lg bg-blue-600/10 dark:bg-blue-600/20 border border-blue-500/30 flex items-center justify-center font-bold text-blue-600 dark:text-blue-400">
                           f
                         </div>
                         <div>
-                          <div className="font-semibold text-white text-sm">{p.page_name}</div>
-                          <div className="text-xs text-slate-400">Page ID: {p.page_id}</div>
+                          <div className="font-semibold text-[#191919] dark:text-white text-sm">{p.page_name}</div>
+                          <div className="text-xs text-[#6B6A65] dark:text-slate-400">Page ID: {p.page_id}</div>
                         </div>
                       </div>
                       <input
@@ -239,7 +239,7 @@ function SocialCallbackContent() {
                     </div>
 
                     {p.instagram_business_account && (
-                      <div className="mt-3 pt-3 border-t border-slate-800/80 flex items-center gap-3">
+                      <div className="mt-3 pt-3 border-t border-black/[0.08] dark:border-slate-800/80 flex items-center gap-3">
                         {p.instagram_business_account.profile_picture_url ? (
                           <img
                             src={p.instagram_business_account.profile_picture_url}
@@ -247,15 +247,15 @@ function SocialCallbackContent() {
                             className="w-8 h-8 rounded-full border border-pink-500/30"
                           />
                         ) : (
-                          <div className="w-8 h-8 rounded-full bg-pink-600/20 border border-pink-500/30 flex items-center justify-center text-xs font-bold text-pink-400">
+                          <div className="w-8 h-8 rounded-full bg-pink-600/10 dark:bg-pink-600/20 border border-pink-500/30 flex items-center justify-center text-xs font-bold text-pink-600 dark:text-pink-400">
                             IG
                           </div>
                         )}
                         <div>
-                          <div className="text-xs font-medium text-pink-300">
+                          <div className="text-xs font-medium text-pink-600 dark:text-pink-300">
                             Linked Instagram: @{p.instagram_business_account.username || "account"}
                           </div>
-                          <div className="text-[10px] text-slate-500">
+                          <div className="text-[10px] text-[#6B6A65] dark:text-slate-500">
                             ID: {p.instagram_business_account.id}
                           </div>
                         </div>
@@ -267,11 +267,11 @@ function SocialCallbackContent() {
             </div>
 
             {selectedPage && (
-              <div className="bg-slate-950/60 border border-slate-800 rounded-xl p-4 space-y-3">
-                <div className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
+              <div className="bg-[#FAF9F6] dark:bg-slate-950/60 border border-black/[0.08] dark:border-slate-800 rounded-xl p-4 space-y-3">
+                <div className="text-xs font-semibold text-[#6B6A65] dark:text-slate-400 uppercase tracking-wider">
                   Link Options
                 </div>
-                <label className="flex items-center gap-2 text-sm text-slate-300 cursor-pointer">
+                <label className="flex items-center gap-2 text-sm text-[#191919] dark:text-slate-300 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={connectFb}
@@ -281,7 +281,7 @@ function SocialCallbackContent() {
                   <span>Connect Facebook Page ({selectedPage.page_name})</span>
                 </label>
                 {selectedPage.instagram_business_account ? (
-                  <label className="flex items-center gap-2 text-sm text-slate-300 cursor-pointer">
+                  <label className="flex items-center gap-2 text-sm text-[#191919] dark:text-slate-300 cursor-pointer">
                     <input
                       type="checkbox"
                       checked={connectIg}
@@ -293,7 +293,7 @@ function SocialCallbackContent() {
                     </span>
                   </label>
                 ) : (
-                  <div className="text-xs text-amber-400/90 bg-amber-500/10 border border-amber-500/20 p-2.5 rounded-lg">
+                  <div className="text-xs text-amber-700 dark:text-amber-400/90 bg-amber-500/10 border border-amber-500/20 p-2.5 rounded-lg">
                     Notice: This Facebook Page does not have a linked Instagram Business account. Only Facebook publishing will be enabled.
                   </div>
                 )}
@@ -303,7 +303,7 @@ function SocialCallbackContent() {
             <div className="flex items-center justify-end gap-3 pt-2">
               <Link
                 href={clientId ? `/clients/${clientId}` : "/clients"}
-                className="px-4 py-2.5 text-sm font-medium text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-xl transition-colors"
+                className="px-4 py-2.5 text-sm font-medium text-[#191919] dark:text-slate-300 hover:bg-black/[0.08] dark:hover:text-white bg-black/[0.04] dark:bg-slate-800 dark:hover:bg-slate-700 rounded-xl transition-colors"
               >
                 Cancel
               </Link>
