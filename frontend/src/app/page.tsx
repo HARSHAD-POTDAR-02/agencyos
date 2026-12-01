@@ -251,9 +251,13 @@ export default function LandingPage() {
                 </button>
               </div>
 
-              <p className="text-xs sm:text-sm text-[#8C8A84] font-sans pt-1">
-                Everything your agency needs to plan, create, manage and deliver campaigns. All in one place.
-              </p>
+              <div className="pt-3 border-t border-[#EAE7DF] flex items-center gap-3">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#0F7B6C] shrink-0" />
+                <p className="text-sm sm:text-base font-heading font-semibold text-[#111114]">
+                  Everything your agency needs to plan, create, manage and deliver campaigns.{" "}
+                  <span className="text-[#0F7B6C]">All in one place.</span>
+                </p>
+              </div>
             </div>
 
             {/* Right Column: Live Platform Stack Specimen */}
@@ -800,9 +804,12 @@ export default function LandingPage() {
                 ))}
               </div>
 
-              <p className="text-sm font-heading font-semibold text-[#111114]">
-                From the first idea to a production-ready creative brief.
-              </p>
+              <div className="pt-2 border-l-2 border-[#0F7B6C] pl-4">
+                <p className="text-base sm:text-lg font-heading font-bold text-[#111114]">
+                  From the first idea to a{" "}
+                  <span className="text-[#0F7B6C]">production-ready creative brief.</span>
+                </p>
+              </div>
             </div>
 
             <div id="darkroom" className="lg:col-span-6 p-6 rounded-2xl bg-[#FAF9F6] border border-[#EAE7DF] space-y-4">
@@ -854,9 +861,12 @@ export default function LandingPage() {
               ))}
             </div>
 
-            <p className="text-sm font-heading font-semibold text-[#111114]">
-              Give every campaign a clear path from planning to completion.
-            </p>
+            <div className="pt-2 border-l-2 border-[#0F7B6C] pl-4">
+              <p className="text-base sm:text-lg font-heading font-bold text-[#111114]">
+                Give every campaign a clear path{" "}
+                <span className="text-[#0F7B6C]">from planning to completion.</span>
+              </p>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 lg:grid-cols-2 divide-y lg:divide-y-0 lg:divide-x divide-[#EAE7DF] bg-[#FFFFFF]">
@@ -1185,9 +1195,12 @@ export default function LandingPage() {
               </div>
             </div>
 
-            <p className="text-sm font-heading font-semibold text-[#111114]">
-              Less chasing. Clearer feedback. Smoother delivery.
-            </p>
+            <div className="pt-4 border-t border-[#EAE7DF] flex items-center justify-center sm:justify-start">
+              <p className="text-base sm:text-xl font-heading font-bold text-[#111114] tracking-tight">
+                Less chasing. Clearer feedback.{" "}
+                <span className="text-[#0F7B6C]">Smoother delivery.</span>
+              </p>
+            </div>
           </div>
         </section>
 
@@ -1230,9 +1243,12 @@ export default function LandingPage() {
               ))}
             </div>
 
-            <p className="text-sm font-heading font-semibold text-[#111114]">
-              One connected workflow. From the first idea to the final deliverable.
-            </p>
+            <div className="pt-2 border-l-2 border-[#0F7B6C] pl-4">
+              <p className="text-base sm:text-xl font-heading font-bold text-[#111114] tracking-tight">
+                One connected workflow.{" "}
+                <span className="text-[#0F7B6C]">From the first idea to the final deliverable.</span>
+              </p>
+            </div>
           </div>
         </section>
 
