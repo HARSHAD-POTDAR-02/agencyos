@@ -464,8 +464,16 @@ export default function LandingPage() {
             ))}
           </div>
 
-          <div className="px-6 sm:px-10 lg:px-12 py-5 border-t border-[#EAE7DF] bg-[#FFFFFF]/70 text-sm font-heading font-semibold text-[#111114]">
-            Your agency needs more than another tool. It needs a system that connects the work.
+          <div className="px-6 sm:px-10 lg:px-12 py-16 sm:py-24 border-t border-[#EAE7DF] bg-[#101014] text-center relative overflow-hidden">
+            <div className="max-w-4xl mx-auto space-y-4">
+              <span className="inline-block font-mono text-[11px] uppercase tracking-[0.2em] text-emerald-400 font-semibold">
+                THE SHIFT
+              </span>
+              <p className="font-heading text-2xl sm:text-4xl lg:text-[42px] font-bold tracking-[-0.03em] leading-[1.15] text-white">
+                Your agency needs more than another tool.{" "}
+                <span className="text-emerald-400">It needs a system that connects the work.</span>
+              </p>
+            </div>
           </div>
         </section>
 
