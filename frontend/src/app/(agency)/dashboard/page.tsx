@@ -192,7 +192,7 @@ export default function DashboardPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/[0.08]">
         <div>
           <div className="flex items-center gap-2 text-[11px] font-mono text-[#A3A0B0] uppercase tracking-wider mb-1">
-            <span>AgencyOS</span>
+            <span>Breiva</span>
             <span className="text-white/[0.2]">/</span>
             <span className="text-[#A78BFA] flex items-center gap-1.5 font-medium">
               <span className="w-1.5 h-1.5 rounded-full bg-[#45B88A] animate-pulse inline-block" />
@@ -203,7 +203,7 @@ export default function DashboardPage() {
             <Activity className="w-6 h-6 text-[#191919] dark:text-white" />
             <span>Agency Command Centre</span>
           </h1>
-          <p className="text-xs text-[#A3A0B0] mt-0.5">
+          <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0] mt-0.5">
             Operational telemetry across client retainers, deliverable velocity, and specialist pipelines.
           </p>
         </div>
@@ -213,16 +213,16 @@ export default function DashboardPage() {
           <button
             onClick={() => { setLoading(true); fetchStats(); }}
             title="Sync live metrics (R)"
-            className="surface-card surface-card-hover text-[#A3A0B0] hover:text-[#F2F0F7] text-xs font-medium px-3 py-1.5 rounded-xl flex items-center gap-1.5 cursor-pointer shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+            className="surface-card surface-card-hover text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#191919] dark:hover:text-[#F2F0F7] text-xs font-medium px-3 py-1.5 rounded-xl flex items-center gap-1.5 cursor-pointer btn-press shadow-xs dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin text-[#A78BFA]" : "text-[#A3A0B0]"}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin text-[#A78BFA]" : "text-[#6B6A65] dark:text-[#A3A0B0]"}`} />
             <span className="hidden sm:inline">Sync</span>
             <span className="kbd-pill hidden md:inline-flex">R</span>
           </button>
 
           <Link
             href="/clients"
-            className="surface-card surface-card-hover text-[#F2F0F7] text-xs font-medium px-3.5 py-1.5 rounded-xl flex items-center gap-1.5 cursor-pointer shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
+            className="surface-card surface-card-hover text-[#191919] dark:text-[#F2F0F7] text-xs font-medium px-3.5 py-1.5 rounded-xl flex items-center gap-1.5 cursor-pointer btn-press shadow-xs dark:shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]"
           >
             <Plus className="w-3.5 h-3.5 text-[#A78BFA]" />
             <span>New Client</span>
@@ -231,7 +231,7 @@ export default function DashboardPage() {
 
           <Link
             href="/campaigns"
-            className="bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] text-xs font-semibold px-4 py-1.5 rounded-xl flex items-center gap-1.5 transition-all shadow-[0_1px_10px_rgba(167,139,250,0.3)] hover:shadow-[0_2px_14px_rgba(167,139,250,0.45)] cursor-pointer"
+            className="bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] text-xs font-semibold px-4 py-1.5 rounded-xl flex items-center gap-1.5 btn-press shadow-[0_1px_10px_rgba(167,139,250,0.3)] hover:shadow-[0_2px_14px_rgba(167,139,250,0.45)] cursor-pointer"
           >
             <Sparkles className="w-3.5 h-3.5 text-[#101014]" />
             <span>Plan with AI</span>
@@ -255,7 +255,7 @@ export default function DashboardPage() {
         {/* Metric 1: Active Retainers */}
         <Link 
           href="/clients"
-          className="p-4.5 hover:bg-black/[0.02] dark:hover:bg-white/[0.025] transition-all duration-150 block group cursor-pointer"
+          className="p-4.5 hover:bg-black/[0.02] dark:hover:bg-white/[0.025] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.99] block group cursor-pointer"
         >
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono uppercase tracking-wider text-[#6B6A65] dark:text-[#A3A0B0] group-hover:text-[#2383E2] dark:group-hover:text-[#A78BFA] transition-colors flex items-center gap-1.5">
@@ -280,7 +280,7 @@ export default function DashboardPage() {
         {/* Metric 2: Production Pipeline */}
         <Link
           href="/tasks"
-          className="p-4.5 hover:bg-black/[0.02] dark:hover:bg-white/[0.025] transition-all duration-150 block group cursor-pointer"
+          className="p-4.5 hover:bg-black/[0.02] dark:hover:bg-white/[0.025] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.99] block group cursor-pointer"
         >
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono uppercase tracking-wider text-[#6B6A65] dark:text-[#A3A0B0] group-hover:text-[#0B6E99] dark:group-hover:text-[#69A9D8] transition-colors flex items-center gap-1.5">
@@ -309,7 +309,7 @@ export default function DashboardPage() {
         {/* Metric 3: Pending Approvals */}
         <Link
           href="/approvals"
-          className="p-4.5 hover:bg-black/[0.02] dark:hover:bg-white/[0.025] transition-all duration-150 block group cursor-pointer"
+          className="p-4.5 hover:bg-black/[0.02] dark:hover:bg-white/[0.025] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.99] block group cursor-pointer"
         >
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono uppercase tracking-wider text-[#6B6A65] dark:text-[#A3A0B0] group-hover:text-[#D97706] dark:group-hover:text-[#E5AA58] transition-colors flex items-center gap-1.5">
@@ -334,7 +334,7 @@ export default function DashboardPage() {
         {/* Metric 4: Scheduled Releases & MRR */}
         <Link
           href="/reports"
-          className="p-4.5 hover:bg-black/[0.02] dark:hover:bg-white/[0.025] transition-all duration-150 block group cursor-pointer"
+          className="p-4.5 hover:bg-black/[0.02] dark:hover:bg-white/[0.025] transition-[background-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.99] block group cursor-pointer"
         >
           <div className="flex items-center justify-between">
             <span className="text-[11px] font-mono uppercase tracking-wider text-[#6B6A65] dark:text-[#A3A0B0] group-hover:text-[#0F7B6C] dark:group-hover:text-[#45B88A] transition-colors flex items-center gap-1.5">
@@ -388,7 +388,7 @@ export default function DashboardPage() {
                 <button
                   type="button"
                   onClick={() => setTaskFilter("all")}
-                  className={`px-2.5 py-1 rounded-lg text-xs transition-all cursor-pointer inline-flex items-center gap-1.5 ${
+                  className={`px-2.5 py-1 rounded-lg text-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer inline-flex items-center gap-1.5 ${
                     taskFilter === "all" 
                       ? "bg-[#20202A] text-[#F2F0F7] shadow-xs font-semibold border border-white/[0.08]" 
                       : "text-[#A3A0B0] hover:text-[#F2F0F7]"
@@ -400,7 +400,7 @@ export default function DashboardPage() {
                 <button
                   type="button"
                   onClick={() => setTaskFilter("review")}
-                  className={`px-2.5 py-1 rounded-lg text-xs transition-all cursor-pointer inline-flex items-center gap-1.5 ${
+                  className={`px-2.5 py-1 rounded-lg text-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer inline-flex items-center gap-1.5 ${
                     taskFilter === "review" 
                       ? "bg-[#20202A] text-[#F2F0F7] shadow-xs font-semibold border border-white/[0.08]" 
                       : "text-[#A3A0B0] hover:text-[#F2F0F7]"
@@ -412,7 +412,7 @@ export default function DashboardPage() {
                 <button
                   type="button"
                   onClick={() => setTaskFilter("in_progress")}
-                  className={`px-2.5 py-1 rounded-lg text-xs transition-all cursor-pointer inline-flex items-center gap-1.5 ${
+                  className={`px-2.5 py-1 rounded-lg text-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer inline-flex items-center gap-1.5 ${
                     taskFilter === "in_progress" 
                       ? "bg-[#20202A] text-[#F2F0F7] shadow-xs font-semibold border border-white/[0.08]" 
                       : "text-[#A3A0B0] hover:text-[#F2F0F7]"
@@ -424,7 +424,7 @@ export default function DashboardPage() {
                 <button
                   type="button"
                   onClick={() => setTaskFilter("done")}
-                  className={`px-2.5 py-1 rounded-lg text-xs transition-all cursor-pointer inline-flex items-center gap-1.5 ${
+                  className={`px-2.5 py-1 rounded-lg text-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer inline-flex items-center gap-1.5 ${
                     taskFilter === "done" 
                       ? "bg-[#20202A] text-[#F2F0F7] shadow-xs font-semibold border border-white/[0.08]" 
                       : "text-[#A3A0B0] hover:text-[#F2F0F7]"

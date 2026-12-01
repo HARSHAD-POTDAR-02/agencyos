@@ -273,7 +273,7 @@ export function useWebSocket() {
 }
 
 /**
- * Stabilized component hook for listening to specific AgencyOS real-time events.
+ * Stabilized component hook for listening to specific Breiva real-time events.
  * Uses a ref to store the latest callback so inline arrow functions never cause
  * un-subscribe/re-subscribe thrashing or stale closures.
  */

@@ -3,7 +3,7 @@ from __future__ import annotations
 import uuid
 from datetime import datetime
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 from app.models.user import RoleEnum
 
@@ -14,6 +14,15 @@ class AgencyCreate(BaseModel):
     timezone: str = "Asia/Kolkata"
 
 
+class AgencyUpdate(BaseModel):
+    name: str | None = None
+    timezone: str | None = None
+
+
+class AgencyCreditsTopUpRequest(BaseModel):
+    credits: int = Field(..., ge=100, le=1_000_000)
+
+
 class AgencyOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 
@@ -21,6 +30,7 @@ class AgencyOut(BaseModel):
     name: str
     slug: str
     timezone: str
+    credits_balance: int = 1000
     is_active: bool
     created_at: datetime
     updated_at: datetime

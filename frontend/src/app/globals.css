@@ -1052,6 +1052,116 @@ html:not(.dark):not([data-marketing="true"]) .pitch-deck-screen-view footer kbd 
   box-shadow: 0 8px 24px -4px rgba(15, 15, 15, 0.08), 0 0 0 1px rgba(55, 53, 47, 0.12);
 }
 
+/* ── Emil Kowalski + Taste Motion & Micro-Interaction Layer ── */
+:root {
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+@keyframes landingHeroEnter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes landingToastEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hero-enter {
+  animation: landingHeroEnter 380ms var(--ease-out) both;
+  animation-delay: var(--enter-delay, 0ms);
+}
+
+.toast-enter {
+  animation: landingToastEnter 220ms var(--ease-out) both;
+}
+
+.btn-press {
+  transition:
+    transform 150ms var(--ease-out),
+    background-color 150ms ease,
+    border-color 150ms ease,
+    color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.btn-press:active {
+  transform: scale(0.97);
+}
+
+.nav-link-underline {
+  position: relative;
+}
+
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .landing-card-lift {
+    transition:
+      transform 200ms var(--ease-out),
+      border-color 200ms ease,
+      background-color 200ms ease,
+      box-shadow 200ms ease;
+  }
+
+  .landing-card-lift:hover {
+    transform: translateY(-2px);
+  }
+
+  .landing-photo-zoom {
+    transition: transform 280ms var(--ease-out);
+  }
+
+  .group:hover .landing-photo-zoom,
+  .landing-photo-zoom:hover {
+    transform: scale(1.03);
+  }
+
+  .nav-link-underline:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-enter,
+  .toast-enter {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+
+  .btn-press:active,
+  .landing-card-lift:hover,
+  .landing-photo-zoom:hover {
+    transform: none;
+  }
+}
+
+
 
 
 

@@ -13,6 +13,7 @@ from app.models.publication_job import JobStatus, PublicationJob
 from app.services.lease_manager import (
     claim_due_jobs,
     find_expired_leases,
+    recover_expired_leases,
 )
 
 logger = logging.getLogger(__name__)
@@ -128,15 +129,17 @@ class SchedulerCoordinator:
 
     async def check_crashed_workers(self, db: AsyncSession) -> list[uuid.UUID]:
         """
-        Identifies publication jobs whose lease has expired.
-        Does not automatically requeue; returns IDs for reconciliation.
+        Identifies and recovers publication jobs whose lease has expired:
+        requeues jobs below max_attempts or fails exhausted jobs cleanly.
         """
         expired = await find_expired_leases(db)
-        if expired:
+        expired_ids = [j.id for j in expired]
+        if expired_ids:
+            requeued, failed = await recover_expired_leases(db)
             logger.warning(
-                f"Found {len(expired)} jobs with expired leases: {[j.id for j in expired]}"
+                f"Recovered {len(expired_ids)} expired lease job(s): {requeued} requeued, {failed} failed"
             )
-        return [j.id for j in expired]
+        return expired_ids
 
 
 # Global coordinator instance for the application

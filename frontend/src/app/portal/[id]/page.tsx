@@ -311,7 +311,7 @@ function PortalDeliverableContent() {
               <Sparkles className="w-4 h-4 text-[#A78BFA]" />
             </div>
             <span className="text-sm font-heading font-bold text-[#F2F0F7] tracking-tight">
-              AgencyOS
+              Breiva
             </span>
             <span className="text-white/[0.2] mx-1">|</span>
             <Link
@@ -658,12 +658,12 @@ function PortalDeliverableContent() {
                   value={comment}
                   onChange={(e) => setComment(e.target.value)}
                   placeholder="Leave feedback or reply to the agency team..."
-                  className="flex-1 text-xs text-[#F2F0F7] bg-[#101014] border border-white/[0.08] rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#A78BFA]/50 placeholder:text-[#71717A] transition-all"
+                  className="flex-1 text-xs text-[#F2F0F7] bg-[#101014] border border-white/[0.08] rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-[#A78BFA]/50 placeholder:text-[#71717A] transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150"
                 />
                 <button
                   type="submit"
                   disabled={submittingComment || !comment.trim()}
-                  className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] text-xs font-bold rounded-xl disabled:opacity-40 transition-all cursor-pointer shadow-xs"
+                  className="shrink-0 inline-flex items-center gap-1.5 px-4 py-2.5 bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] text-xs font-bold rounded-xl disabled:opacity-40 transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer shadow-xs"
                 >
                   <Send className="w-3.5 h-3.5" />
                   <span>Send</span>
@@ -739,7 +739,7 @@ function PortalDeliverableContent() {
                     href={deliverable.live_post_url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#45B88A] text-[#101014] font-bold rounded-xl shadow-xs hover:bg-[#52c595] transition-all"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#45B88A] text-[#101014] font-bold rounded-xl shadow-xs hover:bg-[#52c595] transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150"
                   >
                     <span>View Live Post</span>
                     <ExternalLink className="w-3.5 h-3.5" />
@@ -770,7 +770,7 @@ function PortalDeliverableContent() {
                       onChange={(e) => setDecisionFeedback(e.target.value)}
                       placeholder="Describe what needs to change, or leave blank if approving..."
                       rows={3}
-                      className="w-full text-xs text-[#F2F0F7] bg-[#101014] border border-white/[0.08] rounded-xl p-3 focus:outline-none focus:border-[#A78BFA]/50 placeholder:text-[#71717A] resize-none transition-all leading-relaxed"
+                      className="w-full text-xs text-[#F2F0F7] bg-[#101014] border border-white/[0.08] rounded-xl p-3 focus:outline-none focus:border-[#A78BFA]/50 placeholder:text-[#71717A] resize-none transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 leading-relaxed"
                     />
                   </div>
 
@@ -786,7 +786,7 @@ function PortalDeliverableContent() {
                       type="button"
                       disabled={submittingDecision || !currentVersion}
                       onClick={() => handleDecision("changes_requested")}
-                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-[#E16F7B]/10 hover:bg-[#E16F7B]/20 text-[#E16F7B] text-xs font-bold rounded-xl border border-[#E16F7B]/30 transition-all disabled:opacity-40 cursor-pointer shadow-xs"
+                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-[#E16F7B]/10 hover:bg-[#E16F7B]/20 text-[#E16F7B] text-xs font-bold rounded-xl border border-[#E16F7B]/30 transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 disabled:opacity-40 cursor-pointer shadow-xs"
                     >
                       <AlertCircle className="w-3.5 h-3.5" />
                       <span>Request Changes</span>
@@ -795,7 +795,7 @@ function PortalDeliverableContent() {
                       type="button"
                       disabled={submittingDecision || !currentVersion}
                       onClick={() => handleDecision("approved")}
-                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-[#45B88A] hover:bg-[#52c595] text-[#101014] text-xs font-bold rounded-xl shadow-xs transition-all disabled:opacity-40 cursor-pointer"
+                      className="inline-flex items-center justify-center gap-1.5 px-3 py-2.5 bg-[#45B88A] hover:bg-[#52c595] text-[#101014] text-xs font-bold rounded-xl shadow-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 disabled:opacity-40 cursor-pointer"
                     >
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       <span>{submittingDecision ? "Submitting…" : "Approve ✓"}</span>
@@ -836,7 +836,7 @@ function PortalDeliverableContent() {
                       <div
                         key={v.id}
                         onClick={() => setSelectedVersionId(v.id)}
-                        className={`flex items-center gap-3 p-3 rounded-xl cursor-pointer border transition-all ${
+                        className={`flex items-center gap-3 p-3 rounded-xl cursor-pointer border transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 ${
                           isSelected
                             ? "bg-[#20202A] border-[#A78BFA]/50 shadow-xs"
                             : "bg-[#101014] border-white/[0.06] hover:border-white/[0.14]"

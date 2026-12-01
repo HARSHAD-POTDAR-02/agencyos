@@ -164,11 +164,27 @@ async def send_magic_review_email(
         review_url=review_url,
         custom_note=custom_note,
     )
+    return await _deliver_email(
+        to_email=to_email,
+        subject=subject,
+        text_body=text_body,
+        html_body=html_body,
+        from_name=agency_name,
+    )
 
-    # 1. Resend API (preferred if configured)
+
+async def _deliver_email(
+    *,
+    to_email: str,
+    subject: str,
+    text_body: str,
+    html_body: str,
+    from_name: str = "AgencyOS",
+) -> EmailSendResult:
+    """Shared Resend + SMTP email transport."""
     if settings.RESEND_API_KEY.strip():
         from_email = (settings.EMAIL_FROM or "onboarding@resend.dev").strip()
-        from_name = (settings.EMAIL_FROM_NAME or agency_name or "AgencyOS").strip()
+        sender_name = (settings.EMAIL_FROM_NAME or from_name or "AgencyOS").strip()
         try:
             async with httpx.AsyncClient(timeout=15.0) as client:
                 res = await client.post(
@@ -178,7 +194,7 @@ async def send_magic_review_email(
                         "Content-Type": "application/json",
                     },
                     json={
-                        "from": f"{from_name} <{from_email}>",
+                        "from": f"{sender_name} <{from_email}>",
                         "to": [to_email],
                         "subject": subject,
                         "html": html_body,
@@ -206,7 +222,6 @@ async def send_magic_review_email(
                 error=str(exc),
             )
 
-    # 2. SMTP fallback
     if settings.SMTP_HOST.strip() and settings.SMTP_USER.strip() and settings.SMTP_PASSWORD.strip():
         try:
             await asyncio.to_thread(
@@ -227,7 +242,6 @@ async def send_magic_review_email(
                 error=str(exc),
             )
 
-    # 3. Not configured — fail gracefully with clear instructions
     return EmailSendResult(
         sent=False,
         configured=False,
@@ -235,3 +249,41 @@ async def send_magic_review_email(
         recipient_email=to_email,
         error="Email provider is not configured. Add SMTP_HOST, SMTP_USER, SMTP_PASSWORD (or RESEND_API_KEY) to backend .env.",
     )
+
+
+async def send_password_reset_email(*, to_email: str, full_name: str, reset_url: str) -> EmailSendResult:
+    safe_name = html.escape(full_name or "there")
+    safe_url = html.escape(reset_url, quote=True)
+    subject = "Reset your AgencyOS password"
+    text_body = (
+        f"Hi {full_name or 'there'},\n\n"
+        f"We received a request to reset your AgencyOS password. Open the link below within 30 minutes:\n"
+        f"{reset_url}\n\n"
+        f"If you did not request this, you can safely ignore this email.\n"
+    )
+    html_body = (
+        f'<div style="font-family:sans-serif;max-width:520px;margin:0 auto;padding:24px;background:#FAF9F6;color:#111114;">'
+        f'<h2 style="margin:0 0 12px;">Reset your password</h2>'
+        f'<p style="font-size:14px;line-height:1.6;">Hi {safe_name}, click the button below to choose a new AgencyOS password. This link expires in 30 minutes.</p>'
+        f'<p style="margin:24px 0;"><a href="{safe_url}" style="display:inline-block;padding:12px 24px;background:#111114;color:#FFFFFF;text-decoration:none;border-radius:999px;font-weight:600;font-size:14px;">Reset Password</a></p>'
+        f'<p style="font-size:12px;color:#6B6A65;">If you did not request this, you can ignore this email.</p></div>'
+    )
+    return await _deliver_email(to_email=to_email, subject=subject, text_body=text_body, html_body=html_body)
+
+
+async def send_verification_email(*, to_email: str, full_name: str, verify_url: str) -> EmailSendResult:
+    safe_name = html.escape(full_name or "there")
+    safe_url = html.escape(verify_url, quote=True)
+    subject = "Verify your AgencyOS email"
+    text_body = (
+        f"Hi {full_name or 'there'},\n\n"
+        f"Welcome to AgencyOS! Verify your email address by opening:\n{verify_url}\n"
+    )
+    html_body = (
+        f'<div style="font-family:sans-serif;max-width:520px;margin:0 auto;padding:24px;background:#FAF9F6;color:#111114;">'
+        f'<h2 style="margin:0 0 12px;">Verify your email</h2>'
+        f'<p style="font-size:14px;line-height:1.6;">Hi {safe_name}, confirm your email address to secure your AgencyOS workspace.</p>'
+        f'<p style="margin:24px 0;"><a href="{safe_url}" style="display:inline-block;padding:12px 24px;background:#111114;color:#FFFFFF;text-decoration:none;border-radius:999px;font-weight:600;font-size:14px;">Verify Email</a></p>'
+        f'</div>'
+    )
+    return await _deliver_email(to_email=to_email, subject=subject, text_body=text_body, html_body=html_body)

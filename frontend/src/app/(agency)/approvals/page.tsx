@@ -400,7 +400,7 @@ function ApprovalsContent() {
       <div className="flex flex-wrap items-center gap-1.5 p-1 surface-card border border-white/[0.08] rounded-xl w-fit shadow-xs">
         <button
           onClick={() => handleTabChange("all")}
-          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer flex items-center gap-1.5 ${
+          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer flex items-center gap-1.5 ${
             filter === "all"
               ? "bg-white/[0.08] text-[#F2F0F7] font-semibold shadow-xs"
               : "text-[#A3A0B0] hover:text-[#F2F0F7]"
@@ -410,7 +410,7 @@ function ApprovalsContent() {
         </button>
         <button
           onClick={() => handleTabChange("client_review")}
-          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
+          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] flex items-center gap-1.5 cursor-pointer ${
             filter === "client_review"
               ? "bg-white/[0.08] text-[#E5AA58] font-semibold shadow-xs"
               : "text-[#A3A0B0] hover:text-[#F2F0F7]"
@@ -421,7 +421,7 @@ function ApprovalsContent() {
         </button>
         <button
           onClick={() => handleTabChange("changes_requested")}
-          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
+          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] flex items-center gap-1.5 cursor-pointer ${
             filter === "changes_requested"
               ? "bg-white/[0.08] text-[#E16F7B] font-semibold shadow-xs"
               : "text-[#A3A0B0] hover:text-[#F2F0F7]"
@@ -432,7 +432,7 @@ function ApprovalsContent() {
         </button>
         <button
           onClick={() => handleTabChange("approved")}
-          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
+          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] flex items-center gap-1.5 cursor-pointer ${
             filter === "approved"
               ? "bg-white/[0.08] text-[#45B88A] font-semibold shadow-xs"
               : "text-[#A3A0B0] hover:text-[#F2F0F7]"
@@ -443,7 +443,7 @@ function ApprovalsContent() {
         </button>
         <button
           onClick={() => handleTabChange("scheduled")}
-          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
+          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] flex items-center gap-1.5 cursor-pointer ${
             filter === "scheduled"
               ? "bg-white/[0.08] text-[#A78BFA] font-semibold shadow-xs"
               : "text-[#A3A0B0] hover:text-[#F2F0F7]"
@@ -454,7 +454,7 @@ function ApprovalsContent() {
         </button>
         <button
           onClick={() => handleTabChange("published")}
-          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
+          className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] flex items-center gap-1.5 cursor-pointer ${
             filter === "published"
               ? "bg-white/[0.08] text-[#45B88A] font-semibold shadow-xs"
               : "text-[#A3A0B0] hover:text-[#F2F0F7]"
@@ -612,7 +612,7 @@ function ApprovalsContent() {
                   {item.status === "approved" && (
                     <button
                       onClick={() => setPublishingItem(item)}
-                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#101014] bg-[#A78BFA] hover:bg-[#B69BFF] px-3.5 py-1.5 rounded-xl shadow-xs transition-all cursor-pointer"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-[#101014] bg-[#A78BFA] hover:bg-[#B69BFF] px-3.5 py-1.5 rounded-xl shadow-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer"
                     >
                       <Send className="w-3 h-3" />
                       <span>Publish</span>

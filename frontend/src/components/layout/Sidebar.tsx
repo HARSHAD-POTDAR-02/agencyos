@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback, useRef } from "react";
+import { createPortal } from "react-dom";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { 
@@ -195,13 +196,13 @@ export function Sidebar() {
           name: "Tasks",
           href: "/tasks",
           icon: CheckSquare,
-          badge: taskCount !== null ? String(taskCount) : "19",
+          badge: taskCount !== null && taskCount > 0 ? String(taskCount) : null,
         },
         {
           name: "Approvals",
           href: "/approvals",
           icon: FileCheck2,
-          badge: approvalCount !== null ? String(approvalCount) : "2",
+          badge: approvalCount !== null && approvalCount > 0 ? String(approvalCount) : null,
         },
       ],
     },
@@ -260,7 +261,7 @@ export function Sidebar() {
                 name: "Billing & Credits",
                 href: "/billing",
                 icon: CreditCard,
-                badge: "38k / 50k",
+                badge: null,
               },
               {
                 name: "Settings",
@@ -302,7 +303,7 @@ export function Sidebar() {
   return (
     <aside 
       className={cn(
-        "shrink-0 bg-[#17171E] text-[#A3A0B0] border-r border-white/[0.08] flex flex-col h-screen select-none relative z-30 transition-all duration-200 ease-in-out",
+        "shrink-0 bg-[#17171E] text-[#A3A0B0] border-r border-white/[0.08] flex flex-col h-screen select-none relative z-30 transition-[width] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
         isCollapsed ? "w-[72px]" : "w-[240px]"
       )}
     >
@@ -360,7 +361,7 @@ export function Sidebar() {
         {/* Workspace Switcher Popover (Arc / Raycast Style) */}
         {showAgencyDropdown && (
           <div className={cn(
-            "absolute top-full mt-1 surface-card rounded-xl shadow-2xl border border-white/[0.1] p-1.5 z-50 animate-in fade-in zoom-in-95 duration-100",
+            "absolute top-full mt-1 surface-card rounded-xl shadow-2xl border border-white/[0.1] p-1.5 z-50 origin-top-left animate-in fade-in zoom-in-95 duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
             isCollapsed ? "left-2 w-56" : "left-3 right-3"
           )}>
             <div className="px-2 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider text-[#A3A0B0]/60 flex items-center justify-between">
@@ -436,7 +437,7 @@ export function Sidebar() {
                     <Link
                       href={item.href}
                       className={cn(
-                        "flex items-center rounded-lg text-xs font-medium transition-all relative cursor-pointer",
+                        "flex items-center rounded-lg text-xs font-medium transition-[background-color,color,transform,box-shadow] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.98] relative cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]",
                         isCollapsed 
                           ? "justify-center p-2" 
                           : "justify-between px-2.5 py-1.5",
@@ -484,7 +485,7 @@ export function Sidebar() {
 
                     {/* Floating Tooltip for Collapsed Sidebar */}
                     {isCollapsed && (
-                      <div className="absolute left-full ml-2 top-1/2 -translate-y-1/2 px-2 py-1 bg-[#262630] text-[#F2F0F7] text-xs font-medium rounded-md shadow-xl border border-white/[0.1] whitespace-nowrap z-50 pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-150">
+                      <div className="absolute left-full ml-2 top-1/2 -translate-y-1/2 px-2 py-1 bg-[#262630] text-[#F2F0F7] text-xs font-medium rounded-md shadow-xl border border-white/[0.1] whitespace-nowrap z-50 pointer-events-none opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-[opacity,transform] duration-125 ease-[cubic-bezier(0.23,1,0.32,1)]">
                         <span>{item.name}</span>
                         {item.badge && (
                           <span className="ml-1.5 text-[10px] text-[#A78BFA] font-mono font-bold">
@@ -549,60 +550,64 @@ export function Sidebar() {
         ) : (
           <Link
             href="/login"
-            className="flex items-center justify-center gap-2 w-full py-1.5 px-3 bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] text-xs font-semibold rounded-lg shadow-xs transition-all"
+            className="flex items-center justify-center gap-2 w-full py-1.5 px-3 bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] text-xs font-semibold rounded-lg shadow-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]"
           >
             Sign in
           </Link>
         )}
       </div>
 
-      {/* Create Agency Modal */}
-      {showAgencyModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-          <div className="surface-card text-[#F2F0F7] rounded-2xl shadow-2xl max-w-sm w-full p-5 border border-white/[0.1]">
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-sm font-semibold text-[#F2F0F7]">Create Agency Workspace</h3>
-              <button
-                onClick={() => setShowAgencyModal(false)}
-                className="text-[#A3A0B0] hover:text-[#F2F0F7] text-xs cursor-pointer"
-              >
-                ✕
-              </button>
-            </div>
-            <form onSubmit={handleCreateAgency} className="space-y-4">
-              <div>
-                <label className="block text-[11px] font-mono font-medium text-[#A3A0B0] uppercase tracking-wider mb-1.5">
-                  Agency Name *
-                </label>
-                <input
-                  type="text"
-                  required
-                  placeholder="e.g. Elevate Social"
-                  value={newAgencyName}
-                  onChange={(e) => setNewAgencyName(e.target.value)}
-                  className="w-full bg-[#101014] border border-white/[0.08] rounded-xl px-3 py-2 text-xs text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 focus:outline-none focus:border-[#A78BFA]/50"
-                />
-              </div>
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-white/[0.06]">
+      {/* Create Agency Modal (portaled to body so it covers Header & Sidebar) */}
+      {showAgencyModal &&
+        typeof document !== "undefined" &&
+        createPortal(
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+            <div className="surface-card text-[#191919] dark:text-[#F2F0F7] rounded-2xl shadow-2xl max-w-sm w-full p-5 border border-black/[0.08] dark:border-white/[0.1] toast-enter">
+              <div className="flex items-center justify-between mb-4">
+                <h3 className="text-sm font-semibold text-[#191919] dark:text-[#F2F0F7]">Create Agency Workspace</h3>
                 <button
-                  type="button"
                   onClick={() => setShowAgencyModal(false)}
-                  className="px-3 py-1.5 text-xs text-[#A3A0B0] hover:text-[#F2F0F7] font-medium cursor-pointer"
+                  aria-label="Close modal"
+                  className="text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#191919] dark:hover:text-[#F2F0F7] text-xs cursor-pointer"
                 >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  disabled={creatingAgency}
-                  className="px-3.5 py-1.5 bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] text-xs font-semibold rounded-xl shadow-xs transition-all disabled:opacity-50 cursor-pointer"
-                >
-                  {creatingAgency ? "Creating..." : "Create Agency"}
+                  ✕
                 </button>
               </div>
-            </form>
-          </div>
-        </div>
-      )}
+              <form onSubmit={handleCreateAgency} className="space-y-4">
+                <div>
+                  <label className="block text-[11px] font-mono font-medium text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider mb-1.5">
+                    Agency Name *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="e.g. Elevate Social"
+                    value={newAgencyName}
+                    onChange={(e) => setNewAgencyName(e.target.value)}
+                    className="w-full bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl px-3 py-2 text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#6B6A65]/60 dark:placeholder:text-[#A3A0B0]/50 focus:outline-none focus:border-[#2383E2] dark:focus:border-[#A78BFA]/50"
+                  />
+                </div>
+                <div className="flex items-center justify-end gap-2 pt-2 border-t border-black/[0.06] dark:border-white/[0.06]">
+                  <button
+                    type="button"
+                    onClick={() => setShowAgencyModal(false)}
+                    className="px-3 py-1.5 text-xs text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#191919] dark:hover:text-[#F2F0F7] font-medium cursor-pointer"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    type="submit"
+                    disabled={creatingAgency}
+                    className="px-3.5 py-1.5 bg-[#191919] dark:bg-[#A78BFA] hover:bg-[#2F2E2B] dark:hover:bg-[#B69BFF] text-white dark:text-[#101014] text-xs font-semibold rounded-xl shadow-xs btn-press disabled:opacity-50 cursor-pointer"
+                  >
+                    {creatingAgency ? "Creating..." : "Create Agency"}
+                  </button>
+                </div>
+              </form>
+            </div>
+          </div>,
+          document.body
+        )}
     </aside>
   );
 }

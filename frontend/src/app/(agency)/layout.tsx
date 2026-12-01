@@ -28,7 +28,7 @@ export default function AgencyLayout({
 
   return (
     <WebSocketProvider agencyId={effectiveAgencyId} token={token}>
-      <div className="flex h-screen bg-[#101014] text-[#F2F0F7] overflow-hidden antialiased print:h-auto print:overflow-visible print:bg-white">
+      <div className="flex h-screen bg-[#F7F6F3] dark:bg-[#101014] text-[#191919] dark:text-[#F2F0F7] overflow-hidden antialiased print:h-auto print:overflow-visible print:bg-white">
         <div className="print:hidden h-full flex flex-col">
           <Suspense fallback={null}>
             <Sidebar />
@@ -40,9 +40,9 @@ export default function AgencyLayout({
               <Header />
             </Suspense>
           </div>
-          <div className="flex-1 overflow-y-auto relative print:overflow-visible bg-[#101014]">
+          <div className="flex-1 overflow-y-auto relative print:overflow-visible bg-[#F7F6F3] dark:bg-[#101014]">
             {(!isLoading && user?.is_client) && (
-              <div className="absolute inset-0 z-50 bg-[#101014] flex items-center justify-center">
+              <div className="absolute inset-0 z-50 bg-[#F7F6F3] dark:bg-[#101014] flex items-center justify-center">
                 <div className="w-8 h-8 border-[3px] border-[#A78BFA] border-t-transparent rounded-full animate-spin" />
               </div>
             )}

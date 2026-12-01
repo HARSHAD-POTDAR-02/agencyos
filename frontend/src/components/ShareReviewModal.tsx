@@ -46,6 +46,15 @@ export function ShareReviewModal({
     }
   }, [open, suggestedEmail]);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [open, onClose]);
+
   if (!open) return null;
 
   const displayUrl = sendResult?.full_review_url || initialReviewUrl;
@@ -92,7 +101,7 @@ export function ShareReviewModal({
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4">
-      <div className="surface-card border border-black/[0.08] dark:border-white/[0.1] rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-5 text-[#191919] dark:text-[#F2F0F7]">
+      <div className="surface-card border border-black/[0.08] dark:border-white/[0.1] rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-5 text-[#191919] dark:text-[#F2F0F7] toast-enter">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <div className="w-9 h-9 rounded-xl bg-violet-500/15 border border-violet-500/30 flex items-center justify-center text-violet-600 dark:text-[#A78BFA]">
@@ -106,7 +115,8 @@ export function ShareReviewModal({
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-[#6B6A65] dark:text-[#A3A0B0] hover:bg-black/[0.05] dark:hover:bg-white/[0.06] cursor-pointer"
+            aria-label="Close modal"
+            className="p-1.5 rounded-lg text-[#6B6A65] dark:text-[#A3A0B0] hover:bg-black/[0.05] dark:hover:bg-white/[0.06] btn-press cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]"
           >
             <X className="w-4 h-4" />
           </button>

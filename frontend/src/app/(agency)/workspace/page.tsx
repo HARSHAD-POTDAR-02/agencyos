@@ -334,7 +334,7 @@ export default function EmployeeWorkspacePage() {
             <div className="flex items-center gap-1 bg-[#101014] p-1 rounded-xl border border-white/[0.08] text-xs font-semibold">
               <button
                 onClick={() => setViewScope("my")}
-                className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer ${
                   viewScope === "my"
                     ? "bg-[#20202A] text-[#A78BFA] border border-white/[0.08] font-bold shadow-xs"
                     : "text-[#A3A0B0] hover:text-[#F2F0F7]"
@@ -344,7 +344,7 @@ export default function EmployeeWorkspacePage() {
               </button>
               <button
                 onClick={() => setViewScope("all")}
-                className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
+                className={`px-3 py-1.5 rounded-lg transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer ${
                   viewScope === "all"
                     ? "bg-[#20202A] text-[#A78BFA] border border-white/[0.08] font-bold shadow-xs"
                     : "text-[#A3A0B0] hover:text-[#F2F0F7]"
@@ -359,7 +359,7 @@ export default function EmployeeWorkspacePage() {
             onClick={loadMyTasks}
             disabled={loading}
             title="Sync Tasks (Shortcut: R)"
-            className="inline-flex items-center gap-1.5 bg-[#20202A] hover:bg-[#262630] text-[#F2F0F7] text-xs font-semibold px-3.5 py-2 rounded-xl border border-white/[0.08] transition-all cursor-pointer disabled:opacity-50 shadow-xs active:scale-[0.98]"
+            className="inline-flex items-center gap-1.5 bg-[#20202A] hover:bg-[#262630] text-[#F2F0F7] text-xs font-semibold px-3.5 py-2 rounded-xl border border-white/[0.08] transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer disabled:opacity-50 shadow-xs active:scale-[0.98]"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin text-[#A78BFA]" : "text-[#A3A0B0]"}`} />
             <span>Sync</span>
@@ -369,7 +369,7 @@ export default function EmployeeWorkspacePage() {
           <Link
             href="/tasks"
             title="Agency Kanban Board (Shortcut: K)"
-            className="inline-flex items-center gap-2 bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] text-xs font-bold px-4 py-2 rounded-xl shadow-xs transition-all active:scale-[0.98]"
+            className="inline-flex items-center gap-2 bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] text-xs font-bold px-4 py-2 rounded-xl shadow-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.98]"
           >
             <span>Agency Kanban</span>
             <ArrowRight className="w-3.5 h-3.5 text-[#101014]" />
@@ -382,7 +382,7 @@ export default function EmployeeWorkspacePage() {
         {/* Metric 1: To Execute */}
         <div 
           onClick={() => setActiveTab("action_required")}
-          className="flex flex-col justify-between pt-2 sm:pt-0 sm:px-3 first:px-0 cursor-pointer transition-all group"
+          className="flex flex-col justify-between pt-2 sm:pt-0 sm:px-3 first:px-0 cursor-pointer transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group"
         >
           <div className={`flex items-center justify-between text-[11px] font-mono uppercase tracking-wider transition-colors ${
             activeTab === "action_required"
@@ -401,7 +401,7 @@ export default function EmployeeWorkspacePage() {
             }`} />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className={`font-mono transition-all ${
+            <span className={`font-mono transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] ${
               activeTab === "action_required"
                 ? "text-3xl font-extrabold text-[#191919] dark:text-white dark:drop-shadow-[0_0_12px_rgba(167,139,250,0.4)]"
                 : activeTab === "all"
@@ -425,7 +425,7 @@ export default function EmployeeWorkspacePage() {
         {/* Metric 2: Needs Update / Revisions */}
         <div 
           onClick={() => setActiveTab("revisions")}
-          className="flex flex-col justify-between pt-2 sm:pt-0 sm:px-3 cursor-pointer transition-all group"
+          className="flex flex-col justify-between pt-2 sm:pt-0 sm:px-3 cursor-pointer transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group"
         >
           <div className={`flex items-center justify-between text-[11px] font-mono uppercase tracking-wider transition-colors ${
             activeTab === "revisions"
@@ -444,7 +444,7 @@ export default function EmployeeWorkspacePage() {
             }`} />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className={`font-mono transition-all ${
+            <span className={`font-mono transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] ${
               activeTab === "revisions"
                 ? "text-3xl font-extrabold text-[#9A6700] dark:text-[#FDE68A] dark:drop-shadow-[0_0_12px_rgba(245,158,11,0.4)]"
                 : activeTab === "all"
@@ -468,7 +468,7 @@ export default function EmployeeWorkspacePage() {
         {/* Metric 3: Awaiting Review */}
         <div 
           onClick={() => setActiveTab("in_review")}
-          className="flex flex-col justify-between pt-2 sm:pt-0 sm:px-3 cursor-pointer transition-all group"
+          className="flex flex-col justify-between pt-2 sm:pt-0 sm:px-3 cursor-pointer transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group"
         >
           <div className={`flex items-center justify-between text-[11px] font-mono uppercase tracking-wider transition-colors ${
             activeTab === "in_review"
@@ -487,7 +487,7 @@ export default function EmployeeWorkspacePage() {
             }`} />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className={`font-mono transition-all ${
+            <span className={`font-mono transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] ${
               activeTab === "in_review"
                 ? "text-3xl font-extrabold text-[#0B6E99] dark:text-[#DBEAFE] dark:drop-shadow-[0_0_12px_rgba(147,197,253,0.4)]"
                 : activeTab === "all"
@@ -509,7 +509,7 @@ export default function EmployeeWorkspacePage() {
         </div>
 
         {/* Metric 4: Deadlines */}
-        <div className="flex flex-col justify-between pt-2 sm:pt-0 sm:px-3 transition-all group">
+        <div className="flex flex-col justify-between pt-2 sm:pt-0 sm:px-3 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group">
           <div className="flex items-center justify-between text-[#E03E3E] dark:text-[#E16F7B]/40 group-hover:text-[#E03E3E] dark:group-hover:text-[#E16F7B]/70 text-[11px] font-mono font-medium uppercase tracking-wider transition-colors">
             <span>Deadlines</span>
             <Calendar className={`w-3.5 h-3.5 transition-colors ${overdue.length > 0 ? "text-[#E03E3E] dark:text-[#E16F7B]" : "text-[#E03E3E]/60 dark:text-[#E16F7B]/40"}`} />
@@ -527,7 +527,7 @@ export default function EmployeeWorkspacePage() {
         {/* Metric 5: Passed QA */}
         <div 
           onClick={() => setActiveTab("completed")}
-          className="flex flex-col justify-between pt-2 sm:pt-0 sm:px-3 cursor-pointer transition-all group"
+          className="flex flex-col justify-between pt-2 sm:pt-0 sm:px-3 cursor-pointer transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group"
         >
           <div className={`flex items-center justify-between text-[11px] font-mono uppercase tracking-wider transition-colors ${
             activeTab === "completed"
@@ -546,7 +546,7 @@ export default function EmployeeWorkspacePage() {
             }`} />
           </div>
           <div className="mt-2 flex items-baseline gap-2">
-            <span className={`font-mono transition-all ${
+            <span className={`font-mono transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] ${
               activeTab === "completed"
                 ? "text-3xl font-extrabold text-[#0F7B6C] dark:text-[#D1FAE5] dark:drop-shadow-[0_0_12px_rgba(110,231,183,0.4)]"
                 : activeTab === "all"
@@ -574,7 +574,7 @@ export default function EmployeeWorkspacePage() {
         <div className="flex items-center gap-1 p-0.5 bg-[#F7F6F3] dark:bg-[#101014] rounded-lg border border-black/[0.08] dark:border-white/[0.08] text-xs font-medium overflow-x-auto">
           <button
             onClick={() => setActiveTab("action_required")}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[11px] font-mono transition-all whitespace-nowrap cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[11px] font-mono transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] whitespace-nowrap cursor-pointer ${
               activeTab === "action_required"
                 ? "bg-white dark:bg-white/[0.08] text-[#2383E2] dark:text-[#A78BFA] font-bold shadow-xs border border-black/[0.08] dark:border-white/[0.08]"
                 : "text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#191919] dark:hover:text-[#F2F0F7]"
@@ -588,7 +588,7 @@ export default function EmployeeWorkspacePage() {
 
           <button
             onClick={() => setActiveTab("revisions")}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[11px] font-mono transition-all whitespace-nowrap cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[11px] font-mono transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] whitespace-nowrap cursor-pointer ${
               activeTab === "revisions"
                 ? "bg-white dark:bg-white/[0.08] text-[#D97706] dark:text-[#E5AA58] font-bold shadow-xs border border-amber-500/30 dark:border-[#E5AA58]/30"
                 : "text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#D97706] dark:hover:text-[#E5AA58]"
@@ -602,7 +602,7 @@ export default function EmployeeWorkspacePage() {
 
           <button
             onClick={() => setActiveTab("in_review")}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[11px] font-mono transition-all whitespace-nowrap cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[11px] font-mono transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] whitespace-nowrap cursor-pointer ${
               activeTab === "in_review"
                 ? "bg-white dark:bg-white/[0.08] text-[#0B6E99] dark:text-[#69A9D8] font-bold shadow-xs border border-sky-500/30 dark:border-[#69A9D8]/30"
                 : "text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#0B6E99] dark:hover:text-[#69A9D8]"
@@ -616,7 +616,7 @@ export default function EmployeeWorkspacePage() {
 
           <button
             onClick={() => setActiveTab("completed")}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[11px] font-mono transition-all whitespace-nowrap cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[11px] font-mono transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] whitespace-nowrap cursor-pointer ${
               activeTab === "completed"
                 ? "bg-white dark:bg-white/[0.08] text-emerald-700 dark:text-[#45B88A] font-bold shadow-xs border border-emerald-500/30 dark:border-[#45B88A]/30"
                 : "text-[#6B6A65] dark:text-[#A3A0B0] hover:text-emerald-700 dark:hover:text-[#45B88A]"
@@ -630,7 +630,7 @@ export default function EmployeeWorkspacePage() {
 
           <button
             onClick={() => setActiveTab("all")}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[11px] font-mono transition-all whitespace-nowrap cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-[11px] font-mono transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] whitespace-nowrap cursor-pointer ${
               activeTab === "all"
                 ? "bg-white dark:bg-white/[0.08] text-[#191919] dark:text-[#F2F0F7] font-bold shadow-xs border border-black/[0.08] dark:border-white/[0.08]"
                 : "text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#191919] dark:hover:text-[#F2F0F7]"
@@ -654,7 +654,7 @@ export default function EmployeeWorkspacePage() {
               placeholder="Search tasks... (/)"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#6B6A65] dark:placeholder:text-[#A3A0B0]/50 pl-8.5 pr-8 py-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#2383E2] dark:focus:border-[#A78BFA]/50 transition-all font-mono"
+              className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#6B6A65] dark:placeholder:text-[#A3A0B0]/50 pl-8.5 pr-8 py-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#2383E2] dark:focus:border-[#A78BFA]/50 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] font-mono"
             />
             {searchQuery && (
               <button
@@ -670,7 +670,7 @@ export default function EmployeeWorkspacePage() {
           <select
             value={selectedTaskType}
             onChange={(e) => setSelectedTaskType(e.target.value)}
-            className="bg-[#F7F6F3] dark:bg-[#101014] text-xs font-mono font-medium text-[#191919] dark:text-[#F2F0F7] px-2.5 py-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#2383E2] dark:focus:border-[#A78BFA]/50 transition-all cursor-pointer"
+            className="bg-[#F7F6F3] dark:bg-[#101014] text-xs font-mono font-medium text-[#191919] dark:text-[#F2F0F7] px-2.5 py-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#2383E2] dark:focus:border-[#A78BFA]/50 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer"
           >
             <option value="all">All Specialties</option>
             <option value="script">Scriptwriting</option>
@@ -684,7 +684,7 @@ export default function EmployeeWorkspacePage() {
             <button
               onClick={() => setViewMode("cards")}
               title="Grid Cards View (Shortcut: C)"
-              className={`p-1.5 rounded-md transition-all cursor-pointer ${
+              className={`p-1.5 rounded-md transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer ${
                 viewMode === "cards"
                   ? "bg-white dark:bg-white/[0.08] text-[#191919] dark:text-[#A78BFA] shadow-xs"
                   : "text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#191919] dark:hover:text-[#F2F0F7]"
@@ -695,7 +695,7 @@ export default function EmployeeWorkspacePage() {
             <button
               onClick={() => setViewMode("list")}
               title="Linear Compact List View (Shortcut: L)"
-              className={`p-1.5 rounded-md transition-all cursor-pointer ${
+              className={`p-1.5 rounded-md transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer ${
                 viewMode === "list"
                   ? "bg-white dark:bg-white/[0.08] text-[#191919] dark:text-[#A78BFA] shadow-xs"
                   : "text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#191919] dark:hover:text-[#F2F0F7]"
@@ -716,7 +716,7 @@ export default function EmployeeWorkspacePage() {
             <button
               key={pill.id}
               onClick={() => setSelectedTaskType(pill.id)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-all whitespace-nowrap cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] whitespace-nowrap cursor-pointer ${
                 isSelected
                   ? "bg-[#37352F] text-white dark:bg-white/[0.12] dark:text-white font-semibold shadow-2xs"
                   : "bg-[#F7F6F3] dark:bg-[#17171E] hover:bg-[#EFEFED] dark:hover:bg-[#20202A] text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#191919] dark:hover:text-[#F2F0F7] border border-black/[0.08] dark:border-white/[0.06]"
@@ -885,7 +885,7 @@ export default function EmployeeWorkspacePage() {
                           </Link>
                           <Link
                             href={`/tasks/${t.id}`}
-                            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition-all shadow-xs ${
+                            className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-semibold transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-xs ${
                               isRevision
                                 ? "bg-[#E5AA58] hover:bg-[#f0b560] text-[#101014]"
                                 : isInReview
@@ -917,7 +917,7 @@ export default function EmployeeWorkspacePage() {
             return (
               <div
                 key={t.id}
-                className="group relative surface-card rounded-2xl border border-white/[0.08] hover:border-white/[0.18] p-5 transition-all flex flex-col justify-between shadow-xs"
+                className="group relative surface-card rounded-2xl border border-white/[0.08] hover:border-white/[0.18] p-5 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] flex flex-col justify-between shadow-xs"
               >
                 {/* Card Top: Badges & Deadline */}
                 <div className="space-y-3">
@@ -1018,7 +1018,7 @@ export default function EmployeeWorkspacePage() {
                   <div className="flex items-center gap-2">
                     <Link
                       href={`/tasks/${t.id}`}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#20202A] hover:bg-[#282836] text-[#A78BFA] border border-[#A78BFA]/30 transition-all shadow-xs"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#20202A] hover:bg-[#282836] text-[#A78BFA] border border-[#A78BFA]/30 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-xs"
                       title="Open AI Copilot"
                     >
                       <Sparkles className="w-3.5 h-3.5 text-[#A78BFA]" />
@@ -1027,7 +1027,7 @@ export default function EmployeeWorkspacePage() {
 
                     <Link
                       href={`/tasks/${t.id}`}
-                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all shadow-xs active:scale-[0.98] ${
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-xs active:scale-[0.98] ${
                         isRevision
                           ? "bg-[#E5AA58] hover:bg-[#f0b560] text-[#101014]"
                           : isInReview

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "AgencyOS — Client Review Portal",
+  title: "Breiva — Client Review Portal",
 };
 
 export default function PortalLayout({ children }: { children: React.ReactNode }) {

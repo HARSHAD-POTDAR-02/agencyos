@@ -2229,6 +2229,18 @@ async def convert_campaign_to_tasks(
         if role_key not in specialist_map:
             specialist_map[role_key] = m.user_id
 
+    # Resolve active contract scope items so converted deliverables track retainer quotas
+    from app.models.contract import Contract, ContractStatus, ScopeItem
+    scope_res = await db.execute(
+        select(ScopeItem)
+        .join(Contract, ScopeItem.contract_id == Contract.id)
+        .where(
+            Contract.client_id == campaign.client_id,
+            Contract.status.in_([ContractStatus.active, ContractStatus.draft]),
+        )
+    )
+    client_scope_items = list(scope_res.scalars().all())
+
     target_days = set(payload.day_numbers) if payload and payload.day_numbers else None
 
     for item in deliverables_data:
@@ -2276,9 +2288,26 @@ async def convert_campaign_to_tasks(
             item["status"] = "in_production"
             continue
 
+        # Match against contracted ScopeItem if available
+        plat_norm = (item.get("platform") or "instagram").lower().strip()
+        matched_scope_id = None
+        for si in client_scope_items:
+            si_type = (si.deliverable_type or "").lower().strip()
+            si_plat = (si.platform or "").lower().strip()
+            if si_type == dtype and (si_plat == plat_norm or si_plat in ("all", "both", "")):
+                matched_scope_id = si.id
+                break
+        if matched_scope_id is None:
+            for si in client_scope_items:
+                si_type = (si.deliverable_type or "").lower().strip()
+                if si_type and (si_type in dtype or dtype in si_type):
+                    matched_scope_id = si.id
+                    break
+
         deliv = Deliverable(
             id=uuid.uuid4(),
             campaign_id=campaign.id,
+            scope_item_id=matched_scope_id,
             title=final_title,
             deliverable_type=dtype,
             platform=item.get("platform", "instagram"),
@@ -2336,6 +2365,8 @@ async def convert_campaign_to_tasks(
 
             t = Task(
                 id=uuid.uuid4(),
+                agency_id=agency_id,
+                client_id=campaign.client_id,
                 deliverable_id=deliv.id,
                 title=f"{stage_title} ({deliv.title[:30]})",
                 task_type=stage_type,

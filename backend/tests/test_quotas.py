@@ -184,6 +184,8 @@ async def test_client_dynamic_scope_progress(
     Test that GET /agencies/{agency_id}/clients returns dynamic scope_progress
     reflecting contracts and deliverables.
     """
+    from datetime import date
+    today = date.today()
     _, agency = agency_a_data
     client_id, _, _ = await _seed_quota_scenario(
         agency_id=agency.id,
@@ -191,8 +193,8 @@ async def test_client_dynamic_scope_progress(
         platform="instagram",
         monthly_quantity=60,
         num_deliverables=5,
-        period_month=11,
-        period_year=2026,
+        period_month=today.month,
+        period_year=today.year,
     )
 
     # Fetch clients list

@@ -479,7 +479,7 @@ function EngagementContent() {
       {/* Toast Notification */}
       {toast && (
         <div
-          className={`fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-2xl transition-all duration-300 animate-in slide-in-from-bottom-2 ${
+          className={`fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-2xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-300 animate-in slide-in-from-bottom-2 ${
             toast.type === "success"
               ? "bg-[#18181F] border-emerald-500/40 text-emerald-300"
               : "bg-[#18181F] border-rose-500/40 text-rose-300"
@@ -494,7 +494,7 @@ function EngagementContent() {
       )}
 
       {/* Main Header */}
-      <header className="border-b border-black/[0.08] dark:border-[#262630] bg-[#F7F6F3] dark:bg-[#14141B] px-6 py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <header className="border-b border-black/[0.08] dark:border-[#262630] bg-[#F7F6F3] dark:bg-[#14141B] px-5 md:px-8 py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-[#191919] dark:bg-[#A78BFA]/15 text-white dark:text-[#A78BFA] flex items-center justify-center shadow-xs shrink-0">
@@ -543,7 +543,7 @@ function EngagementContent() {
           <button
             onClick={handleSyncFeed}
             disabled={syncing}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#191919] hover:bg-[#2F2E2B] dark:bg-gradient-to-r dark:from-purple-600 dark:to-indigo-600 dark:hover:from-purple-500 dark:hover:to-indigo-500 text-white text-xs font-medium shadow-xs transition-all ml-1 disabled:opacity-50"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#191919] hover:bg-[#2F2E2B] dark:bg-gradient-to-r dark:from-purple-600 dark:to-indigo-600 dark:hover:from-purple-500 dark:hover:to-indigo-500 text-white text-xs font-medium shadow-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] ml-1 disabled:opacity-50"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${syncing ? "animate-spin" : ""}`} />
             <span>{syncing ? "Syncing..." : "Sync Live Feed"}</span>
@@ -679,7 +679,7 @@ function EngagementContent() {
                   <div
                     key={c.id}
                     onClick={() => setSelectedCommentId(c.id)}
-                    className={`p-3.5 border-b border-black/[0.06] dark:border-[#20202B] cursor-pointer transition-all flex flex-col gap-2 hover:bg-[#F7F6F3] dark:hover:bg-[#181822] ${
+                    className={`p-3.5 border-b border-black/[0.06] dark:border-[#20202B] cursor-pointer transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] flex flex-col gap-2 hover:bg-[#F7F6F3] dark:hover:bg-[#181822] ${
                       isSelected ? "bg-[#F7F6F3] dark:bg-[#181824] border-l-4 border-l-[#2383E2] dark:border-l-purple-500 shadow-2xs" : ""
                     }`}
                   >
@@ -764,7 +764,7 @@ function EngagementContent() {
                   <div
                     key={conv.id}
                     onClick={() => setSelectedConvId(conv.id)}
-                    className={`p-3.5 border-b border-black/[0.08] dark:border-[#20202B] cursor-pointer transition-all flex flex-col gap-2 hover:bg-[#F7F6F3] dark:hover:bg-[#181822] ${
+                    className={`p-3.5 border-b border-black/[0.08] dark:border-[#20202B] cursor-pointer transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] flex flex-col gap-2 hover:bg-[#F7F6F3] dark:hover:bg-[#181822] ${
                       isSelected ? "bg-[#F7F6F3] dark:bg-[#181824] border-l-4 border-l-[#191919] dark:border-l-purple-500 shadow-2xs" : ""
                     }`}
                   >
@@ -930,7 +930,7 @@ function EngagementContent() {
                         <div
                           key={idx}
                           onClick={() => setReplyText(opt.reply)}
-                          className="p-2.5 rounded-lg bg-[#F7F6F3] dark:bg-[#121218] border border-black/[0.08] dark:border-[#262634] hover:border-[#2383E2] dark:hover:border-purple-500/50 cursor-pointer transition-all flex flex-col gap-1 group"
+                          className="p-2.5 rounded-lg bg-[#F7F6F3] dark:bg-[#121218] border border-black/[0.08] dark:border-[#262634] hover:border-[#2383E2] dark:hover:border-purple-500/50 cursor-pointer transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] flex flex-col gap-1 group"
                         >
                           <div className="flex items-center justify-between text-[10px]">
                             <span className="font-semibold text-[#2383E2] dark:text-purple-300 uppercase tracking-wider">{opt.title}</span>
@@ -968,7 +968,7 @@ function EngagementContent() {
                     <button
                       onClick={handleSendCommentReply}
                       disabled={sendingReply || !replyText.trim()}
-                      className="px-4 py-2 rounded-lg bg-[#191919] hover:bg-[#2F2E2B] dark:bg-gradient-to-r dark:from-purple-600 dark:to-indigo-600 dark:hover:from-purple-500 dark:hover:to-indigo-500 text-white text-xs font-medium flex items-center gap-1.5 shadow-xs transition-all disabled:opacity-50"
+                      className="px-4 py-2 rounded-lg bg-[#191919] hover:bg-[#2F2E2B] dark:bg-gradient-to-r dark:from-purple-600 dark:to-indigo-600 dark:hover:from-purple-500 dark:hover:to-indigo-500 text-white text-xs font-medium flex items-center gap-1.5 shadow-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] disabled:opacity-50"
                     >
                       <Send className="w-3.5 h-3.5" />
                       <span>{sendingReply ? "Publishing to Instagram..." : "Publish Reply to Instagram"}</span>

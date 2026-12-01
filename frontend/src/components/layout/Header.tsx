@@ -416,7 +416,7 @@ export function Header() {
 
           {/* Quick Workspace Switcher Popover */}
           {showWorkspaceMenu && (
-            <div className="absolute left-0 top-full mt-1.5 w-60 surface-card rounded-xl shadow-2xl border border-white/[0.1] p-1.5 z-50 animate-in fade-in zoom-in-95 duration-100">
+            <div className="absolute left-0 top-full mt-1.5 w-60 surface-card rounded-xl shadow-2xl border border-white/[0.1] p-1.5 z-50 origin-top-left animate-in fade-in zoom-in-95 duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]">
               <div className="px-2 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider text-[#A3A0B0]/60 flex items-center justify-between">
                 <span>Select Workspace</span>
                 <span className="text-[9px] font-mono text-[#A3A0B0]/40">{agencies.length} available</span>
@@ -464,7 +464,7 @@ export function Header() {
             setIsSearchOpen(true);
             setTimeout(() => searchInputRef.current?.focus(), 50);
           }}
-          className="w-full flex items-center justify-between px-3 py-1.5 rounded-lg bg-[#101014] border border-white/[0.08] hover:border-white/[0.18] text-xs text-[#A3A0B0] hover:text-[#F2F0F7] transition-all shadow-[inset_0_1px_2px_rgba(0,0,0,0.4)] cursor-pointer group"
+          className="w-full flex items-center justify-between px-3 py-1.5 rounded-lg bg-[#101014] border border-white/[0.08] hover:border-white/[0.18] text-xs text-[#A3A0B0] hover:text-[#F2F0F7] btn-press shadow-[inset_0_1px_2px_rgba(0,0,0,0.4)] cursor-pointer group"
         >
           <div className="flex items-center gap-2 min-w-0">
             <Search className="w-3.5 h-3.5 text-[#A3A0B0] group-hover:text-[#A78BFA] transition-colors shrink-0" />
@@ -487,7 +487,7 @@ export function Header() {
               setShowWorkspaceMenu(false);
             }}
             className={cn(
-              "hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-medium transition-all cursor-pointer",
+              "hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-medium btn-press cursor-pointer",
               isCurrentMonthActive
                 ? "border-white/[0.08] bg-[#20202A] text-[#F2F0F7] hover:bg-[#262630]"
                 : "border-[#A78BFA]/30 bg-[#A78BFA]/10 text-[#A78BFA] hover:bg-[#A78BFA]/20"
@@ -503,7 +503,7 @@ export function Header() {
 
           {/* Period Selection Popover */}
           {showPeriodModal && (
-            <div className="absolute right-0 mt-2 w-80 surface-card rounded-2xl shadow-2xl border border-white/[0.1] p-4 z-50 animate-in fade-in zoom-in-95 duration-100">
+            <div className="absolute right-0 mt-2 w-80 surface-card rounded-2xl shadow-2xl border border-white/[0.1] p-4 z-50 origin-top-right animate-in fade-in zoom-in-95 duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]">
               <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
                 <span className="text-xs font-semibold text-[#F2F0F7]">Period & Reporting</span>
                 <span className="text-[10px] text-[#A3A0B0]/60 font-mono">Sprints & Delivery</span>
@@ -593,7 +593,7 @@ export function Header() {
                       type="button"
                       onClick={() => handleSelectPeriod(mNum, selectedYear)}
                       className={cn(
-                        "py-1.5 text-xs rounded-lg font-medium transition-all relative cursor-pointer",
+                        "py-1.5 text-xs rounded-lg font-medium btn-press relative cursor-pointer",
                         isSelected
                           ? "bg-[#A78BFA] text-[#101014] font-bold"
                           : isCurrent
@@ -653,7 +653,7 @@ export function Header() {
           </button>
 
           {showNotifications && (
-            <div className="absolute right-0 mt-2 w-88 sm:w-96 surface-card rounded-2xl shadow-2xl border border-white/[0.1] p-4 z-50 animate-in fade-in zoom-in-95 duration-100">
+            <div className="absolute right-0 mt-2 w-88 sm:w-96 surface-card rounded-2xl shadow-2xl border border-white/[0.1] p-4 z-50 origin-top-right animate-in fade-in zoom-in-95 duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]">
               <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-semibold text-[#F2F0F7] flex items-center gap-1.5">
@@ -703,7 +703,7 @@ export function Header() {
                         key={notif.id}
                         onClick={() => handleNotificationClick(notif)}
                         className={cn(
-                          "p-2.5 rounded-lg transition-all cursor-pointer flex items-start gap-3 relative",
+                          "p-2.5 rounded-lg transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer flex items-start gap-3 relative",
                           !isRead
                             ? "bg-[#F7F6F3] dark:bg-[#20202A] hover:bg-[#F1F1EF] dark:hover:bg-[#262630] border border-black/[0.08] dark:border-white/[0.08]"
                             : "hover:bg-black/[0.03] dark:hover:bg-white/[0.04] border border-transparent"
@@ -768,7 +768,7 @@ export function Header() {
           suppressHydrationWarning
           title={mounted && theme === "light" ? "Switch to Dark Mode" : "Switch to Notion Light Mode"}
           aria-label={mounted && theme === "light" ? "Switch to Dark Mode" : "Switch to Notion Light Mode"}
-          className="w-8 h-8 rounded-lg flex items-center justify-center text-[#A3A0B0] hover:text-[#F2F0F7] hover:bg-white/[0.06] transition-all cursor-pointer relative"
+          className="w-8 h-8 rounded-lg flex items-center justify-center text-[#A3A0B0] hover:text-[#F2F0F7] hover:bg-white/[0.06] btn-press cursor-pointer relative"
         >
           {mounted && theme === "light" ? (
             <Moon className="w-4 h-4 text-[#37352F] transition-transform hover:-rotate-12" />
@@ -795,12 +795,12 @@ export function Header() {
         </div>
       </div>
 
-      {/* ── Elevated Raycast Command Palette Modal (⌘K) ── */}
+      {/* ── Elevated Raycast Command Palette Modal (⌘K) — Instant open per Emil Kowalski (keyboard action 100+/day) ── */}
       {isSearchOpen && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-black/40 dark:bg-black/70 backdrop-blur-xs animate-in fade-in duration-150">
+        <div className="fixed inset-0 z-50 flex items-start justify-center pt-16 sm:pt-24 px-4 bg-black/40 dark:bg-black/70 backdrop-blur-xs">
           <div 
             ref={searchContainerRef}
-            className="w-full max-w-xl surface-card rounded-2xl shadow-2xl border border-black/[0.1] dark:border-white/[0.12] overflow-hidden z-50 animate-in zoom-in-95 duration-100 flex flex-col max-h-[80vh]"
+            className="w-full max-w-xl surface-card rounded-2xl shadow-2xl border border-black/[0.1] dark:border-white/[0.12] overflow-hidden z-50 flex flex-col max-h-[80vh]"
           >
             {/* Input Bar */}
             <div className="p-3 border-b border-black/[0.08] dark:border-white/[0.08] flex items-center gap-3 bg-[#F7F6F3] dark:bg-[#101014]/60">
@@ -866,7 +866,7 @@ export function Header() {
                           }}
                           onMouseEnter={() => setSelectedIndex(idx)}
                           className={cn(
-                            "w-full flex items-center justify-between px-3 py-2 rounded-xl transition-all text-left cursor-pointer",
+                            "w-full flex items-center justify-between px-3 py-2 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] text-left cursor-pointer",
                             isSelected
                               ? "bg-black/[0.06] dark:bg-white/[0.08] text-[#191919] dark:text-[#F2F0F7] border border-black/[0.1] dark:border-white/[0.12]"
                               : "hover:bg-black/[0.03] dark:hover:bg-white/[0.04]"
@@ -894,7 +894,7 @@ export function Header() {
                             </div>
                           </div>
                           <ArrowRight className={cn(
-                            "w-3.5 h-3.5 transition-all",
+                            "w-3.5 h-3.5 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
                             isSelected
                               ? "text-[#2383E2] dark:text-[#A78BFA] translate-x-0.5"
                               : "text-[#9B9A97] dark:text-[#A3A0B0]/40"
@@ -941,7 +941,7 @@ export function Header() {
                                 onClick={() => handleSearchResultClick(item)}
                                 onMouseEnter={() => setSelectedIndex(itemGlobalIndex)}
                                 className={cn(
-                                  "w-full flex items-center justify-between px-3 py-2 rounded-xl transition-all text-left cursor-pointer",
+                                  "w-full flex items-center justify-between px-3 py-2 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] text-left cursor-pointer",
                                   isSelected 
                                     ? "bg-black/[0.06] dark:bg-white/[0.08] text-[#191919] dark:text-[#F2F0F7] border border-black/[0.1] dark:border-white/[0.12]" 
                                     : "hover:bg-black/[0.03] dark:hover:bg-white/[0.04] text-[#191919] dark:text-[#F2F0F7]"
@@ -988,7 +988,7 @@ export function Header() {
                     <button
                       type="button"
                       onClick={handleNavigatePrev}
-                      className="kbd-pill text-[9px] hover:bg-black/[0.08] dark:hover:bg-white/[0.12] active:scale-95 transition-all cursor-pointer px-1.5 py-0.5"
+                      className="kbd-pill text-[9px] hover:bg-black/[0.08] dark:hover:bg-white/[0.12] active:scale-95 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer px-1.5 py-0.5"
                       title="Previous item (↑)"
                       aria-label="Previous item"
                     >
@@ -997,7 +997,7 @@ export function Header() {
                     <button
                       type="button"
                       onClick={handleNavigateNext}
-                      className="kbd-pill text-[9px] hover:bg-black/[0.08] dark:hover:bg-white/[0.12] active:scale-95 transition-all cursor-pointer px-1.5 py-0.5"
+                      className="kbd-pill text-[9px] hover:bg-black/[0.08] dark:hover:bg-white/[0.12] active:scale-95 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer px-1.5 py-0.5"
                       title="Next item (↓)"
                       aria-label="Next item"
                     >

@@ -658,20 +658,25 @@ Synthesize the internal brand reality, external market research, and historical 
 Construct exactly {len(slot_targets)} slots in `deliverable_slots` matching these pre-planned quotas:
 {targets_prompt}
 
+### STRATEGIC QUALITY & ANTI-FLUFF MANDATE
+- **Zero Agency Clichés:** Strictly forbid generic marketing buzzwords and filler phrases: "elevate", "unlock", "seamless", "unleash", "next-level", "game-changer", "revolutionize", "curated experience", "secret society", "hidden gem", "holistic journey", or "synergy". Write like a sharp, category-defining strategist—not a template.
+- **Contrarian Specificity:** Every claim must be anchored to a concrete mechanism, named trade-off, or verifiable brand/research fact from the context above. If a sentence could apply to any competitor in the same category, rewrite it until it is unmistakably about *this* brand.
+- **No Overlapping Angles:** Each strategic angle and messaging pillar must represent a genuinely distinct psychological lever (e.g., status/identity, economic/ROI, sensory/craft, contrarian myth-busting)—never three rewordings of the same point.
+
 ### YOUR TASK
 Formulate a master Campaign Strategy strictly conforming to the JSON schema:
-1. campaign_theme: A powerful, conceptual narrative umbrella that unites the entire campaign (avoid generic phrases like 'Autumn Blast' or 'Q4 Growth').
-2. strategic_thesis: The provocative central strategic argument or angle that creates an unfair moat for this client.
-3. core_tension: The specific psychological friction point, unspoken truth, or ego defense of the target audience.
-4. primary_objective: Clear, measurable business objective.
-5. target_audience_definition: Distinct profile integrating the pain points identified by Market Research.
+1. campaign_theme: A sharp, memorable conceptual narrative umbrella that unites the entire campaign (2-6 words, concrete and evocative; never generic seasonal/growth filler like 'Autumn Blast' or 'Q4 Growth').
+2. strategic_thesis: A provocative, falsifiable central strategic argument—state what the category gets wrong, what this brand does instead, and the deliberate trade-off that creates an unfair moat.
+3. core_tension: The specific, visceral psychological friction point, unspoken status anxiety, or ego defense of the target audience (name the exact moment or contradiction they feel, not a generic "they want better quality").
+4. primary_objective: Clear, measurable business objective tied to a concrete conversion or retention outcome.
+5. target_audience_definition: Distinct psychographic and behavioral profile integrating the exact pain points and buying triggers identified by Market Research.
 6. funnel_narrative: Phased narrative journey mapping:
-   - "top_of_funnel": Pattern interrupt & tension
-   - "middle_of_funnel": Mechanism, proof, & re-framing
-   - "bottom_of_funnel": Verified low-friction conversion climax
-7. strategic_angles: 3-4 distinct conceptual angles.
-8. messaging_pillars: 3 foundational message pillars, each with core message, CTA (strictly matching verified offers), and target emotions.
-9. platform_distribution_strategy: Strategic role for each platform in {', '.join(target_platforms)}.
+   - "top_of_funnel": Pattern interrupt & named tension (what makes them stop scrolling)
+   - "middle_of_funnel": Concrete mechanism, verifiable proof point, & category re-frame
+   - "bottom_of_funnel": Verified low-friction conversion climax matching an approved offer
+7. strategic_angles: 3-4 distinct, non-overlapping conceptual angles, each attacking a different audience belief or objection.
+8. messaging_pillars: 3 foundational message pillars, each with a concrete core message grounded in verified proof points, a CTA (strictly matching verified offers), and specific target emotions.
+9. platform_distribution_strategy: Distinct strategic role and native content job for each platform in {', '.join(target_platforms)} (do not copy-paste the same role across platforms).
 10. pacing_and_cadence: {pacing_instruction}
 11. success_benchmarks: Target engagement rate, save rates, or lead indicators based on historical baselines or platform benchmarks.
 12. assumptions_and_risks: Key strategic risks and mitigation steps.

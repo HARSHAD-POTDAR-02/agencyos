@@ -173,6 +173,22 @@ async def sync_client_social_engagement(
         phrases = json.dumps(brand_profile.approved_phrases) if isinstance(brand_profile.approved_phrases, (dict, list)) else str(brand_profile.approved_phrases or "")
         brand_context = f"Tone & Voice: {voice}. Target Audience: {audience}. Approved Phrases: {phrases}"
 
+    # Also enforce active Cortex Memory guardrails & negative taboos
+    try:
+        from app.services.cortex_service import cortex_service
+        cortex_rules = await cortex_service.get_deterministic_rules(
+            db=db, client_id=client_id, channel="instagram"
+        )
+        taboos = [t.statement for t in cortex_rules.get("taboos", [])]
+        guardrails = [g.statement for g in cortex_rules.get("guardrails", [])]
+        if taboos or guardrails:
+            brand_context += (
+                f" | CORTEX PROHIBITED TABOOS (NEVER VIOLATE): {'; '.join(taboos)}."
+                f" | CORTEX BRAND GUARDRAILS: {'; '.join(guardrails)}."
+            )
+    except Exception as cortex_exc:
+        logger.debug(f"Could not load Cortex rules for engagement triage: {cortex_exc}")
+
     comments_synced = 0
     conversations_synced = 0
     dm_warning: str | None = None

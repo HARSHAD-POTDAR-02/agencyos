@@ -229,16 +229,18 @@ async def _apply_portal_decision_and_auto_schedule(
                     local_path = root_cand
             local_file_str = str(local_path) if local_path.is_file() else None
 
+            from app.routers.publishing import build_media_url_snapshot
             operation_id = uuid.uuid4()
             for plat, acc in matched_accounts.items():
-                media_url = get_effective_media_url(version.storage_key)
+                fallback_url = get_effective_media_url(version.storage_key)
                 if plat == "instagram" and local_file_str and not version.storage_key.endswith((".mp4", ".mov")):
                     try:
                         _, ig_storage_key = ensure_instagram_compatible_image(local_file_str, version.storage_key)
                         if ig_storage_key:
-                            media_url = get_effective_media_url(ig_storage_key)
+                            fallback_url = get_effective_media_url(ig_storage_key)
                     except Exception as exc:
                         logger.warning(f"Error optimizing instagram image for deliverable {deliverable.id}: {exc}")
+                media_url = build_media_url_snapshot(deliverable, version, fallback_url=fallback_url)
 
                 job = PublicationJob(
                     deliverable_id=deliverable.id,
@@ -291,6 +293,18 @@ async def _apply_portal_decision_and_auto_schedule(
         deliverable.scheduled_at = None
         target_task_status = TaskStatus.changes_requested
         is_auto_scheduled = False
+
+        if comment_text:
+            try:
+                from app.services.taste_capture_service import capture_cortex_taste_memory
+                await capture_cortex_taste_memory(
+                    client_id=client.id,
+                    feedback_text=comment_text,
+                    source=f"client_portal:{current_user.full_name or current_user.email}",
+                    db=db,
+                )
+            except Exception as taste_exc:
+                logger.warning(f"Portal taste capture failed gracefully: {taste_exc}")
 
     # 3. Update review tasks
     tasks_res = await db.execute(
@@ -572,6 +586,37 @@ async def submit_portal_decision(
             await global_wakeup_signal.notify(deliverable.id)
         except Exception as exc:
             logger.warning(f"Failed to dispatch scheduler wakeup signal: {exc}")
+
+    try:
+        from app.core.websockets import ws_manager, AgencyWSEvent
+        reviewer_label = current_user.full_name or current_user.email
+        await ws_manager.broadcast_to_agency(
+            agency_id=client.agency_id,
+            event=AgencyWSEvent.DELIVERABLE_REVIEW_DECISION,
+            data={
+                "deliverable_id": str(deliverable.id),
+                "title": deliverable.title,
+                "status": deliverable.status.value,
+                "client_id": str(client.id),
+                "client_name": client.business_name,
+                "reviewer_name": reviewer_label,
+                "feedback_notes": payload.comment or None,
+            },
+        )
+        await ws_manager.broadcast_to_agency(
+            agency_id=client.agency_id,
+            event=AgencyWSEvent.NOTIFICATION_CREATED,
+            data={
+                "id": f"deliv-{deliverable.id}",
+                "category": "approval",
+                "title": f"{client.business_name}: {'Content Approved' if payload.decision == ApprovalDecision.approved else 'Changes Requested'}",
+                "description": f'"{deliverable.title}" decision received from {reviewer_label}.',
+                "url": f"/deliverables/{deliverable.id}",
+                "is_urgent": payload.decision != ApprovalDecision.approved,
+            },
+        )
+    except Exception as ws_err:
+        logger.warning(f"Portal WebSocket broadcast failed gracefully: {ws_err}")
 
     return await _build_portal_deliverable_out(deliverable, campaign, client, current_user.id, db)
 

@@ -387,7 +387,7 @@ export default function PublishModal({
               <button
                 type="button"
                 onClick={() => setActionIntent("publish")}
-                className={`flex-1 py-1.5 text-xs font-semibold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                className={`flex-1 py-1.5 text-xs font-semibold rounded-lg transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] flex items-center justify-center gap-1.5 cursor-pointer ${
                   actionIntent === "publish"
                     ? "bg-[#20202A] text-[#F2F0F7] border border-[#30303D] font-bold"
                     : "text-[#71717A] hover:text-[#F2F0F7]"
@@ -399,7 +399,7 @@ export default function PublishModal({
               <button
                 type="button"
                 onClick={() => setActionIntent("schedule")}
-                className={`flex-1 py-1.5 text-xs font-semibold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                className={`flex-1 py-1.5 text-xs font-semibold rounded-lg transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] flex items-center justify-center gap-1.5 cursor-pointer ${
                   actionIntent === "schedule"
                     ? "bg-[#20202A] text-[#F2F0F7] border border-[#30303D] font-bold"
                     : "text-[#71717A] hover:text-[#F2F0F7]"
@@ -455,42 +455,42 @@ export default function PublishModal({
                   <button
                     type="button"
                     onClick={() => applyPreset("2m")}
-                    className="py-1.5 px-2 text-center text-xs font-mono font-bold bg-[#E5AA58]/10 border border-[#E5AA58]/30 text-[#E5AA58] hover:bg-[#E5AA58]/20 rounded-lg transition-all cursor-pointer"
+                    className="py-1.5 px-2 text-center text-xs font-mono font-bold bg-[#E5AA58]/10 border border-[#E5AA58]/30 text-[#E5AA58] hover:bg-[#E5AA58]/20 rounded-lg transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer"
                   >
                     ⚡ +2 Min
                   </button>
                   <button
                     type="button"
                     onClick={() => applyPreset("5m")}
-                    className="py-1.5 px-2 text-center text-xs font-mono font-bold bg-[#E5AA58]/10 border border-[#E5AA58]/30 text-[#E5AA58] hover:bg-[#E5AA58]/20 rounded-lg transition-all cursor-pointer"
+                    className="py-1.5 px-2 text-center text-xs font-mono font-bold bg-[#E5AA58]/10 border border-[#E5AA58]/30 text-[#E5AA58] hover:bg-[#E5AA58]/20 rounded-lg transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer"
                   >
                     ⚡ +5 Min
                   </button>
                   <button
                     type="button"
                     onClick={() => applyPreset("15m")}
-                    className="py-1.5 px-2 text-center text-xs font-mono font-semibold bg-[#20202A] border border-[#30303D] hover:border-[#A78BFA] text-[#A3A0B0] hover:text-[#F2F0F7] rounded-lg transition-all cursor-pointer"
+                    className="py-1.5 px-2 text-center text-xs font-mono font-semibold bg-[#20202A] border border-[#30303D] hover:border-[#A78BFA] text-[#A3A0B0] hover:text-[#F2F0F7] rounded-lg transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer"
                   >
                     +15 Min
                   </button>
                   <button
                     type="button"
                     onClick={() => applyPreset("1h")}
-                    className="py-1.5 px-2 text-center text-xs font-mono font-semibold bg-[#20202A] border border-[#30303D] hover:border-[#A78BFA] text-[#A3A0B0] hover:text-[#F2F0F7] rounded-lg transition-all cursor-pointer"
+                    className="py-1.5 px-2 text-center text-xs font-mono font-semibold bg-[#20202A] border border-[#30303D] hover:border-[#A78BFA] text-[#A3A0B0] hover:text-[#F2F0F7] rounded-lg transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer"
                   >
                     +1 Hour
                   </button>
                   <button
                     type="button"
                     onClick={() => applyPreset("10h")}
-                    className="py-1.5 px-2 text-center text-xs font-mono font-semibold bg-[#20202A] border border-[#30303D] hover:border-[#A78BFA] text-[#A3A0B0] hover:text-[#F2F0F7] rounded-lg transition-all cursor-pointer"
+                    className="py-1.5 px-2 text-center text-xs font-mono font-semibold bg-[#20202A] border border-[#30303D] hover:border-[#A78BFA] text-[#A3A0B0] hover:text-[#F2F0F7] rounded-lg transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer"
                   >
                     +10 Hours
                   </button>
                   <button
                     type="button"
                     onClick={() => applyPreset("tomorrow9am")}
-                    className="py-1.5 px-2 text-center text-xs font-mono font-semibold bg-[#20202A] border border-[#30303D] hover:border-[#A78BFA] text-[#A3A0B0] hover:text-[#F2F0F7] rounded-lg transition-all cursor-pointer"
+                    className="py-1.5 px-2 text-center text-xs font-mono font-semibold bg-[#20202A] border border-[#30303D] hover:border-[#A78BFA] text-[#A3A0B0] hover:text-[#F2F0F7] rounded-lg transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer"
                   >
                     Tmrw 9 AM
                   </button>
@@ -545,7 +545,7 @@ export default function PublishModal({
               <button
                 type="button"
                 onClick={() => setMode("automated")}
-                className={`flex-1 py-1.5 text-xs font-semibold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                className={`flex-1 py-1.5 text-xs font-semibold rounded-lg transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] flex items-center justify-center gap-1.5 cursor-pointer ${
                   mode === "automated"
                     ? "bg-[#20202A] text-[#A78BFA] border border-[#30303D] font-bold"
                     : "text-[#71717A] hover:text-[#F2F0F7]"
@@ -557,7 +557,7 @@ export default function PublishModal({
               <button
                 type="button"
                 onClick={() => setMode("manual")}
-                className={`flex-1 py-1.5 text-xs font-semibold rounded-lg transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
+                className={`flex-1 py-1.5 text-xs font-semibold rounded-lg transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] flex items-center justify-center gap-1.5 cursor-pointer ${
                   mode === "manual"
                     ? "bg-[#20202A] text-[#A78BFA] border border-[#30303D] font-bold"
                     : "text-[#71717A] hover:text-[#F2F0F7]"
@@ -580,7 +580,7 @@ export default function PublishModal({
                 <button
                   type="button"
                   onClick={() => setSelectedPlatform("instagram")}
-                  className={`p-2.5 rounded-xl border text-left flex flex-col items-start gap-1.5 transition-all cursor-pointer ${
+                  className={`p-2.5 rounded-xl border text-left flex flex-col items-start gap-1.5 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer ${
                     selectedPlatform === "instagram"
                       ? "border-[#A78BFA] bg-[#A78BFA]/10 ring-2 ring-[#A78BFA]/20 shadow-xs"
                       : "border-[#30303D] bg-[#101014] hover:bg-[#20202A]"
@@ -604,7 +604,7 @@ export default function PublishModal({
                 <button
                   type="button"
                   onClick={() => setSelectedPlatform("facebook")}
-                  className={`p-2.5 rounded-xl border text-left flex flex-col items-start gap-1.5 transition-all cursor-pointer ${
+                  className={`p-2.5 rounded-xl border text-left flex flex-col items-start gap-1.5 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer ${
                     selectedPlatform === "facebook"
                       ? "border-[#69A9D8] bg-[#69A9D8]/10 ring-2 ring-[#69A9D8]/20 shadow-xs"
                       : "border-[#30303D] bg-[#101014] hover:bg-[#20202A]"
@@ -628,7 +628,7 @@ export default function PublishModal({
                 <button
                   type="button"
                   onClick={() => setSelectedPlatform("both")}
-                  className={`p-2.5 rounded-xl border text-left flex flex-col items-start gap-1.5 transition-all cursor-pointer ${
+                  className={`p-2.5 rounded-xl border text-left flex flex-col items-start gap-1.5 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer ${
                     selectedPlatform === "both"
                       ? "border-[#A78BFA] bg-[#A78BFA]/10 ring-2 ring-[#A78BFA]/20 shadow-xs"
                       : "border-[#30303D] bg-[#101014] hover:bg-[#20202A]"
@@ -843,7 +843,7 @@ export default function PublishModal({
                   className="w-full text-xs text-[#F2F0F7] p-2.5 rounded-xl border border-[#30303D] bg-[#101014] focus:outline-none focus:border-[#A78BFA] font-mono"
                 />
                 <p className="text-[10px] text-[#71717A]">
-                  For screenshots &amp; PNGs, AgencyOS automatically converts to sRGB JPEG with Instagram-compliant aspect ratios.
+                  For screenshots &amp; PNGs, Breiva automatically converts to sRGB JPEG with Instagram-compliant aspect ratios.
                 </p>
               </div>
             </div>
@@ -939,7 +939,7 @@ export default function PublishModal({
             <button
               type="submit"
               disabled={isSubmitDisabled}
-              className="inline-flex items-center gap-2 text-[#101014] text-xs font-bold px-5 py-2.5 rounded-xl bg-[#A78BFA] hover:bg-[#B69BFF] shadow-xs transition-all disabled:opacity-40 cursor-pointer"
+              className="inline-flex items-center gap-2 text-[#101014] text-xs font-bold px-5 py-2.5 rounded-xl bg-[#A78BFA] hover:bg-[#B69BFF] shadow-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] disabled:opacity-40 cursor-pointer"
             >
               {actionIntent === "schedule" ? (
                 <>

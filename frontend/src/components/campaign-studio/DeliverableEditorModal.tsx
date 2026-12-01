@@ -351,7 +351,7 @@ export function DeliverableEditorModal({
             {history.length > 0 && (
               <button
                 onClick={handleUndo}
-                className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#30303D] bg-[#20202A] hover:bg-[#262630] text-xs text-[#A3A0B0] hover:text-[#F2F0F7] cursor-pointer transition-all"
+                className="flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-[#30303D] bg-[#20202A] hover:bg-[#262630] text-xs text-[#A3A0B0] hover:text-[#F2F0F7] cursor-pointer transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]"
                 title="Undo last change"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -361,7 +361,7 @@ export function DeliverableEditorModal({
 
             <button
               onClick={onClose}
-              className="p-1.5 rounded-lg text-[#A3A0B0] hover:text-[#F2F0F7] hover:bg-[#20202A] cursor-pointer transition-all"
+              className="p-1.5 rounded-lg text-[#A3A0B0] hover:text-[#F2F0F7] hover:bg-[#20202A] cursor-pointer transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]"
             >
               <X className="w-5 h-5" />
             </button>
@@ -419,7 +419,7 @@ export function DeliverableEditorModal({
                   </div>
                   <button
                     onClick={handleAddScene}
-                    className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 text-xs font-semibold cursor-pointer transition-all"
+                    className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 text-xs font-semibold cursor-pointer transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Add Scene</span>
@@ -430,7 +430,7 @@ export function DeliverableEditorModal({
                   {(current.reel_scenes || []).map((scene, idx) => (
                     <div
                       key={scene.scene_number || idx}
-                      className="p-3.5 rounded-xl border border-border/80 bg-card hover:border-purple-500/40 transition-all shadow-2xs space-y-3 text-xs"
+                      className="p-3.5 rounded-xl border border-border/80 bg-card hover:border-purple-500/40 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-2xs space-y-3 text-xs"
                     >
                       {/* Scene Bar */}
                       <div className="flex items-center justify-between gap-2">
@@ -458,7 +458,7 @@ export function DeliverableEditorModal({
                           {(current.reel_scenes?.length || 0) > 1 && (
                             <button
                               onClick={() => handleDeleteScene(idx)}
-                              className="text-muted-foreground hover:text-rose-500 p-1 rounded hover:bg-rose-500/10 cursor-pointer transition-all"
+                              className="text-muted-foreground hover:text-rose-500 p-1 rounded hover:bg-rose-500/10 cursor-pointer transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]"
                               title="Delete Scene"
                             >
                               <Trash2 className="w-3.5 h-3.5" />
@@ -529,7 +529,7 @@ export function DeliverableEditorModal({
                   </div>
                   <button
                     onClick={handleAddSlide}
-                    className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#A78BFA]/10 hover:bg-[#A78BFA]/20 text-[#A78BFA] text-xs font-semibold cursor-pointer transition-all"
+                    className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#A78BFA]/10 hover:bg-[#A78BFA]/20 text-[#A78BFA] text-xs font-semibold cursor-pointer transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Add Slide</span>
@@ -540,7 +540,7 @@ export function DeliverableEditorModal({
                   {(current.carousel_slides || []).map((slide, idx) => (
                     <div
                       key={slide.slide_number || idx}
-                      className="p-3.5 rounded-xl border border-[#30303D] bg-[#20202A] hover:border-[#A78BFA]/40 transition-all shadow-2xs space-y-2.5 text-xs"
+                      className="p-3.5 rounded-xl border border-[#30303D] bg-[#20202A] hover:border-[#A78BFA]/40 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-2xs space-y-2.5 text-xs"
                     >
                       <div className="flex items-center justify-between">
                         <span className="font-bold text-[#F2F0F7] flex items-center gap-1.5">
@@ -552,7 +552,7 @@ export function DeliverableEditorModal({
                         {(current.carousel_slides?.length || 0) > 1 && (
                           <button
                             onClick={() => handleDeleteSlide(idx)}
-                            className="text-[#A3A0B0] hover:text-[#E16F7B] p-1 rounded hover:bg-[#E16F7B]/10 cursor-pointer transition-all"
+                            className="text-[#A3A0B0] hover:text-[#E16F7B] p-1 rounded hover:bg-[#E16F7B]/10 cursor-pointer transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
@@ -659,7 +659,7 @@ export function DeliverableEditorModal({
                     key={i}
                     onClick={() => handleReviseAI(p)}
                     disabled={isRevisingAI}
-                    className="text-left text-[11px] px-2.5 py-1 rounded-lg bg-[#17171E] hover:bg-[#20202A] border border-[#30303D] text-[#A3A0B0] hover:text-[#F2F0F7] transition-all cursor-pointer disabled:opacity-50"
+                    className="text-left text-[11px] px-2.5 py-1 rounded-lg bg-[#17171E] hover:bg-[#20202A] border border-[#30303D] text-[#A3A0B0] hover:text-[#F2F0F7] transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer disabled:opacity-50"
                   >
                     {p}
                   </button>
@@ -685,7 +685,7 @@ export function DeliverableEditorModal({
               <button
                 onClick={() => handleReviseAI()}
                 disabled={!aiInstruction.trim() || isRevisingAI}
-                className="w-full py-2.5 px-4 rounded-xl bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] font-semibold text-xs flex items-center justify-center gap-2 shadow-xs cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                className="w-full py-2.5 px-4 rounded-xl bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] font-semibold text-xs flex items-center justify-center gap-2 shadow-xs cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]"
               >
                 {isRevisingAI ? (
                   <>
@@ -713,7 +713,7 @@ export function DeliverableEditorModal({
             <button
               onClick={onClose}
               disabled={isSaving}
-              className="px-4 py-1.5 rounded-lg border border-[#30303D] hover:bg-[#20202A] text-xs font-medium text-[#A3A0B0] hover:text-[#F2F0F7] cursor-pointer transition-all disabled:opacity-50"
+              className="px-4 py-1.5 rounded-lg border border-[#30303D] hover:bg-[#20202A] text-xs font-medium text-[#A3A0B0] hover:text-[#F2F0F7] cursor-pointer transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] disabled:opacity-50"
             >
               Cancel
             </button>
@@ -721,7 +721,7 @@ export function DeliverableEditorModal({
             <button
               onClick={handleSaveToPlan}
               disabled={isSaving}
-              className="px-5 py-1.5 rounded-lg bg-[#45B88A] hover:bg-[#45B88A]/90 text-white font-semibold text-xs flex items-center gap-1.5 shadow-xs cursor-pointer transition-all disabled:opacity-50"
+              className="px-5 py-1.5 rounded-lg bg-[#45B88A] hover:bg-[#45B88A]/90 text-white font-semibold text-xs flex items-center gap-1.5 shadow-xs cursor-pointer transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] disabled:opacity-50"
             >
               {isSaving ? (
                 <>

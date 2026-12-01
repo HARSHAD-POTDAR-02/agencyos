@@ -155,43 +155,55 @@ export default function LandingPage() {
           <div className="px-6 sm:px-10 lg:px-12 pt-14 pb-12 lg:py-16 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
             {/* Left Column: Agency Thesis */}
             <div className="lg:col-span-6 space-y-6">
-              <div className="flex flex-wrap items-center gap-3">
+              <div
+                className="flex flex-wrap items-center gap-3 hero-enter"
+                style={{ "--enter-delay": "0ms" } as React.CSSProperties}
+              >
                 <span className="text-[11px] font-mono uppercase tracking-wider text-[#8C8A84]">
                   01 // MASTHEAD
                 </span>
                 <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#FFFFFF] border border-[#EAE7DF] text-xs sm:text-sm font-heading font-semibold text-[#111114] tracking-tight">
-                  The AI-Native Agency Operating System
+                  Built for 10–100+ Retainer Agencies
                 </span>
               </div>
 
-              <h1 className="font-heading text-4xl sm:text-5xl lg:text-[60px] font-bold tracking-[-0.04em] text-[#111114] leading-[1.04]">
+              <h1
+                className="font-heading text-4xl sm:text-5xl lg:text-[60px] font-bold tracking-[-0.04em] text-[#111114] leading-[1.04] hero-enter"
+                style={{ "--enter-delay": "50ms" } as React.CSSProperties}
+              >
                 Run the work behind every client.
               </h1>
 
-              <p className="text-base sm:text-lg text-[#6B6A65] max-w-xl leading-relaxed font-sans">
-                Your clients&apos; brand rules hold the standard. Six specialist AI agents build the campaign. Mobile sign-off and direct publishing ship it without tool sprawl or seat taxes.
+              <p
+                className="text-base sm:text-lg text-[#6B6A65] max-w-xl leading-[1.6] font-sans hero-enter"
+                style={{ "--enter-delay": "95ms" } as React.CSSProperties}
+              >
+                Your clients&apos; brand rules hold the standard. Six specialist agents draft the campaign, mobile sign-off locks approval in ten seconds, and direct publishing ships it without seat taxes.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div
+                className="flex flex-wrap items-center gap-3 pt-2 hero-enter"
+                style={{ "--enter-delay": "140ms" } as React.CSSProperties}
+              >
                 <Link
                   href="/waitlist"
-                  className="px-6 py-3 rounded-full text-sm font-medium bg-[#111114] text-white hover:bg-[#2F2E2B] transition-all flex items-center gap-2 font-sans"
+                  className="min-h-[44px] px-6 py-3 rounded-full text-sm font-medium bg-[#111114] text-white hover:bg-[#2F2E2B] btn-press flex items-center gap-2 font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] focus-visible:ring-offset-2"
                 >
-                  <span>Join Waitlist</span>
+                  <span>Join the Waitlist</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
 
                 <a
                   href="#preview"
-                  className="px-6 py-3 rounded-full text-sm font-medium bg-[#FFFFFF] border border-[#EAE7DF] text-[#111114] hover:bg-[#F3F1EC] transition-all flex items-center gap-2 font-sans"
+                  className="min-h-[44px] px-6 py-3 rounded-full text-sm font-medium bg-[#FFFFFF] border border-[#EAE7DF] text-[#111114] hover:bg-[#F3F1EC] btn-press flex items-center gap-2 font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] focus-visible:ring-offset-2"
                 >
-                  <span>Explore Real UI</span>
+                  <span>Explore Live Workspace</span>
                   <ChevronRight className="w-4 h-4 text-[#8C8A84]" />
                 </a>
 
                 <button
                   onClick={() => setIsCommandPaletteOpen(true)}
-                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-mono text-[#8C8A84] hover:text-[#111114] transition-colors cursor-pointer"
+                  className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-xs font-mono text-[#8C8A84] hover:text-[#111114] btn-press cursor-pointer rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114]"
                 >
                   <kbd className="px-1.5 py-0.5 rounded bg-[#FFFFFF] border border-[#EAE7DF] text-[#111114]">⌘K</kbd>
                   <span>Index</span>
@@ -200,12 +212,15 @@ export default function LandingPage() {
             </div>
 
             {/* Right Column: 3-Layer Stack Specimen (Memory -> 6 Agents -> Approved Asset) */}
-            <div className="lg:col-span-6 space-y-3">
+            <div
+              className="lg:col-span-6 space-y-3 hero-enter"
+              style={{ "--enter-delay": "110ms" } as React.CSSProperties}
+            >
               {/* Layer 1 + Layer 2 Quick System Stack */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <a
                   href="#cortex"
-                  className="p-3.5 bg-[#FFFFFF] border border-[#EAE7DF] hover:border-[#111114]/40 transition-colors flex items-start gap-3"
+                  className="p-3.5 bg-[#FFFFFF] border border-[#EAE7DF] hover:border-[#111114]/40 landing-card-lift btn-press flex items-start gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114]"
                 >
                   <span className="w-7 h-7 rounded bg-[#F3F1EC] flex items-center justify-center text-[#111114] shrink-0">
                     <Layers className="w-3.5 h-3.5" />
@@ -225,7 +240,7 @@ export default function LandingPage() {
 
                 <a
                   href="#intelligence"
-                  className="p-3.5 bg-[#111114] text-white border border-[#111114] hover:bg-[#1D1D22] transition-colors flex items-start gap-3"
+                  className="p-3.5 bg-[#111114] text-white border border-[#111114] hover:bg-[#1D1D22] landing-card-lift btn-press flex items-start gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7B6C]"
                 >
                   <span className="w-7 h-7 rounded bg-[#22222B] flex items-center justify-center text-emerald-400 shrink-0">
                     <Cpu className="w-3.5 h-3.5" />
@@ -257,7 +272,7 @@ export default function LandingPage() {
                     Layer 03 · Active Client Dispatch (3 Retainers)
                   </span>
                   <span className="text-[#0F7B6C] font-semibold flex items-center gap-1.5">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#0F7B6C] animate-pulse" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#0F7B6C] motion-safe:animate-pulse" />
                     ALL PIPELINES LIVE
                   </span>
                 </div>
@@ -270,16 +285,19 @@ export default function LandingPage() {
                       <button
                         key={row.key}
                         onClick={() => setSelectedHeroClient(row.key)}
-                        className={`w-full px-4 py-3 text-left flex items-center justify-between gap-3 transition-colors cursor-pointer ${
+                        aria-pressed={isSelected}
+                        className={`group w-full px-4 py-3 text-left flex items-center justify-between gap-3 btn-press cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#111114] ${
                           isSelected ? "bg-[#FAF9F6]" : "bg-[#FFFFFF] hover:bg-[#FAF9F6]/60"
                         }`}
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <img
-                            src={row.image}
-                            alt={row.campaign}
-                            className="w-10 h-10 rounded-lg object-cover border border-[#EAE7DF] shrink-0"
-                          />
+                          <div className="w-10 h-10 rounded-lg overflow-hidden border border-[#EAE7DF] shrink-0">
+                            <img
+                              src={row.image}
+                              alt={row.campaign}
+                              className="w-full h-full object-cover landing-photo-zoom"
+                            />
+                          </div>
                           <div className="min-w-0">
                             <div className="flex items-center gap-2">
                               <span className="font-heading font-semibold text-xs text-[#111114] truncate">
@@ -323,7 +341,7 @@ export default function LandingPage() {
                   <a
                     href="#preview"
                     onClick={() => setWorkspaceClient(activeHeroRow.key)}
-                    className="text-[#111114] font-semibold hover:text-[#0F7B6C] transition-colors shrink-0 inline-flex items-center gap-1"
+                    className="nav-link-underline text-[#111114] font-semibold hover:text-[#0F7B6C] transition-colors shrink-0 inline-flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] rounded-sm"
                   >
                     <span>Open {activeHeroRow.client.split(" ")[0]}</span>
                     <ArrowRight className="w-3 h-3" />
@@ -386,21 +404,21 @@ export default function LandingPage() {
               <div className="space-y-4 text-sm">
                 <div className="pb-3.5 border-b border-[#EAE7DF]">
                   <p className="font-heading font-semibold text-[#111114]">Five separate logins per specialist</p>
-                  <p className="text-xs text-[#6B6A65] mt-1 leading-relaxed">
+                  <p className="text-[13px] sm:text-sm text-[#6B6A65] mt-1 leading-relaxed">
                     Disconnected task boards, shared folders, per-seat AI subscriptions, schedulers, and endless chat threads shrink margin every time you hire.
                   </p>
                 </div>
 
                 <div className="pb-3.5 border-b border-[#EAE7DF]">
                   <p className="font-heading font-semibold text-[#111114]">Brand rules buried in unread PDFs</p>
-                  <p className="text-xs text-[#6B6A65] mt-1 leading-relaxed">
+                  <p className="text-[13px] sm:text-sm text-[#6B6A65] mt-1 leading-relaxed">
                     Account coordinators and generic prompts forget client taboos and offer boundaries the moment deadlines tighten.
                   </p>
                 </div>
 
                 <div>
                   <p className="font-heading font-semibold text-[#111114]">Client approvals stuck in screenshots & emails</p>
-                  <p className="text-xs text-[#6B6A65] mt-1 leading-relaxed">
+                  <p className="text-[13px] sm:text-sm text-[#6B6A65] mt-1 leading-relaxed">
                     Clients refuse to log into heavy portals, stalling final sign-off until Friday afternoon and holding up production schedules.
                   </p>
                 </div>
@@ -410,7 +428,7 @@ export default function LandingPage() {
             <div className="p-8 sm:p-10 space-y-5 bg-[#FFFFFF]/70">
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[11px] uppercase tracking-wider text-[#0F7B6C] font-semibold">
-                  AgencyOS · Compounding Retainers
+                  Breiva · Compounding Retainers
                 </span>
                 <span className="font-mono text-xs text-[#0F7B6C] tabular-nums">Unlimited Seats Included</span>
               </div>
@@ -418,21 +436,21 @@ export default function LandingPage() {
               <div className="space-y-4 text-sm">
                 <div className="pb-3.5 border-b border-[#EAE7DF]">
                   <p className="font-heading font-semibold text-[#111114]">Zero per-seat tax as your team grows</p>
-                  <p className="text-xs text-[#6B6A65] mt-1 leading-relaxed">
+                  <p className="text-[13px] sm:text-sm text-[#6B6A65] mt-1 leading-relaxed">
                     Add strategists, copywriters, video editors, and freelancers freely. Pay strictly for actual AI campaign runs.
                   </p>
                 </div>
 
                 <div className="pb-3.5 border-b border-[#EAE7DF]">
                   <p className="font-heading font-semibold text-[#111114]">Every client rule enforces itself pre-draft</p>
-                  <p className="text-xs text-[#6B6A65] mt-1 leading-relaxed">
+                  <p className="text-[13px] sm:text-sm text-[#6B6A65] mt-1 leading-relaxed">
                     Cortex blocks prohibited claims and forbidden discounts before any human spends a minute reviewing weak copy.
                   </p>
                 </div>
 
                 <div>
                   <p className="font-heading font-semibold text-[#111114]">One-tap phone sign-off triggers delivery</p>
-                  <p className="text-xs text-[#6B6A65] mt-1 leading-relaxed">
+                  <p className="text-[13px] sm:text-sm text-[#6B6A65] mt-1 leading-relaxed">
                     Clients open a secure review link from their phone with zero passwords, approve in seconds, and unlock the publishing calendar automatically.
                   </p>
                 </div>
@@ -457,8 +475,8 @@ export default function LandingPage() {
                 Touch the actual system across 14 agency screens.
               </h2>
             </div>
-            <p className="text-xs sm:text-sm text-[#6B6A65] max-w-md font-sans leading-relaxed">
-              Not a static screenshot. Switch between Osteria Solis, Linden & Clay, and Cairn Roasters or click any sidebar module to test the real AgencyOS interface.
+            <p className="text-sm sm:text-base text-[#6B6A65] max-w-md font-sans leading-relaxed">
+              Not a static screenshot. Switch between Osteria Solis, Linden & Clay, and Cairn Roasters or click any sidebar module to test the real Breiva interface.
             </p>
           </div>
 
@@ -482,13 +500,13 @@ export default function LandingPage() {
                 <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.035em] text-white leading-[1.08]">
                   Six specialists chained like an actual creative department.
                 </h2>
-                <p className="text-xs sm:text-sm text-white/70 font-sans leading-relaxed">
-                  Generic prompts guess in one blind pass. AgencyOS grounds Brand Intelligence first, runs Market Research and Historical Performance in parallel, locks one Strategy, drafts deliverables, and self-heals rule violations in an automated Quality Gate loop.
+                <p className="text-sm sm:text-base text-white/70 font-sans leading-relaxed">
+                  Generic prompts guess in one blind pass. Breiva grounds Brand Intelligence first, runs Market Research and Historical Performance in parallel, locks one Strategy, drafts deliverables, and self-heals rule violations in an automated Quality Gate loop.
                 </p>
               </div>
 
               <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#16161C] border border-[#26262B] text-[11px] font-mono text-white/80">
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-emerald-400 motion-safe:animate-pulse" />
                 <span>AUTONOMOUS ORCHESTRATION · AUTO-QA LOOP</span>
               </div>
             </div>
@@ -514,7 +532,7 @@ export default function LandingPage() {
                 <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111114]">
                   Brand guidelines that enforce themselves.
                 </h2>
-                <p className="text-xs sm:text-sm text-[#6B6A65] font-sans leading-relaxed">
+                <p className="text-sm sm:text-base text-[#6B6A65] font-sans leading-relaxed">
                   Upload client brand books once. Cortex extracts forbidden claims and pricing rules with source page citations, catching violations live before drafts reach review.
                 </p>
               </div>
@@ -523,7 +541,8 @@ export default function LandingPage() {
                 <span className="text-xs font-mono text-[#6B6A65]">Live Test:</span>
                 <button
                   onClick={() => setViolationTriggered(!violationTriggered)}
-                  className={`px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium transition-all cursor-pointer ${
+                  aria-pressed={violationTriggered}
+                  className={`px-3.5 py-1.5 rounded-lg text-xs font-mono font-medium btn-press cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] ${
                     violationTriggered
                       ? "bg-[#C93B2B] text-white"
                       : "bg-[#111114] text-white hover:bg-[#2F2E2B]"
@@ -549,7 +568,7 @@ export default function LandingPage() {
 
                 <div className="space-y-3">
                   <div
-                    className={`p-4 rounded-xl border bg-[#FFFFFF] space-y-1.5 text-xs transition-all ${
+                    className={`p-4 rounded-xl border bg-[#FFFFFF] space-y-1.5 text-xs transition-[border-color,box-shadow] duration-200 ${
                       violationTriggered ? "border-[#C93B2B] ring-1 ring-[#C93B2B]/20" : "border-[#C93B2B]/25"
                     }`}
                   >
@@ -568,7 +587,7 @@ export default function LandingPage() {
                   </div>
 
                   <div
-                    className={`p-4 rounded-xl border bg-[#FFFFFF] space-y-1.5 text-xs transition-all ${
+                    className={`p-4 rounded-xl border bg-[#FFFFFF] space-y-1.5 text-xs transition-[border-color,box-shadow] duration-200 ${
                       violationTriggered ? "border-[#C93B2B] ring-1 ring-[#C93B2B]/20" : "border-[#EAE7DF]"
                     }`}
                   >
@@ -607,7 +626,7 @@ export default function LandingPage() {
                   </div>
 
                   {violationTriggered ? (
-                    <div className="space-y-4">
+                    <div key="violation" className="space-y-4 toast-enter">
                       <div className="p-4 rounded-xl bg-red-50/50 border border-[#C93B2B]/30 space-y-2 text-xs">
                         <span className="text-[10px] font-mono font-bold text-[#C93B2B] flex items-center gap-1.5">
                           <AlertCircle className="w-3.5 h-3.5" />
@@ -629,7 +648,7 @@ export default function LandingPage() {
                       </div>
                     </div>
                   ) : (
-                    <div className="p-5 rounded-xl bg-[#FAF9F6] border border-[#EAE7DF] space-y-3">
+                    <div key="clean" className="p-5 rounded-xl bg-[#FAF9F6] border border-[#EAE7DF] space-y-3 toast-enter">
                       <span className="text-[10px] font-mono text-[#0F7B6C] flex items-center gap-1.5 font-bold">
                         <Check className="w-3.5 h-3.5" />
                         Clean Production Copy · Ready for Carousel Slide 1
@@ -661,7 +680,7 @@ export default function LandingPage() {
               <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111114]">
                 Clients approve from their phone in ten seconds.
               </h2>
-              <p className="text-xs sm:text-sm text-[#6B6A65] font-sans leading-relaxed">
+              <p className="text-sm sm:text-base text-[#6B6A65] font-sans leading-relaxed">
                 Zero logins or portal passwords. Send a tokenized review room link; slide to sign off on the phone frame and watch the agency desktop update live.
               </p>
             </div>
@@ -675,7 +694,7 @@ export default function LandingPage() {
                         Agency Desktop · Approval Receiver
                       </span>
                       <span className="text-[10px] font-mono text-[#0F7B6C] flex items-center gap-1.5">
-                        <span className="w-2 h-2 rounded-full bg-[#0F7B6C] animate-pulse" />
+                        <span className="w-2 h-2 rounded-full bg-[#0F7B6C] motion-safe:animate-pulse" />
                         Live Sync Connected
                       </span>
                     </div>
@@ -696,7 +715,7 @@ export default function LandingPage() {
                   </div>
 
                   {showDesktopToast ? (
-                    <div className="p-4 rounded-xl bg-[#111114] text-white shadow-xl border border-neutral-800 space-y-1.5">
+                    <div className="p-4 rounded-xl bg-[#111114] text-white shadow-xl border border-neutral-800 space-y-1.5 toast-enter">
                       <div className="flex items-center justify-between text-[11px] font-mono">
                         <span className="text-emerald-400 font-semibold flex items-center gap-1.5">
                           <CheckCircle2 className="w-3.5 h-3.5" />
@@ -722,7 +741,7 @@ export default function LandingPage() {
                   <div>
                     <button
                       onClick={handleResetApproval}
-                      className="text-xs font-mono text-[#6B6A65] hover:text-[#111114] inline-flex items-center gap-1.5 cursor-pointer"
+                      className="text-xs font-mono text-[#6B6A65] hover:text-[#111114] inline-flex items-center gap-1.5 cursor-pointer btn-press rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114]"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
                       Reset Sign-Off Demo
@@ -744,7 +763,7 @@ export default function LandingPage() {
                   <img
                     src="/landing/linden-elixir.jpg"
                     alt="Linden and Clay Botanical Elixir Proof"
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover landing-photo-zoom"
                   />
                   <div className="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-[#111114]/80 text-white text-[9px] font-mono">
                     SLIDE 1 / 5
@@ -755,7 +774,7 @@ export default function LandingPage() {
                 </div>
 
                 {mobileApproved ? (
-                  <div className="p-3 rounded-xl bg-[#DDEDEA] border border-[#0F7B6C]/35 text-center space-y-0.5">
+                  <div className="p-3 rounded-xl bg-[#DDEDEA] border border-[#0F7B6C]/35 text-center space-y-0.5 toast-enter">
                     <p className="text-xs font-bold text-[#0F7B6C] flex items-center justify-center gap-1.5">
                       <Check className="w-3.5 h-3.5" />
                       Approved & Signed
@@ -765,8 +784,8 @@ export default function LandingPage() {
                 ) : (
                   <div className="relative h-10 rounded-xl bg-[#F3F1EC] border border-[#EAE7DF] flex items-center px-1 overflow-hidden">
                     <div
-                      className="absolute left-0 top-0 bottom-0 bg-[#0F7B6C]/15 transition-all duration-75"
-                      style={{ width: `${slideProgress}%` }}
+                      className="absolute inset-0 bg-[#0F7B6C]/15 origin-left pointer-events-none"
+                      style={{ transform: `scaleX(${slideProgress / 100})` }}
                     />
                     <span className="w-full text-center text-[11px] font-mono text-[#6B6A65] pointer-events-none select-none z-0">
                       Slide or Click to Sign Off →
@@ -777,14 +796,21 @@ export default function LandingPage() {
                       max="100"
                       value={slideProgress}
                       onChange={(e) => handleSlideChange(Number(e.target.value))}
-                      onClick={() => {
-                        if (slideProgress < 20) triggerApproval();
+                      onPointerUp={(e) => {
+                        const val = Number((e.target as HTMLInputElement).value);
+                        if (val >= 85) {
+                          triggerApproval();
+                        } else if (val > 0 && val < 85) {
+                          // If user tapped/clicked anywhere on the bar, or released early,
+                          // treat a single click-like tap as sign-off as promised by the label.
+                          triggerApproval();
+                        }
                       }}
                       className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-20"
                       aria-label="Slide to Approve Deliverable"
                     />
                     <div
-                      className="w-8 h-8 rounded-lg bg-[#111114] text-white flex items-center justify-center shadow-xs pointer-events-none transition-all z-10 shrink-0"
+                      className="w-8 h-8 rounded-lg bg-[#111114] text-white flex items-center justify-center shadow-xs pointer-events-none transition-transform duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] z-10 shrink-0"
                       style={{ transform: `translateX(${Math.round((slideProgress / 100) * 192)}px)` }}
                     >
                       <ArrowRight className="w-3.5 h-3.5" />
@@ -827,7 +853,7 @@ export default function LandingPage() {
                 <h3 className="font-heading text-lg font-bold text-[#111114]">
                   No Design Starts Before the Brief Clears
                 </h3>
-                <p className="text-xs text-[#6B6A65] mt-1 leading-relaxed">
+                <p className="text-[13px] sm:text-sm text-[#6B6A65] mt-1 leading-relaxed">
                   Downstream editing and scheduling tasks stay paused until upstream sign-off lands, ending wasted studio hours.
                 </p>
               </div>
@@ -840,7 +866,8 @@ export default function LandingPage() {
                   </div>
                   <button
                     onClick={() => setUpstreamApproved(!upstreamApproved)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium transition-all cursor-pointer ${
+                    aria-pressed={upstreamApproved}
+                    className={`px-3 py-1.5 rounded-lg text-xs font-mono font-medium btn-press cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] ${
                       upstreamApproved ? "bg-[#DDEDEA] text-[#0F7B6C]" : "bg-[#111114] text-white hover:bg-[#2F2E2B]"
                     }`}
                   >
@@ -849,11 +876,11 @@ export default function LandingPage() {
                 </div>
 
                 <div className="flex justify-center">
-                  <div className={`w-0.5 h-4 transition-colors duration-300 ${upstreamApproved ? "bg-[#0F7B6C]" : "bg-[#EAE7DF]"}`} />
+                  <div className={`w-0.5 h-4 transition-colors duration-200 ${upstreamApproved ? "bg-[#0F7B6C]" : "bg-[#EAE7DF]"}`} />
                 </div>
 
                 <div
-                  className={`p-3.5 rounded-xl border transition-all text-xs flex items-center justify-between ${
+                  className={`p-3.5 rounded-xl border transition-[border-color,background-color,opacity,box-shadow] duration-200 text-xs flex items-center justify-between ${
                     upstreamApproved
                       ? "bg-[#FFFFFF] border-[#0F7B6C]/40 shadow-xs"
                       : "bg-[#F3F1EC] border-dashed border-[#EAE7DF] opacity-65"
@@ -890,7 +917,7 @@ export default function LandingPage() {
                 <h3 className="font-heading text-lg font-bold text-[#111114]">
                   Record Approved Scripts in One Take
                 </h3>
-                <p className="text-xs text-[#6B6A65] mt-1 leading-relaxed">
+                <p className="text-[13px] sm:text-sm text-[#6B6A65] mt-1 leading-relaxed">
                   Scripts generated by the Content Architect load straight into a paced teleprompter with scene markers and on-set director cues.
                 </p>
               </div>
@@ -916,7 +943,7 @@ export default function LandingPage() {
                 <h3 className="font-heading text-lg font-bold text-[#111114]">
                   Convert Hot Comments & Guard Live Publishing
                 </h3>
-                <p className="text-xs text-[#6B6A65] mt-1 leading-relaxed">
+                <p className="text-[13px] sm:text-sm text-[#6B6A65] mt-1 leading-relaxed">
                   High-intent buyers get prioritized concierge replies, while background monitors flag expiring Instagram, Facebook, and LinkedIn connections 72 hours early.
                 </p>
               </div>
@@ -935,8 +962,9 @@ export default function LandingPage() {
                   </span>
                   <button
                     onClick={() => setCrmReplied(!crmReplied)}
-                    className={`px-2.5 py-1 rounded text-[11px] font-mono font-medium cursor-pointer transition-colors ${
-                      crmReplied ? "bg-[#DDEDEA] text-[#0F7B6C]" : "bg-[#111114] text-white"
+                    aria-pressed={crmReplied}
+                    className={`px-2.5 py-1 rounded text-[11px] font-mono font-medium cursor-pointer btn-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] ${
+                      crmReplied ? "bg-[#DDEDEA] text-[#0F7B6C]" : "bg-[#111114] text-white hover:bg-[#2F2E2B]"
                     }`}
                   >
                     {crmReplied ? "✓ Sent" : "1-Click Reply"}
@@ -971,16 +999,18 @@ export default function LandingPage() {
                 <div className="flex items-center bg-[#FFFFFF] border border-[#EAE7DF] rounded-lg p-0.5 text-[10px] font-mono">
                   <button
                     onClick={() => setRbacRole("owner")}
-                    className={`px-2 py-1 rounded cursor-pointer transition-colors ${
-                      rbacRole === "owner" ? "bg-[#111114] text-white font-semibold" : "text-[#6B6A65]"
+                    aria-pressed={rbacRole === "owner"}
+                    className={`px-2 py-1 rounded cursor-pointer btn-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] ${
+                      rbacRole === "owner" ? "bg-[#111114] text-white font-semibold" : "text-[#6B6A65] hover:text-[#111114]"
                     }`}
                   >
                     Agency Owner
                   </button>
                   <button
                     onClick={() => setRbacRole("freelancer")}
-                    className={`px-2 py-1 rounded cursor-pointer transition-colors ${
-                      rbacRole === "freelancer" ? "bg-[#111114] text-white font-semibold" : "text-[#6B6A65]"
+                    aria-pressed={rbacRole === "freelancer"}
+                    className={`px-2 py-1 rounded cursor-pointer btn-press focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] ${
+                      rbacRole === "freelancer" ? "bg-[#111114] text-white font-semibold" : "text-[#6B6A65] hover:text-[#111114]"
                     }`}
                   >
                     Freelance Editor
@@ -992,7 +1022,7 @@ export default function LandingPage() {
                 <h3 className="font-heading text-lg font-bold text-[#111114]">
                   Keep Retainers & Margins Private from Contractors
                 </h3>
-                <p className="text-xs text-[#6B6A65] mt-1 leading-relaxed">
+                <p className="text-[13px] sm:text-sm text-[#6B6A65] mt-1 leading-relaxed">
                   Invite outside editors or strategists into client deliverables while hiding billing ledgers, margins, and sibling retainers automatically.
                 </p>
               </div>
@@ -1054,7 +1084,7 @@ export default function LandingPage() {
             <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111114]">
               Scale retainers without seat penalties.
             </h2>
-            <p className="text-xs sm:text-sm text-[#6B6A65] font-sans leading-relaxed">
+            <p className="text-sm sm:text-base text-[#6B6A65] font-sans leading-relaxed">
               One base workspace with unlimited team members and clients. Model your monthly margin savings against multi-tool seat subscriptions below.
             </p>
           </div>
@@ -1069,7 +1099,7 @@ export default function LandingPage() {
 
           <div className="max-w-3xl mx-auto space-y-6">
             <span className="text-[11px] font-mono uppercase tracking-wider text-[#6B6A65]">
-              AGENCYOS BY BRIEVA
+              BREIVA
             </span>
             <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.035em] text-[#111114] leading-[1.08]">
               Run every client on one brand brain and six specialist agents.
@@ -1081,14 +1111,14 @@ export default function LandingPage() {
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
               <Link
                 href="/waitlist"
-                className="px-6 py-3 rounded-full text-sm font-medium bg-[#111114] text-white hover:bg-[#2F2E2B] transition-all flex items-center gap-2 font-sans"
+                className="min-h-[44px] px-6 py-3 rounded-full text-sm font-medium bg-[#111114] text-white hover:bg-[#2F2E2B] btn-press flex items-center gap-2 font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] focus-visible:ring-offset-2"
               >
-                <span>Join Waitlist</span>
+                <span>Join the Waitlist</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <a
                 href="#intelligence"
-                className="px-6 py-3 rounded-full text-sm font-medium bg-[#FFFFFF] border border-[#EAE7DF] text-[#111114] hover:bg-[#F3F1EC] transition-all font-sans"
+                className="min-h-[44px] px-6 py-3 rounded-full text-sm font-medium bg-[#FFFFFF] border border-[#EAE7DF] text-[#111114] hover:bg-[#F3F1EC] btn-press flex items-center font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] focus-visible:ring-offset-2"
               >
                 Inspect 6-Agent Graph
               </a>
@@ -1104,7 +1134,7 @@ export default function LandingPage() {
                 <div className="w-6 h-6 rounded bg-[#111114] text-white flex items-center justify-center font-mono text-xs font-bold">
                   A
                 </div>
-                <span className="font-heading font-bold text-sm text-[#111114]">AgencyOS</span>
+                <span className="font-heading font-bold text-sm text-[#111114]">Breiva</span>
               </div>
               <p className="text-[11px] leading-relaxed font-sans">
                 The Operating System for Modern Marketing Agencies. Built by Brieva.
@@ -1113,18 +1143,18 @@ export default function LandingPage() {
 
             <div className="space-y-1.5 font-sans">
               <p className="font-semibold text-[#111114]">Platform</p>
-              <p><a href="#preview" className="hover:text-[#111114]">Live Workspace (14 Screens)</a></p>
-              <p><a href="#intelligence" className="hover:text-[#111114]">6-Agent Creative Swarm</a></p>
-              <p><a href="#cortex" className="hover:text-[#111114]">Cortex Brand Memory</a></p>
-              <p><a href="#signoff" className="hover:text-[#111114]">Pocket Client Sign-Off</a></p>
+              <p><a href="#preview" className="nav-link-underline hover:text-[#111114] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] rounded-sm">Live Workspace (14 Screens)</a></p>
+              <p><a href="#intelligence" className="nav-link-underline hover:text-[#111114] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] rounded-sm">6-Agent Creative Swarm</a></p>
+              <p><a href="#cortex" className="nav-link-underline hover:text-[#111114] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] rounded-sm">Cortex Brand Memory</a></p>
+              <p><a href="#signoff" className="nav-link-underline hover:text-[#111114] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] rounded-sm">Pocket Client Sign-Off</a></p>
             </div>
 
             <div className="space-y-1.5 font-sans">
               <p className="font-semibold text-[#111114]">Operations</p>
-              <p><a href="#operations" className="hover:text-[#111114]">Task Dependencies & CRM</a></p>
-              <p><a href="#darkroom" className="hover:text-[#111114]">Shoot-Day Teleprompter</a></p>
-              <p><a href="#pricing" className="hover:text-[#111114]">Agency Economics</a></p>
-              <p><Link href="/login" className="hover:text-[#111114]">Agency Sign In</Link></p>
+              <p><a href="#operations" className="nav-link-underline hover:text-[#111114] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] rounded-sm">Task Dependencies & CRM</a></p>
+              <p><a href="#darkroom" className="nav-link-underline hover:text-[#111114] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] rounded-sm">Shoot-Day Teleprompter</a></p>
+              <p><a href="#pricing" className="nav-link-underline hover:text-[#111114] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] rounded-sm">Agency Economics</a></p>
+              <p><Link href="/login" className="nav-link-underline hover:text-[#111114] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] rounded-sm">Agency Sign In</Link></p>
             </div>
 
             <div className="space-y-1.5 font-sans">
@@ -1137,8 +1167,16 @@ export default function LandingPage() {
           </div>
 
           <div className="pt-6 border-t border-[#EAE7DF] flex flex-wrap items-center justify-between gap-4 font-mono text-[11px]">
-            <span>© 2026 AgencyOS by Brieva. All rights reserved.</span>
-            <span>AI-Native Agency Infrastructure</span>
+            <span>© 2026 Breiva. All rights reserved.</span>
+            <div className="flex items-center gap-4">
+              <Link href="/privacy" className="nav-link-underline hover:text-[#111114]">
+                Privacy Policy
+              </Link>
+              <Link href="/terms" className="nav-link-underline hover:text-[#111114]">
+                Terms of Service
+              </Link>
+              <span className="hidden sm:inline text-[#8C8A84]">AI-Native Agency Infrastructure</span>
+            </div>
           </div>
         </footer>
       </div>

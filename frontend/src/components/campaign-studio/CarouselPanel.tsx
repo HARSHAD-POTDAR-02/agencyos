@@ -84,7 +84,7 @@ export function CarouselPanel({ payload }: CarouselPanelProps) {
               <div
                 key={slide.slide_number || idx}
                 onClick={() => setSelectedSlideIdx(idx)}
-                className={`w-80 shrink-0 surface-card rounded-2xl border transition-all cursor-pointer flex flex-col justify-between p-4 space-y-3 relative overflow-hidden ${
+                className={`w-80 shrink-0 surface-card rounded-2xl border transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer flex flex-col justify-between p-4 space-y-3 relative overflow-hidden ${
                   isSelected
                     ? "border-[#A78BFA] shadow-[0_0_16px_rgba(167,139,250,0.15)] ring-1 ring-[#A78BFA]/50"
                     : "border-white/[0.08] hover:border-white/[0.18]"

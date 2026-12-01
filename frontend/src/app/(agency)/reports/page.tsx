@@ -227,7 +227,7 @@ function EngagementTrendChart({ posts }: { posts: LiveMetaPostItem[] }) {
                 fill="#101014"
                 stroke="#A78BFA"
                 strokeWidth="2.5"
-                className="cursor-pointer transition-all"
+                className="cursor-pointer transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]"
                 onMouseEnter={() => setHoveredPoint(p)}
                 onMouseLeave={() => setHoveredPoint(null)}
               />
@@ -407,7 +407,7 @@ function DayOfWeekEngagementChart({ posts }: { posts: LiveMetaPostItem[] }) {
               <span className="text-[10px] font-bold text-[#A3A0B0] group-hover:text-[#F2F0F7]">{count}</span>
               <div className="w-full bg-[#101014] rounded-lg h-20 flex items-end p-1 border border-white/[0.04]">
                 <div
-                  className={`w-full rounded transition-all duration-300 ${
+                  className={`w-full rounded transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-300 ${
                     isPeak
                       ? "bg-gradient-to-t from-[#A78BFA] to-[#45B88A] shadow-xs"
                       : count > 0
@@ -949,7 +949,7 @@ function ReportsContent() {
             onClick={() => loadReport()}
             disabled={loadingReport || !selectedClientId}
             title="Sync Live Telemetry from Meta (Shortcut: R)"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#F2F0F7] surface-card border border-white/[0.08] hover:bg-[#20202A] rounded-xl transition-all cursor-pointer disabled:opacity-50 shadow-xs active:scale-[0.98]"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#F2F0F7] surface-card border border-white/[0.08] hover:bg-[#20202A] rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer disabled:opacity-50 shadow-xs active:scale-[0.98]"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loadingReport ? "animate-spin text-[#A78BFA]" : "text-[#A3A0B0]"}`} />
             <span>Sync Meta</span>
@@ -960,7 +960,7 @@ function ReportsContent() {
             onClick={handlePrint}
             disabled={!report}
             title="Print or Save as PDF (Shortcut: ⌘P)"
-            className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold text-[#101014] bg-[#A78BFA] hover:bg-[#B69BFF] rounded-xl shadow-xs transition-all cursor-pointer disabled:opacity-50 active:scale-[0.98]"
+            className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold text-[#101014] bg-[#A78BFA] hover:bg-[#B69BFF] rounded-xl shadow-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer disabled:opacity-50 active:scale-[0.98]"
           >
             <Printer className="w-3.5 h-3.5" />
             <span>Export Executive PDF</span>
@@ -1102,7 +1102,7 @@ function ReportsContent() {
 
               <button
                 onClick={handleCopySummary}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#20202A] hover:bg-[#262630] border border-white/[0.08] text-[#F2F0F7] text-xs font-medium rounded-xl transition-all cursor-pointer self-start sm:self-auto print:hidden shadow-xs active:scale-[0.98]"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#20202A] hover:bg-[#262630] border border-white/[0.08] text-[#F2F0F7] text-xs font-medium rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer self-start sm:self-auto print:hidden shadow-xs active:scale-[0.98]"
               >
                 {copiedSummary ? <Check className="w-3.5 h-3.5 text-[#45B88A]" /> : <Copy className="w-3.5 h-3.5 text-[#A3A0B0]" />}
                 <span>{copiedSummary ? "Copied" : "Copy Brief"}</span>
@@ -1382,7 +1382,7 @@ function ReportsContent() {
 
               <div className="w-full h-1.5 rounded-full bg-[#EFEFED] dark:bg-[#101014] overflow-hidden border border-black/[0.06] dark:border-white/[0.04]">
                 <div
-                  className={`h-full rounded-full transition-all duration-500 ${
+                  className={`h-full rounded-full transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-500 ${
                     report.quota_fulfillment_rate >= 100
                       ? "bg-[#45B88A]"
                       : report.quota_fulfillment_rate >= 50
@@ -1584,7 +1584,7 @@ function ReportsContent() {
                   <button
                     onClick={handleBackfill}
                     disabled={backfilling}
-                    className="flex items-center gap-1.5 bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] text-xs font-bold px-3 py-1.5 rounded-lg transition-all cursor-pointer disabled:opacity-50 shadow-xs"
+                    className="flex items-center gap-1.5 bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] text-xs font-bold px-3 py-1.5 rounded-lg transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer disabled:opacity-50 shadow-xs"
                   >
                     <RefreshCw className={`w-3.5 h-3.5 ${backfilling ? "animate-spin" : ""}`} />
                     <span>{backfilling ? "Classifying with Nemotron..." : "Run Social Backfill"}</span>
@@ -1595,7 +1595,7 @@ function ReportsContent() {
                   <div className="flex items-center bg-[#F7F6F3] dark:bg-[#101014] p-0.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] text-xs">
                     <button
                       onClick={() => setPlatformFilter("all")}
-                      className={`px-2.5 py-1 rounded-md text-[11px] font-mono transition-all cursor-pointer ${
+                      className={`px-2.5 py-1 rounded-md text-[11px] font-mono transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer ${
                         platformFilter === "all"
                           ? "bg-white text-[#191919] font-bold shadow-xs dark:bg-white/[0.08] dark:text-[#F2F0F7]"
                           : "text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#191919] dark:hover:text-[#F2F0F7]"
@@ -1605,7 +1605,7 @@ function ReportsContent() {
                     </button>
                     <button
                       onClick={() => setPlatformFilter("instagram")}
-                      className={`px-2.5 py-1 rounded-md text-[11px] font-mono transition-all cursor-pointer ${
+                      className={`px-2.5 py-1 rounded-md text-[11px] font-mono transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer ${
                         platformFilter === "instagram"
                           ? "bg-[#E16F7B]/15 text-[#E16F7B] font-bold border border-[#E16F7B]/30 shadow-xs"
                           : "text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#E16F7B]"
@@ -1615,7 +1615,7 @@ function ReportsContent() {
                     </button>
                     <button
                       onClick={() => setPlatformFilter("facebook")}
-                      className={`px-2.5 py-1 rounded-md text-[11px] font-mono transition-all cursor-pointer ${
+                      className={`px-2.5 py-1 rounded-md text-[11px] font-mono transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer ${
                         platformFilter === "facebook"
                           ? "bg-[#69A9D8]/15 text-[#69A9D8] font-bold border border-[#69A9D8]/30 shadow-xs"
                           : "text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#69A9D8]"
@@ -1626,7 +1626,7 @@ function ReportsContent() {
                     {linkedinCount > 0 && (
                       <button
                         onClick={() => setPlatformFilter("linkedin")}
-                        className={`px-2.5 py-1 rounded-md text-[11px] font-mono transition-all cursor-pointer ${
+                        className={`px-2.5 py-1 rounded-md text-[11px] font-mono transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer ${
                           platformFilter === "linkedin"
                             ? "bg-sky-500/15 text-sky-600 dark:text-sky-400 font-bold border border-sky-500/30 shadow-xs"
                             : "text-[#6B6A65] dark:text-[#A3A0B0] hover:text-sky-600"
@@ -1772,7 +1772,7 @@ function ReportsContent() {
                                 href={liveUrl}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#37352F] hover:text-[#191919] bg-[#FFFFFF] hover:bg-[#F1F1EF] border border-[#E3E2DE] dark:border-white/[0.08] dark:text-[#F2F0F7] dark:bg-white/[0.06] dark:hover:bg-white/[0.1] rounded-lg shadow-2xs transition-all active:scale-[0.98]"
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#37352F] hover:text-[#191919] bg-[#FFFFFF] hover:bg-[#F1F1EF] border border-[#E3E2DE] dark:border-white/[0.08] dark:text-[#F2F0F7] dark:bg-white/[0.06] dark:hover:bg-white/[0.1] rounded-lg shadow-2xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.98]"
                               >
                                 <span>Live</span>
                                 <ExternalLink className="w-3 h-3 text-[#6B6A65] dark:text-[#A3A0B0]" />
@@ -1780,7 +1780,7 @@ function ReportsContent() {
                             ) : (
                               <Link
                                 href={`/deliverables/${item.id}`}
-                                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-[#37352F] hover:text-[#191919] bg-[#FFFFFF] hover:bg-[#F1F1EF] border border-[#E3E2DE] dark:border-white/[0.08] dark:text-[#F2F0F7] dark:bg-white/[0.06] dark:hover:bg-white/[0.1] rounded-lg shadow-2xs transition-all active:scale-[0.98]"
+                                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-[#37352F] hover:text-[#191919] bg-[#FFFFFF] hover:bg-[#F1F1EF] border border-[#E3E2DE] dark:border-white/[0.08] dark:text-[#F2F0F7] dark:bg-white/[0.06] dark:hover:bg-white/[0.1] rounded-lg shadow-2xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.98]"
                               >
                                 <span>Inspect</span>
                                 <ChevronRight className="w-3 h-3 text-[#6B6A65] dark:text-[#A3A0B0]" />
@@ -1816,7 +1816,7 @@ function ReportsContent() {
                     return (
                       <div
                         key={post.id}
-                        className="rounded-xl bg-[#101014] border border-white/[0.08] overflow-hidden flex flex-col justify-between hover:border-white/[0.2] transition-all group"
+                        className="rounded-xl bg-[#101014] border border-white/[0.08] overflow-hidden flex flex-col justify-between hover:border-white/[0.2] transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group"
                       >
                         {/* Media image or placeholder */}
                         <div className="relative aspect-video w-full bg-[#17171E] overflow-hidden flex items-center justify-center">
@@ -1863,7 +1863,7 @@ function ReportsContent() {
                             <div className="absolute top-2.5 right-2.5">
                               <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-[#45B88A] text-[#101014] shadow-xs inline-flex items-center gap-1">
                                 <CheckCheck className="w-3 h-3" />
-                                AgencyOS Asset
+                                Breiva Asset
                               </span>
                             </div>
                           )}
@@ -1993,7 +1993,7 @@ function ReportsContent() {
                       {benchmarks.top_winning_outliers.map((outlier, idx) => (
                         <div
                           key={outlier.id || idx}
-                          className="p-4 rounded-xl bg-[#101014] border border-white/[0.08] hover:border-[#A78BFA]/40 transition-all flex flex-col justify-between gap-3 group"
+                          className="p-4 rounded-xl bg-[#101014] border border-white/[0.08] hover:border-[#A78BFA]/40 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] flex flex-col justify-between gap-3 group"
                         >
                           <div className="space-y-2.5">
                             <div className="flex items-center justify-between gap-2">
@@ -2123,7 +2123,7 @@ function ReportsContent() {
                   </div>
                   <Link
                     href={`/campaigns?clientId=${selectedClientId}`}
-                    className="px-3.5 py-2 bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] text-xs font-bold rounded-xl transition-all shrink-0 flex items-center gap-1.5 shadow-xs"
+                    className="px-3.5 py-2 bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] text-xs font-bold rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shrink-0 flex items-center gap-1.5 shadow-xs"
                   >
                     <span>Open in Campaign Studio</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
@@ -2147,7 +2147,7 @@ function ReportsContent() {
           </p>
           <Link
             href="/clients"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-[#A78BFA] text-[#101014] text-xs font-bold rounded-xl shadow-xs hover:bg-[#B69BFF] transition-all"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-[#A78BFA] text-[#101014] text-xs font-bold rounded-xl shadow-xs hover:bg-[#B69BFF] transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]"
           >
             Go to Clients Workspace
           </Link>

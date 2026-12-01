@@ -74,13 +74,13 @@ export default function WaitlistPage() {
             className="inline-flex items-center gap-1.5 text-xs font-mono text-[#6B6A65] hover:text-[#111114] transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
-            <span>Back to AgencyOS</span>
+            <span>Back to Breiva</span>
           </Link>
         </div>
 
-        <div className="bg-[#FFFFFF] border border-[#EAE7DF] shadow-[0_20px_50px_-15px_rgba(17,17,20,0.08)] p-6 sm:p-10">
+        <div className="bg-[#FFFFFF] border border-[#EAE7DF] shadow-[0_20px_50px_-15px_rgba(17,17,20,0.08)] p-6 sm:p-10 hero-enter">
           {submitted ? (
-            <div className="py-8 text-center space-y-5">
+            <div className="py-8 text-center space-y-5 toast-enter">
               <div className="w-12 h-12 rounded-full bg-[#DDEDEA] text-[#0F7B6C] flex items-center justify-center mx-auto">
                 <CheckCircle2 className="w-6 h-6" />
               </div>
@@ -113,7 +113,7 @@ export default function WaitlistPage() {
                   Early Access Application
                 </span>
                 <h1 className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-[#111114]">
-                  Join the AgencyOS Waitlist.
+                  Join the Breiva Waitlist.
                 </h1>
                 <p className="text-xs sm:text-sm text-[#6B6A65] leading-relaxed">
                   Tell us about your agency, team size, and client volume so we can onboard your workspace in the right cohort.
@@ -201,7 +201,8 @@ export default function WaitlistPage() {
                           key={size}
                           type="button"
                           onClick={() => setTeamSize(size)}
-                          className={`py-2 rounded-lg text-xs font-mono border transition-colors cursor-pointer ${
+                          aria-pressed={teamSize === size}
+                          className={`py-2 rounded-lg text-xs font-mono border btn-press cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] ${
                             teamSize === size
                               ? "bg-[#111114] text-white border-[#111114] font-semibold"
                               : "bg-[#FAF9F6] text-[#6B6A65] border-[#EAE7DF] hover:border-[#111114]/40"
@@ -223,7 +224,8 @@ export default function WaitlistPage() {
                           key={ret}
                           type="button"
                           onClick={() => setActiveRetainers(ret)}
-                          className={`py-2 rounded-lg text-xs font-mono border transition-colors cursor-pointer ${
+                          aria-pressed={activeRetainers === ret}
+                          className={`py-2 rounded-lg text-xs font-mono border btn-press cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] ${
                             activeRetainers === ret
                               ? "bg-[#111114] text-white border-[#111114] font-semibold"
                               : "bg-[#FAF9F6] text-[#6B6A65] border-[#EAE7DF] hover:border-[#111114]/40"
@@ -256,7 +258,7 @@ export default function WaitlistPage() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="px-6 py-3 rounded-full text-sm font-medium bg-[#111114] text-white hover:bg-[#2F2E2B] disabled:opacity-50 transition-all inline-flex items-center gap-2 cursor-pointer"
+                    className="min-h-[44px] px-6 py-3 rounded-full text-sm font-medium bg-[#111114] text-white hover:bg-[#2F2E2B] disabled:opacity-50 btn-press inline-flex items-center gap-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] focus-visible:ring-offset-2"
                   >
                     <span>{submitting ? "Submitting..." : "Request Early Access"}</span>
                     <ArrowRight className="w-4 h-4" />

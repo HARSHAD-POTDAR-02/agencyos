@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import Link from "next/link";
 import {
   CreditCard,
@@ -19,17 +19,44 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
+import { agencyApi } from "@/lib/api";
 
 export default function BillingPage() {
-  const { currentRole, isOwnerOrManager, agencies, activeAgencyId } = useAuth();
+  const { token, currentRole, isOwnerOrManager, agencies, activeAgencyId } = useAuth();
   const [autoRecharge, setAutoRecharge] = useState(true);
   const [selectedTopUp, setSelectedTopUp] = useState<number | null>(null);
   const [purchasing, setPurchasing] = useState(false);
   const [topUpSuccess, setTopUpSuccess] = useState(false);
+  const [topUpError, setTopUpError] = useState<string | null>(null);
+  const [creditsBalance, setCreditsBalance] = useState<number | null>(null);
+  const [memberCount, setMemberCount] = useState<number | null>(null);
+  const [loadingBilling, setLoadingBilling] = useState(true);
 
   const currentAgency = agencies.find(
     (a) => a.agency_id === activeAgencyId
   ) || agencies[0];
+  const effectiveAgencyId = activeAgencyId || currentAgency?.agency_id;
+
+  const fetchBillingData = useCallback(async () => {
+    if (!token || !effectiveAgencyId) return;
+    setLoadingBilling(true);
+    try {
+      const [agencyDetail, members] = await Promise.all([
+        agencyApi.get(effectiveAgencyId, token),
+        agencyApi.listMembers(effectiveAgencyId, token).catch(() => []),
+      ]);
+      setCreditsBalance(agencyDetail.credits_balance);
+      setMemberCount(Array.isArray(members) ? members.length : 0);
+    } catch {
+      // Fallback gracefully if fetch fails
+    } finally {
+      setLoadingBilling(false);
+    }
+  }, [token, effectiveAgencyId]);
+
+  useEffect(() => {
+    fetchBillingData();
+  }, [fetchBillingData]);
 
   // RBAC guard: Non-owners/managers are restricted from financial billing
   if (!isOwnerOrManager) {
@@ -46,7 +73,7 @@ export default function BillingPage() {
           <div className="pt-2">
             <Link
               href="/workspace"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition-all shadow-xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-xs"
             >
               Return to My Workspace
             </Link>
@@ -56,15 +83,25 @@ export default function BillingPage() {
     );
   }
 
-  const handleTopUp = () => {
-    if (!selectedTopUp) return;
+  const handleTopUp = async () => {
+    if (!selectedTopUp || !token || !effectiveAgencyId) return;
     setPurchasing(true);
-    setTimeout(() => {
-      setPurchasing(false);
+    setTopUpError(null);
+    try {
+      const updated = await agencyApi.topUpCredits(effectiveAgencyId, selectedTopUp, token);
+      setCreditsBalance(updated.credits_balance);
       setTopUpSuccess(true);
+      setSelectedTopUp(null);
       setTimeout(() => setTopUpSuccess(false), 4000);
-    }, 1000);
+    } catch (err: unknown) {
+      setTopUpError(err instanceof Error ? err.message : "Failed to top up credits.");
+    } finally {
+      setPurchasing(false);
+    }
   };
+
+  const displayCredits = creditsBalance ?? 0;
+  const creditPercent = Math.min(100, Math.round((displayCredits / 50000) * 100));
 
   return (
     <div className="min-h-screen bg-[#FBFBFA] dark:bg-[#101014] text-[#191919] dark:text-[#F2F0F7] p-6 lg:p-8 space-y-8">
@@ -92,7 +129,7 @@ export default function BillingPage() {
         <div className="flex items-center gap-2.5">
           <button
             onClick={() => window.print()}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#17171E] hover:bg-black/[0.03] dark:hover:bg-white/[0.04] text-[#191919] dark:text-[#F2F0F7] transition-all shadow-xs cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#17171E] hover:bg-black/[0.03] dark:hover:bg-white/[0.04] text-[#191919] dark:text-[#F2F0F7] transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-xs cursor-pointer"
           >
             <Download className="w-3.5 h-3.5 text-[#6B6A65] dark:text-[#A3A0B0]" />
             <span>Export Statement</span>
@@ -101,9 +138,16 @@ export default function BillingPage() {
       </div>
 
       {topUpSuccess && (
-        <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-xs font-semibold flex items-center gap-2 animate-in fade-in duration-200">
+        <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-xs font-semibold flex items-center gap-2 toast-enter">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
-          <span>Credits successfully added! Your available balance has been topped up.</span>
+          <span>Credits successfully added! Your persisted balance is now {displayCredits.toLocaleString()}.</span>
+        </div>
+      )}
+
+      {topUpError && (
+        <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-400 text-xs font-semibold flex items-center gap-2 toast-enter">
+          <AlertCircle className="w-4 h-4 shrink-0" />
+          <span>{topUpError}</span>
         </div>
       )}
 
@@ -117,29 +161,29 @@ export default function BillingPage() {
               Available AI Credits
             </span>
             <span className="text-[10px] font-mono font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-1.5 py-0.5 rounded">
-              76.9% Remaining
+              {loadingBilling ? "Syncing..." : `${creditPercent}% Pool`}
             </span>
           </div>
           <div>
             <div className="flex items-baseline gap-2">
-              <span className="text-3xl font-heading font-extrabold tracking-tight text-[#191919] dark:text-[#F2F0F7]">
-                38,450
+              <span className="text-3xl font-heading font-extrabold tracking-tight text-[#191919] dark:text-[#F2F0F7] tabular-nums">
+                {loadingBilling ? "—" : displayCredits.toLocaleString()}
               </span>
               <span className="text-xs font-mono text-[#6B6A65] dark:text-[#A3A0B0]">
-                / 50,000 monthly
+                credits live
               </span>
             </div>
             {/* Progress Bar */}
             <div className="w-full h-2 rounded-full bg-black/[0.06] dark:bg-white/[0.08] mt-3 overflow-hidden">
               <div
-                className="h-full bg-gradient-to-r from-purple-600 to-indigo-500 rounded-full"
-                style={{ width: "76.9%" }}
+                className="h-full bg-gradient-to-r from-purple-600 to-indigo-500 rounded-full transition-[width] duration-300"
+                style={{ width: `${creditPercent}%` }}
               />
             </div>
           </div>
           <div className="flex items-center justify-between text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] pt-1">
-            <span>Burn rate: ~480 credits/day</span>
-            <span className="font-mono text-purple-600 dark:text-[#A78BFA] font-semibold">~24 days runway</span>
+            <span>Visual render cost: 5 credits/asset</span>
+            <span className="font-mono text-purple-600 dark:text-[#A78BFA] font-semibold">Live DB Balance</span>
           </div>
         </div>
 
@@ -185,11 +229,11 @@ export default function BillingPage() {
           </div>
           <div>
             <div className="flex items-baseline gap-2">
-              <span className="text-3xl font-heading font-extrabold tracking-tight text-[#191919] dark:text-[#F2F0F7]">
-                5
+              <span className="text-3xl font-heading font-extrabold tracking-tight text-[#191919] dark:text-[#F2F0F7] tabular-nums">
+                {memberCount !== null ? memberCount : "—"}
               </span>
               <span className="text-xs font-mono text-[#6B6A65] dark:text-[#A3A0B0]">
-                / 10 seats filled
+                / Unlimited seats
               </span>
             </div>
             <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0] mt-1">
@@ -197,8 +241,8 @@ export default function BillingPage() {
             </p>
           </div>
           <div className="flex items-center justify-between text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] pt-2 border-t border-black/[0.06] dark:border-white/[0.06]">
-            <span>Available seat allowance:</span>
-            <span className="font-mono text-emerald-600 dark:text-emerald-400 font-semibold">5 free seats</span>
+            <span>Seat pricing policy:</span>
+            <span className="font-mono text-emerald-600 dark:text-emerald-400 font-semibold">Zero per-seat fees</span>
           </div>
         </div>
       </div>
@@ -242,7 +286,7 @@ export default function BillingPage() {
             <div
               key={pack.credits}
               onClick={() => setSelectedTopUp(pack.credits)}
-              className={`rounded-2xl border p-4.5 transition-all cursor-pointer flex flex-col justify-between ${
+              className={`rounded-2xl border p-4.5 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer flex flex-col justify-between ${
                 selectedTopUp === pack.credits
                   ? "border-purple-600 bg-purple-500/[0.04] shadow-xs"
                   : "border-black/[0.08] dark:border-white/[0.08] hover:border-black/[0.16] dark:hover:border-white/[0.16]"
@@ -284,7 +328,7 @@ export default function BillingPage() {
           <button
             onClick={handleTopUp}
             disabled={!selectedTopUp || purchasing}
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition-all shadow-xs disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-xs disabled:opacity-50 cursor-pointer"
           >
             {purchasing ? (
               <>

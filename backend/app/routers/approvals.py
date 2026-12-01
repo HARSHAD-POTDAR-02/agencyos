@@ -122,8 +122,40 @@ async def submit_approval(
         )
         db.add(comment)
 
+        if payload.decision != ApprovalDecision.approved:
+            try:
+                camp_res = await db.execute(select(Campaign).where(Campaign.id == deliverable.campaign_id))
+                camp_obj = camp_res.scalar_one_or_none()
+                if camp_obj:
+                    from app.services.taste_capture_service import capture_cortex_taste_memory
+                    await capture_cortex_taste_memory(
+                        client_id=camp_obj.client_id,
+                        feedback_text=payload.comment,
+                        source=f"internal_approval:{current_user.full_name or current_user.email}",
+                        db=db,
+                    )
+            except Exception:
+                pass
+
     await db.commit()
     await db.refresh(approval)
+
+    try:
+        from app.core.websockets import ws_manager, AgencyWSEvent
+        await ws_manager.broadcast_to_agency(
+            agency_id=agency_id,
+            event=AgencyWSEvent.DELIVERABLE_REVIEW_DECISION,
+            data={
+                "deliverable_id": str(deliverable.id),
+                "title": deliverable.title,
+                "status": deliverable.status.value,
+                "reviewer_name": current_user.full_name or current_user.email,
+                "feedback_notes": payload.comment or None,
+            },
+        )
+    except Exception:
+        pass
+
     return ApprovalOut.model_validate(approval)
 
 

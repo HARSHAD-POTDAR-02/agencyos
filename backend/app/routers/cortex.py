@@ -14,8 +14,9 @@ from app.core.database import get_db
 from app.core.llm import invoke_structured_llm, get_llm
 from app.cortex.extractor import cortex_ingestion_graph
 from app.dependencies import get_current_user
+from app.models.client import Client
 from app.models.cortex import BrandFact, MemorySource
-from app.models.user import User
+from app.models.user import Membership, User
 from app.schemas.cortex import (
     AskAgencyBrainRequest,
     AskAgencyBrainResponse,
@@ -37,6 +38,47 @@ from pydantic import BaseModel, Field
 logger = logging.getLogger(__name__)
 
 router = APIRouter(prefix="/api/v1/cortex", tags=["AgencyOS Cortex"])
+
+
+async def _assert_client_access(
+    client_id: UUID,
+    current_user: User,
+    db: AsyncSession,
+) -> Client:
+    """Verify the client exists and current_user is an active member of its owning agency."""
+    c_res = await db.execute(select(Client).where(Client.id == client_id))
+    client = c_res.scalar_one_or_none()
+    if client is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Client not found.")
+
+    mem_res = await db.execute(
+        select(Membership).where(
+            Membership.user_id == current_user.id,
+            Membership.agency_id == client.agency_id,
+            Membership.is_active.is_(True),
+        )
+    )
+    if mem_res.scalar_one_or_none() is None:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="You are not authorized to access this client's Cortex memory.",
+        )
+    return client
+
+
+async def _assert_fact_access(
+    fact_id: UUID,
+    current_user: User,
+    db: AsyncSession,
+) -> BrandFact:
+    """Verify the BrandFact exists and current_user belongs to its client's agency."""
+    f_res = await db.execute(select(BrandFact).where(BrandFact.id == fact_id))
+    fact = f_res.scalar_one_or_none()
+    if fact is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="BrandFact not found.")
+    if fact.client_id:
+        await _assert_client_access(fact.client_id, current_user, db)
+    return fact
 
 
 async def run_cortex_extraction_background(
@@ -110,6 +152,7 @@ async def ingest_document(
     Accepts PDF/Markdown content, creates MemorySource, chunks text into knowledge_chunks
     with pgvector embeddings, and triggers the LangGraph extraction workflow asynchronously.
     """
+    await _assert_client_access(payload.client_id, current_user, db)
     memory_source = await cortex_service.ingest_source_and_create_chunks(
         db=db,
         client_id=payload.client_id,
@@ -146,6 +189,7 @@ async def ingest_transcript(
     Accepts speaker-diarized call transcript text + metadata, creates MemorySource,
     indexes chunks, and runs LangGraph extraction.
     """
+    await _assert_client_access(payload.client_id, current_user, db)
     meta = payload.metadata or {}
     if payload.call_date:
         meta["call_date"] = payload.call_date
@@ -186,6 +230,7 @@ async def ingest_revision_triple(
     Internal event webhook called when a revised task is approved.
     Extracts repeatable stylistic rules from the structural delta between v1 and v2.
     """
+    await _assert_client_access(payload.client_id, current_user, db)
     composite_content = (
         f"--- TASK REVISION TRIPLE ---\n"
         f"Task ID: {payload.task_id}\n"
@@ -235,6 +280,7 @@ async def get_review_queue(
     Returns all brand_facts where status = 'proposed', joined with conflicting_fact
     details for side-by-side diff rendering in the Memory Review Queue.
     """
+    await _assert_client_access(client_id, current_user, db)
     res = await db.execute(
         select(BrandFact)
         .where(BrandFact.client_id == client_id, BrandFact.status == "proposed")
@@ -281,6 +327,7 @@ async def review_fact(
     - reject: sets status = 'archived'.
     Always inserts a row in fact_audit_logs.
     """
+    await _assert_fact_access(fact_id, current_user, db)
     try:
         fact = await cortex_service.review_fact(
             db=db,
@@ -303,6 +350,7 @@ async def get_living_brand_vault(
     Returns the auto-compiled, strictly read-only Markdown Living Brand Overview
     grouped by Negative Taboos, Active Guardrails, Personas, and Winning Patterns.
     """
+    await _assert_client_access(client_id, current_user, db)
     vault = await cortex_service.compile_living_brand_vault(db=db, client_id=client_id)
     return vault
 
@@ -323,6 +371,7 @@ async def audit_draft_compliance(
     Loads 100% of active SQL guardrail and taboo rules for (client_id, channel)
     and checks the draft content, returning structured ComplianceViolation citations.
     """
+    await _assert_client_access(payload.client_id, current_user, db)
     rules = await cortex_service.get_deterministic_rules(
         db=db,
         client_id=payload.client_id,
@@ -384,12 +433,9 @@ async def audit_draft_compliance(
         )
     except Exception as e:
         logger.error(f"Error executing Compliance Copilot audit: {e}")
-        return DraftAuditResponse(
-            passed=True,
-            is_compliant=True,
-            checked_rules_count=total_rules,
-            compliance_score=1.0,
-            violations=[],
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Compliance audit service temporarily unavailable. Please retry before approving.",
         )
 
 
@@ -404,6 +450,7 @@ async def ask_agency_brain(
     Queries active brand_facts via deterministic SQL + top-k knowledge_chunks via HNSW cosine similarity,
     returning a cited institutional memory answer.
     """
+    await _assert_client_access(payload.client_id, current_user, db)
     # 1. Deterministic SQL rules
     rules = await cortex_service.get_deterministic_rules(
         db=db,

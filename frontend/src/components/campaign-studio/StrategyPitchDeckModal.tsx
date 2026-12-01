@@ -248,7 +248,7 @@ export function StrategyPitchDeckModal({
           </span>
         </div>
         <div className="text-right text-xs font-mono text-[#A3A0B0]">
-          <span>AgencyOS Creative Suite</span>
+          <span>Breiva Creative Suite</span>
         </div>
       </div>
 
@@ -597,7 +597,7 @@ export function StrategyPitchDeckModal({
       </div>
 
       <div className="text-center text-xs text-[#A3A0B0] font-mono">
-        AgencyOS Grounded Intelligence Protocol
+        Breiva Grounded Intelligence Protocol
       </div>
     </div>
   );
@@ -760,7 +760,7 @@ export function StrategyPitchDeckModal({
                   {weekItems.map((item, i) => (
                     <div
                       key={i}
-                      className="p-3 rounded-xl bg-[#17171E] border border-white/[0.08] hover:border-white/[0.2] transition-all space-y-1.5"
+                      className="p-3 rounded-xl bg-[#17171E] border border-white/[0.08] hover:border-white/[0.2] transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] space-y-1.5"
                     >
                       <div className="flex items-center justify-between gap-1 text-[10px] font-mono">
                         <span className="text-[#A78BFA] font-bold">
@@ -863,7 +863,7 @@ export function StrategyPitchDeckModal({
         {!isPrint && (
           <button
             onClick={onClose}
-            className="px-5 py-2.5 rounded-xl bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] text-xs font-bold transition-all shadow-xs active:scale-[0.98] cursor-pointer"
+            className="px-5 py-2.5 rounded-xl bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] text-xs font-bold transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-xs active:scale-[0.98] cursor-pointer"
           >
             Return to Campaign Plan →
           </button>
@@ -1014,7 +1014,7 @@ export function StrategyPitchDeckModal({
                 key={idx}
                 onClick={() => setCurrentSlide(idx)}
                 title={`${idx + 1}. ${title}`}
-                className={`h-2 rounded-full transition-all cursor-pointer ${
+                className={`h-2 rounded-full transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer ${
                   idx === currentSlide
                     ? "w-6 bg-[#191919] dark:bg-[#A78BFA] shadow-xs dark:shadow-[0_0_8px_rgba(167,139,250,0.5)]"
                     : "w-2 bg-black/[0.15] dark:bg-white/[0.15] hover:bg-black/[0.3] dark:hover:bg-white/[0.3]"
@@ -1028,7 +1028,7 @@ export function StrategyPitchDeckModal({
             <div className="relative">
               <button
                 onClick={handlePrint}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-black/[0.08] bg-[#F7F6F3] hover:bg-[#EFEFED] text-[#191919] dark:border-[#A78BFA]/30 dark:bg-[#A78BFA]/10 dark:hover:bg-[#A78BFA]/20 text-xs font-semibold dark:text-[#F2F0F7] transition-all cursor-pointer shadow-xs"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-black/[0.08] bg-[#F7F6F3] hover:bg-[#EFEFED] text-[#191919] dark:border-[#A78BFA]/30 dark:bg-[#A78BFA]/10 dark:hover:bg-[#A78BFA]/20 text-xs font-semibold dark:text-[#F2F0F7] transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer shadow-xs"
                 title="Export entire 8-slide presentation as PDF"
               >
                 <Printer className="w-3.5 h-3.5 text-[#191919] dark:text-[#A78BFA]" />
@@ -1050,7 +1050,7 @@ export function StrategyPitchDeckModal({
 
             <button
               onClick={() => setIsFullscreen(!isFullscreen)}
-              className="p-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[#F7F6F3] hover:bg-[#EFEFED] dark:bg-[#17171E] dark:hover:bg-[#20202A] text-[#6B6A65] hover:text-[#191919] dark:text-[#A3A0B0] dark:hover:text-[#F2F0F7] transition-all cursor-pointer shadow-xs"
+              className="p-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[#F7F6F3] hover:bg-[#EFEFED] dark:bg-[#17171E] dark:hover:bg-[#20202A] text-[#6B6A65] hover:text-[#191919] dark:text-[#A3A0B0] dark:hover:text-[#F2F0F7] transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer shadow-xs"
               title={isFullscreen ? "Exit Fullscreen" : "Fullscreen"}
             >
               {isFullscreen ? (
@@ -1062,7 +1062,7 @@ export function StrategyPitchDeckModal({
 
             <button
               onClick={onClose}
-              className="p-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[#F7F6F3] hover:bg-[#E16F7B]/10 hover:border-[#E16F7B]/30 dark:bg-[#17171E] text-[#6B6A65] hover:text-[#E16F7B] dark:text-[#A3A0B0] transition-all cursor-pointer shadow-xs"
+              className="p-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[#F7F6F3] hover:bg-[#E16F7B]/10 hover:border-[#E16F7B]/30 dark:bg-[#17171E] text-[#6B6A65] hover:text-[#E16F7B] dark:text-[#A3A0B0] transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer shadow-xs"
               title="Close Presentation (Esc)"
             >
               <X className="w-4 h-4" />
@@ -1087,7 +1087,7 @@ export function StrategyPitchDeckModal({
             <button
               onClick={prevSlide}
               disabled={currentSlide === 0}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-black/[0.1] dark:border-white/[0.08] bg-white hover:bg-[#EFEFED] dark:bg-[#17171E] dark:hover:bg-[#20202A] text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] transition-all disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer shadow-xs active:scale-[0.98]"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-xl border border-black/[0.1] dark:border-white/[0.08] bg-white hover:bg-[#EFEFED] dark:bg-[#17171E] dark:hover:bg-[#20202A] text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer shadow-xs active:scale-[0.98]"
             >
               <ChevronLeft className="w-4 h-4" />
               <span>Previous</span>
@@ -1096,7 +1096,7 @@ export function StrategyPitchDeckModal({
             <button
               onClick={nextSlide}
               disabled={currentSlide === totalSlides - 1}
-              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#191919] hover:bg-[#2F2E2B] text-white dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] dark:text-[#101014] text-xs font-bold transition-all disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer shadow-xs active:scale-[0.98]"
+              className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#191919] hover:bg-[#2F2E2B] text-white dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] dark:text-[#101014] text-xs font-bold transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer shadow-xs active:scale-[0.98]"
             >
               <span>Next</span>
               <ChevronRight className="w-4 h-4" />
@@ -1164,7 +1164,7 @@ export function StrategyPitchDeckModal({
 
             {/* Slide Print Footer */}
             <div className="flex items-center justify-between pt-2.5 border-t border-white/[0.1] text-[10px] font-mono text-[#A3A0B0]">
-              <span>AgencyOS Executive Strategy Suite</span>
+              <span>Breiva Executive Strategy Suite</span>
               <span>Confidential • Prepared for {client?.business_name || "Client"}</span>
               <span>
                 Sprint: {draft?.start_date || "Start"} → {draft?.end_date || "End"} ({deliverables.length} Deliverables)

@@ -150,7 +150,7 @@ export function ResearchPanel({ payload }: ResearchPanelProps) {
             {competitors.map((comp, idx) => (
               <div
                 key={idx}
-                className="p-4 rounded-xl border border-[#30303D] bg-[#17171E] hover:border-[#69A9D8]/50 transition-all shadow-sm space-y-3"
+                className="p-4 rounded-xl border border-[#30303D] bg-[#17171E] hover:border-[#69A9D8]/50 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-sm space-y-3"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
@@ -274,7 +274,7 @@ export function ResearchPanel({ payload }: ResearchPanelProps) {
             {opportunities.map((opp, idx) => (
               <div
                 key={idx}
-                className="p-4 rounded-xl border border-[#30303D] bg-[#17171E] hover:border-[#A78BFA]/40 transition-all shadow-sm space-y-3"
+                className="p-4 rounded-xl border border-[#30303D] bg-[#17171E] hover:border-[#A78BFA]/40 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-sm space-y-3"
               >
                 <div className="flex items-center gap-2">
                   <div className="w-6 h-6 rounded-lg bg-[#A78BFA]/15 text-[#A78BFA] flex items-center justify-center shrink-0 border border-[#A78BFA]/25">

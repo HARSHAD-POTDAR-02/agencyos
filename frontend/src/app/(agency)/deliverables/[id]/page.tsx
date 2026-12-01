@@ -782,7 +782,7 @@ function DeliverableDetailContent() {
           <button
             onClick={handleCopyMagicReviewLink}
             disabled={generatingReviewLink}
-            className="inline-flex items-center gap-1.5 bg-[#A78BFA]/10 hover:bg-[#A78BFA]/20 border border-[#A78BFA]/30 text-[#A78BFA] hover:text-[#c4b5fd] text-xs font-semibold px-3 py-1.5 rounded-xl transition-all cursor-pointer shadow-xs"
+            className="inline-flex items-center gap-1.5 bg-[#A78BFA]/10 hover:bg-[#A78BFA]/20 border border-[#A78BFA]/30 text-[#A78BFA] hover:text-[#c4b5fd] text-xs font-semibold px-3 py-1.5 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer shadow-xs"
             title="Generate & copy zero-login client review link"
           >
             {generatingReviewLink ? (
@@ -804,7 +804,7 @@ function DeliverableDetailContent() {
                   setIsRescheduling(false);
                   setShowPublishModal(true);
                 }}
-                className="inline-flex items-center gap-1.5 bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-[#F2F0F7] text-xs font-semibold px-3.5 py-1.5 rounded-xl transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-[#F2F0F7] text-xs font-semibold px-3.5 py-1.5 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
               >
                 <Clock className="w-3.5 h-3.5 text-[#A78BFA]" />
                 <span>{deliverable.status === "partially_published" ? "Schedule Remaining" : "Schedule Post"}</span>
@@ -815,7 +815,7 @@ function DeliverableDetailContent() {
                   setIsRescheduling(false);
                   setShowPublishModal(true);
                 }}
-                className="inline-flex items-center gap-1.5 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-semibold px-3.5 py-1.5 rounded-xl transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-semibold px-3.5 py-1.5 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>{deliverable.status === "partially_published" ? "Publish Remaining Live" : "Publish Live"}</span>
@@ -831,7 +831,7 @@ function DeliverableDetailContent() {
                   setIsRescheduling(true);
                   setShowPublishModal(true);
                 }}
-                className="inline-flex items-center gap-1.5 bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 hover:bg-indigo-500/25 text-xs font-semibold px-3 py-1.5 rounded-xl transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 hover:bg-indigo-500/25 text-xs font-semibold px-3 py-1.5 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
               >
                 <Clock className="w-3.5 h-3.5 text-indigo-400" />
                 <span>Reschedule</span>
@@ -842,7 +842,7 @@ function DeliverableDetailContent() {
                   setIsRescheduling(false);
                   setShowPublishModal(true);
                 }}
-                className="inline-flex items-center gap-1.5 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-semibold px-3 py-1.5 rounded-xl transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-semibold px-3 py-1.5 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>Publish Now</span>
@@ -850,7 +850,7 @@ function DeliverableDetailContent() {
               <button
                 onClick={handleCancelSchedule}
                 disabled={cancellingSchedule}
-                className="inline-flex items-center gap-1.5 bg-white/[0.04] hover:bg-rose-500/10 text-[#A3A0B0] hover:text-rose-400 border border-white/[0.08] text-xs font-medium px-3 py-1.5 rounded-xl transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 bg-white/[0.04] hover:bg-rose-500/10 text-[#A3A0B0] hover:text-rose-400 border border-white/[0.08] text-xs font-medium px-3 py-1.5 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
               >
                 <Undo2 className="w-3.5 h-3.5 text-[#A3A0B0]" />
                 <span>{cancellingSchedule ? "Cancelling..." : "Cancel"}</span>
@@ -864,7 +864,7 @@ function DeliverableDetailContent() {
               href={deliverable.live_post_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-indigo-300 text-xs font-semibold px-3.5 py-1.5 rounded-xl transition-all"
+              className="inline-flex items-center gap-2 bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-indigo-300 text-xs font-semibold px-3.5 py-1.5 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150"
             >
               <ExternalLink className="w-3.5 h-3.5" />
               <span>Live Post</span>
@@ -876,7 +876,7 @@ function DeliverableDetailContent() {
             <button
               onClick={handleUnpublish}
               title="Remove from Published Live"
-              className="inline-flex items-center gap-1.5 bg-white/[0.04] hover:bg-rose-500/15 text-rose-300 border border-white/[0.08] text-xs font-medium px-3.5 py-1.5 rounded-xl transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 bg-white/[0.04] hover:bg-rose-500/15 text-rose-300 border border-white/[0.08] text-xs font-medium px-3.5 py-1.5 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
             >
               <Undo2 className="w-3.5 h-3.5 text-rose-400" />
               <span>Unpublish</span>
@@ -889,7 +889,7 @@ function DeliverableDetailContent() {
               setVisualJobNotice(null);
               setShowGenerateVisualModal(true);
             }}
-            className="inline-flex items-center gap-2 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 text-xs font-semibold px-3.5 py-1.5 rounded-xl transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 text-xs font-semibold px-3.5 py-1.5 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>Generate Visual</span>
@@ -901,7 +901,7 @@ function DeliverableDetailContent() {
               setUploadTaskId(selectedTaskId !== "all" ? selectedTaskId : "none");
               setShowUploadModal(true);
             }}
-            className="inline-flex items-center gap-2 bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] text-xs font-semibold px-3.5 py-1.5 rounded-xl shadow-[0_0_12px_rgba(167,139,250,0.25)] transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+            className="inline-flex items-center gap-2 bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] text-xs font-semibold px-3.5 py-1.5 rounded-xl shadow-[0_0_12px_rgba(167,139,250,0.25)] transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
           >
             <Upload className="w-3.5 h-3.5" />
             <span>Upload Custom</span>
@@ -1019,7 +1019,7 @@ function DeliverableDetailContent() {
                   onClick={handleSyncLiveMetrics}
                   disabled={syncingMetrics}
                   title="Query Meta Graph API for real-time likes, views, comments"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-indigo-300 text-xs font-semibold rounded-xl transition-all cursor-pointer shadow-xs disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-indigo-300 text-xs font-semibold rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer shadow-xs disabled:opacity-50"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 text-indigo-300 ${syncingMetrics ? "animate-spin" : ""}`} />
                   <span>{syncingMetrics ? "Syncing..." : "Sync Live Stats"}</span>
@@ -1126,7 +1126,7 @@ function DeliverableDetailContent() {
                   setSelectedVersionId(deliverable.content_versions[deliverable.content_versions.length - 1].id);
                 }
               }}
-              className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
+              className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 flex items-center gap-1.5 cursor-pointer ${
                 selectedTaskId === "all"
                   ? "bg-[#191919] text-white dark:bg-[#A78BFA] dark:text-[#101014] font-bold shadow-xs"
                   : "bg-[#EFEFED] text-[#6B6A65] hover:bg-[#E5E5E2] hover:text-[#191919] border border-black/[0.08] dark:bg-white/[0.03] dark:text-[#A3A0B0] dark:hover:bg-white/[0.06] dark:hover:text-[#F2F0F7] dark:border-white/[0.08]"
@@ -1159,7 +1159,7 @@ function DeliverableDetailContent() {
                       setSelectedVersionId(null);
                     }
                   }}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-xl text-xs font-semibold transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 flex items-center gap-1.5 cursor-pointer ${
                     isSelected
                       ? "bg-[#191919] text-white dark:bg-[#A78BFA] dark:text-[#101014] font-bold shadow-xs"
                       : "bg-[#EFEFED] text-[#6B6A65] hover:bg-[#E5E5E2] hover:text-[#191919] border border-black/[0.08] dark:bg-white/[0.03] dark:text-[#A3A0B0] dark:hover:bg-white/[0.06] dark:hover:text-[#F2F0F7] dark:border-white/[0.08]"
@@ -1320,7 +1320,7 @@ function DeliverableDetailContent() {
                     setUploadTaskId(selectedTaskId !== "all" ? selectedTaskId : "none");
                     setShowUploadModal(true);
                   }}
-                  className="inline-flex items-center gap-2 px-4 py-2 bg-[#191919] hover:bg-[#2F2E2B] text-white dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] dark:text-[#101014] text-xs font-semibold rounded-xl shadow-xs transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2 bg-[#191919] hover:bg-[#2F2E2B] text-white dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] dark:text-[#101014] text-xs font-semibold rounded-xl shadow-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
                 >
                   <Upload className="w-3.5 h-3.5" />
                   <span>
@@ -1580,7 +1580,7 @@ function DeliverableDetailContent() {
                       setIsRescheduling(false);
                       setShowPublishModal(true);
                     }}
-                    className="inline-flex items-center justify-center gap-1.5 py-2 px-3 bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-[#F2F0F7] text-xs font-medium rounded-xl transition-all cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 py-2 px-3 bg-white/[0.04] hover:bg-white/[0.08] border border-white/[0.08] text-[#F2F0F7] text-xs font-medium rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
                   >
                     <Clock className="w-3.5 h-3.5 text-[#A78BFA]" />
                     <span>Schedule</span>
@@ -1592,7 +1592,7 @@ function DeliverableDetailContent() {
                       setIsRescheduling(false);
                       setShowPublishModal(true);
                     }}
-                    className="inline-flex items-center justify-center gap-1.5 py-2 px-3 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-semibold rounded-xl transition-all cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 py-2 px-3 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-semibold rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
                   >
                     <Send className="w-3.5 h-3.5" />
                     <span>Publish Now</span>
@@ -1630,7 +1630,7 @@ function DeliverableDetailContent() {
                       setIsRescheduling(true);
                       setShowPublishModal(true);
                     }}
-                    className="inline-flex items-center justify-center gap-1.5 py-2 px-2.5 bg-indigo-500/15 border border-indigo-500/30 hover:bg-indigo-500/25 text-indigo-300 text-xs font-medium rounded-xl transition-all cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 py-2 px-2.5 bg-indigo-500/15 border border-indigo-500/30 hover:bg-indigo-500/25 text-indigo-300 text-xs font-medium rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
                   >
                     <Clock className="w-3.5 h-3.5 text-indigo-400" />
                     <span>Reschedule</span>
@@ -1639,7 +1639,7 @@ function DeliverableDetailContent() {
                     type="button"
                     onClick={handleCancelSchedule}
                     disabled={cancellingSchedule}
-                    className="inline-flex items-center justify-center gap-1.5 py-2 px-2.5 bg-white/[0.04] hover:bg-rose-500/10 text-[#A3A0B0] hover:text-rose-400 border border-white/[0.08] text-xs font-medium rounded-xl transition-all cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 py-2 px-2.5 bg-white/[0.04] hover:bg-rose-500/10 text-[#A3A0B0] hover:text-rose-400 border border-white/[0.08] text-xs font-medium rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
                   >
                     <Undo2 className="w-3.5 h-3.5 text-[#A3A0B0]" />
                     <span>Cancel</span>
@@ -1682,7 +1682,7 @@ function DeliverableDetailContent() {
                     <div
                       key={v.id}
                       onClick={() => setSelectedVersionId(v.id)}
-                      className={`p-3.5 rounded-xl border transition-all cursor-pointer space-y-2 ${
+                      className={`p-3.5 rounded-xl border transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer space-y-2 ${
                         isSelected
                           ? "bg-[#F1F1EF] dark:bg-[#20202A] border-[#2383E2] dark:border-[#A78BFA]/60 ring-1 ring-[#2383E2]/20 dark:ring-[#A78BFA]/30 shadow-xs"
                           : "bg-white dark:bg-[#0D0D11]/60 border-black/[0.08] dark:border-white/[0.06] hover:bg-[#F7F6F3] dark:hover:bg-white/[0.03] hover:border-black/[0.14] dark:hover:border-white/[0.12]"
@@ -1935,7 +1935,7 @@ function DeliverableDetailContent() {
                 <button
                   type="submit"
                   disabled={uploading || uploadFiles.length === 0}
-                  className="inline-flex items-center gap-2 px-5 py-2 text-xs font-semibold text-[#101014] bg-[#A78BFA] hover:bg-[#B69BFF] rounded-xl shadow-[0_0_12px_rgba(167,139,250,0.25)] disabled:opacity-50 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2 text-xs font-semibold text-[#101014] bg-[#A78BFA] hover:bg-[#B69BFF] rounded-xl shadow-[0_0_12px_rgba(167,139,250,0.25)] disabled:opacity-50 transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
                 >
                   {uploading ? (
                     <>
@@ -2000,7 +2000,7 @@ function DeliverableDetailContent() {
                       key={opt.id}
                       type="button"
                       onClick={() => setVisualPreset(opt.id as "square_1_1" | "portrait_4_5" | "reel_9_16")}
-                      className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                      className={`p-2.5 rounded-xl border text-left transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer ${
                         visualPreset === opt.id
                           ? "border-emerald-400 bg-emerald-500/15 text-white"
                           : "border-white/[0.1] bg-white/[0.03] text-[#A3A0B0] hover:border-white/25"
@@ -2053,7 +2053,7 @@ function DeliverableDetailContent() {
                 <button
                   type="submit"
                   disabled={generatingVisual}
-                  className="inline-flex items-center gap-2 px-5 py-2 text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-[#101014] rounded-xl disabled:opacity-50 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2 text-xs font-semibold bg-emerald-500 hover:bg-emerald-400 text-[#101014] rounded-xl disabled:opacity-50 transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
                 >
                   {generatingVisual ? (
                     <>
@@ -2155,7 +2155,7 @@ function DeliverableDetailContent() {
                 <button
                   type="submit"
                   disabled={savingMetrics}
-                  className="inline-flex items-center gap-2 px-5 py-2 text-xs font-semibold text-[#101014] bg-[#A78BFA] hover:bg-[#B69BFF] rounded-xl shadow-[0_0_12px_rgba(167,139,250,0.25)] disabled:opacity-50 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 px-5 py-2 text-xs font-semibold text-[#101014] bg-[#A78BFA] hover:bg-[#B69BFF] rounded-xl shadow-[0_0_12px_rgba(167,139,250,0.25)] disabled:opacity-50 transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
                 >
                   {savingMetrics ? "Saving..." : "Save Metrics"}
                 </button>

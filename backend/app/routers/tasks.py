@@ -1,8 +1,11 @@
 from __future__ import annotations
 
+import logging
 import uuid
 from datetime import date, datetime
 from typing import Any
+
+logger = logging.getLogger(__name__)
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Response, UploadFile, status
 from pydantic import BaseModel
@@ -993,6 +996,7 @@ async def submit_task_work(
     caption: str | None = Form(None),
     notes: str | None = Form(None),
     file: UploadFile | None = File(None),
+    files: list[UploadFile] | None = File(None),
     current_user: User = Depends(get_current_user),
     _: Membership = Depends(require_agency_member),
     db: AsyncSession = Depends(get_db),
@@ -1054,10 +1058,44 @@ async def submit_task_work(
     next_ver = max_ver + 1
 
     deliv_or_task_id = deliverable.id if deliverable else task.id
-    if file is not None and file.filename:
-        storage_key, checksum, size = await save_file(file, deliv_or_task_id)
-        file_name = file.filename
-        file_type = file.content_type or "application/octet-stream"
+    upload_list: list[UploadFile] = []
+    if files:
+        upload_list.extend([f for f in files if f and f.filename])
+    if file and file.filename:
+        upload_list.append(file)
+
+    carousel_items_payload: list[dict] | None = None
+    if len(upload_list) > 10:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Instagram/Facebook carousels support up to 10 slides per upload.",
+        )
+
+    if len(upload_list) >= 2:
+        saved_slides: list[dict] = []
+        for idx, up_file in enumerate(upload_list):
+            s_key, s_chk, s_size = await save_file(up_file, deliv_or_task_id)
+            saved_slides.append(
+                {
+                    "index": idx,
+                    "storage_key": s_key,
+                    "file_name": up_file.filename or f"slide_{idx + 1}",
+                    "file_type": up_file.content_type or "application/octet-stream",
+                    "file_size_bytes": s_size,
+                    "checksum_sha256": s_chk,
+                }
+            )
+        storage_key = saved_slides[0]["storage_key"]
+        checksum = saved_slides[0]["checksum_sha256"]
+        size = sum(s["file_size_bytes"] for s in saved_slides)
+        file_name = f"Carousel ({len(saved_slides)} slides)"
+        file_type = "carousel/mixed"
+        carousel_items_payload = saved_slides
+    elif len(upload_list) == 1:
+        single_file = upload_list[0]
+        storage_key, checksum, size = await save_file(single_file, deliv_or_task_id)
+        file_name = single_file.filename or "upload"
+        file_type = single_file.content_type or "application/octet-stream"
     else:
         # Script / Text submission
         lines = []
@@ -1091,6 +1129,7 @@ async def submit_task_work(
         checksum_sha256=checksum,
         caption=caption,
         notes=notes or hook,
+        carousel_items=carousel_items_payload,
         uploaded_by_id=current_user.id,
     )
     db.add(cv)

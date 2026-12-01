@@ -1,5 +1,5 @@
 /**
- * AgencyOS API client
+ * Breiva API client
  * Base URL points to FastAPI backend
  */
 
@@ -65,6 +65,37 @@ export const authApi = {
 
   me: (token: string) =>
     apiFetch("/auth/me", { token }),
+
+  forgotPassword: (email: string) =>
+    apiFetch<{ message: string }>("/auth/forgot-password", {
+      method: "POST",
+      body: { email },
+    }),
+
+  resetPassword: (token: string, newPassword: string) =>
+    apiFetch<{ message: string }>("/auth/reset-password", {
+      method: "POST",
+      body: { token, new_password: newPassword },
+    }),
+
+  verifyEmail: (token: string) =>
+    apiFetch<{ message: string }>("/auth/verify-email", {
+      method: "POST",
+      body: { token },
+    }),
+
+  resendVerification: (token: string) =>
+    apiFetch<{ message: string }>("/auth/resend-verification", {
+      method: "POST",
+      token,
+    }),
+
+  deleteAccount: (password: string, token: string) =>
+    apiFetch<{ message: string }>("/auth/me", {
+      method: "DELETE",
+      body: { password },
+      token,
+    }),
 };
 
 export interface DashboardStats {
@@ -102,6 +133,18 @@ export interface DashboardStats {
   }>;
 }
 
+export interface AgencyDetail {
+  id: string;
+  name: string;
+  slug: string;
+  timezone: string;
+  credits_balance: number;
+  is_active: boolean;
+  created_at: string;
+  updated_at: string;
+  role?: string | null;
+}
+
 /* ── Agency endpoints ── */
 export const agencyApi = {
   create: (data: { name: string }, token: string) =>
@@ -111,7 +154,17 @@ export const agencyApi = {
     apiFetch("/agencies/me", { token }),
 
   get: (agencyId: string, token: string) =>
-    apiFetch(`/agencies/${agencyId}`, { token }),
+    apiFetch<AgencyDetail>(`/agencies/${agencyId}`, { token }),
+
+  update: (agencyId: string, data: { name?: string; timezone?: string }, token: string) =>
+    apiFetch<AgencyDetail>(`/agencies/${agencyId}`, { method: "PATCH", body: data, token }),
+
+  topUpCredits: (agencyId: string, credits: number, token: string) =>
+    apiFetch<AgencyDetail>(`/agencies/${agencyId}/credits/top-up`, {
+      method: "POST",
+      body: { credits },
+      token,
+    }),
 
   listMembers: (agencyId: string, token: string) =>
     apiFetch(`/agencies/${agencyId}/members`, { token }),
@@ -1782,7 +1835,7 @@ export const reviewApi = {
 };
 
 // ---------------------------------------------------------------------------
-// AgencyOS Cortex (Institutional Memory & Living Brand Vault) API
+// Breiva Cortex (Institutional Memory & Living Brand Vault) API
 // ---------------------------------------------------------------------------
 
 export interface CortexFactItem {

@@ -247,7 +247,7 @@ export default function ClientsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/[0.08]">
         <div>
           <div className="flex items-center gap-2 text-[11px] font-mono text-[#A3A0B0] uppercase tracking-wider mb-1">
-            <span>AgencyOS</span>
+            <span>Breiva</span>
             <span className="text-white/[0.2]">/</span>
             <span className="text-[#A78BFA] flex items-center gap-1.5 font-medium">
               <span className="w-1.5 h-1.5 rounded-full bg-[#A78BFA] inline-block" />
@@ -268,7 +268,7 @@ export default function ClientsPage() {
 
         <button
           onClick={() => setShowModal(true)}
-          className="inline-flex items-center gap-2 bg-[#191919] hover:bg-[#2e2e2e] text-white dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] dark:text-[#101014] text-xs font-semibold px-4 py-2 rounded-xl transition-all shadow-xs cursor-pointer shrink-0"
+          className="inline-flex items-center gap-2 bg-[#191919] hover:bg-[#2e2e2e] text-white dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] dark:text-[#101014] text-xs font-semibold px-4 py-2 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-xs cursor-pointer shrink-0"
         >
           <Plus className="w-3.5 h-3.5 text-white dark:text-[#101014]" />
           <span>Onboard Client</span>
@@ -294,7 +294,7 @@ export default function ClientsPage() {
             placeholder="Filter by client name, industry, city..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-[#101014] text-xs text-[#F2F0F7] placeholder:text-[#A3A0B0]/60 pl-8.5 pr-8 py-1.5 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 focus:ring-1 focus:ring-[#A78BFA]/20 transition-all shadow-[inset_0_1px_2px_rgba(0,0,0,0.4)]"
+            className="w-full bg-[#101014] text-xs text-[#F2F0F7] placeholder:text-[#A3A0B0]/60 pl-8.5 pr-8 py-1.5 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 focus:ring-1 focus:ring-[#A78BFA]/20 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-[inset_0_1px_2px_rgba(0,0,0,0.4)]"
           />
           {searchQuery && (
             <button
@@ -319,7 +319,7 @@ export default function ClientsPage() {
               <button
                 key={tab.id}
                 onClick={() => setStatusFilter(tab.id)}
-                className={`px-2.5 py-1 rounded-lg capitalize transition-all inline-flex items-center gap-1.5 text-xs cursor-pointer ${
+                className={`px-2.5 py-1 rounded-lg capitalize transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] inline-flex items-center gap-1.5 text-xs cursor-pointer ${
                   statusFilter === tab.id
                     ? "bg-[#20202A] text-[#F2F0F7] border border-white/[0.1] shadow-xs font-semibold"
                     : "text-[#A3A0B0] hover:text-[#F2F0F7]"
@@ -382,7 +382,7 @@ export default function ClientsPage() {
           </p>
           <button
             onClick={() => setShowModal(true)}
-            className="inline-flex items-center gap-1.5 bg-[#191919] hover:bg-[#2e2e2e] text-white dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] dark:text-[#101014] text-xs font-semibold px-4 py-2 rounded-xl transition-all shadow-xs cursor-pointer"
+            className="inline-flex items-center gap-1.5 bg-[#191919] hover:bg-[#2e2e2e] text-white dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] dark:text-[#101014] text-xs font-semibold px-4 py-2 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-xs cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5 text-white dark:text-[#101014]" />
             <span>Onboard First Client</span>
@@ -471,7 +471,7 @@ export default function ClientsPage() {
                           </div>
                           <div className="w-full bg-[#101014] rounded-full h-1.5 overflow-hidden border border-white/[0.06]">
                             <div 
-                              className={`h-1.5 rounded-full transition-all duration-500 ${
+                              className={`h-1.5 rounded-full transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-500 ${
                                 percent >= 100 ? "bg-[#45B88A]" : percent > 0 ? "bg-[#A78BFA]" : "bg-white/[0.1]"
                               }`}
                               style={{ width: `${Math.min(100, Math.max(percent > 0 ? 5 : 0, percent))}%` }}
@@ -568,7 +568,7 @@ export default function ClientsPage() {
                   </div>
                   <div className="w-full bg-[#17171E] rounded-full h-1.5 overflow-hidden border border-white/[0.06]">
                     <div
-                      className={`h-1.5 rounded-full transition-all duration-500 ${
+                      className={`h-1.5 rounded-full transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-500 ${
                         (client.scope_progress?.progress_percent || 0) >= 100
                           ? "bg-[#45B88A]"
                           : (client.scope_progress?.progress_percent || 0) > 0
@@ -755,7 +755,7 @@ export default function ClientsPage() {
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-4 py-1.5 bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] text-xs font-semibold rounded-xl transition-all shadow-[0_1px_8px_rgba(167,139,250,0.3)] disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-1.5 bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] text-xs font-semibold rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-[0_1px_8px_rgba(167,139,250,0.3)] disabled:opacity-50 cursor-pointer"
                 >
                   {submitting ? "Initializing..." : "Create Workspace"}
                 </button>
@@ -791,7 +791,7 @@ export default function ClientsPage() {
               <button
                 onClick={handleDeleteClient}
                 disabled={deleting}
-                className="px-4 py-1.5 text-xs font-medium bg-[#E16F7B] hover:bg-[#E16F7B]/90 text-white rounded-xl transition-all shadow-[0_1px_8px_rgba(225,111,123,0.3)] disabled:opacity-50 cursor-pointer"
+                className="px-4 py-1.5 text-xs font-medium bg-[#E16F7B] hover:bg-[#E16F7B]/90 text-white rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-[0_1px_8px_rgba(225,111,123,0.3)] disabled:opacity-50 cursor-pointer"
               >
                 {deleting ? "Deleting..." : "Delete Permanently"}
               </button>

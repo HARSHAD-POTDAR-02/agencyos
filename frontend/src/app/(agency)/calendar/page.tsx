@@ -640,7 +640,7 @@ function CalendarContent() {
       {/* Toast Notification */}
       {toast && (
         <div
-          className={`fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-2xl transition-all duration-300 animate-in slide-in-from-bottom-2 ${
+          className={`fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-xl border shadow-2xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-300 animate-in slide-in-from-bottom-2 ${
             toast.type === "success"
               ? "bg-[#18181F] border-emerald-500/40 text-emerald-300"
               : "bg-[#18181F] border-rose-500/40 text-rose-300"
@@ -655,7 +655,7 @@ function CalendarContent() {
       )}
 
       {/* Main Header */}
-      <header className="border-b border-black/[0.08] dark:border-[#262630] bg-[#F7F6F3] dark:bg-[#14141B] px-6 py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+      <header className="border-b border-black/[0.08] dark:border-[#262630] bg-[#F7F6F3] dark:bg-[#14141B] px-5 md:px-8 py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-[#191919] dark:bg-[#A78BFA]/15 text-white dark:text-[#A78BFA] flex items-center justify-center shadow-xs shrink-0">
@@ -702,7 +702,7 @@ function CalendarContent() {
 
           <Link
             href="/campaigns"
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#2383E2] hover:bg-[#1D6FBF] dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] text-white dark:text-[#101014] text-xs font-semibold shadow-2xs transition-all ml-1"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#2383E2] hover:bg-[#1D6FBF] dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] text-white dark:text-[#101014] text-xs font-semibold shadow-2xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] ml-1"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>Generate Sprint</span>
@@ -932,7 +932,7 @@ function CalendarContent() {
                             draggable
                             onDragStart={(e) => handleDragStart(e, deliv.id)}
                             onClick={() => setActiveDeliverableId(deliv.id)}
-                            className={`p-2 rounded-lg bg-[#F7F6F3] dark:bg-[#181822] border border-black/[0.08] dark:border-[#2B2B3B] hover:border-black/[0.2] dark:hover:border-purple-500/60 transition-all cursor-pointer shadow-2xs hover:shadow-xs group/card relative select-none ${
+                            className={`p-2 rounded-lg bg-[#F7F6F3] dark:bg-[#181822] border border-black/[0.08] dark:border-[#2B2B3B] hover:border-black/[0.2] dark:hover:border-purple-500/60 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer shadow-2xs hover:shadow-xs group/card relative select-none ${
                               draggedDeliverableId === deliv.id ? "opacity-40 scale-95" : ""
                             }`}
                           >
@@ -1040,7 +1040,7 @@ function CalendarContent() {
                             draggable
                             onDragStart={(e) => handleDragStart(e, deliv.id)}
                             onClick={() => setActiveDeliverableId(deliv.id)}
-                            className={`p-3.5 rounded-xl bg-white dark:bg-[#181822] border border-black/[0.08] dark:border-[#2B2B3B] hover:border-black/[0.2] dark:hover:border-purple-500/60 transition-all cursor-pointer shadow-xs hover:shadow-sm flex flex-col gap-2 group/weekcard ${
+                            className={`p-3.5 rounded-xl bg-white dark:bg-[#181822] border border-black/[0.08] dark:border-[#2B2B3B] hover:border-black/[0.2] dark:hover:border-purple-500/60 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer shadow-xs hover:shadow-sm flex flex-col gap-2 group/weekcard ${
                               draggedDeliverableId === deliv.id ? "opacity-40 scale-95" : ""
                             }`}
                           >
@@ -1148,7 +1148,7 @@ function CalendarContent() {
                       draggable
                       onDragStart={(e) => handleDragStart(e, deliv.id)}
                       onClick={() => setActiveDeliverableId(deliv.id)}
-                      className="min-w-[220px] max-w-[260px] p-3 rounded-xl bg-white dark:bg-[#181822] border border-black/[0.08] dark:border-[#2B2B3B] hover:border-black/[0.2] dark:hover:border-purple-500/60 cursor-grab active:cursor-grabbing transition-all flex flex-col gap-1.5 shadow-2xs group select-none"
+                      className="min-w-[220px] max-w-[260px] p-3 rounded-xl bg-white dark:bg-[#181822] border border-black/[0.08] dark:border-[#2B2B3B] hover:border-black/[0.2] dark:hover:border-purple-500/60 cursor-grab active:cursor-grabbing transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] flex flex-col gap-1.5 shadow-2xs group select-none"
                     >
                       <div className="flex items-center justify-between gap-1">
                         <span

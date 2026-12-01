@@ -130,9 +130,33 @@ async def capture_cortex_taste_memory(
     if new_rules_records:
         brand_profile.taste_memory = existing_memory
         flag_modified(brand_profile, "taste_memory")
+
+        # Also surface extracted taste rules in Cortex Memory Review Queue
+        try:
+            from app.models.cortex import BrandFact
+            for r in new_rules_records:
+                fact_type = "taboo" if r["category"] == "dont" else "guardrail"
+                db.add(
+                    BrandFact(
+                        id=uuid.uuid4(),
+                        client_id=client_id,
+                        scope="client",
+                        fact_type=fact_type,
+                        status="proposed",
+                        statement=r["rule"],
+                        rationale=f"Extracted from client/manager revision feedback ({r['source']}): {r['reason']}",
+                        channels=["all"],
+                        confidence_score=0.85,
+                        provenance_quote=r["extracted_from"],
+                        provenance_location=r["source"],
+                    )
+                )
+        except Exception as cortex_sync_err:
+            logger.debug(f"Could not mirror taste rule to Cortex BrandFact: {cortex_sync_err}")
+
         await db.commit()
         logger.info(
-            f"Captured {len(new_rules_records)} new taste rules into BrandProfile for client {client_id}"
+            f"Captured {len(new_rules_records)} new taste rules into BrandProfile and Cortex queue for client {client_id}"
         )
 
     return new_rules_records

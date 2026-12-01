@@ -60,6 +60,9 @@ async def get_monthly_quota_summary(
             contracted = si.monthly_quantity
             produced = (
                 counts.get(DeliverableStatus.approved.value, 0)
+                + counts.get(DeliverableStatus.scheduled.value, 0)
+                + counts.get(DeliverableStatus.publishing.value, 0)
+                + counts.get(DeliverableStatus.partially_published.value, 0)
                 + counts.get(DeliverableStatus.published.value, 0)
                 + counts.get(DeliverableStatus.in_production.value, 0)
                 + counts.get(DeliverableStatus.not_started.value, 0)

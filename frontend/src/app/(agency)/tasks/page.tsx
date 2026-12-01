@@ -747,14 +747,14 @@ function TasksContent() {
               <button
                 type="button"
                 onClick={() => setShowNewModal(true)}
-                className="inline-flex items-center gap-1.5 bg-[#20202A] hover:bg-[#2a2a38] text-[#F2F0F7] text-xs font-semibold px-3.5 py-2 rounded-xl border border-white/[0.08] transition-all shadow-xs cursor-pointer"
+                className="inline-flex items-center gap-1.5 bg-[#20202A] hover:bg-[#2a2a38] text-[#F2F0F7] text-xs font-semibold px-3.5 py-2 rounded-xl border border-white/[0.08] transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-xs cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5 text-[#A78BFA]" />
                 <span>New Task</span>
               </button>
               <Link
                 href="/campaigns"
-                className="inline-flex items-center gap-2 bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] text-xs font-semibold px-4 py-2 rounded-xl transition-all shadow-xs"
+                className="inline-flex items-center gap-2 bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] text-xs font-semibold px-4 py-2 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-xs"
               >
                 <Sparkles className="w-3.5 h-3.5 text-[#101014]" />
                 <span>Generate Sprint</span>
@@ -788,7 +788,7 @@ function TasksContent() {
           <div className="flex items-center gap-1.5 bg-[#101014] p-1 rounded-xl border border-white/[0.08] shrink-0 self-stretch sm:self-auto">
             <button
               onClick={() => setSelectedAssigneeId(user?.id || "all")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] flex items-center gap-1.5 cursor-pointer ${
                 selectedAssigneeId === user?.id
                   ? "bg-[#A78BFA] text-[#101014] font-semibold shadow-xs"
                   : "text-[#A3A0B0] hover:text-[#F2F0F7]"
@@ -803,7 +803,7 @@ function TasksContent() {
             </button>
             <button
               onClick={() => setSelectedAssigneeId("all")}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all flex items-center gap-1.5 cursor-pointer ${
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] flex items-center gap-1.5 cursor-pointer ${
                 selectedAssigneeId === "all"
                   ? "bg-[#20202A] text-[#F2F0F7] border border-white/[0.08] shadow-xs"
                   : "text-[#A3A0B0] hover:text-[#F2F0F7]"
@@ -893,7 +893,7 @@ function TasksContent() {
               placeholder="Filter tasks... (Press / to focus)"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#6B6A65] dark:placeholder:text-[#A3A0B0]/50 pl-8.5 pr-8 py-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#2383E2] dark:focus:border-[#A78BFA]/50 focus:ring-1 focus:ring-[#2383E2]/20 dark:focus:ring-[#A78BFA]/20 transition-all font-sans"
+              className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#6B6A65] dark:placeholder:text-[#A3A0B0]/50 pl-8.5 pr-8 py-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#2383E2] dark:focus:border-[#A78BFA]/50 focus:ring-1 focus:ring-[#2383E2]/20 dark:focus:ring-[#A78BFA]/20 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] font-sans"
             />
             {searchQuery ? (
               <button
@@ -924,7 +924,7 @@ function TasksContent() {
               <button
                 key={st.id}
                 onClick={() => setSelectedStage(st.id)}
-                className={`px-2 py-1 rounded-md text-[11px] whitespace-nowrap transition-all cursor-pointer ${
+                className={`px-2 py-1 rounded-md text-[11px] whitespace-nowrap transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer ${
                   selectedStage === st.id
                     ? "bg-white/[0.08] text-[#F2F0F7] font-semibold shadow-xs"
                     : "text-[#A3A0B0] hover:text-[#F2F0F7]"
@@ -993,7 +993,7 @@ function TasksContent() {
             <button
               onClick={() => setViewMode("kanban")}
               title="Kanban view (Press K)"
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-all cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer ${
                 viewMode === "kanban"
                   ? "bg-white/[0.08] text-[#F2F0F7] shadow-xs font-semibold"
                   : "text-[#A3A0B0] hover:text-[#F2F0F7]"
@@ -1006,7 +1006,7 @@ function TasksContent() {
             <button
               onClick={() => setViewMode("list")}
               title="List table view (Press L)"
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-all cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer ${
                 viewMode === "list"
                   ? "bg-white/[0.08] text-[#F2F0F7] shadow-xs font-semibold"
                   : "text-[#A3A0B0] hover:text-[#F2F0F7]"
@@ -1023,7 +1023,7 @@ function TasksContent() {
       {/* Notifications */}
       {notification && (
         <div
-          className={`p-3 rounded-xl border text-xs font-medium flex items-center justify-between transition-all ${
+          className={`p-3 rounded-xl border text-xs font-medium flex items-center justify-between transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] ${
             notification.type === "success"
               ? "bg-[#45B88A]/10 text-[#45B88A] border-[#45B88A]/30"
               : "bg-[#E16F7B]/10 text-[#E16F7B] border-[#E16F7B]/30"
@@ -1063,7 +1063,7 @@ function TasksContent() {
           </p>
           <Link
             href="/campaigns"
-            className="inline-flex items-center gap-2 bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] text-xs font-semibold px-4 py-2 rounded-xl transition-all shadow-xs"
+            className="inline-flex items-center gap-2 bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] text-xs font-semibold px-4 py-2 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-xs"
           >
             <Sparkles className="w-3.5 h-3.5 text-[#101014]" />
             <span>Open Campaign Planner &rarr;</span>
@@ -1087,7 +1087,7 @@ function TasksContent() {
                   if (dragOverColId === col.id) setDragOverColId(null);
                 }}
                 onDrop={(e) => handleCardDrop(col.id, e)}
-                className={`bg-[#121217] rounded-xl p-3 border min-h-[520px] flex flex-col shadow-xs transition-all ${
+                className={`bg-[#121217] rounded-xl p-3 border min-h-[520px] flex flex-col shadow-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] ${
                   dragOverColId === col.id
                     ? "border-[#A78BFA] bg-[#161622] ring-1 ring-[#A78BFA]/30"
                     : "border-white/[0.06]"
@@ -1129,7 +1129,7 @@ function TasksContent() {
                             setDraggedTaskId(null);
                             setDragOverColId(null);
                           }}
-                          className={`surface-card rounded-xl border p-3 transition-all space-y-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] group relative select-none ${
+                          className={`surface-card rounded-xl border p-3 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] space-y-2.5 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] group relative select-none ${
                             draggedTaskId === t.id
                               ? "opacity-30 border-dashed border-[#A78BFA]"
                               : "border-white/[0.08] hover:border-white/[0.18]"
@@ -1485,7 +1485,7 @@ function TasksContent() {
                   placeholder="e.g. Dynamic Sound Sync & Beat Cutting"
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
-                  className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#6B6A65] dark:placeholder:text-[#A3A0B0]/50 px-3.5 py-2.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#2383E2] dark:focus:border-[#A78BFA]/50 font-medium transition-all"
+                  className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#6B6A65] dark:placeholder:text-[#A3A0B0]/50 px-3.5 py-2.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#2383E2] dark:focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]"
                 />
               </div>
 
@@ -1497,7 +1497,7 @@ function TasksContent() {
                   required
                   value={newDeliverableId}
                   onChange={(e) => setNewDeliverableId(e.target.value)}
-                  className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] px-3.5 py-2.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#2383E2] dark:focus:border-[#A78BFA]/50 font-medium transition-all cursor-pointer"
+                  className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] px-3.5 py-2.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#2383E2] dark:focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer"
                 >
                   <option value="">Select Target Deliverable...</option>
                   {deliverables.map((d) => (
@@ -1521,7 +1521,7 @@ function TasksContent() {
                   <select
                     value={newTaskType}
                     onChange={(e) => setNewTaskType(e.target.value)}
-                    className="w-full bg-[#101014] text-xs text-[#F2F0F7] px-3 py-2 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-medium transition-all cursor-pointer"
+                    className="w-full bg-[#101014] text-xs text-[#F2F0F7] px-3 py-2 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer"
                   >
                     <option value="scripting">Scripting / Concept</option>
                     <option value="copywriting">Copywriting</option>
@@ -1539,7 +1539,7 @@ function TasksContent() {
                   <select
                     value={newPriority}
                     onChange={(e) => setNewPriority(e.target.value as any)}
-                    className="w-full bg-[#101014] text-xs text-[#F2F0F7] px-3 py-2 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-medium transition-all cursor-pointer"
+                    className="w-full bg-[#101014] text-xs text-[#F2F0F7] px-3 py-2 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer"
                   >
                     <option value="low">Low Priority</option>
                     <option value="medium">Medium Priority</option>
@@ -1557,7 +1557,7 @@ function TasksContent() {
                   <select
                     value={newAssigneeId}
                     onChange={(e) => setNewAssigneeId(e.target.value)}
-                    className="w-full bg-[#101014] text-xs text-[#F2F0F7] px-3 py-2 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-medium transition-all cursor-pointer"
+                    className="w-full bg-[#101014] text-xs text-[#F2F0F7] px-3 py-2 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer"
                   >
                     <option value="">Unassigned</option>
                     {members.map((m) => (
@@ -1574,7 +1574,7 @@ function TasksContent() {
                   <select
                     value={newStatus}
                     onChange={(e) => setNewStatus(e.target.value as any)}
-                    className="w-full bg-[#101014] text-xs text-[#F2F0F7] px-3 py-2 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-medium transition-all cursor-pointer"
+                    className="w-full bg-[#101014] text-xs text-[#F2F0F7] px-3 py-2 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer"
                   >
                     <option value="todo">To Do (Ready to start)</option>
                     <option value="backlog">Backlog (Queued)</option>
@@ -1591,7 +1591,7 @@ function TasksContent() {
                   type="date"
                   value={newDueDate}
                   onChange={(e) => setNewDueDate(e.target.value)}
-                  className="w-full bg-[#101014] text-xs text-[#F2F0F7] px-3 py-2 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-mono transition-all"
+                  className="w-full bg-[#101014] text-xs text-[#F2F0F7] px-3 py-2 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-mono transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]"
                 />
               </div>
 
@@ -1604,7 +1604,7 @@ function TasksContent() {
                   placeholder="Guidelines, references, audio sync directions..."
                   value={newNotes}
                   onChange={(e) => setNewNotes(e.target.value)}
-                  className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#6B6A65] dark:placeholder:text-[#A3A0B0]/50 p-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#2383E2] dark:focus:border-[#A78BFA]/50 font-medium transition-all leading-relaxed"
+                  className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#6B6A65] dark:placeholder:text-[#A3A0B0]/50 p-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#2383E2] dark:focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] leading-relaxed"
                 />
               </div>
 
@@ -1612,14 +1612,14 @@ function TasksContent() {
                 <button
                   type="button"
                   onClick={() => setShowNewModal(false)}
-                  className="px-4 py-2 rounded-xl bg-[#20202A] hover:bg-[#2a2a38] text-xs font-medium text-[#A3A0B0] hover:text-[#F2F0F7] transition-all cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#20202A] hover:bg-[#2a2a38] text-xs font-medium text-[#A3A0B0] hover:text-[#F2F0F7] transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={creatingTask}
-                  className="px-4 py-2 rounded-xl bg-[#A78BFA] hover:bg-[#B69BFF] text-xs font-bold text-[#101014] flex items-center gap-2 transition-all cursor-pointer disabled:opacity-50 shadow-xs"
+                  className="px-4 py-2 rounded-xl bg-[#A78BFA] hover:bg-[#B69BFF] text-xs font-bold text-[#101014] flex items-center gap-2 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer disabled:opacity-50 shadow-xs"
                 >
                   {creatingTask ? (
                     <>
@@ -1663,7 +1663,7 @@ function TasksContent() {
                   setDeletingTaskId(null);
                   setDeletingTaskTitle("");
                 }}
-                className="px-4 py-2 rounded-xl bg-[#20202A] hover:bg-[#2a2a38] text-xs font-medium text-[#A3A0B0] hover:text-[#F2F0F7] transition-all cursor-pointer"
+                className="px-4 py-2 rounded-xl bg-[#20202A] hover:bg-[#2a2a38] text-xs font-medium text-[#A3A0B0] hover:text-[#F2F0F7] transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer"
               >
                 Cancel
               </button>
@@ -1671,7 +1671,7 @@ function TasksContent() {
                 type="button"
                 disabled={isDeleting}
                 onClick={handleDeleteTask}
-                className="px-4 py-2 rounded-xl bg-[#E16F7B] hover:bg-[#F27885] text-xs font-bold text-[#101014] flex items-center gap-2 transition-all cursor-pointer disabled:opacity-50"
+                className="px-4 py-2 rounded-xl bg-[#E16F7B] hover:bg-[#F27885] text-xs font-bold text-[#101014] flex items-center gap-2 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer disabled:opacity-50"
               >
                 {isDeleting ? (
                   <>

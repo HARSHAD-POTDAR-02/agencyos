@@ -367,7 +367,7 @@ export function ExportPreviewModal({
                     value={deliverableName}
                     onChange={(e) => setDeliverableName(e.target.value)}
                     required
-                    className="w-full px-3.5 py-2 text-xs rounded-xl border border-white/[0.08] bg-[#101014] text-[#F2F0F7] focus:outline-hidden focus:border-[#A78BFA] transition-all"
+                    className="w-full px-3.5 py-2 text-xs rounded-xl border border-white/[0.08] bg-[#101014] text-[#F2F0F7] focus:outline-hidden focus:border-[#A78BFA] transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]"
                     placeholder="e.g. Hero Pour ASMR Reel"
                   />
                 </div>
@@ -380,7 +380,7 @@ export function ExportPreviewModal({
                     <select
                       value={targetFormat}
                       onChange={(e) => setTargetFormat(e.target.value)}
-                      className="w-full px-3.5 py-2 text-xs rounded-xl border border-white/[0.08] bg-[#101014] text-[#F2F0F7] focus:outline-hidden focus:border-[#A78BFA] transition-all cursor-pointer"
+                      className="w-full px-3.5 py-2 text-xs rounded-xl border border-white/[0.08] bg-[#101014] text-[#F2F0F7] focus:outline-hidden focus:border-[#A78BFA] transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer"
                     >
                       <option value="reel_storyboard">Reel Storyboard / Short-Form Video</option>
                       <option value="carousel">Carousel Slide Deck</option>
@@ -397,7 +397,7 @@ export function ExportPreviewModal({
                     <select
                       value={targetPlatform}
                       onChange={(e) => setTargetPlatform(e.target.value)}
-                      className="w-full px-3.5 py-2 text-xs rounded-xl border border-white/[0.08] bg-[#101014] text-[#F2F0F7] focus:outline-hidden focus:border-[#A78BFA] transition-all cursor-pointer"
+                      className="w-full px-3.5 py-2 text-xs rounded-xl border border-white/[0.08] bg-[#101014] text-[#F2F0F7] focus:outline-hidden focus:border-[#A78BFA] transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer"
                     >
                       <option value="instagram">Instagram</option>
                       <option value="tiktok">TikTok</option>
@@ -418,7 +418,7 @@ export function ExportPreviewModal({
                       type="date"
                       value={dueDate}
                       onChange={(e) => setDueDate(e.target.value)}
-                      className="w-full px-3.5 py-2 text-xs rounded-xl border border-white/[0.08] bg-[#101014] text-[#F2F0F7] focus:outline-hidden focus:border-[#A78BFA] transition-all cursor-pointer"
+                      className="w-full px-3.5 py-2 text-xs rounded-xl border border-white/[0.08] bg-[#101014] text-[#F2F0F7] focus:outline-hidden focus:border-[#A78BFA] transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer"
                     />
                   </div>
 
@@ -429,7 +429,7 @@ export function ExportPreviewModal({
                     <select
                       value={assigneeId}
                       onChange={(e) => setAssigneeId(e.target.value)}
-                      className="w-full px-3.5 py-2 text-xs rounded-xl border border-white/[0.08] bg-[#101014] text-[#F2F0F7] focus:outline-hidden focus:border-[#A78BFA] transition-all cursor-pointer"
+                      className="w-full px-3.5 py-2 text-xs rounded-xl border border-white/[0.08] bg-[#101014] text-[#F2F0F7] focus:outline-hidden focus:border-[#A78BFA] transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer"
                     >
                       <option value="">(Unassigned - Team Pool)</option>
                       {teamMembers.map((member) => (
@@ -482,7 +482,7 @@ export function ExportPreviewModal({
                   <button
                     type="submit"
                     disabled={isExporting || !isApproved || !deliverableName.trim()}
-                    className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] font-semibold text-xs transition-all shadow-xs disabled:opacity-50 cursor-pointer font-sans"
+                    className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] font-semibold text-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-xs disabled:opacity-50 cursor-pointer font-sans"
                   >
                     {isExporting ? (
                       <>

@@ -782,7 +782,7 @@ function ClientWorkspaceContent() {
           <div className="flex items-center gap-2 shrink-0">
             <button
               onClick={() => setShowDeleteModal(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-[#E16F7B] bg-[rgba(225,111,123,0.1)] hover:bg-[rgba(225,111,123,0.18)] border border-[#E16F7B]/30 transition-all cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium text-[#E16F7B] bg-[rgba(225,111,123,0.1)] hover:bg-[rgba(225,111,123,0.18)] border border-[#E16F7B]/30 transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
               title="Delete this client workspace"
             >
               <Trash2 className="w-3.5 h-3.5" />
@@ -790,7 +790,7 @@ function ClientWorkspaceContent() {
             </button>
             <Link
               href={`/campaigns?clientId=${client.id}`}
-              className="inline-flex items-center gap-2 bg-[#191919] hover:bg-[#2e2e2e] text-white dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] dark:text-[#101014] text-xs font-semibold px-4 py-2 rounded-xl transition-all shadow-xs cursor-pointer"
+              className="inline-flex items-center gap-2 bg-[#191919] hover:bg-[#2e2e2e] text-white dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] dark:text-[#101014] text-xs font-semibold px-4 py-2 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 shadow-xs cursor-pointer"
             >
               <Sparkles className="w-3.5 h-3.5 text-white dark:text-[#101014]" />
               <span>Launch Campaign Studio</span>
@@ -814,13 +814,13 @@ function ClientWorkspaceContent() {
               <button
                 onClick={() => handleUpdateStatus("active")}
                 disabled={updatingStatus}
-                className="px-3.5 py-1.5 text-xs font-medium bg-[#17171E] border border-white/[0.08] text-[#F2F0F7] hover:bg-[#262630] rounded-xl transition-all cursor-pointer"
+                className="px-3.5 py-1.5 text-xs font-medium bg-[#17171E] border border-white/[0.08] text-[#F2F0F7] hover:bg-[#262630] rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
               >
                 Reactivate Workspace
               </button>
               <button
                 onClick={() => setShowDeleteModal(true)}
-                className="inline-flex items-center gap-1 px-3.5 py-1.5 text-xs font-medium bg-[#E16F7B] hover:bg-[#E16F7B]/90 text-white rounded-xl transition-all cursor-pointer shadow-xs"
+                className="inline-flex items-center gap-1 px-3.5 py-1.5 text-xs font-medium bg-[#E16F7B] hover:bg-[#E16F7B]/90 text-white rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer shadow-xs"
               >
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>Delete</span>
@@ -863,7 +863,7 @@ function ClientWorkspaceContent() {
             <button
               onClick={() => handleUpdateStatus("active")}
               disabled={updatingStatus}
-              className="inline-flex items-center justify-center gap-1.5 bg-[#45B88A] hover:bg-[#45B88A]/90 text-[#101014] text-xs font-semibold px-4 py-2 rounded-xl transition-all shrink-0 cursor-pointer shadow-[0_1px_8px_rgba(69,184,138,0.3)]"
+              className="inline-flex items-center justify-center gap-1.5 bg-[#45B88A] hover:bg-[#45B88A]/90 text-[#101014] text-xs font-semibold px-4 py-2 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 shrink-0 cursor-pointer shadow-[0_1px_8px_rgba(69,184,138,0.3)]"
             >
               <CheckCircle2 className="w-4 h-4" />
               <span>Complete Onboarding</span>
@@ -877,7 +877,7 @@ function ClientWorkspaceContent() {
         <div className="flex items-center gap-1.5 mt-6 border-t border-white/[0.08] pt-3 overflow-x-auto scrollbar-none">
           <button
             onClick={() => setActiveTab("brand")}
-            className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer whitespace-nowrap ${
+            className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer whitespace-nowrap ${
               activeTab === "brand"
                 ? "bg-[#20202A] text-[#F2F0F7] border border-white/[0.1] shadow-xs font-semibold"
                 : "text-[#A3A0B0] hover:bg-white/[0.04] hover:text-[#F2F0F7]"
@@ -888,7 +888,7 @@ function ClientWorkspaceContent() {
           </button>
           <button
             onClick={() => setActiveTab("contracts")}
-            className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer whitespace-nowrap ${
+            className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer whitespace-nowrap ${
               activeTab === "contracts"
                 ? "bg-[#20202A] text-[#F2F0F7] border border-white/[0.1] shadow-xs font-semibold"
                 : "text-[#A3A0B0] hover:bg-white/[0.04] hover:text-[#F2F0F7]"
@@ -902,7 +902,7 @@ function ClientWorkspaceContent() {
           </button>
           <button
             onClick={() => setActiveTab("campaigns")}
-            className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer whitespace-nowrap ${
+            className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer whitespace-nowrap ${
               activeTab === "campaigns"
                 ? "bg-[#20202A] text-[#F2F0F7] border border-white/[0.1] shadow-xs font-semibold"
                 : "text-[#A3A0B0] hover:bg-white/[0.04] hover:text-[#F2F0F7]"
@@ -916,7 +916,7 @@ function ClientWorkspaceContent() {
           </button>
           <button
             onClick={() => setActiveTab("reviewers")}
-            className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer whitespace-nowrap ${
+            className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer whitespace-nowrap ${
               activeTab === "reviewers"
                 ? "bg-[#20202A] text-[#F2F0F7] border border-white/[0.1] shadow-xs font-semibold"
                 : "text-[#A3A0B0] hover:bg-white/[0.04] hover:text-[#F2F0F7]"
@@ -930,7 +930,7 @@ function ClientWorkspaceContent() {
           </button>
           <button
             onClick={() => setActiveTab("social")}
-            className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer whitespace-nowrap ${
+            className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer whitespace-nowrap ${
               activeTab === "social"
                 ? "bg-[#20202A] text-[#F2F0F7] border border-white/[0.1] shadow-xs font-semibold"
                 : "text-[#A3A0B0] hover:bg-white/[0.04] hover:text-[#F2F0F7]"
@@ -947,7 +947,7 @@ function ClientWorkspaceContent() {
               setActiveTab("reports");
               fetchMonthlyReport();
             }}
-            className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer whitespace-nowrap ${
+            className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer whitespace-nowrap ${
               activeTab === "reports"
                 ? "bg-[#20202A] text-[#F2F0F7] border border-white/[0.1] shadow-xs font-semibold"
                 : "text-[#A3A0B0] hover:bg-white/[0.04] hover:text-[#F2F0F7]"
@@ -962,7 +962,7 @@ function ClientWorkspaceContent() {
       {/* Notifications Banner (Dark Glassmorphic Style) */}
       {notification && (
         <div
-          className={`p-3.5 rounded-xl border text-xs font-medium flex items-center justify-between transition-all ${
+          className={`p-3.5 rounded-xl border text-xs font-medium flex items-center justify-between transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 ${
             notification.type === "success"
               ? "bg-[rgba(69,184,138,0.12)] text-[#45B88A] border-[#45B88A]/30"
               : "bg-[rgba(225,111,123,0.12)] text-[#E16F7B] border-[#E16F7B]/30"
@@ -1036,7 +1036,7 @@ function ClientWorkspaceContent() {
                 type="button"
                 disabled={autoPopulating}
                 onClick={handleAutoPopulateProfile}
-                className="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold rounded-xl transition-all shadow-xs shrink-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed bg-[#191919] hover:bg-[#2d2d2d] text-white dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] dark:text-[#101014]"
+                className="inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-semibold rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 shadow-xs shrink-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed bg-[#191919] hover:bg-[#2d2d2d] text-white dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] dark:text-[#101014]"
               >
                 {autoPopulating ? (
                   <>
@@ -1149,7 +1149,7 @@ function ClientWorkspaceContent() {
                   <span>Prohibited Claims & Forbidden Words (1 per line)</span>
                 </div>
                 <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] mb-2.5">
-                  AgencyOS compliance engine will strictly flag and block drafts containing these.
+                  Breiva compliance engine will strictly flag and block drafts containing these.
                 </p>
                 <textarea
                   rows={3}
@@ -1206,7 +1206,7 @@ function ClientWorkspaceContent() {
                   type="button"
                   disabled={savingBrand}
                   onClick={() => handleSaveBrandProfile(true)}
-                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#191919] hover:bg-[#2e2e2e] dark:text-[#101014] dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] rounded-xl transition-all shadow-xs cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#191919] hover:bg-[#2e2e2e] dark:text-[#101014] dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 shadow-xs cursor-pointer"
                 >
                   <Save className="w-3.5 h-3.5" />
                   <span>{savingBrand ? "Saving..." : "Lock & Confirm Guidelines"}</span>
@@ -1241,7 +1241,7 @@ function ClientWorkspaceContent() {
               <button
                 type="button"
                 onClick={() => setShowAddTasteModal(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#20202A] hover:bg-[#282836] text-[#A78BFA] border border-[#A78BFA]/30 transition-all cursor-pointer whitespace-nowrap self-start sm:self-auto"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#20202A] hover:bg-[#282836] text-[#A78BFA] border border-[#A78BFA]/30 transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer whitespace-nowrap self-start sm:self-auto"
               >
                 <Plus className="w-3.5 h-3.5 text-[#A78BFA]" />
                 <span>Add Taste Rule</span>
@@ -1342,12 +1342,12 @@ function ClientWorkspaceContent() {
                 Retainer Contracts & Monthly Scope Quotas
               </h3>
               <p className="text-xs text-[#A3A0B0] mt-0.5">
-                AgencyOS enforces hard caps on deliverables so your agency never executes out-of-scope work without billing.
+                Breiva enforces hard caps on deliverables so your agency never executes out-of-scope work without billing.
               </p>
             </div>
             <button
               onClick={() => setShowContractModal(true)}
-              className="inline-flex items-center gap-1.5 bg-[#191919] hover:bg-[#2e2e2e] text-white dark:bg-[#A78BFA]/10 dark:hover:bg-[#A78BFA]/20 dark:text-[#A78BFA] dark:border dark:border-[#A78BFA]/30 text-xs font-semibold px-4 py-2 rounded-xl transition-all shadow-xs cursor-pointer"
+              className="inline-flex items-center gap-1.5 bg-[#191919] hover:bg-[#2e2e2e] text-white dark:bg-[#A78BFA]/10 dark:hover:bg-[#A78BFA]/20 dark:text-[#A78BFA] dark:border dark:border-[#A78BFA]/30 text-xs font-semibold px-4 py-2 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 shadow-xs cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5 text-white dark:text-[#A78BFA]" />
               <span>New Retainer Contract</span>
@@ -1363,7 +1363,7 @@ function ClientWorkspaceContent() {
               </p>
               <button
                 onClick={() => setShowContractModal(true)}
-                className="inline-flex items-center gap-1.5 bg-[#191919] hover:bg-[#2e2e2e] text-white dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] dark:text-[#101014] text-xs font-semibold px-4 py-2 rounded-xl transition-all shadow-xs cursor-pointer"
+                className="inline-flex items-center gap-1.5 bg-[#191919] hover:bg-[#2e2e2e] text-white dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] dark:text-[#101014] text-xs font-semibold px-4 py-2 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 shadow-xs cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5 text-white dark:text-[#101014]" />
                 <span>Create Contract</span>
@@ -1460,7 +1460,7 @@ function ClientWorkspaceContent() {
               </p>
               <Link
                 href={`/campaigns?clientId=${client.id}`}
-                className="inline-flex items-center gap-1.5 bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] text-xs font-semibold px-4 py-2 rounded-xl transition-all shadow-[0_1px_10px_rgba(167,139,250,0.3)]"
+                className="inline-flex items-center gap-1.5 bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] text-xs font-semibold px-4 py-2 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 shadow-[0_1px_10px_rgba(167,139,250,0.3)]"
               >
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Generate Plan with AI</span>
@@ -1529,7 +1529,7 @@ function ClientWorkspaceContent() {
               </p>
               <button
                 onClick={() => setShowInviteModal(true)}
-                className="inline-flex items-center gap-1.5 bg-[#191919] hover:bg-[#2e2e2e] text-white dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] dark:text-[#101014] text-xs font-semibold px-4 py-2 rounded-xl transition-all shadow-xs cursor-pointer"
+                className="inline-flex items-center gap-1.5 bg-[#191919] hover:bg-[#2e2e2e] text-white dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] dark:text-[#101014] text-xs font-semibold px-4 py-2 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 shadow-xs cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5 text-white dark:text-[#101014]" />
                 <span>Invite First Reviewer</span>
@@ -1597,7 +1597,7 @@ function ClientWorkspaceContent() {
                 type="button"
                 disabled={connectingViaMeta}
                 onClick={handleMetaOAuthRedirect}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition-all shadow-xs cursor-pointer shrink-0 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 shadow-xs cursor-pointer shrink-0 disabled:opacity-50"
               >
                 <RefreshCw className={`w-3.5 h-3.5 ${connectingViaMeta ? "animate-spin" : ""}`} />
                 <span>{connectingViaMeta ? "Connecting..." : "Reconnect Meta Now"}</span>
@@ -1623,7 +1623,7 @@ function ClientWorkspaceContent() {
                   type="button"
                   disabled={connectingViaMeta}
                   onClick={handleMetaOAuthRedirect}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition-all shadow-xs cursor-pointer shrink-0 disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white text-xs font-bold transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 shadow-xs cursor-pointer shrink-0 disabled:opacity-50"
                 >
                   <RefreshCw className={`w-3.5 h-3.5 ${connectingViaMeta ? "animate-spin" : ""}`} />
                   <span>{connectingViaMeta ? "Connecting..." : "Renew Token Authorization"}</span>
@@ -1651,7 +1651,7 @@ function ClientWorkspaceContent() {
                 type="button"
                 disabled={connectingViaMeta}
                 onClick={handleMetaOAuthRedirect}
-                className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 via-indigo-600 to-pink-600 hover:from-blue-500 hover:via-indigo-500 hover:to-pink-500 text-white text-xs font-semibold px-4 py-2 rounded-xl transition-all shadow-xs cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 via-indigo-600 to-pink-600 hover:from-blue-500 hover:via-indigo-500 hover:to-pink-500 text-white text-xs font-semibold px-4 py-2 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 shadow-xs cursor-pointer disabled:opacity-50"
               >
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>{connectingViaMeta ? "Opening Meta..." : "Connect with Meta"}</span>
@@ -1662,7 +1662,7 @@ function ClientWorkspaceContent() {
                   setVerifyResult(null);
                   setShowConnectModal(true);
                 }}
-                className="inline-flex items-center gap-1.5 bg-black/[0.04] hover:bg-black/[0.08] text-[#191919] dark:bg-[#A78BFA]/10 dark:hover:bg-[#A78BFA]/20 dark:text-[#A78BFA] border border-black/[0.08] dark:border-[#A78BFA]/30 text-xs font-medium px-3.5 py-2 rounded-xl transition-all cursor-pointer"
+                className="inline-flex items-center gap-1.5 bg-black/[0.04] hover:bg-black/[0.08] text-[#191919] dark:bg-[#A78BFA]/10 dark:hover:bg-[#A78BFA]/20 dark:text-[#A78BFA] border border-black/[0.08] dark:border-[#A78BFA]/30 text-xs font-medium px-3.5 py-2 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
                 title="Manual token configuration"
               >
                 <span>Manual Token</span>
@@ -1686,7 +1686,7 @@ function ClientWorkspaceContent() {
                   type="button"
                   disabled={connectingViaMeta}
                   onClick={handleMetaOAuthRedirect}
-                  className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 via-indigo-600 to-pink-600 hover:from-blue-500 hover:via-indigo-500 hover:to-pink-500 text-white text-xs font-semibold px-5 py-2.5 rounded-xl transition-all shadow-xs cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center gap-2 bg-gradient-to-r from-blue-600 via-indigo-600 to-pink-600 hover:from-blue-500 hover:via-indigo-500 hover:to-pink-500 text-white text-xs font-semibold px-5 py-2.5 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 shadow-xs cursor-pointer disabled:opacity-50"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>{connectingViaMeta ? "Redirecting to Meta..." : "1-Click Connect with Meta"}</span>
@@ -2363,7 +2363,7 @@ function ClientWorkspaceContent() {
               <button
                 onClick={handleDeleteClient}
                 disabled={deletingClient}
-                className="px-4 py-1.5 text-xs font-semibold bg-[#E16F7B] hover:bg-[#E16F7B]/90 text-white rounded-xl transition-all shadow-[0_1px_8px_rgba(225,111,123,0.3)] disabled:opacity-50 cursor-pointer"
+                className="px-4 py-1.5 text-xs font-semibold bg-[#E16F7B] hover:bg-[#E16F7B]/90 text-white rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 shadow-[0_1px_8px_rgba(225,111,123,0.3)] disabled:opacity-50 cursor-pointer"
               >
                 {deletingClient ? "Deleting..." : "Delete Permanently"}
               </button>

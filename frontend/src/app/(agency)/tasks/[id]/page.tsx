@@ -322,7 +322,7 @@ function TaskWorkspaceContent() {
   const [scriptBody, setScriptBody] = useState("");
   const [caption, setCaption] = useState("");
   const [notes, setNotes] = useState("");
-  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
   const [submitting, setSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState<string | null>(null);
 
@@ -1086,18 +1086,26 @@ function TaskWorkspaceContent() {
         if (caption) formData.append("caption", caption);
         if (notes) formData.append("notes", notes);
       } else {
-        if (selectedFile) formData.append("file", selectedFile);
+        if (selectedFiles.length >= 2) {
+          selectedFiles.slice(0, 10).forEach((f) => formData.append("files", f));
+        } else if (selectedFiles.length === 1) {
+          formData.append("file", selectedFiles[0]);
+        }
         if (caption) formData.append("caption", caption);
         if (notes) formData.append("notes", notes);
       }
 
       await taskApi.submit(effectiveAgencyId, taskId, formData, token);
-      setSubmitSuccess("Work submitted successfully for internal review!");
+      setSubmitSuccess(
+        selectedFiles.length >= 2
+          ? `Carousel (${selectedFiles.length} slides) submitted for internal review!`
+          : "Work submitted successfully for internal review!"
+      );
 
       // Reset form
       setHook("");
       setScriptBody("");
-      setSelectedFile(null);
+      setSelectedFiles([]);
 
       // Refresh task details
       await loadTask();
@@ -1305,7 +1313,7 @@ function TaskWorkspaceContent() {
         {/* ── Notification Banner ── */}
         {notification && (
           <div
-            className={`p-3 rounded-xl border text-xs font-medium flex items-center justify-between transition-all ${
+            className={`p-3 rounded-xl border text-xs font-medium flex items-center justify-between transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 ${
               notification.type === "success"
                 ? "bg-[#45B88A]/10 text-[#45B88A] border-[#45B88A]/30"
                 : "bg-[#E16F7B]/10 text-[#E16F7B] border-[#E16F7B]/30"
@@ -1339,7 +1347,7 @@ function TaskWorkspaceContent() {
                 <div key={st.id} className="flex items-center gap-2 flex-1 min-w-[120px]">
                   <div className="flex items-center gap-2.5">
                     <div
-                      className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-mono font-bold transition-all ${
+                      className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-mono font-bold transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 ${
                         isPast
                           ? "bg-[#45B88A] text-white"
                           : isCurrent
@@ -1393,7 +1401,7 @@ function TaskWorkspaceContent() {
                   setReviewDecision("changes_requested");
                   setReviewModalOpen(true);
                 }}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#E5AA58]/10 hover:bg-[#E5AA58]/20 text-[#E5AA58] border border-[#E5AA58]/30 text-xs font-semibold transition-all cursor-pointer shadow-xs"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#E5AA58]/10 hover:bg-[#E5AA58]/20 text-[#E5AA58] border border-[#E5AA58]/30 text-xs font-semibold transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer shadow-xs"
               >
                 <AlertTriangle className="w-3.5 h-3.5 text-[#E5AA58]" />
                 <span>Request Revision</span>
@@ -1404,7 +1412,7 @@ function TaskWorkspaceContent() {
                   setReviewDecision("approved");
                   setReviewModalOpen(true);
                 }}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#45B88A] hover:bg-[#52c595] text-[#101014] text-xs font-bold transition-all shadow-xs cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#45B88A] hover:bg-[#52c595] text-[#101014] text-xs font-bold transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 shadow-xs cursor-pointer"
               >
                 <Check className="w-3.5 h-3.5 stroke-[2.5]" />
                 <span>Approve Submission</span>
@@ -1594,7 +1602,7 @@ function TaskWorkspaceContent() {
                       setTeleprompterPlaying(false);
                       setTeleprompterModalOpen(true);
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#191919] hover:bg-[#2e2e2e] text-white dark:bg-[#20202A] dark:hover:bg-[#2a2a38] dark:text-[#F2F0F7] text-xs font-semibold border border-black/[0.08] dark:border-white/[0.08] transition-all cursor-pointer shadow-xs"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#191919] hover:bg-[#2e2e2e] text-white dark:bg-[#20202A] dark:hover:bg-[#2a2a38] dark:text-[#F2F0F7] text-xs font-semibold border border-black/[0.08] dark:border-white/[0.08] transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer shadow-xs"
                     title="Open Fullscreen Teleprompter for Recording"
                   >
                     <Maximize2 className="w-3.5 h-3.5 text-white dark:text-[#A78BFA]" />
@@ -1605,7 +1613,7 @@ function TaskWorkspaceContent() {
                   <button
                     onClick={handleSyncToStudio}
                     disabled={syncingStudio}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#2383E2]/10 hover:bg-[#2383E2]/20 text-[#2383E2] border border-[#2383E2]/30 dark:bg-[#A78BFA]/10 dark:hover:bg-[#A78BFA]/20 dark:text-[#A78BFA] dark:border-[#A78BFA]/30 text-xs font-bold transition-all cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#2383E2]/10 hover:bg-[#2383E2]/20 text-[#2383E2] border border-[#2383E2]/30 dark:bg-[#A78BFA]/10 dark:hover:bg-[#A78BFA]/20 dark:text-[#A78BFA] dark:border-[#A78BFA]/30 text-xs font-bold transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer disabled:opacity-50"
                     title="Push updated script & hook back to Campaign Studio plan"
                   >
                     {syncingStudio ? (
@@ -1619,7 +1627,7 @@ function TaskWorkspaceContent() {
                   {/* Copy Scenes to Submission Draft Form */}
                   <button
                     onClick={handleCopyScenesToSubmission}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FBFBFA] hover:bg-[#F1F1EF] text-[#2383E2] border border-[#2383E2]/30 dark:bg-[#20202A] dark:hover:bg-[#2c2c3b] dark:text-[#69A9D8] dark:border-[#69A9D8]/30 text-xs font-semibold transition-all cursor-pointer shadow-xs"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FBFBFA] hover:bg-[#F1F1EF] text-[#2383E2] border border-[#2383E2]/30 dark:bg-[#20202A] dark:hover:bg-[#2c2c3b] dark:text-[#69A9D8] dark:border-[#69A9D8]/30 text-xs font-semibold transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer shadow-xs"
                     title="Populate submission draft form below with current teleprompter scenes"
                   >
                     <CornerDownLeft className="w-3.5 h-3.5" />
@@ -1630,7 +1638,7 @@ function TaskWorkspaceContent() {
                   <button
                     onClick={handleSaveScriptBlocks}
                     disabled={savingScript}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#191919] hover:bg-[#2e2e2e] text-white dark:bg-[#A78BFA] dark:hover:bg-[#906fe7] dark:text-[#101014] text-xs font-bold transition-all shadow-xs cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#191919] hover:bg-[#2e2e2e] text-white dark:bg-[#A78BFA] dark:hover:bg-[#906fe7] dark:text-[#101014] text-xs font-bold transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 shadow-xs cursor-pointer disabled:opacity-50"
                   >
                     {savingScript ? (
                       <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -1670,7 +1678,7 @@ function TaskWorkspaceContent() {
                   {/* Progress Bar */}
                   <div className="w-full bg-black/[0.08] dark:bg-[#20202A] h-2 rounded-full overflow-hidden">
                     <div
-                      className={`h-full transition-all duration-300 ${
+                      className={`h-full transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-300 ${
                         liveSpeakingSec > targetDuration
                           ? "bg-[#E16F7B]"
                           : liveSpeakingSec >= targetDuration * 0.8
@@ -1861,7 +1869,7 @@ function TaskWorkspaceContent() {
                     <button
                       key={stage}
                       onClick={() => setChecklistFilter(stage)}
-                      className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-all capitalize cursor-pointer ${
+                      className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 capitalize cursor-pointer ${
                         checklistFilter === stage
                           ? "bg-[#A78BFA] text-[#101014] font-bold shadow-xs"
                           : "text-[#A3A0B0] hover:text-[#F2F0F7]"
@@ -1886,7 +1894,7 @@ function TaskWorkspaceContent() {
                   </div>
                   <div className="w-full bg-[#20202A] h-2 rounded-full overflow-hidden">
                     <div
-                      className="bg-gradient-to-r from-[#A78BFA] to-[#45B88A] h-full transition-all duration-300"
+                      className="bg-gradient-to-r from-[#A78BFA] to-[#45B88A] h-full transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-300"
                       style={{
                         width: `${(checklists.filter((c) => c.completed).length / checklists.length) * 100}%`,
                       }}
@@ -1903,7 +1911,7 @@ function TaskWorkspaceContent() {
                     <div
                       key={item.id}
                       onClick={() => handleToggleChecklist(item.id)}
-                      className={`flex items-center justify-between p-3 rounded-xl border transition-all cursor-pointer select-none ${
+                      className={`flex items-center justify-between p-3 rounded-xl border transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer select-none ${
                         item.completed
                           ? "bg-[#101014]/60 border-white/[0.04] opacity-70"
                           : "bg-[#101014] border-white/[0.08] hover:border-[#A78BFA]/40"
@@ -1957,7 +1965,7 @@ function TaskWorkspaceContent() {
                 </select>
                 <button
                   type="submit"
-                  className="px-3.5 py-2 rounded-xl bg-[#20202A] hover:bg-[#A78BFA] hover:text-[#101014] text-xs font-bold text-[#F2F0F7] border border-white/[0.08] transition-all cursor-pointer shrink-0"
+                  className="px-3.5 py-2 rounded-xl bg-[#20202A] hover:bg-[#A78BFA] hover:text-[#101014] text-xs font-bold text-[#F2F0F7] border border-white/[0.08] transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer shrink-0"
                 >
                   <Plus className="w-3.5 h-3.5" />
                 </button>
@@ -2125,7 +2133,7 @@ function TaskWorkspaceContent() {
                   <button
                     type="button"
                     onClick={() => setAiDrawerOpen((prev) => !prev)}
-                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold border transition-all cursor-pointer ${
+                    className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold border transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer ${
                       aiDrawerOpen
                         ? "bg-[#A78BFA]/20 text-[#A78BFA] border-[#A78BFA]/50 shadow-xs"
                         : "bg-[#20202A] text-[#F2F0F7] border-white/[0.08] hover:border-[#A78BFA]/30"
@@ -2140,7 +2148,7 @@ function TaskWorkspaceContent() {
                     <button
                       type="button"
                       onClick={() => setSubmissionMode("script")}
-                      className={`px-2.5 py-1 rounded-md text-[11px] transition-all cursor-pointer ${
+                      className={`px-2.5 py-1 rounded-md text-[11px] transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer ${
                         submissionMode === "script"
                           ? "bg-white/[0.08] text-[#A78BFA] font-semibold shadow-xs"
                           : "text-[#A3A0B0] hover:text-[#F2F0F7]"
@@ -2151,7 +2159,7 @@ function TaskWorkspaceContent() {
                     <button
                       type="button"
                       onClick={() => setSubmissionMode("media")}
-                      className={`px-2.5 py-1 rounded-md text-[11px] transition-all cursor-pointer ${
+                      className={`px-2.5 py-1 rounded-md text-[11px] transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer ${
                         submissionMode === "media"
                           ? "bg-white/[0.08] text-[#A78BFA] font-semibold shadow-xs"
                           : "text-[#A3A0B0] hover:text-[#F2F0F7]"
@@ -2163,7 +2171,7 @@ function TaskWorkspaceContent() {
                       <button
                         type="button"
                         onClick={() => setSubmissionMode("generate")}
-                        className={`px-2.5 py-1 rounded-md text-[11px] transition-all cursor-pointer inline-flex items-center gap-1 ${
+                        className={`px-2.5 py-1 rounded-md text-[11px] transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer inline-flex items-center gap-1 ${
                           submissionMode === "generate"
                             ? "bg-emerald-500/20 text-emerald-300 font-semibold shadow-xs"
                             : "text-emerald-400 hover:text-emerald-300"
@@ -2224,7 +2232,7 @@ function TaskWorkspaceContent() {
                             setAiInstruction(chip.prompt);
                             handleRunAIAssist(chip.prompt);
                           }}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#1a1a24] hover:bg-[#252533] border border-white/[0.08] hover:border-[#A78BFA]/40 text-[11px] text-[#F2F0F7] font-medium transition-all cursor-pointer disabled:opacity-50"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#1a1a24] hover:bg-[#252533] border border-white/[0.08] hover:border-[#A78BFA]/40 text-[11px] text-[#F2F0F7] font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer disabled:opacity-50"
                         >
                           <span>{chip.icon}</span>
                           <span>{chip.label}</span>
@@ -2254,7 +2262,7 @@ function TaskWorkspaceContent() {
                         type="button"
                         onClick={() => handleRunAIAssist()}
                         disabled={aiLoading}
-                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#A78BFA] hover:bg-[#b69bff] text-[#101014] text-xs font-bold transition-all disabled:opacity-50 cursor-pointer shrink-0"
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#A78BFA] hover:bg-[#b69bff] text-[#101014] text-xs font-bold transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 disabled:opacity-50 cursor-pointer shrink-0"
                       >
                         {aiLoading ? (
                           <>
@@ -2294,7 +2302,7 @@ function TaskWorkspaceContent() {
                             <button
                               type="button"
                               onClick={() => handleApplyHook(aiResult.recommended_hook)}
-                              className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-[#45B88A]/10 hover:bg-[#45B88A]/20 text-[#45B88A] border border-[#45B88A]/30 text-[11px] font-semibold transition-all cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-[#45B88A]/10 hover:bg-[#45B88A]/20 text-[#45B88A] border border-[#45B88A]/30 text-[11px] font-semibold transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
                             >
                               <CornerDownLeft className="w-3 h-3" />
                               <span>Insert Hook</span>
@@ -2324,7 +2332,7 @@ function TaskWorkspaceContent() {
                                 <button
                                   type="button"
                                   onClick={() => handleApplyHook(hVar)}
-                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#20202A] hover:bg-[#2c2c3b] text-[#A78BFA] border border-white/[0.08] text-[10px] font-semibold transition-all cursor-pointer shrink-0"
+                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#20202A] hover:bg-[#2c2c3b] text-[#A78BFA] border border-white/[0.08] text-[10px] font-semibold transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer shrink-0"
                                 >
                                   <span>Use</span>
                                 </button>
@@ -2344,7 +2352,7 @@ function TaskWorkspaceContent() {
                             <button
                               type="button"
                               onClick={() => handleApplyScript(aiResult.recommended_script)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-500/10 hover:bg-blue-500/20 text-[#2383E2] dark:bg-[#69A9D8]/10 dark:hover:bg-[#69A9D8]/20 dark:text-[#69A9D8] border border-blue-500/20 dark:border-[#69A9D8]/30 text-[11px] font-semibold transition-all cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-500/10 hover:bg-blue-500/20 text-[#2383E2] dark:bg-[#69A9D8]/10 dark:hover:bg-[#69A9D8]/20 dark:text-[#69A9D8] border border-blue-500/20 dark:border-[#69A9D8]/30 text-[11px] font-semibold transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
                             >
                               <CornerDownLeft className="w-3 h-3" />
                               <span>Insert Script</span>
@@ -2398,7 +2406,7 @@ function TaskWorkspaceContent() {
                       <button
                         type="button"
                         onClick={handleSyncFromTeleprompter}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#20202A] hover:bg-[#2c2c3b] text-[#A78BFA] border border-white/[0.08] text-[11px] font-semibold transition-all cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#20202A] hover:bg-[#2c2c3b] text-[#A78BFA] border border-white/[0.08] text-[11px] font-semibold transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
                         title="Pull latest dialogue from the Teleprompter Studio above"
                       >
                         <RefreshCw className="w-3 h-3" />
@@ -2416,7 +2424,7 @@ function TaskWorkspaceContent() {
                         value={scriptTitle}
                         disabled={task.is_locked}
                         onChange={(e) => setScriptTitle(e.target.value)}
-                        className="w-full bg-[#101014] text-xs text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 px-3 py-2 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 transition-all font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full bg-[#101014] text-xs text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 px-3 py-2 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 font-medium disabled:opacity-50 disabled:cursor-not-allowed"
                       />
                     </div>
 
@@ -2443,7 +2451,7 @@ function TaskWorkspaceContent() {
                         value={hook}
                         disabled={task.is_locked}
                         onChange={(e) => setHook(e.target.value)}
-                        className="w-full bg-[#101014] text-xs text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 px-3 py-2 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 transition-all font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full bg-[#101014] text-xs text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 px-3 py-2 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 font-medium disabled:opacity-50 disabled:cursor-not-allowed"
                       />
                     </div>
 
@@ -2470,7 +2478,7 @@ function TaskWorkspaceContent() {
                         value={scriptBody}
                         disabled={task.is_locked}
                         onChange={(e) => setScriptBody(e.target.value)}
-                        className="w-full bg-[#101014] text-xs text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 p-3 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-mono transition-all leading-relaxed disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full bg-[#101014] text-xs text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 p-3 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-mono transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 leading-relaxed disabled:opacity-50 disabled:cursor-not-allowed"
                         required={!task.is_locked}
                       />
                     </div>
@@ -2485,7 +2493,7 @@ function TaskWorkspaceContent() {
                         value={caption}
                         disabled={task.is_locked}
                         onChange={(e) => setCaption(e.target.value)}
-                        className="w-full bg-[#101014] text-xs text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 p-3 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-medium transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full bg-[#101014] text-xs text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 p-3 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 disabled:opacity-50 disabled:cursor-not-allowed"
                       />
                     </div>
                   </div>
@@ -2506,10 +2514,17 @@ function TaskWorkspaceContent() {
                         <input
                           type="file"
                           id="task-file-upload"
+                          multiple
                           disabled={task.is_locked}
-                          onChange={(e) => setSelectedFile(e.target.files?.[0] || null)}
+                          onChange={(e) => {
+                            const picked = Array.from(e.target.files || []);
+                            if (picked.length > 0) {
+                              setSelectedFiles((prev) => [...prev, ...picked].slice(0, 10));
+                            }
+                            e.target.value = "";
+                          }}
                           className="hidden"
-                          accept="video/mp4,video/quicktime,video/webm,image/png,image/jpeg"
+                          accept="video/mp4,video/quicktime,video/webm,image/png,image/jpeg,image/webp"
                         />
                         <label
                           htmlFor={task.is_locked ? undefined : "task-file-upload"}
@@ -2523,18 +2538,44 @@ function TaskWorkspaceContent() {
                           <span className="text-xs font-semibold text-[#F2F0F7] block">
                             {task.is_locked
                               ? "Upload Disabled — Task is Locked"
-                              : selectedFile
-                              ? selectedFile.name
-                              : "Click to select or drag and drop render file"}
+                              : selectedFiles.length >= 2
+                              ? `Carousel Deck (${selectedFiles.length} slides selected) — click to add more`
+                              : selectedFiles.length === 1
+                              ? `${selectedFiles[0].name} — click to add more slides for a carousel`
+                              : "Click to select 1 file or 2–10 carousel slides (images/videos)"}
                           </span>
                           <span className="text-[10px] text-[#71717A] block font-mono">
                             {task.is_locked
                               ? "Complete upstream deliverables to unlock this stage"
-                              : selectedFile
-                              ? `${Math.round(selectedFile.size / (1024 * 1024))} MB`
-                              : "Supports MP4, MOV, WebM, PNG up to 100MB"}
+                              : selectedFiles.length > 0
+                              ? `${Math.max(1, Math.round(selectedFiles.reduce((acc, f) => acc + f.size, 0) / (1024 * 1024)))} MB total · Up to 10 slides`
+                              : "Supports MP4, MOV, WebM, PNG, JPG, WebP · Multi-select or add slides one by one"}
                           </span>
                         </label>
+                        {selectedFiles.length > 0 && !task.is_locked && (
+                          <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5">
+                            {selectedFiles.map((f, idx) => (
+                              <span
+                                key={`${f.name}-${idx}`}
+                                className="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-[#20202A] border border-white/[0.1] text-[10px] font-mono text-[#F2F0F7]"
+                              >
+                                <span className="text-[#A78BFA] font-bold">{idx + 1}.</span>
+                                <span className="max-w-[140px] truncate">{f.name}</span>
+                                <button
+                                  type="button"
+                                  onClick={(ev) => {
+                                    ev.preventDefault();
+                                    setSelectedFiles((prev) => prev.filter((_, i) => i !== idx));
+                                  }}
+                                  className="text-[#A3A0B0] hover:text-[#E16F7B] cursor-pointer"
+                                  aria-label={`Remove ${f.name}`}
+                                >
+                                  ×
+                                </button>
+                              </span>
+                            ))}
+                          </div>
+                        )}
                       </div>
                     </div>
 
@@ -2548,7 +2589,7 @@ function TaskWorkspaceContent() {
                         value={notes}
                         disabled={task.is_locked}
                         onChange={(e) => setNotes(e.target.value)}
-                        className="w-full bg-[#101014] text-xs text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 px-3.5 py-2.5 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-medium transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full bg-[#101014] text-xs text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 px-3.5 py-2.5 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 disabled:opacity-50 disabled:cursor-not-allowed"
                       />
                     </div>
                   </div>
@@ -2599,7 +2640,7 @@ function TaskWorkspaceContent() {
                             key={opt.id}
                             type="button"
                             onClick={() => setVisualPreset(opt.id as "square_1_1" | "portrait_4_5" | "reel_9_16")}
-                            className={`p-2.5 rounded-xl border text-left transition-all cursor-pointer ${
+                            className={`p-2.5 rounded-xl border text-left transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer ${
                               visualPreset === opt.id
                                 ? "border-emerald-500 bg-emerald-500/15 text-[#191919] dark:text-white"
                                 : "border-black/[0.1] dark:border-white/[0.1] bg-white/60 dark:bg-[#101014] text-[#6B6A65] dark:text-[#A3A0B0]"
@@ -2640,7 +2681,7 @@ function TaskWorkspaceContent() {
                         type="button"
                         onClick={handleGenerateTaskVisual}
                         disabled={generatingVisual || task.is_locked}
-                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#101014] text-xs font-bold disabled:opacity-50 transition-all cursor-pointer"
+                        className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#101014] text-xs font-bold disabled:opacity-50 transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
                       >
                         {generatingVisual ? (
                           <>
@@ -2683,7 +2724,7 @@ function TaskWorkspaceContent() {
                             type="button"
                             onClick={handleRejectRenderedVisual}
                             disabled={rejectingVisual}
-                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300 text-xs font-semibold transition-all cursor-pointer disabled:opacity-50"
+                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/35 text-rose-300 text-xs font-semibold transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer disabled:opacity-50"
                           >
                             <X className="w-3.5 h-3.5" />
                             <span>{rejectingVisual ? "Discarding..." : "Reject & Discard"}</span>
@@ -2691,7 +2732,7 @@ function TaskWorkspaceContent() {
                           <button
                             type="button"
                             onClick={handleAcceptRenderedVisual}
-                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#101014] text-xs font-bold transition-all cursor-pointer"
+                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-[#101014] text-xs font-bold transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
                           >
                             <Check className="w-3.5 h-3.5" />
                             <span>Accept Visual</span>
@@ -2715,7 +2756,7 @@ function TaskWorkspaceContent() {
                       type="button"
                       onClick={handleAuditDraft}
                       disabled={auditingCompliance || (!scriptBody.trim() && !caption.trim() && !notes.trim())}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-[#EEF3F8] hover:bg-[#E1EDF7] text-[#1E568A] border border-[#C5D8E8] dark:bg-white/[0.06] dark:hover:bg-white/[0.1] dark:text-[#A78BFA] dark:border-white/[0.08] transition-all cursor-pointer disabled:opacity-50"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-[#EEF3F8] hover:bg-[#E1EDF7] text-[#1E568A] border border-[#C5D8E8] dark:bg-white/[0.06] dark:hover:bg-white/[0.1] dark:text-[#A78BFA] dark:border-white/[0.08] transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer disabled:opacity-50"
                     >
                       {auditingCompliance ? (
                         <RefreshCw className="w-3 h-3 animate-spin text-[#2383E2]" />
@@ -2741,7 +2782,7 @@ function TaskWorkspaceContent() {
                       : Math.max(0, 100 - (complianceResult.violations?.length || 0) * 25);
 
                     return (
-                      <div className={`p-3 rounded-xl border transition-all text-xs space-y-2 ${
+                      <div className={`p-3 rounded-xl border transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 text-xs space-y-2 ${
                         isCompliant
                           ? "bg-[#EDF6ED] border-[#CCE3CC] text-[#285E34] dark:bg-emerald-500/10 dark:border-emerald-500/20 dark:text-emerald-300"
                           : hasBlock
@@ -2798,8 +2839,8 @@ function TaskWorkspaceContent() {
                 {submissionMode !== "generate" && (
                   <button
                     type="submit"
-                    disabled={submitting || task.is_locked || (submissionMode === "media" && !selectedFile)}
-                    className={`w-full py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-xs transition-all ${
+                    disabled={submitting || task.is_locked || (submissionMode === "media" && selectedFiles.length === 0)}
+                    className={`w-full py-2.5 rounded-xl text-xs font-bold flex items-center justify-center gap-2 shadow-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 ${
                       task.is_locked
                         ? "bg-black/[0.04] text-[#9B9A97] border border-black/[0.08] dark:bg-white/[0.05] dark:text-[#71717A] dark:border-white/[0.08] cursor-not-allowed opacity-60"
                         : "bg-[#2383E2] hover:bg-[#1D6FBF] text-white dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] dark:text-[#101014] disabled:opacity-40 cursor-pointer shadow-2xs"
@@ -2860,7 +2901,7 @@ function TaskWorkspaceContent() {
                   taskComments.map((c) => (
                     <div
                       key={c.id}
-                      className="p-3.5 rounded-xl bg-[#0F0F14] border border-white/[0.06] space-y-1.5 transition-all hover:border-white/[0.1]"
+                      className="p-3.5 rounded-xl bg-[#0F0F14] border border-white/[0.06] space-y-1.5 transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 hover:border-white/[0.1]"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
@@ -2895,12 +2936,12 @@ function TaskWorkspaceContent() {
                   placeholder="Post directive, revision request, or question for this task..."
                   value={newCommentMessage}
                   onChange={(e) => setNewCommentMessage(e.target.value)}
-                  className="flex-1 bg-[#101014] text-xs text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 px-3.5 py-2.5 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-medium transition-all"
+                  className="flex-1 bg-[#101014] text-xs text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 px-3.5 py-2.5 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150"
                 />
                 <button
                   type="submit"
                   disabled={postingComment || !newCommentMessage.trim()}
-                  className="px-4 py-2.5 rounded-xl bg-[#A78BFA] hover:bg-[#B69BFF] disabled:opacity-40 text-[#101014] text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer shadow-xs"
+                  className="px-4 py-2.5 rounded-xl bg-[#A78BFA] hover:bg-[#B69BFF] disabled:opacity-40 text-[#101014] text-xs font-bold flex items-center gap-1.5 transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer shadow-xs"
                 >
                   {postingComment ? (
                     <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -3040,7 +3081,7 @@ function TaskWorkspaceContent() {
                     <button
                       type="button"
                       onClick={() => setShowDeleteModal(true)}
-                      className="w-full py-2 rounded-xl border border-[#E16F7B]/30 hover:border-[#E16F7B] bg-[#E16F7B]/10 hover:bg-[#E16F7B]/20 text-[#E16F7B] text-xs font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer"
+                      className="w-full py-2 rounded-xl border border-[#E16F7B]/30 hover:border-[#E16F7B] bg-[#E16F7B]/10 hover:bg-[#E16F7B]/20 text-[#E16F7B] text-xs font-semibold flex items-center justify-center gap-2 transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                       <span>Delete Task</span>
@@ -3168,7 +3209,7 @@ function TaskWorkspaceContent() {
                   }
                   value={feedbackNotes}
                   onChange={(e) => setFeedbackNotes(e.target.value)}
-                  className="w-full bg-[#101014] text-xs text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 p-3 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-medium transition-all leading-relaxed"
+                  className="w-full bg-[#101014] text-xs text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 p-3 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 leading-relaxed"
                   required={reviewDecision === "changes_requested"}
                 />
               </div>
@@ -3188,7 +3229,7 @@ function TaskWorkspaceContent() {
                   disabled={
                     reviewing || (reviewDecision === "changes_requested" && !feedbackNotes.trim())
                   }
-                  className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-all cursor-pointer shadow-xs ${
+                  className={`px-4 py-1.5 rounded-lg text-xs font-semibold transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer shadow-xs ${
                     reviewDecision === "approved"
                       ? "bg-[#45B88A] hover:bg-[#52c595] text-[#101014]"
                       : "bg-[#E5AA58] hover:bg-[#f0b560] text-[#101014]"
@@ -3225,7 +3266,7 @@ function TaskWorkspaceContent() {
                   type="button"
                   disabled={deleting}
                   onClick={() => setShowDeleteModal(false)}
-                  className="px-4 py-2 rounded-xl bg-[#20202A] hover:bg-[#2a2a38] text-xs font-medium text-[#A3A0B0] hover:text-[#F2F0F7] transition-all cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#20202A] hover:bg-[#2a2a38] text-xs font-medium text-[#A3A0B0] hover:text-[#F2F0F7] transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -3233,7 +3274,7 @@ function TaskWorkspaceContent() {
                   type="button"
                   disabled={deleting}
                   onClick={handleDeleteTask}
-                  className="px-4 py-2 rounded-xl bg-[#E16F7B] hover:bg-[#F27885] text-xs font-bold text-[#101014] flex items-center gap-2 transition-all cursor-pointer disabled:opacity-50"
+                  className="px-4 py-2 rounded-xl bg-[#E16F7B] hover:bg-[#F27885] text-xs font-bold text-[#101014] flex items-center gap-2 transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer disabled:opacity-50"
                 >
                   {deleting ? (
                     <>
@@ -3293,7 +3334,7 @@ function TaskWorkspaceContent() {
                 {/* Play / Pause Toggle */}
                 <button
                   onClick={() => setTeleprompterPlaying(!teleprompterPlaying)}
-                  className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-all cursor-pointer shadow-xs ${
+                  className={`px-4 py-2 rounded-xl text-xs font-bold flex items-center gap-2 transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer shadow-xs ${
                     teleprompterPlaying
                       ? "bg-[#E5AA58] hover:bg-[#d89b47] text-[#101014]"
                       : "bg-[#191919] hover:bg-[#2d2d2d] text-white dark:bg-[#45B88A] dark:hover:bg-[#3ca379] dark:text-[#101014]"

@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   Settings,
   Building2,
@@ -15,21 +16,41 @@ import {
   DollarSign,
   AlertCircle,
   Key,
+  Trash2,
 } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
+import { agencyApi, authApi } from "@/lib/api";
 
 export default function SettingsPage() {
-  const { currentRole, isOwnerOrManager, agencies, activeAgencyId } = useAuth();
+  const router = useRouter();
+  const { token, currentRole, isOwnerOrManager, agencies, activeAgencyId, refreshAgencies, logout } = useAuth();
   const currentAgency = agencies.find((a) => a.agency_id === activeAgencyId) || agencies[0];
+  const effectiveAgencyId = activeAgencyId || currentAgency?.agency_id;
 
-  const [agencyName, setAgencyName] = useState(currentAgency?.agency_name || "AgencyOS Workspace");
-  const [timezone, setTimezone] = useState("UTC");
+  const [agencyName, setAgencyName] = useState(currentAgency?.agency_name || "Breiva Workspace");
+  const [timezone, setTimezone] = useState("Asia/Kolkata");
   const [currency, setCurrency] = useState("USD ($)");
   const [primaryModel, setPrimaryModel] = useState("claude-3-5-sonnet");
   const [strictBrandEnforcement, setStrictBrandEnforcement] = useState(true);
   const [autoFlagTaboos, setAutoFlagTaboos] = useState(true);
   const [saving, setSaving] = useState(false);
   const [savedSuccess, setSavedSuccess] = useState(false);
+  const [saveError, setSaveError] = useState<string | null>(null);
+  const [showDeleteModal, setShowDeleteModal] = useState(false);
+  const [deletePassword, setDeletePassword] = useState("");
+  const [deletingAccount, setDeletingAccount] = useState(false);
+  const [deleteError, setDeleteError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!token || !effectiveAgencyId) return;
+    agencyApi
+      .get(effectiveAgencyId, token)
+      .then((detail) => {
+        setAgencyName(detail.name);
+        setTimezone(detail.timezone || "Asia/Kolkata");
+      })
+      .catch(() => {});
+  }, [token, effectiveAgencyId]);
 
   // RBAC guard
   if (!isOwnerOrManager) {
@@ -46,7 +67,7 @@ export default function SettingsPage() {
           <div className="pt-2">
             <Link
               href="/workspace"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition-all shadow-xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-xs"
             >
               Return to My Workspace
             </Link>
@@ -56,14 +77,25 @@ export default function SettingsPage() {
     );
   }
 
-  const handleSave = (e: React.FormEvent) => {
+  const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (!token || !effectiveAgencyId) return;
     setSaving(true);
-    setTimeout(() => {
-      setSaving(false);
+    setSaveError(null);
+    try {
+      await agencyApi.update(
+        effectiveAgencyId,
+        { name: agencyName.trim(), timezone },
+        token
+      );
+      if (refreshAgencies) await refreshAgencies();
       setSavedSuccess(true);
       setTimeout(() => setSavedSuccess(false), 3000);
-    }, 700);
+    } catch (err: unknown) {
+      setSaveError(err instanceof Error ? err.message : "Failed to save workspace settings.");
+    } finally {
+      setSaving(false);
+    }
   };
 
   return (
@@ -90,7 +122,7 @@ export default function SettingsPage() {
         <button
           onClick={handleSave}
           disabled={saving}
-          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition-all shadow-xs disabled:opacity-50 cursor-pointer shrink-0"
+          className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-xs disabled:opacity-50 cursor-pointer shrink-0"
         >
           <Save className="w-4 h-4" />
           <span>{saving ? "Saving..." : "Save Settings"}</span>
@@ -98,9 +130,16 @@ export default function SettingsPage() {
       </div>
 
       {savedSuccess && (
-        <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-xs font-semibold flex items-center gap-2 animate-in fade-in duration-200">
+        <div className="p-4 rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-xs font-semibold flex items-center gap-2 toast-enter">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>Workspace settings saved successfully!</span>
+        </div>
+      )}
+
+      {saveError && (
+        <div className="p-4 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-700 dark:text-rose-400 text-xs font-semibold flex items-center gap-2 toast-enter">
+          <AlertCircle className="w-4 h-4 shrink-0" />
+          <span>{saveError}</span>
         </div>
       )}
 
@@ -270,6 +309,92 @@ export default function SettingsPage() {
           </div>
         </div>
       </div>
+
+      {/* ── Section 4: Danger Zone (Account Deletion) ── */}
+      <div className="surface-card rounded-2xl border border-rose-500/30 p-6 shadow-xs bg-white dark:bg-[#17171E] space-y-4">
+        <div className="border-b border-rose-500/20 pb-3 flex items-center gap-2">
+          <Trash2 className="w-4 h-4 text-rose-500" />
+          <h3 className="font-heading font-bold text-sm text-rose-600 dark:text-rose-400">
+            Danger Zone
+          </h3>
+        </div>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <p className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7]">
+              Delete Your Account
+            </p>
+            <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] mt-0.5">
+              Permanently deactivate your user account and revoke all workspace memberships. This cannot be undone.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setDeletePassword("");
+              setDeleteError(null);
+              setShowDeleteModal(true);
+            }}
+            className="px-4 py-2 rounded-xl border border-rose-500/40 bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 text-xs font-semibold btn-press cursor-pointer shrink-0"
+          >
+            Delete Account
+          </button>
+        </div>
+      </div>
+
+      {showDeleteModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+          <div className="surface-card bg-white dark:bg-[#17171E] border border-rose-500/30 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl toast-enter">
+            <h3 className="text-base font-heading font-bold text-rose-600 dark:text-rose-400">
+              Confirm Account Deletion
+            </h3>
+            <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0] leading-relaxed">
+              Enter your current password to permanently delete your account and revoke access.
+            </p>
+            {deleteError && (
+              <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-400 text-xs">
+                {deleteError}
+              </div>
+            )}
+            <input
+              type="password"
+              value={deletePassword}
+              onChange={(e) => setDeletePassword(e.target.value)}
+              placeholder="Enter your password"
+              className="w-full h-9 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[#FBFBFA] dark:bg-[#101014] px-3 text-xs text-[#191919] dark:text-[#F2F0F7] focus:outline-none focus:border-rose-500"
+            />
+            <div className="flex items-center justify-end gap-2 pt-2">
+              <button
+                type="button"
+                onClick={() => setShowDeleteModal(false)}
+                className="px-3.5 py-2 rounded-xl text-xs font-medium text-[#6B6A65] dark:text-[#A3A0B0] hover:bg-black/[0.05] dark:hover:bg-white/[0.05] btn-press cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={deletingAccount || !deletePassword}
+                onClick={async () => {
+                  if (!token) return;
+                  setDeletingAccount(true);
+                  setDeleteError(null);
+                  try {
+                    await authApi.deleteAccount(deletePassword, token);
+                    logout();
+                    router.push("/");
+                  } catch (err: unknown) {
+                    setDeleteError(err instanceof Error ? err.message : "Failed to delete account.");
+                  } finally {
+                    setDeletingAccount(false);
+                  }
+                }}
+                className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold btn-press disabled:opacity-50 cursor-pointer"
+              >
+                {deletingAccount ? "Deleting..." : "Permanently Delete"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

@@ -26,7 +26,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AgencyOS — Operating System for Creative Social Media Agencies",
+  title: "Breiva — Operating System for Creative Social Media Agencies",
   description: "Workflow, campaign studio, and delivery operations for high-velocity creative agencies.",
 };
 

@@ -505,7 +505,7 @@ export function InteractiveWorkspace({
     }
   };
 
-  // Explicit surface tokens matching AgencyOS Notion Light & Obsidian Dark (Zero Purple)
+  // Explicit surface tokens matching Breiva Notion Light & Obsidian Dark (Zero Purple)
   const shellBg = appDarkChrome ? "bg-[#101014] text-[#F2F0F7] border-[#262630]" : "bg-[#FFFFFF] text-[#37352F] border-[rgba(55,53,47,0.14)]";
   const sidebarBg = appDarkChrome ? "bg-[#17171E] border-[#262630] text-[#A3A0B0]" : "bg-[#F7F6F3] border-[rgba(55,53,47,0.1)] text-[#6B6A65]";
   const headerBg = appDarkChrome ? "bg-[#17171E] border-[#262630]" : "bg-[#F7F6F3] border-[rgba(55,53,47,0.1)]";
@@ -647,7 +647,7 @@ export function InteractiveWorkspace({
                     <button
                       key={item.id}
                       onClick={() => setActiveRoute(item.id)}
-                      className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left transition-all relative cursor-pointer ${
+                      className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-left transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] relative cursor-pointer ${
                         isActive
                           ? appDarkChrome
                             ? "bg-white/[0.08] text-[#F2F0F7] font-semibold"
@@ -765,7 +765,7 @@ export function InteractiveWorkspace({
                   ? onTriggerCommandPalette()
                   : window.dispatchEvent(new CustomEvent("agencyos:open-command-palette"))
               }
-              className={`hidden sm:flex flex-1 max-w-xs items-center justify-between px-3 py-1.5 rounded-lg border text-xs transition-all cursor-pointer ${
+              className={`hidden sm:flex flex-1 max-w-xs items-center justify-between px-3 py-1.5 rounded-lg border text-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer ${
                 appDarkChrome
                   ? "bg-[#101014] border-white/[0.08] text-[#A3A0B0]"
                   : "bg-[#FFFFFF] border-[rgba(55,53,47,0.12)] text-[#6B6A65] shadow-[inset_0_1px_2px_rgba(0,0,0,0.03)]"
@@ -813,7 +813,7 @@ export function InteractiveWorkspace({
                 <div className={`flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b ${hairline}`}>
                   <div>
                     <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-wider mb-1">
-                      <span className={mutedTxt}>AgencyOS</span>
+                      <span className={mutedTxt}>Breiva</span>
                       <span className="opacity-30">/</span>
                       <span className="text-[#0F7B6C] flex items-center gap-1.5 font-semibold">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#0F7B6C] animate-pulse" />
@@ -1129,7 +1129,7 @@ export function InteractiveWorkspace({
                 <div className={`flex flex-wrap items-center justify-between gap-3 pb-3 border-b ${hairline}`}>
                   <div>
                     <div className={`flex items-center gap-2 text-[10px] font-mono uppercase tracking-wider ${mutedTxt}`}>
-                      <span>AgencyOS</span>
+                      <span>Breiva</span>
                       <span>/</span>
                       <span className="text-[#0F7B6C] font-semibold">Client Directory</span>
                     </div>
@@ -1297,7 +1297,7 @@ export function InteractiveWorkspace({
                     </div>
                     <h3 className={`text-lg font-heading font-bold flex items-center gap-2 mt-0.5 ${headingTxt}`}>
                       <Brain className="w-4 h-4" />
-                      <span>AgencyOS Cortex · {currentClient.name}</span>
+                      <span>Breiva Cortex · {currentClient.name}</span>
                     </h3>
                   </div>
 
@@ -2266,7 +2266,7 @@ export function InteractiveWorkspace({
                           setTopUpSuccess(true);
                           setTimeout(() => setTopUpSuccess(false), 2000);
                         }}
-                        className={`p-3 rounded-xl border text-left cursor-pointer transition-all ${
+                        className={`p-3 rounded-xl border text-left cursor-pointer transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] ${
                           selectedTopUp === pack.credits ? "border-[#191919] ring-1 ring-[#191919]/15" : ""
                         } ${recessedBg}`}
                       >
@@ -2348,7 +2348,7 @@ export function InteractiveWorkspace({
                         strictTaboos ? "bg-[#0F7B6C]" : "bg-black/20"
                       }`}
                     >
-                      <span className={`absolute top-0.5 w-4 h-4 rounded-full bg-white transition-all ${strictTaboos ? "left-4.5" : "left-0.5"}`} />
+                      <span className={`absolute top-0.5 w-4 h-4 rounded-full bg-white transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] ${strictTaboos ? "left-4.5" : "left-0.5"}`} />
                     </button>
                   </div>
 
@@ -2363,7 +2363,7 @@ export function InteractiveWorkspace({
                         proactiveFlagging ? "bg-[#0F7B6C]" : "bg-black/20"
                       }`}
                     >
-                      <span className={`absolute top-0.5 w-4 h-4 rounded-full bg-white transition-all ${proactiveFlagging ? "left-4.5" : "left-0.5"}`} />
+                      <span className={`absolute top-0.5 w-4 h-4 rounded-full bg-white transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] ${proactiveFlagging ? "left-4.5" : "left-0.5"}`} />
                     </button>
                   </div>
                 </div>

@@ -235,7 +235,7 @@ export default function CortexMemoryPage() {
           </div>
           <h1 className="text-2xl font-heading font-bold text-[#191919] dark:text-[#F2F0F7] tracking-tight flex items-center gap-2.5">
             <Brain className="w-6 h-6 text-[#191919] dark:text-white" />
-            AgencyOS Cortex
+            Breiva Cortex
           </h1>
           <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0] max-w-2xl leading-relaxed">
             Deterministic brand guardrails, negative taboo enforcement, and pgvector semantic playbooks.
@@ -267,7 +267,7 @@ export default function CortexMemoryPage() {
         <div className="flex items-center gap-1">
           <button
             onClick={() => setActiveTab("queue")}
-            className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer whitespace-nowrap ${
+            className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer whitespace-nowrap ${
               activeTab === "queue"
                 ? "bg-[#191919] text-white dark:bg-white/[0.08] dark:text-[#F2F0F7] shadow-xs font-semibold"
                 : "text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#191919] dark:hover:text-white"
@@ -284,7 +284,7 @@ export default function CortexMemoryPage() {
 
           <button
             onClick={() => setActiveTab("vault")}
-            className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer whitespace-nowrap ${
+            className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer whitespace-nowrap ${
               activeTab === "vault"
                 ? "bg-[#191919] text-white dark:bg-white/[0.08] dark:text-[#F2F0F7] shadow-xs font-semibold"
                 : "text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#191919] dark:hover:text-white"
@@ -301,7 +301,7 @@ export default function CortexMemoryPage() {
 
           <button
             onClick={() => setActiveTab("ingest")}
-            className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer whitespace-nowrap ${
+            className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer whitespace-nowrap ${
               activeTab === "ingest"
                 ? "bg-[#191919] text-white dark:bg-white/[0.08] dark:text-[#F2F0F7] shadow-xs font-semibold"
                 : "text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#191919] dark:hover:text-white"
@@ -313,7 +313,7 @@ export default function CortexMemoryPage() {
 
           <button
             onClick={() => setActiveTab("ask")}
-            className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer whitespace-nowrap ${
+            className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-lg text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer whitespace-nowrap ${
               activeTab === "ask"
                 ? "bg-[#191919] text-white dark:bg-white/[0.08] dark:text-[#F2F0F7] shadow-xs font-semibold"
                 : "text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#191919] dark:hover:text-white"
@@ -380,7 +380,7 @@ export default function CortexMemoryPage() {
                 return (
                   <div
                     key={fact.id}
-                    className={`surface-card rounded-2xl border p-5 shadow-xs transition-all ${
+                    className={`surface-card rounded-2xl border p-5 shadow-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] ${
                       hasConflict
                         ? "border-amber-500/30 bg-amber-500/[0.02]"
                         : "border-black/[0.08] dark:border-white/[0.08]"

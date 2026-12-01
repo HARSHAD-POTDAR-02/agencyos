@@ -138,6 +138,20 @@ def _resolve_carousel_items(
     return items
 
 
+def build_media_url_snapshot(
+    deliverable: Deliverable,
+    version: ContentVersion,
+    payload: Any = None,
+    fallback_url: str | None = None,
+) -> str:
+    """Return JSON carousel slide array when 2+ slides exist, else single media URL."""
+    import json as _json
+    items = _resolve_carousel_items(payload, deliverable, version)
+    if len(items) >= 2:
+        return _json.dumps(items)
+    return fallback_url or get_effective_media_url(version.storage_key)
+
+
 @router.post(
     "/deliverables/{deliverable_id}/publish",
     response_model=PublishDeliverableResponse,
@@ -1397,13 +1411,7 @@ async def schedule_deliverable(
     operation_id = uuid.uuid4()
     created_jobs: list[PublicationJob] = []
 
-    sched_carousel_items = _resolve_carousel_items(payload, deliverable, latest_version)
-    import json as _json
-    sched_media_snapshot = (
-        _json.dumps(sched_carousel_items)
-        if len(sched_carousel_items) >= 2
-        else get_effective_media_url(latest_version.storage_key)
-    )
+    sched_media_snapshot = build_media_url_snapshot(deliverable, latest_version, payload=payload)
 
     for plat in target_platforms:
         acc = platform_account_map[plat]
@@ -1693,4 +1701,17 @@ async def list_scheduled_deliverables(
         )
 
     return items
+
+
+def build_media_url_snapshot(
+    deliverable: Deliverable,
+    version: ContentVersion,
+    payload: Any = None,
+    fallback_url: str | None = None,
+) -> str:
+    """Return JSON carousel slide array when 2+ slides exist, else single media URL."""
+    items = _resolve_carousel_items(payload, deliverable, version)
+    if len(items) >= 2:
+        return json.dumps(items)
+    return fallback_url or get_effective_media_url(version.storage_key)
 

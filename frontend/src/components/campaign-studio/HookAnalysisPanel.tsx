@@ -60,7 +60,7 @@ export function HookAnalysisPanel({ payload }: HookAnalysisPanelProps) {
             return (
               <div
                 key={hook.hook_id || idx}
-                className={`p-5 rounded-2xl border transition-all shadow-sm space-y-3.5 ${
+                className={`p-5 rounded-2xl border transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-sm space-y-3.5 ${
                   isRecommended
                     ? "bg-[#17171E] border-[#A78BFA] ring-1 ring-[#A78BFA]/20"
                     : "bg-[#17171E] border-[#30303D] hover:border-[#30303D]/80"

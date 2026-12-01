@@ -213,7 +213,7 @@ function SocialCallbackContent() {
                   <div
                     key={p.page_id}
                     onClick={() => setSelectedPageId(p.page_id)}
-                    className={`p-4 rounded-xl border transition-all cursor-pointer ${
+                    className={`p-4 rounded-xl border transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer ${
                       isSelected
                         ? "bg-slate-800/90 border-blue-500 shadow-md shadow-blue-500/10"
                         : "bg-slate-900 border-slate-800 hover:border-slate-700"
@@ -311,7 +311,7 @@ function SocialCallbackContent() {
                 type="button"
                 disabled={connecting || (!connectFb && !connectIg)}
                 onClick={handleConnect}
-                className="px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 rounded-xl shadow-lg shadow-blue-500/20 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 transition-all"
+                className="px-5 py-2.5 text-sm font-semibold text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 rounded-xl shadow-lg shadow-blue-500/20 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]"
               >
                 {connecting ? (
                   <>

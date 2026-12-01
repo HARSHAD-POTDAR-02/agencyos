@@ -115,9 +115,13 @@ app = FastAPI(
 # ---------------------------------------------------------------------------
 # CORS
 # ---------------------------------------------------------------------------
+_is_production = settings.APP_ENV.lower() == "production"
+_allowed_origins = [o.strip().rstrip("/") for o in settings.FRONTEND_URL.split(",") if o.strip()]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origin_regex=r"^https?://.*",
+    allow_origins=_allowed_origins if _is_production else [],
+    allow_origin_regex=None if _is_production else r"^https?://.*",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -127,15 +131,20 @@ app.add_middleware(
 @app.exception_handler(Exception)
 async def unhandled_exception_handler(request: Request, exc: Exception) -> JSONResponse:
     logger.exception("Unhandled server exception on %s %s: %s", request.method, request.url.path, exc)
-    return JSONResponse(
-        status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-        content={"detail": f"Internal Server Error: {str(exc)}"},
-        headers={
-            "Access-Control-Allow-Origin": "*",
+    detail = "Internal Server Error" if _is_production else f"Internal Server Error: {str(exc)}"
+    origin = request.headers.get("origin", "").rstrip("/")
+    cors_headers: dict[str, str] = {}
+    if origin and (not _is_production or origin in _allowed_origins):
+        cors_headers = {
+            "Access-Control-Allow-Origin": origin,
             "Access-Control-Allow-Credentials": "true",
             "Access-Control-Allow-Methods": "*",
             "Access-Control-Allow-Headers": "*",
-        },
+        }
+    return JSONResponse(
+        status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+        content={"detail": detail},
+        headers=cors_headers,
     )
 
 # ---------------------------------------------------------------------------

@@ -136,7 +136,7 @@ export function ContextualCanvas({
             type="button"
             onClick={() => onTogglePinEntity?.(entity)}
             title="Click to unpin from hero focus"
-            className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#E5AA58]/20 text-[#E5AA58] border border-[#E5AA58]/50 text-xs font-mono font-semibold hover:bg-[#E5AA58]/30 transition-all cursor-pointer shadow-xs group"
+            className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#E5AA58]/20 text-[#E5AA58] border border-[#E5AA58]/50 text-xs font-mono font-semibold hover:bg-[#E5AA58]/30 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer shadow-xs group"
           >
             <Sparkles className="w-3 h-3 text-[#E5AA58]" />
             <span>{entity}</span>
@@ -153,7 +153,7 @@ export function ContextualCanvas({
               type="button"
               onClick={() => onTogglePinEntity?.(entity)}
               title="Click to pin as hero item"
-              className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F1F1EF] hover:bg-[#EFEFED] text-[#37352F] hover:text-[#191919] border border-black/[0.08] hover:border-black/[0.2] dark:bg-[#1C1C26] dark:hover:bg-white/[0.08] dark:text-[#A3A0B0] dark:hover:text-[#F2F0F7] dark:border-white/[0.08] dark:hover:border-white/[0.2] text-xs font-mono transition-all cursor-pointer group"
+              className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F1F1EF] hover:bg-[#EFEFED] text-[#37352F] hover:text-[#191919] border border-black/[0.08] hover:border-black/[0.2] dark:bg-[#1C1C26] dark:hover:bg-white/[0.08] dark:text-[#A3A0B0] dark:hover:text-[#F2F0F7] dark:border-white/[0.08] dark:hover:border-white/[0.2] text-xs font-mono transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer group"
             >
               <span className="text-[#9B9A97] dark:text-white/40 group-hover:text-[#E5AA58] font-bold">+</span>
               <span>{entity}</span>
@@ -263,7 +263,7 @@ export function ContextualCanvas({
                     "Draft an arresting 25-second Instagram Reel storyboard with 3-second hook"
                   )
                 }
-                className="bg-[#2383E2] hover:bg-[#1D6FBF] text-white dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] dark:text-[#101014] text-xs font-semibold px-4 py-2 rounded-xl flex items-center justify-center gap-2 transition-all shadow-xs shrink-0 cursor-pointer font-sans"
+                className="bg-[#2383E2] hover:bg-[#1D6FBF] text-white dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] dark:text-[#101014] text-xs font-semibold px-4 py-2 rounded-xl flex items-center justify-center gap-2 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-xs shrink-0 cursor-pointer font-sans"
               >
                 <Sparkles className="w-3.5 h-3.5 text-white dark:text-[#101014]" />
                 <span>Draft New Reel Storyboard</span>
@@ -280,7 +280,7 @@ export function ContextualCanvas({
                     "Architect a 20-second Reel storyboard with timestamped beats & B-roll directions"
                   )
                 }
-                className="p-3 rounded-xl bg-[#F7F6F3] hover:bg-[#EFEFED] border border-black/[0.08] hover:border-black/[0.2] dark:bg-[#101014] dark:hover:bg-white/[0.04] dark:border-white/[0.06] dark:hover:border-[#A78BFA]/40 transition-all text-left group cursor-pointer min-w-0"
+                className="p-3 rounded-xl bg-[#F7F6F3] hover:bg-[#EFEFED] border border-black/[0.08] hover:border-black/[0.2] dark:bg-[#101014] dark:hover:bg-white/[0.04] dark:border-white/[0.06] dark:hover:border-[#A78BFA]/40 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] text-left group cursor-pointer min-w-0"
               >
                 <div className="flex items-center gap-2 text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] group-hover:text-[#2383E2] dark:group-hover:text-[#A78BFA]">
                   <Film className="w-3.5 h-3.5 text-[#2383E2] dark:text-[#A78BFA] shrink-0" />
@@ -299,7 +299,7 @@ export function ContextualCanvas({
                     "Design a 7-slide educational carousel deck with hook slide and swipe triggers"
                   )
                 }
-                className="p-3 rounded-xl bg-[#F7F6F3] hover:bg-[#EFEFED] border border-black/[0.08] hover:border-black/[0.2] dark:bg-[#101014] dark:hover:bg-white/[0.04] dark:border-white/[0.06] dark:hover:border-[#A78BFA]/40 transition-all text-left group cursor-pointer min-w-0"
+                className="p-3 rounded-xl bg-[#F7F6F3] hover:bg-[#EFEFED] border border-black/[0.08] hover:border-black/[0.2] dark:bg-[#101014] dark:hover:bg-white/[0.04] dark:border-white/[0.06] dark:hover:border-[#A78BFA]/40 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] text-left group cursor-pointer min-w-0"
               >
                 <div className="flex items-center gap-2 text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] group-hover:text-[#2383E2] dark:group-hover:text-[#A78BFA]">
                   <Layers className="w-3.5 h-3.5 text-[#2383E2] dark:text-[#A78BFA] shrink-0" />
@@ -318,7 +318,7 @@ export function ContextualCanvas({
                     "What competitor whitespace and viral hooks can we capitalize on right now?"
                   )
                 }
-                className="p-3 rounded-xl bg-[#F7F6F3] hover:bg-[#EFEFED] border border-black/[0.08] hover:border-black/[0.2] dark:bg-[#101014] dark:hover:bg-white/[0.04] dark:border-white/[0.06] dark:hover:border-[#69A9D8]/40 transition-all text-left group cursor-pointer min-w-0"
+                className="p-3 rounded-xl bg-[#F7F6F3] hover:bg-[#EFEFED] border border-black/[0.08] hover:border-black/[0.2] dark:bg-[#101014] dark:hover:bg-white/[0.04] dark:border-white/[0.06] dark:hover:border-[#69A9D8]/40 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] text-left group cursor-pointer min-w-0"
               >
                 <div className="flex items-center gap-2 text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] group-hover:text-[#2383E2] dark:group-hover:text-[#69A9D8]">
                   <Search className="w-3.5 h-3.5 text-[#2383E2] dark:text-[#69A9D8] shrink-0" />
@@ -337,7 +337,7 @@ export function ContextualCanvas({
                     "Audit our campaign concepts for weak hooks, clichés, or compliance risks"
                   )
                 }
-                className="p-3 rounded-xl bg-[#F7F6F3] hover:bg-[#EFEFED] border border-black/[0.08] hover:border-black/[0.2] dark:bg-[#101014] dark:hover:bg-white/[0.04] dark:border-white/[0.06] dark:hover:border-[#E55353]/40 transition-all text-left group cursor-pointer min-w-0"
+                className="p-3 rounded-xl bg-[#F7F6F3] hover:bg-[#EFEFED] border border-black/[0.08] hover:border-black/[0.2] dark:bg-[#101014] dark:hover:bg-white/[0.04] dark:border-white/[0.06] dark:hover:border-[#E55353]/40 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] text-left group cursor-pointer min-w-0"
               >
                 <div className="flex items-center gap-2 text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] group-hover:text-[#E55353]">
                   <FileCheck className="w-3.5 h-3.5 text-[#E55353] shrink-0" />
@@ -459,7 +459,7 @@ export function ContextualCanvas({
             <button
               type="button"
               onClick={() => setIsRevisionModalOpen(true)}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F1F1EF] hover:bg-[#EAEAEA] text-[#191919] border border-black/[0.1] dark:bg-[#20202A] dark:hover:bg-white/[0.08] dark:text-[#F2F0F7] dark:border-white/[0.1] font-semibold text-xs transition-all shadow-xs cursor-pointer font-sans"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F1F1EF] hover:bg-[#EAEAEA] text-[#191919] border border-black/[0.1] dark:bg-[#20202A] dark:hover:bg-white/[0.08] dark:text-[#F2F0F7] dark:border-white/[0.1] font-semibold text-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-xs cursor-pointer font-sans"
               title="Save a new revision snapshot without affecting production deliverables"
             >
               <GitBranch className="w-3.5 h-3.5 text-[#2383E2] dark:text-[#A78BFA]" />
@@ -478,7 +478,7 @@ export function ContextualCanvas({
             <button
               type="button"
               onClick={onPitchDeckClick}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F1F1EF] hover:bg-[#EAEAEA] text-[#191919] border border-black/[0.08] dark:bg-[#20202A] dark:hover:bg-[#282836] dark:text-[#F2F0F7] dark:border-white/[0.08] text-xs font-semibold shadow-xs transition-all active:scale-[0.98] cursor-pointer font-sans"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#F1F1EF] hover:bg-[#EAEAEA] text-[#191919] border border-black/[0.08] dark:bg-[#20202A] dark:hover:bg-[#282836] dark:text-[#F2F0F7] dark:border-white/[0.08] text-xs font-semibold shadow-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.98] cursor-pointer font-sans"
               title="Present Executive Strategy Pitch Deck (Fullscreen & Print PDF)"
             >
               <Presentation className="w-3.5 h-3.5 text-[#2383E2] dark:text-[#A78BFA]" />
@@ -488,7 +488,7 @@ export function ContextualCanvas({
 
           <Link
             href={artifact.campaign_id ? `/campaign-plans?campaignId=${artifact.campaign_id}` : "/campaign-plans"}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#2383E2] hover:bg-[#1D6FBF] text-white dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] dark:text-[#101014] font-semibold text-xs shadow-xs transition-all cursor-pointer font-sans"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#2383E2] hover:bg-[#1D6FBF] text-white dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] dark:text-[#101014] font-semibold text-xs shadow-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer font-sans"
             title="Review, tweak & launch all deliverables in Campaign Planner"
           >
             <CalendarDays className="w-3.5 h-3.5" />
@@ -630,7 +630,7 @@ export function ContextualCanvas({
                 type="button"
                 onClick={handleSaveRevision}
                 disabled={isSavingRevision}
-                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2383E2] hover:bg-[#1D6FBF] text-white dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] dark:text-[#101014] font-bold text-xs shadow-md transition-all disabled:opacity-50 cursor-pointer"
+                className="flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#2383E2] hover:bg-[#1D6FBF] text-white dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] dark:text-[#101014] font-bold text-xs shadow-md transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] disabled:opacity-50 cursor-pointer"
               >
                 {isSavingRevision ? (
                   <Loader2 className="w-3.5 h-3.5 animate-spin" />

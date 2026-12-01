@@ -602,9 +602,10 @@ async def submit_public_review_decision(
                     .values(status=JobStatus.cancelled)
                 )
 
+                from app.routers.publishing import build_media_url_snapshot
                 operation_id = uuid.uuid4()
                 for plat, acc in matched_accounts.items():
-                    media_url = get_effective_media_url(latest_version.storage_key)
+                    media_url = build_media_url_snapshot(deliverable, latest_version)
                     job = PublicationJob(
                         deliverable_id=deliverable.id,
                         content_version_id=latest_version.id,

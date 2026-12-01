@@ -425,7 +425,7 @@ function CampaignPlansContent() {
       {/* Notifications */}
       {notification && (
         <div
-          className={`flex items-center justify-between p-4 rounded-xl border text-sm transition-all shadow-xs ${
+          className={`flex items-center justify-between p-4 rounded-xl border text-sm transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-xs ${
             notification.type === "success"
               ? "bg-[#45B88A]/10 border-[#45B88A]/30 text-[#45B88A]"
               : "bg-[#E16F7B]/10 border-[#E16F7B]/30 text-[#E16F7B]"
@@ -461,8 +461,8 @@ function CampaignPlansContent() {
                 <span className="text-white/[0.2]">/</span>
                 <span className="text-[#A78BFA] font-medium">Campaign Plans</span>
               </div>
-              <h1 className="text-xl font-heading font-bold tracking-tight text-[#F2F0F7]">Campaign Plans Archive</h1>
-              <p className="text-xs text-[#A3A0B0]">
+              <h1 className="text-2xl font-heading font-bold tracking-tight text-[#191919] dark:text-[#F2F0F7]">Campaign Plans Archive</h1>
+              <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0]">
                 Review, calibrate, and push AI campaign sprints into production tasks
               </p>
             </div>
@@ -513,7 +513,7 @@ function CampaignPlansContent() {
           {/* Studio Link Button */}
           <Link
             href={selectedClientId ? `/campaigns?clientId=${selectedClientId}` : "/campaigns"}
-            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] shadow-xs transition-all active:scale-[0.98]"
+            className="flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-xl bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] shadow-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.98]"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>New Sprint in Studio</span>
@@ -533,7 +533,7 @@ function CampaignPlansContent() {
           </p>
           <Link
             href={selectedClientId ? `/campaigns?clientId=${selectedClientId}` : "/campaigns"}
-            className="mt-5 flex items-center gap-2 px-4 py-2 rounded-xl bg-[#A78BFA] text-[#101014] text-xs font-bold hover:bg-[#B69BFF] transition-all shadow-xs active:scale-[0.98]"
+            className="mt-5 flex items-center gap-2 px-4 py-2 rounded-xl bg-[#A78BFA] text-[#101014] text-xs font-bold hover:bg-[#B69BFF] transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-xs active:scale-[0.98]"
           >
             <Sparkles className="w-4 h-4" />
             <span>Go to Campaign Studio</span>
@@ -601,7 +601,7 @@ function CampaignPlansContent() {
                 <button
                   type="button"
                   onClick={() => setShowPitchDeck(true)}
-                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#20202A] hover:bg-[#282836] text-[#F2F0F7] border border-white/[0.08] text-xs font-semibold shadow-xs transition-all active:scale-[0.98] cursor-pointer"
+                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#20202A] hover:bg-[#282836] text-[#F2F0F7] border border-white/[0.08] text-xs font-semibold shadow-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.98] cursor-pointer"
                   title="Present Executive Strategy Pitch Deck (Fullscreen & Print PDF)"
                 >
                   <Presentation className="w-3.5 h-3.5 text-[#A78BFA]" />
@@ -612,7 +612,7 @@ function CampaignPlansContent() {
                   <button
                     onClick={handleConvertToTasks}
                     disabled={converting}
-                    className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#45B88A] hover:bg-[#52c998] text-[#101014] font-bold text-xs shadow-xs transition-all disabled:opacity-50 cursor-pointer active:scale-[0.98]"
+                    className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#45B88A] hover:bg-[#52c998] text-[#101014] font-bold text-xs shadow-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] disabled:opacity-50 cursor-pointer active:scale-[0.98]"
                   >
                     {converting ? (
                       <>
@@ -629,7 +629,7 @@ function CampaignPlansContent() {
                 ) : inProductionCount > 0 ? (
                   <Link
                     href="/tasks"
-                    className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#45B88A]/10 text-[#45B88A] border border-[#45B88A]/30 text-xs font-semibold hover:bg-[#45B88A]/20 transition-all shadow-xs"
+                    className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#45B88A]/10 text-[#45B88A] border border-[#45B88A]/30 text-xs font-semibold hover:bg-[#45B88A]/20 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-xs"
                   >
                     <Kanban className="w-3.5 h-3.5" />
                     <span>View in Production Kanban →</span>
@@ -687,7 +687,7 @@ function CampaignPlansContent() {
                   <button
                     onClick={handleDeleteCampaign}
                     disabled={deleting}
-                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#E16F7B] hover:bg-[#e8818c] text-[#101014] text-xs font-bold transition-all cursor-pointer shadow-xs"
+                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#E16F7B] hover:bg-[#e8818c] text-[#101014] text-xs font-bold transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer shadow-xs"
                   >
                     {deleting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
                     <span>Confirm Delete</span>
@@ -726,7 +726,7 @@ function CampaignPlansContent() {
             <div className="flex items-center bg-[#101014] rounded-lg p-0.5 border border-white/[0.08]">
               <button
                 onClick={() => setViewMode("calendar")}
-                className={`flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-md transition-all cursor-pointer ${
+                className={`flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-md transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer ${
                   viewMode === "calendar"
                     ? "bg-white/[0.08] text-[#A78BFA] shadow-xs border border-white/[0.08]"
                     : "text-[#A3A0B0] hover:text-[#F2F0F7]"
@@ -737,7 +737,7 @@ function CampaignPlansContent() {
               </button>
               <button
                 onClick={() => setViewMode("list")}
-                className={`flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-md transition-all cursor-pointer ${
+                className={`flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-md transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer ${
                   viewMode === "list"
                     ? "bg-white/[0.08] text-[#A78BFA] shadow-xs border border-white/[0.08]"
                     : "text-[#A3A0B0] hover:text-[#F2F0F7]"
@@ -765,7 +765,7 @@ function CampaignPlansContent() {
                 return (
                   <div
                     key={cardKey}
-                    className={`flex flex-col justify-between p-3.5 rounded-2xl border transition-all text-xs surface-card shadow-xs ${
+                    className={`flex flex-col justify-between p-3.5 rounded-2xl border transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] text-xs surface-card shadow-xs ${
                       isRejected
                         ? "opacity-60 border-white/[0.04] bg-[#141418]"
                         : isExpanded
@@ -797,7 +797,7 @@ function CampaignPlansContent() {
                               e.stopPropagation();
                               setEditingDeliverable(item);
                             }}
-                            className="p-1 rounded-md text-[#A3A0B0] hover:text-[#A78BFA] hover:bg-[#A78BFA]/10 cursor-pointer transition-all"
+                            className="p-1 rounded-md text-[#A3A0B0] hover:text-[#A78BFA] hover:bg-[#A78BFA]/10 cursor-pointer transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]"
                             title={`Deep Dive & Edit Day ${item.day_number} with Scriptwriter AI`}
                           >
                             <Sparkles className="w-3.5 h-3.5 text-[#A78BFA]" />
@@ -873,7 +873,7 @@ function CampaignPlansContent() {
                           {/* Deep Dive & Edit with Scriptwriter AI Button */}
                           <button
                             onClick={() => setEditingDeliverable(item)}
-                            className="w-full mt-2.5 flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-xl bg-[#A78BFA]/15 hover:bg-[#A78BFA]/25 text-[#A78BFA] border border-[#A78BFA]/30 text-[10px] font-bold cursor-pointer transition-all shadow-xs"
+                            className="w-full mt-2.5 flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-xl bg-[#A78BFA]/15 hover:bg-[#A78BFA]/25 text-[#A78BFA] border border-[#A78BFA]/30 text-[10px] font-bold cursor-pointer transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-xs"
                           >
                             <Sparkles className="w-3.5 h-3.5 text-[#A78BFA] shrink-0" />
                             <span>Deep Dive & Edit with Scriptwriter AI</span>
@@ -962,7 +962,7 @@ function CampaignPlansContent() {
                             e.stopPropagation();
                             handleToggleReject(item);
                           }}
-                          className="text-[10px] font-semibold text-[#A3A0B0] hover:text-[#F2F0F7] bg-white/[0.05] hover:bg-white/[0.1] px-2 py-0.5 rounded-md border border-white/[0.08] transition-all cursor-pointer flex items-center gap-1"
+                          className="text-[10px] font-semibold text-[#A3A0B0] hover:text-[#F2F0F7] bg-white/[0.05] hover:bg-white/[0.1] px-2 py-0.5 rounded-md border border-white/[0.08] transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer flex items-center gap-1"
                           title="Restore this deliverable into active sprint"
                         >
                           <RotateCcw className="w-2.5 h-2.5" />
@@ -976,7 +976,7 @@ function CampaignPlansContent() {
                               e.stopPropagation();
                               handleToggleReject(item);
                             }}
-                            className="text-[10px] font-semibold text-[#E16F7B] hover:bg-[#E16F7B]/20 bg-[#E16F7B]/10 px-2 py-0.5 rounded-md border border-[#E16F7B]/20 transition-all cursor-pointer flex items-center gap-1"
+                            className="text-[10px] font-semibold text-[#E16F7B] hover:bg-[#E16F7B]/20 bg-[#E16F7B]/10 px-2 py-0.5 rounded-md border border-[#E16F7B]/20 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer flex items-center gap-1"
                             title="Reject this idea and exclude from production"
                           >
                             <XCircle className="w-2.5 h-2.5" />
@@ -990,7 +990,7 @@ function CampaignPlansContent() {
                               handlePushSingleDeliverable(item);
                             }}
                             disabled={pushingDay === item.day_number}
-                            className="text-[10px] font-bold text-[#101014] bg-[#A78BFA] hover:bg-[#B69BFF] px-2 py-0.5 rounded-md transition-all cursor-pointer flex items-center gap-1 shadow-xs disabled:opacity-50"
+                            className="text-[10px] font-bold text-[#101014] bg-[#A78BFA] hover:bg-[#B69BFF] px-2 py-0.5 rounded-md transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer flex items-center gap-1 shadow-xs disabled:opacity-50"
                             title="Send this single deliverable to production Kanban"
                           >
                             {pushingDay === item.day_number ? (
@@ -1046,7 +1046,7 @@ function CampaignPlansContent() {
                 return (
                   <div
                     key={listCardKey}
-                    className={`p-5 rounded-2xl border surface-card shadow-xs space-y-4 text-xs transition-all ${
+                    className={`p-5 rounded-2xl border surface-card shadow-xs space-y-4 text-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] ${
                       isRejected ? "opacity-60 border-white/[0.04] bg-[#141418]" : "border-white/[0.08]"
                     }`}
                   >
@@ -1096,7 +1096,7 @@ function CampaignPlansContent() {
                         {isInProduction ? (
                           <Link
                             href="/tasks"
-                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#45B88A]/10 text-[#45B88A] border border-[#45B88A]/30 text-xs font-semibold hover:bg-[#45B88A]/20 transition-all shadow-xs"
+                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#45B88A]/10 text-[#45B88A] border border-[#45B88A]/30 text-xs font-semibold hover:bg-[#45B88A]/20 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-xs"
                           >
                             <Kanban className="w-3.5 h-3.5" />
                             <span>In Production</span>
@@ -1105,7 +1105,7 @@ function CampaignPlansContent() {
                           <button
                             type="button"
                             onClick={() => handleToggleReject(item)}
-                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-[#A3A0B0] hover:text-[#F2F0F7] border border-white/[0.08] text-xs font-semibold transition-all cursor-pointer"
+                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-[#A3A0B0] hover:text-[#F2F0F7] border border-white/[0.08] text-xs font-semibold transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer"
                           >
                             <RotateCcw className="w-3.5 h-3.5" />
                             <span>Restore Idea</span>
@@ -1115,7 +1115,7 @@ function CampaignPlansContent() {
                             <button
                               type="button"
                               onClick={() => handleToggleReject(item)}
-                              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#E16F7B]/10 hover:bg-[#E16F7B]/20 text-[#E16F7B] border border-[#E16F7B]/30 text-xs font-semibold transition-all cursor-pointer"
+                              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#E16F7B]/10 hover:bg-[#E16F7B]/20 text-[#E16F7B] border border-[#E16F7B]/30 text-xs font-semibold transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer"
                               title="Reject idea and exclude from production"
                             >
                               <XCircle className="w-3.5 h-3.5" />
@@ -1126,7 +1126,7 @@ function CampaignPlansContent() {
                               type="button"
                               onClick={() => handlePushSingleDeliverable(item)}
                               disabled={pushingDay === item.day_number}
-                              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] text-xs font-bold transition-all shadow-xs cursor-pointer disabled:opacity-50"
+                              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] text-xs font-bold transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-xs cursor-pointer disabled:opacity-50"
                               title="Push this deliverable directly to production tasks"
                             >
                               {pushingDay === item.day_number ? (
@@ -1142,7 +1142,7 @@ function CampaignPlansContent() {
                         <button
                           type="button"
                           onClick={() => setEditingDeliverable(item)}
-                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#A78BFA]/15 hover:bg-[#A78BFA]/25 text-[#A78BFA] border border-[#A78BFA]/30 text-xs font-semibold transition-all cursor-pointer shadow-xs active:scale-[0.98]"
+                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#A78BFA]/15 hover:bg-[#A78BFA]/25 text-[#A78BFA] border border-[#A78BFA]/30 text-xs font-semibold transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer shadow-xs active:scale-[0.98]"
                         >
                           <Sparkles className="w-3.5 h-3.5 text-[#A78BFA]" />
                           <span>Deep Dive & Edit with AI</span>
@@ -1198,7 +1198,7 @@ function CampaignPlansContent() {
                           </span>
                           <button
                             onClick={() => setEditingDeliverable(item)}
-                            className="flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-[#A78BFA]/10 hover:bg-[#A78BFA]/20 text-[#A78BFA] font-semibold text-[11px] cursor-pointer transition-all border border-[#A78BFA]/20"
+                            className="flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-[#A78BFA]/10 hover:bg-[#A78BFA]/20 text-[#A78BFA] font-semibold text-[11px] cursor-pointer transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] border border-[#A78BFA]/20"
                           >
                             <Sparkles className="w-3 h-3 text-[#A78BFA]" />
                             <span>Edit Scenes with AI</span>

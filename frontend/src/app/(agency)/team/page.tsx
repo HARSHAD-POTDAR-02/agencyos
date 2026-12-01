@@ -288,7 +288,7 @@ export default function TeamManagementPage() {
 
   const handleCopyCredentials = () => {
     if (!createdCredentials) return;
-    const text = `AgencyOS Login Credentials:\nEmail: ${createdCredentials.email}\nPassword: ${createdCredentials.pass}\nRole: ${createdCredentials.role}\nLogin: ${window.location.origin}/login`;
+    const text = `Breiva Login Credentials:\nEmail: ${createdCredentials.email}\nPassword: ${createdCredentials.pass}\nRole: ${createdCredentials.role}\nLogin: ${window.location.origin}/login`;
     navigator.clipboard.writeText(text);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
@@ -350,7 +350,7 @@ export default function TeamManagementPage() {
               setShowAddModal(true);
             }}
             title="Add specialist (Press C)"
-            className="inline-flex items-center gap-2 px-4 py-2 bg-[#191919] hover:bg-[#2F2E2B] text-white dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] dark:text-[#101014] rounded-xl text-xs font-semibold transition-all shadow-xs shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-[#191919] hover:bg-[#2F2E2B] text-white dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] dark:text-[#101014] rounded-xl text-xs font-semibold transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-xs shrink-0 cursor-pointer"
           >
             <UserPlus className="w-3.5 h-3.5" />
             <span>Add Specialist</span>
@@ -425,7 +425,7 @@ export default function TeamManagementPage() {
             placeholder="Filter specialists... (Press / to focus)"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-lg pl-8.5 pr-8 py-1.5 text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#9B9A97] dark:placeholder-[#A3A0B0]/50 focus:outline-none focus:border-[#2383E2] dark:focus:border-[#A78BFA]/50 focus:ring-1 focus:ring-[#2383E2]/20 dark:focus:ring-[#A78BFA]/20 transition-all font-sans"
+            className="w-full bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-lg pl-8.5 pr-8 py-1.5 text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#9B9A97] dark:placeholder-[#A3A0B0]/50 focus:outline-none focus:border-[#2383E2] dark:focus:border-[#A78BFA]/50 focus:ring-1 focus:ring-[#2383E2]/20 dark:focus:ring-[#A78BFA]/20 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] font-sans"
           />
           {searchQuery ? (
             <button
@@ -466,7 +466,7 @@ export default function TeamManagementPage() {
             <button
               key={tab.id}
               onClick={() => setRoleFilter(tab.id)}
-              className={`px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap transition-all cursor-pointer flex items-center gap-1.5 ${
+              className={`px-2.5 py-1 rounded-md text-xs font-medium whitespace-nowrap transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer flex items-center gap-1.5 ${
                 roleFilter === tab.id
                   ? "bg-[#191919] text-white dark:bg-white/[0.08] dark:text-[#F2F0F7] shadow-xs font-semibold"
                   : "text-[#6B6A65] hover:text-[#191919] hover:bg-black/[0.04] dark:text-[#A3A0B0] dark:hover:text-[#F2F0F7] dark:hover:bg-white/[0.03]"
@@ -503,12 +503,12 @@ export default function TeamManagementPage() {
               No members match your criteria
             </h3>
             <p className="text-[11px] text-[#A3A0B0] max-w-sm mx-auto font-mono">
-              Add your scriptwriter, video editor, or designer so AgencyOS can auto-route production tasks.
+              Add your scriptwriter, video editor, or designer so Breiva can auto-route production tasks.
             </p>
             {isManagerOrOwner && (
               <button
                 onClick={() => setShowAddModal(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#A78BFA] text-[#101014] rounded-lg text-xs font-semibold hover:bg-[#B69BFF] transition-all shadow-xs cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#A78BFA] text-[#101014] rounded-lg text-xs font-semibold hover:bg-[#B69BFF] transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-xs cursor-pointer"
               >
                 <UserPlus className="w-3.5 h-3.5" />
                 <span>Add Specialist</span>
@@ -745,7 +745,7 @@ export default function TeamManagementPage() {
                   </div>
                   <button
                     onClick={handleCopyCredentials}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#45B88A] hover:bg-[#52c595] text-[#101014] rounded-lg text-xs font-semibold transition-all shadow-xs cursor-pointer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#45B88A] hover:bg-[#52c595] text-[#101014] rounded-lg text-xs font-semibold transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-xs cursor-pointer"
                   >
                     {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
                     <span>{copied ? "Copied to Clipboard!" : "Copy Login Credentials"}</span>
@@ -758,7 +758,7 @@ export default function TeamManagementPage() {
                       setCreatedCredentials(null);
                       setShowAddModal(false);
                     }}
-                    className="px-3.5 py-1.5 bg-[#20202A] text-[#F2F0F7] text-xs font-medium rounded-lg hover:bg-[#262630] border border-white/[0.08] transition-all cursor-pointer"
+                    className="px-3.5 py-1.5 bg-[#20202A] text-[#F2F0F7] text-xs font-medium rounded-lg hover:bg-[#262630] border border-white/[0.08] transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer"
                   >
                     Done
                   </button>
@@ -860,7 +860,7 @@ export default function TeamManagementPage() {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="px-4 py-1.5 bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] rounded-lg text-xs font-semibold transition-all shadow-xs disabled:opacity-50 cursor-pointer"
+                    className="px-4 py-1.5 bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] rounded-lg text-xs font-semibold transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-xs disabled:opacity-50 cursor-pointer"
                   >
                     {submitting ? "Adding..." : "Add to Team"}
                   </button>

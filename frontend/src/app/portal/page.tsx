@@ -262,7 +262,7 @@ function PortalHomeContent() {
             </div>
             <div className="flex items-center gap-2">
               <span className="text-sm font-heading font-bold tracking-tight text-[#F2F0F7]">
-                {primaryClient ? primaryClient.business_name : "AgencyOS"}
+                {primaryClient ? primaryClient.business_name : "Breiva"}
               </span>
               <span className="text-[10px] font-mono font-bold text-[#A78BFA] bg-[#A78BFA]/10 px-2.5 py-0.5 rounded-full border border-[#A78BFA]/30 uppercase">
                 Client Review Portal
@@ -336,7 +336,7 @@ function PortalHomeContent() {
           <div className="flex items-center gap-2 flex-wrap">
             <button
               onClick={() => setSelectedClientId(null)}
-              className={`px-3 py-1.5 text-xs font-medium rounded-xl border transition-all cursor-pointer ${
+              className={`px-3 py-1.5 text-xs font-medium rounded-xl border transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer ${
                 !selectedClientId
                   ? "bg-white/[0.08] text-[#F2F0F7] border-white/[0.12] font-semibold shadow-xs"
                   : "surface-card text-[#A3A0B0] border-white/[0.06] hover:text-[#F2F0F7]"
@@ -348,7 +348,7 @@ function PortalHomeContent() {
               <button
                 key={c.id}
                 onClick={() => setSelectedClientId(c.id)}
-                className={`px-3 py-1.5 text-xs font-medium rounded-xl border transition-all cursor-pointer ${
+                className={`px-3 py-1.5 text-xs font-medium rounded-xl border transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer ${
                   selectedClientId === c.id
                     ? "bg-white/[0.08] text-[#F2F0F7] border-white/[0.12] font-semibold shadow-xs"
                     : "surface-card text-[#A3A0B0] border-white/[0.06] hover:text-[#F2F0F7]"
@@ -364,7 +364,7 @@ function PortalHomeContent() {
         <div className="flex items-center gap-1.5 p-1 surface-card border border-white/[0.08] rounded-xl w-fit shadow-xs">
           <button
             onClick={() => setStatusTab("pending")}
-            className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
+            className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer ${
               statusTab === "pending"
                 ? "bg-white/[0.08] text-[#F2F0F7] font-semibold shadow-xs"
                 : "text-[#A3A0B0] hover:text-[#F2F0F7]"
@@ -385,7 +385,7 @@ function PortalHomeContent() {
 
           <button
             onClick={() => setStatusTab("approved")}
-            className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
+            className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer ${
               statusTab === "approved"
                 ? "bg-white/[0.08] text-[#F2F0F7] font-semibold shadow-xs"
                 : "text-[#A3A0B0] hover:text-[#F2F0F7]"
@@ -406,7 +406,7 @@ function PortalHomeContent() {
 
           <button
             onClick={() => setStatusTab("all")}
-            className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-all cursor-pointer ${
+            className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer ${
               statusTab === "all"
                 ? "bg-white/[0.08] text-[#F2F0F7] font-semibold shadow-xs"
                 : "text-[#A3A0B0] hover:text-[#F2F0F7]"
@@ -492,7 +492,7 @@ function PortalHomeContent() {
                 <Link
                   key={item.id}
                   href={`/portal/${item.id}`}
-                  className={`surface-card rounded-2xl border transition-all group flex flex-col overflow-hidden shadow-xs hover:shadow-md ${
+                  className={`surface-card rounded-2xl border transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group flex flex-col overflow-hidden shadow-xs hover:shadow-md ${
                     isSelected
                       ? "border-[#A78BFA] ring-2 ring-[#A78BFA]/20"
                       : "border-white/[0.08] hover:border-white/[0.2]"
@@ -505,7 +505,7 @@ function PortalHomeContent() {
                       <button
                         type="button"
                         onClick={(e) => toggleSelect(item.id, e)}
-                        className="absolute top-3 left-3 z-10 p-1.5 rounded-lg bg-[#17171E]/90 hover:bg-[#20202A] border border-white/[0.12] text-[#F2F0F7] shadow-sm transition-all"
+                        className="absolute top-3 left-3 z-10 p-1.5 rounded-lg bg-[#17171E]/90 hover:bg-[#20202A] border border-white/[0.12] text-[#F2F0F7] shadow-sm transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]"
                         title={isSelected ? "Deselect item" : "Select item for batch approval"}
                       >
                         {isSelected ? (
@@ -612,7 +612,7 @@ function PortalHomeContent() {
           <button
             onClick={handleBatchApprove}
             disabled={batchSubmitting}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-[#45B88A] hover:bg-[#52c595] text-[#101014] text-xs font-bold rounded-xl shadow-xs transition-all disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-[#45B88A] hover:bg-[#52c595] text-[#101014] text-xs font-bold rounded-xl shadow-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] disabled:opacity-50 cursor-pointer"
           >
             {batchSubmitting ? (
               <RefreshCw className="w-3.5 h-3.5 animate-spin" />

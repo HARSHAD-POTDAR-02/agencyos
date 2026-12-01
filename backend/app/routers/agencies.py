@@ -20,10 +20,12 @@ from app.schemas.agency import (
     ActivityItem,
     AgencyBadgeCountsOut,
     AgencyCreate,
+    AgencyCreditsTopUpRequest,
     AgencyNotificationItem,
     AgencyNotificationsOut,
     AgencyOut,
     AgencySearchOut,
+    AgencyUpdate,
     DashboardStatsOut,
     DeadlineItem,
     InviteMemberRequest,
@@ -97,6 +99,56 @@ async def get_agency(
     agency = result.scalar_one_or_none()
     if agency is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Agency not found.")
+    return AgencyOut.model_validate(agency)
+
+
+@router.patch("/{agency_id}", response_model=AgencyOut)
+async def update_agency(
+    agency_id: uuid.UUID,
+    payload: AgencyUpdate,
+    _: Membership = Depends(require_role(RoleEnum.owner, RoleEnum.manager)),
+    db: AsyncSession = Depends(get_db),
+) -> AgencyOut:
+    """Update workspace name or operational timezone. Requires owner or manager role."""
+    from app.models.agency import Agency
+    result = await db.execute(select(Agency).where(Agency.id == agency_id))
+    agency = result.scalar_one_or_none()
+    if agency is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Agency not found.")
+
+    if payload.name is not None and payload.name.strip():
+        agency.name = payload.name.strip()
+    if payload.timezone is not None and payload.timezone.strip():
+        agency.timezone = payload.timezone.strip()
+
+    await db.commit()
+    await db.refresh(agency)
+    return AgencyOut.model_validate(agency)
+
+
+@router.post("/{agency_id}/credits/top-up", response_model=AgencyOut)
+async def top_up_agency_credits(
+    agency_id: uuid.UUID,
+    payload: AgencyCreditsTopUpRequest,
+    _: Membership = Depends(require_role(RoleEnum.owner, RoleEnum.manager)),
+    db: AsyncSession = Depends(get_db),
+) -> AgencyOut:
+    """Add AI generation credits to the agency's persisted credits_balance."""
+    from sqlalchemy import update as sql_update
+    from app.models.agency import Agency
+
+    stmt = (
+        sql_update(Agency)
+        .where(Agency.id == agency_id)
+        .values(credits_balance=Agency.credits_balance + payload.credits)
+        .returning(Agency)
+    )
+    res = await db.execute(stmt)
+    agency = res.scalar_one_or_none()
+    if agency is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Agency not found.")
+    await db.commit()
+    await db.refresh(agency)
     return AgencyOut.model_validate(agency)
 
 

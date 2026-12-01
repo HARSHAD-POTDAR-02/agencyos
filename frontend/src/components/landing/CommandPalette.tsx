@@ -51,7 +51,7 @@ export function CommandPalette({
     {
       id: "stage-02",
       category: "Stage Index",
-      title: "02 · Old Agency Stack vs AgencyOS",
+      title: "02 · Old Agency Stack vs Breiva",
       subtitle: "Why patched-together tools leak margin at ten retainers",
       badge: "Stage 02",
       action: () => {
@@ -63,7 +63,7 @@ export function CommandPalette({
       id: "stage-03",
       category: "Stage Index",
       title: "03 · Live Application Preview",
-      subtitle: "Touch the real AgencyOS workspace across 14 screens",
+      subtitle: "Touch the real Breiva workspace across 14 screens",
       badge: "Stage 03",
       action: () => {
         document.getElementById("preview")?.scrollIntoView({ behavior: "smooth" });
@@ -316,7 +316,7 @@ export function CommandPalette({
             <span>Open:</span>
             <span className="font-mono bg-[#FFFFFF] px-1.5 py-0.5 rounded border border-[#EAE7DF]">↵</span>
           </div>
-          <span className="font-mono text-[10px]">AgencyOS Editorial Index</span>
+          <span className="font-mono text-[10px]">Breiva Editorial Index</span>
         </div>
       </div>
     </div>

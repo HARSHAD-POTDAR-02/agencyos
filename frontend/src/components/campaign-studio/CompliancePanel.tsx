@@ -96,7 +96,7 @@ export function CompliancePanel({ payload }: CompliancePanelProps) {
             return (
               <div
                 key={idx}
-                className={`p-4 rounded-xl border transition-all shadow-sm space-y-3 ${
+                className={`p-4 rounded-xl border transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-sm space-y-3 ${
                   isFail
                     ? "bg-[#17171E] border-[#E16F7B]/50"
                     : isPass

@@ -328,3 +328,45 @@ async def find_expired_leases(db: AsyncSession) -> Sequence[PublicationJob]:
     )
     result = await db.execute(stmt)
     return result.scalars().all()
+
+
+async def recover_expired_leases(db: AsyncSession) -> tuple[int, int]:
+    """
+    Recover publication jobs whose worker lease expired:
+    - If attempts_count < max_attempts: reset to scheduled for immediate retry.
+    - Otherwise: mark failed and reconcile the parent Deliverable status.
+    Returns (requeued_count, failed_count).
+    """
+    expired = await find_expired_leases(db)
+    if not expired:
+        return 0, 0
+
+    now = datetime.now(timezone.utc)
+    requeued = 0
+    failed = 0
+    reconcile_delivs: set[uuid.UUID] = set()
+
+    for job in expired:
+        attempts = job.attempts_count or 0
+        max_att = job.max_attempts or 3
+        if attempts < max_att:
+            job.status = JobStatus.scheduled
+            job.claimed_by = None
+            job.claim_token = None
+            job.lease_expires_at = None
+            job.next_attempt_at = now
+            requeued += 1
+        else:
+            job.status = JobStatus.failed
+            job.claimed_by = None
+            job.claim_token = None
+            job.lease_expires_at = None
+            job.last_error = "Worker lease expired after maximum retry attempts."
+            failed += 1
+        reconcile_delivs.add(job.deliverable_id)
+
+    for deliv_id in reconcile_delivs:
+        await reconcile_deliverable_status(db, deliv_id)
+
+    await db.commit()
+    return requeued, failed

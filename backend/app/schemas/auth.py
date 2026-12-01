@@ -29,5 +29,27 @@ class UserOut(BaseModel):
     email: str
     full_name: str | None
     is_active: bool
+    is_verified: bool = False
     is_client: bool = False
     created_at: datetime
+
+
+class ForgotPasswordRequest(BaseModel):
+    email: EmailStr
+
+
+class ResetPasswordRequest(BaseModel):
+    token: str
+    new_password: str
+
+
+class VerifyEmailRequest(BaseModel):
+    token: str
+
+
+class DeleteAccountRequest(BaseModel):
+    password: str
+
+
+class MessageResponse(BaseModel):
+    message: str

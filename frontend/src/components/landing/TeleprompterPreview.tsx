@@ -215,7 +215,7 @@ export function TeleprompterPreview({
 
   return (
     <div
-      className={`rounded-2xl border transition-all duration-200 overflow-hidden shadow-xl ${
+      className={`rounded-2xl border transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-200 overflow-hidden shadow-xl ${
         isDark
           ? "bg-[#111114] border-[#26262B] text-white"
           : "bg-[#FFFFFF] border-[#EAE7DF] text-[#111114]"
@@ -288,7 +288,7 @@ export function TeleprompterPreview({
 
           <button
             onClick={() => setIsPlaying(!isPlaying)}
-            className={`px-3.5 py-1.5 rounded-lg text-xs font-sans font-medium transition-all flex items-center gap-1.5 cursor-pointer shadow-xs ${
+            className={`px-3.5 py-1.5 rounded-lg text-xs font-sans font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] flex items-center gap-1.5 cursor-pointer shadow-xs ${
               isPlaying
                 ? "bg-[#9A6700] text-white hover:bg-[#7D5300]"
                 : "bg-[#0F7B6C] text-white hover:bg-[#0B5C51]"
@@ -329,7 +329,7 @@ export function TeleprompterPreview({
             <button
               key={scene.marker}
               onClick={() => jumpToScene(idx)}
-              className={`px-3 py-1 rounded-full text-[11px] font-mono transition-all cursor-pointer whitespace-nowrap ${
+              className={`px-3 py-1 rounded-full text-[11px] font-mono transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer whitespace-nowrap ${
                 activeScene === idx
                   ? isDark
                     ? "bg-white text-[#111114] font-semibold shadow-xs"
@@ -390,7 +390,7 @@ export function TeleprompterPreview({
             {scenes.map((scene, idx) => (
               <div
                 key={scene.marker}
-                className={`transition-all duration-300 ${
+                className={`transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-300 ${
                   activeScene === idx ? "opacity-100 scale-100" : "opacity-40 scale-95"
                 }`}
               >

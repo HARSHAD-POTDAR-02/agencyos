@@ -265,7 +265,7 @@ export function AgentSwarmShowcase() {
       <button
         key={node.id}
         onClick={() => setSelectedAgentIdx(nodeIdx)}
-        className={`w-full text-left p-4 rounded-xl border transition-all cursor-pointer relative ${
+        className={`w-full text-left p-4 rounded-xl border transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer relative ${
           isSelected
             ? "bg-[#1C1C24] border-emerald-400/70 shadow-[0_0_24px_-6px_rgba(16,185,129,0.28)]"
             : isLoopTarget
@@ -340,7 +340,7 @@ export function AgentSwarmShowcase() {
             setSimulateSelfHeal(next);
             setSelectedAgentIdx(next ? 5 : 3);
           }}
-          className={`px-3.5 py-2 rounded-xl text-xs font-mono border transition-all cursor-pointer flex items-center gap-2 ${
+          className={`px-3.5 py-2 rounded-xl text-xs font-mono border transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer flex items-center gap-2 ${
             simulateSelfHeal
               ? "bg-amber-400/15 border-amber-400/50 text-amber-300"
               : "bg-[#16161C] border-[#26262B] text-white/80 hover:border-white/40"
