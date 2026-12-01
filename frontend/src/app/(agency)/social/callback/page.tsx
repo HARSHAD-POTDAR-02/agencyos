@@ -137,7 +137,7 @@ function SocialCallbackContent() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-6">
-      <div className="w-full max-w-xl bg-slate-900 border border-slate-800 rounded-2xl p-8 shadow-2xl relative overflow-hidden">
+      <div className="w-full max-w-xl bg-white dark:bg-[#17171E] border border-black/[0.08] dark:border-white/[0.08] rounded-2xl p-8 shadow-xl relative overflow-hidden">
         {/* Decorative background glow */}
         <div className="absolute -top-24 -right-24 w-60 h-60 bg-blue-600/10 rounded-full blur-3xl pointer-events-none" />
         <div className="absolute -bottom-24 -left-24 w-60 h-60 bg-pink-600/10 rounded-full blur-3xl pointer-events-none" />
@@ -148,18 +148,18 @@ function SocialCallbackContent() {
             <ShieldCheck className="w-6 h-6 text-white" />
           </div>
           <div>
-            <h1 className="text-xl font-bold text-white">Meta Account Authorization</h1>
-            <p className="text-xs text-slate-400">Connecting Facebook Pages & Instagram Business</p>
+            <h1 className="text-xl font-bold text-[#191919] dark:text-white">Meta Account Authorization</h1>
+            <p className="text-xs text-[#6B6A65] dark:text-slate-400">Connecting Facebook Pages &amp; Instagram Business</p>
           </div>
         </div>
 
         {/* Loading State */}
         {loading && (
           <div className="py-12 flex flex-col items-center justify-center text-center">
-            <Loader2 className="w-10 h-10 text-blue-500 animate-spin mb-4" />
-            <h2 className="text-lg font-semibold text-white">Connecting with Meta...</h2>
-            <p className="text-sm text-slate-400 mt-1 max-w-sm">
-              Exchanging your authorization token and retrieving your managed Facebook Pages & Instagram profiles.
+            <Loader2 className="w-10 h-10 text-blue-600 dark:text-blue-500 animate-spin mb-4" />
+            <h2 className="text-lg font-semibold text-[#191919] dark:text-white">Connecting with Meta...</h2>
+            <p className="text-sm text-[#6B6A65] dark:text-slate-400 mt-1 max-w-sm">
+              Exchanging your authorization token and retrieving your managed Facebook Pages &amp; Instagram profiles.
             </p>
           </div>
         )}
@@ -168,17 +168,17 @@ function SocialCallbackContent() {
         {!loading && error && (
           <div className="py-6">
             <div className="p-4 bg-rose-500/10 border border-rose-500/20 rounded-xl flex items-start gap-3 mb-6">
-              <AlertCircle className="w-5 h-5 text-rose-400 shrink-0 mt-0.5" />
+              <AlertCircle className="w-5 h-5 text-rose-500 dark:text-rose-400 shrink-0 mt-0.5" />
               <div>
-                <h3 className="text-sm font-semibold text-rose-300">Connection Failed</h3>
-                <p className="text-xs text-rose-200/80 mt-1 leading-relaxed">{error}</p>
+                <h3 className="text-sm font-semibold text-rose-700 dark:text-rose-300">Connection Failed</h3>
+                <p className="text-xs text-rose-600 dark:text-rose-200/80 mt-1 leading-relaxed">{error}</p>
               </div>
             </div>
 
             <div className="flex items-center justify-end gap-3">
               <Link
                 href={clientId ? `/clients/${clientId}` : "/clients"}
-                className="px-4 py-2 text-sm font-medium text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-lg transition-colors"
+                className="px-4 py-2 text-sm font-medium text-[#191919] dark:text-slate-300 hover:bg-black/[0.06] dark:hover:text-white bg-black/[0.04] dark:bg-slate-800 dark:hover:bg-slate-700 rounded-lg transition-colors"
               >
                 Back to Client Profile
               </Link>
@@ -189,11 +189,11 @@ function SocialCallbackContent() {
         {/* Success State */}
         {!loading && !error && success && (
           <div className="py-12 flex flex-col items-center justify-center text-center">
-            <div className="w-14 h-14 bg-emerald-500/20 border border-emerald-500/30 rounded-full flex items-center justify-center mb-4">
-              <CheckCircle2 className="w-8 h-8 text-emerald-400" />
+            <div className="w-14 h-14 bg-emerald-500/15 dark:bg-emerald-500/20 border border-emerald-500/30 rounded-full flex items-center justify-center mb-4">
+              <CheckCircle2 className="w-8 h-8 text-emerald-600 dark:text-emerald-400" />
             </div>
-            <h2 className="text-xl font-bold text-white">Connected Successfully!</h2>
-            <p className="text-sm text-slate-400 mt-1">
+            <h2 className="text-xl font-bold text-[#191919] dark:text-white">Connected Successfully!</h2>
+            <p className="text-sm text-[#6B6A65] dark:text-slate-400 mt-1">
               Your Meta accounts are now linked. Redirecting back to your client workspace...
             </p>
           </div>
@@ -202,7 +202,7 @@ function SocialCallbackContent() {
         {/* Account Selection State */}
         {!loading && !error && !success && pages.length > 0 && (
           <div className="space-y-6">
-            <p className="text-sm text-slate-300">
+            <p className="text-sm text-[#6B6A65] dark:text-slate-300">
               Select the Facebook Page and Instagram profile you want to link to this client:
             </p>
 
