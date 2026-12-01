@@ -251,9 +251,8 @@ export default function LandingPage() {
                 </button>
               </div>
 
-              <div className="pt-3 border-t border-[#EAE7DF] flex items-center gap-3">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#0F7B6C] shrink-0" />
-                <p className="text-sm sm:text-base font-heading font-semibold text-[#111114]">
+              <div className="pt-2 border-l-2 border-[#0F7B6C] pl-4">
+                <p className="text-base sm:text-lg font-heading font-bold text-[#111114]">
                   Everything your agency needs to plan, create, manage and deliver campaigns.{" "}
                   <span className="text-[#0F7B6C]">All in one place.</span>
                 </p>
@@ -1195,8 +1194,8 @@ export default function LandingPage() {
               </div>
             </div>
 
-            <div className="pt-4 border-t border-[#EAE7DF] flex items-center justify-center sm:justify-start">
-              <p className="text-base sm:text-xl font-heading font-bold text-[#111114] tracking-tight">
+            <div className="pt-2 border-l-2 border-[#0F7B6C] pl-4">
+              <p className="text-base sm:text-lg font-heading font-bold text-[#111114]">
                 Less chasing. Clearer feedback.{" "}
                 <span className="text-[#0F7B6C]">Smoother delivery.</span>
               </p>
