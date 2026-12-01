@@ -26,8 +26,8 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Breiva — Operating System for Creative Social Media Agencies",
-  description: "Workflow, campaign studio, and delivery operations for high-velocity creative agencies.",
+  title: "Breiva — The AI Operating System for Marketing Agencies",
+  description: "From the first client brief to the final delivered campaign, Breiva brings your agency's entire workflow into one intelligent workspace.",
 };
 
 export default function RootLayout({

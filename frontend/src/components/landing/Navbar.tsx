@@ -46,20 +46,20 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
             </Link>
 
             <nav aria-label="Primary" className="hidden lg:flex items-center gap-6 text-xs font-medium text-[#6B6A65]">
-              <a href="#preview" className="nav-link-underline hover:text-[#111114] transition-colors py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] rounded-sm">
-                Product
+              <a href="#platform" className="nav-link-underline hover:text-[#111114] transition-colors py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] rounded-sm">
+                Platform
               </a>
-              <a href="#intelligence" className="nav-link-underline hover:text-[#111114] transition-colors py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] rounded-sm">
-                How It Works
+              <a href="#campaign-intelligence" className="nav-link-underline hover:text-[#111114] transition-colors py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] rounded-sm">
+                Campaign Intelligence
               </a>
-              <a href="#cortex" className="nav-link-underline hover:text-[#111114] transition-colors py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] rounded-sm">
-                Brand & Approvals
-              </a>
-              <a href="#operations" className="nav-link-underline hover:text-[#111114] transition-colors py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] rounded-sm">
-                Publishing & Team
+              <a href="#solutions" className="nav-link-underline hover:text-[#111114] transition-colors py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] rounded-sm">
+                Solutions
               </a>
               <a href="#pricing" className="nav-link-underline hover:text-[#111114] transition-colors py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] rounded-sm">
                 Pricing
+              </a>
+              <a href="#faq" className="nav-link-underline hover:text-[#111114] transition-colors py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] rounded-sm">
+                Resources
               </a>
             </nav>
           </div>
@@ -82,14 +82,14 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
                 href="/login"
                 className="px-3 py-1.5 rounded-md text-xs font-medium text-[#6B6A65] hover:text-[#111114] hover:bg-[#F3F1EC] btn-press font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] focus-visible:ring-offset-2"
               >
-                Sign In
+                Sign in
               </Link>
 
               <Link
                 href="/waitlist"
                 className="px-4 py-2 rounded-full text-xs font-medium bg-[#111114] text-white hover:bg-[#2F2E2B] btn-press flex items-center gap-1.5 font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] focus-visible:ring-offset-2"
               >
-                <span>Join Waitlist</span>
+                <span>Get started</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -121,30 +121,30 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
                 ⌘K
               </kbd>
             </button>
-            <a href="#preview" onClick={() => setMobileMenuOpen(false)} className="min-h-[44px] flex items-center hover:text-[#111114]">
-              Product
+            <a href="#platform" onClick={() => setMobileMenuOpen(false)} className="min-h-[44px] flex items-center hover:text-[#111114]">
+              Platform
             </a>
-            <a href="#intelligence" onClick={() => setMobileMenuOpen(false)} className="min-h-[44px] flex items-center hover:text-[#111114]">
-              How It Works
+            <a href="#campaign-intelligence" onClick={() => setMobileMenuOpen(false)} className="min-h-[44px] flex items-center hover:text-[#111114]">
+              Campaign Intelligence
             </a>
-            <a href="#cortex" onClick={() => setMobileMenuOpen(false)} className="min-h-[44px] flex items-center hover:text-[#111114]">
-              Brand & Approvals
-            </a>
-            <a href="#operations" onClick={() => setMobileMenuOpen(false)} className="min-h-[44px] flex items-center hover:text-[#111114]">
-              Publishing & Team
+            <a href="#solutions" onClick={() => setMobileMenuOpen(false)} className="min-h-[44px] flex items-center hover:text-[#111114]">
+              Solutions
             </a>
             <a href="#pricing" onClick={() => setMobileMenuOpen(false)} className="min-h-[44px] flex items-center hover:text-[#111114]">
               Pricing
             </a>
+            <a href="#faq" onClick={() => setMobileMenuOpen(false)} className="min-h-[44px] flex items-center hover:text-[#111114]">
+              Resources
+            </a>
             <div className="pt-3 border-t border-[#EAE7DF] flex flex-col gap-2">
               <Link href="/login" className="min-h-[44px] flex items-center justify-center text-sm font-medium text-[#6B6A65] hover:text-[#111114]">
-                Sign In
+                Sign in
               </Link>
               <Link
                 href="/waitlist"
                 className="min-h-[44px] flex items-center justify-center rounded-full text-sm font-medium bg-[#111114] text-white btn-press"
               >
-                Join Waitlist
+                Get started
               </Link>
             </div>
           </div>
