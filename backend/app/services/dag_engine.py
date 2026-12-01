@@ -234,10 +234,17 @@ class DAGEngine:
             logger.info(f"Task {completed_task_id} already marked completed. Idempotent return.")
             return []
 
-        # 2. Record immutable output version
+        # 2. Record immutable output version safely (avoid UniqueViolationError on retries/revisions)
+        max_ver_stmt = select(func.coalesce(func.max(TaskOutputVersion.version_number), 0)).where(
+            TaskOutputVersion.task_id == task.id
+        )
+        max_existing_ver = (await db.execute(max_ver_stmt)).scalar_one()
+        next_version = max(task.current_version or 1, max_existing_ver + 1)
+        task.current_version = next_version
+
         output_ver = TaskOutputVersion(
             task_id=task.id,
-            version_number=task.current_version,
+            version_number=next_version,
             output_payload=output_payload,
             created_by_type=author_type,
             created_by_id=author_id,

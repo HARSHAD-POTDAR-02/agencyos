@@ -830,6 +830,7 @@ class WorkflowWorkerDaemon:
             latency_ms = int((time.monotonic() - start_time) * 1000)
             logger.error(f"Execution error on job {job_id}: {exc}", exc_info=True)
             try:
+                await db.rollback()
                 await guarded_fail_job(
                     db=db,
                     job_id=job_id,
