@@ -735,7 +735,7 @@ export default function LandingPage() {
             <div className="pt-12 border-t border-[#26262B] space-y-8">
               <div className="space-y-3 max-w-3xl">
                 <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-400 font-semibold">
-                  10 // THE INTELLIGENCE BEHIND BREIVA
+                  THE INTELLIGENCE BEHIND BREIVA
                 </span>
                 <h3 className="font-heading text-2xl sm:text-4xl font-bold tracking-[-0.03em] text-white">
                   Not another AI writing assistant. A team of specialists working together.
@@ -1109,11 +1109,11 @@ export default function LandingPage() {
                       <span>@rohan_mehta</span>
                     </div>
                     <p className="font-semibold text-[#111114]">
-                      &quot;Do you take private group bookings for 28 guests next Friday evening?&quot;
+                      &quot;Is the Botanical Elixir safe for sensitive skin, and when does Batch 09 ship?&quot;
                     </p>
                     <div className="flex items-center justify-between gap-2 pt-1">
                       <span className="text-[11px] text-[#6B6A65] truncate">
-                        Reply: &quot;Our private dining room is open Friday—DM sent.&quot;
+                        Reply: &quot;Yes—formulated for sensitive skin. Batch 09 ships Friday!&quot;
                       </span>
                       <button
                         onClick={() => setCrmReplied(!crmReplied)}
@@ -1224,7 +1224,7 @@ export default function LandingPage() {
           <div className="space-y-8">
             <div className="max-w-3xl space-y-3">
               <span className="text-[11px] font-mono uppercase tracking-wider text-[#6B6A65]">
-                11 // FROM BRIEF TO DELIVERY
+                10 // FROM BRIEF TO DELIVERY
               </span>
               <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111114]">
                 Every stage of the campaign connects.

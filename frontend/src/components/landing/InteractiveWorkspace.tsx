@@ -452,11 +452,11 @@ export function InteractiveWorkspace({
     });
 
   const teamMembers = [
-    { name: "Harshad Potdar", email: "owner@brieva.studio", role: "owner", label: "Owner", tasks: 2 },
-    { name: "Mira Kapoor", email: "mira@brieva.studio", role: "writer", label: "Scriptwriter", tasks: 6 },
-    { name: "Elena Vance", email: "elena@brieva.studio", role: "editor", label: "Video Editor", tasks: 5 },
-    { name: "Arjun Nair", email: "arjun@brieva.studio", role: "designer", label: "Designer", tasks: 4 },
-    { name: "Rohan Verma", email: "rohan@brieva.studio", role: "strategist", label: "Strategist", tasks: 2 },
+    { name: "Harshad Potdar", email: "owner@breiva.studio", role: "owner", label: "Owner", tasks: 2 },
+    { name: "Mira Kapoor", email: "mira@breiva.studio", role: "writer", label: "Scriptwriter", tasks: 6 },
+    { name: "Elena Vance", email: "elena@breiva.studio", role: "editor", label: "Video Editor", tasks: 5 },
+    { name: "Arjun Nair", email: "arjun@breiva.studio", role: "designer", label: "Designer", tasks: 4 },
+    { name: "Rohan Verma", email: "rohan@breiva.studio", role: "strategist", label: "Strategist", tasks: 2 },
   ].filter((m) => {
     if (teamRoleFilter === "all") return true;
     if (teamRoleFilter === "specialists") return ["writer", "editor", "designer"].includes(m.role);
@@ -530,7 +530,7 @@ export function InteractiveWorkspace({
                 B
               </div>
               <div>
-                <p className={`text-xs font-semibold ${headingTxt}`}>Brieva Studio</p>
+                <p className={`text-xs font-semibold ${headingTxt}`}>Breiva Studio</p>
                 <p className={`text-[10px] font-mono ${mutedTxt}`}>Client: {currentClient.name}</p>
               </div>
             </div>
@@ -581,7 +581,7 @@ export function InteractiveWorkspace({
               <div className="min-w-0 flex-1">
                 <div className="flex items-center justify-between gap-1">
                   <span className={`font-semibold text-xs tracking-tight truncate ${headingTxt}`}>
-                    Brieva Studio
+                    Breiva Studio
                   </span>
                   <ChevronsUpDown className="w-3 h-3 opacity-60 shrink-0" />
                 </div>
@@ -732,7 +732,7 @@ export function InteractiveWorkspace({
               </div>
               <div className="min-w-0">
                 <p className={`text-xs font-semibold truncate leading-tight ${headingTxt}`}>Harshad Potdar</p>
-                <p className={`text-[10px] font-mono truncate ${mutedTxt}`}>owner@brieva.studio</p>
+                <p className={`text-[10px] font-mono truncate ${mutedTxt}`}>owner@breiva.studio</p>
               </div>
             </div>
             <LogOut className={`w-3.5 h-3.5 shrink-0 ${mutedTxt}`} />
@@ -2316,7 +2316,7 @@ export function InteractiveWorkspace({
                       <Building2 className="w-3.5 h-3.5 text-[#0F7B6C]" />
                       Agency Identity & Region
                     </p>
-                    <div className={`p-2 rounded-lg border font-mono text-[11px] ${recessedBg}`}>Brieva Studio · USD ($) · UTC</div>
+                    <div className={`p-2 rounded-lg border font-mono text-[11px] ${recessedBg}`}>Breiva Studio · USD ($) · UTC</div>
                     <p className="text-[10px] font-mono text-[#0F7B6C] font-semibold">Strict Multi-Tenant Row Security (Active)</p>
                   </div>
 
