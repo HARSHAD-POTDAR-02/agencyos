@@ -1355,21 +1355,21 @@ export default function LandingPage() {
 
               <div className="p-6 space-y-2">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-[#9A6700] font-semibold">
-                  AI Operations &amp; Renders
+                  AI Operations
                 </span>
-                <p className="text-2xl font-heading font-bold text-[#111114]">5 Credits / Asset</p>
+                <p className="text-2xl font-heading font-bold text-[#111114]">Usage-Based Credits</p>
                 <p className="text-xs text-[#6B6A65] leading-relaxed">
-                  New agency workspaces start with 1,000 credits. Visual asset generation consumes 5 credits per rendered asset; other AI usage follows active workspace rules.
+                  AI campaign intelligence, strategy, and content generation consume credits according to active workspace usage rules.
                 </p>
               </div>
 
               <div className="p-6 space-y-2">
                 <span className="text-[10px] font-mono uppercase tracking-wider text-[#111114] font-semibold">
-                  Credit Top-Up Packs
+                  Plans &amp; Top-Ups
                 </span>
-                <p className="text-2xl font-heading font-bold text-[#111114]">$49 – $179</p>
+                <p className="text-2xl font-heading font-bold text-[#111114]">Flexible Allocation</p>
                 <p className="text-xs text-[#6B6A65] leading-relaxed">
-                  Available in-app packs: +10,000 credits ($49), +25,000 credits ($99), and +50,000 credits ($179). Final subscription tiers are shared during onboarding.
+                  Subscription tiers, included monthly credits, and top-up options are finalized and shared during onboarding.
                 </p>
               </div>
             </div>
