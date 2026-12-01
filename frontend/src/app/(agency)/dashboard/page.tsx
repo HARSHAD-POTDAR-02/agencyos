@@ -235,7 +235,6 @@ export default function DashboardPage() {
           >
             <Sparkles className="w-3.5 h-3.5 text-[#101014]" />
             <span>Plan with AI</span>
-            <span className="kbd-pill text-[9px] bg-[#101014]/20 text-[#101014] border-black/20 hidden sm:inline-flex">⌘P</span>
           </Link>
         </div>
       </div>
