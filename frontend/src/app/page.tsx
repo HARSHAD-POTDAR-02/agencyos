@@ -159,26 +159,23 @@ export default function LandingPage() {
                 className="flex flex-wrap items-center gap-3 hero-enter"
                 style={{ "--enter-delay": "0ms" } as React.CSSProperties}
               >
-                <span className="text-[11px] font-mono uppercase tracking-wider text-[#8C8A84]">
-                  01 // MASTHEAD
-                </span>
                 <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#FFFFFF] border border-[#EAE7DF] text-xs sm:text-sm font-heading font-semibold text-[#111114] tracking-tight">
-                  Built for 10–100+ Retainer Agencies
+                  AI Marketing Workspace for Agencies &amp; Brands
                 </span>
               </div>
 
               <h1
-                className="font-heading text-4xl sm:text-5xl lg:text-[60px] font-bold tracking-[-0.04em] text-[#111114] leading-[1.04] hero-enter"
+                className="font-heading text-4xl sm:text-5xl lg:text-[56px] font-bold tracking-[-0.04em] text-[#111114] leading-[1.06] hero-enter"
                 style={{ "--enter-delay": "50ms" } as React.CSSProperties}
               >
-                Run the work behind every client.
+                Create, approve, and publish client social campaigns in minutes.
               </h1>
 
               <p
                 className="text-base sm:text-lg text-[#6B6A65] max-w-xl leading-[1.6] font-sans hero-enter"
                 style={{ "--enter-delay": "95ms" } as React.CSSProperties}
               >
-                Your clients&apos; brand rules hold the standard. Six specialist agents draft the campaign, mobile sign-off locks approval in ten seconds, and direct publishing ships it without seat taxes.
+                Upload a client&apos;s brand guidelines once. Breiva researches the market, drafts on-brand posts, carousels, and Reels scripts, gets 1-tap client approval on their phone, and schedules everything straight to Instagram, Facebook, and LinkedIn.
               </p>
 
               <div
@@ -227,13 +224,13 @@ export default function LandingPage() {
                   </span>
                   <div className="min-w-0">
                     <p className="font-mono text-[10px] text-[#0F7B6C] font-semibold uppercase">
-                      Layer 01 · Brand Judgment
+                      Step 01 · Brand Rules
                     </p>
                     <p className="font-heading font-semibold text-xs text-[#111114] mt-0.5">
-                      Cortex Memory Vault
+                      Brand Memory Vault
                     </p>
                     <p className="text-[11px] text-[#6B6A65] mt-0.5 leading-snug">
-                      PDF taboos & voice locked before drafting
+                      Upload guidelines &amp; tone once—every draft stays on-brand
                     </p>
                   </div>
                 </a>
@@ -247,13 +244,13 @@ export default function LandingPage() {
                   </span>
                   <div className="min-w-0">
                     <p className="font-mono text-[10px] text-emerald-400 font-semibold uppercase">
-                      Layer 02 · Execution Swarm
+                      Step 02 · AI Campaign Team
                     </p>
                     <p className="font-heading font-semibold text-xs text-white mt-0.5">
                       6 Specialist AI Agents
                     </p>
                     <p className="text-[11px] text-white/65 mt-0.5 leading-snug">
-                      Parallel research, strategy & auto-QA loop
+                      Researches, plans strategy, writes posts &amp; checks quality
                     </p>
                   </div>
                 </a>
@@ -269,7 +266,7 @@ export default function LandingPage() {
                 {/* Queue Header */}
                 <div className="px-4 py-3 border-b border-[#EAE7DF] bg-[#FAF9F6] flex items-center justify-between text-[10px] font-mono">
                   <span className="text-[#111114] font-semibold uppercase tracking-wider">
-                    Layer 03 · Active Client Dispatch (3 Retainers)
+                    Step 03 · Client Campaign Queue (3 Brands)
                   </span>
                   <span className="text-[#0F7B6C] font-semibold flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#0F7B6C] motion-safe:animate-pulse" />
@@ -355,19 +352,19 @@ export default function LandingPage() {
           <div className="border-t border-[#EAE7DF] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[#EAE7DF] bg-[#FFFFFF]/60 text-xs text-[#6B6A65]">
             <div className="px-6 py-3.5 flex items-center gap-2.5">
               <Check className="w-3.5 h-3.5 text-[#0F7B6C] shrink-0" />
-              <span className="font-sans">Unlimited seats — zero per-user tax</span>
+              <span className="font-sans">Unlimited team seats &amp; client workspaces</span>
             </div>
             <div className="px-6 py-3.5 flex items-center gap-2.5">
               <Check className="w-3.5 h-3.5 text-[#0F7B6C] shrink-0" />
-              <span className="font-sans">Brand guidelines checked pre-draft</span>
+              <span className="font-sans">Checks brand rules before every draft</span>
             </div>
             <div className="px-6 py-3.5 flex items-center gap-2.5">
               <Check className="w-3.5 h-3.5 text-[#0F7B6C] shrink-0" />
-              <span className="font-sans">10-second mobile client approvals</span>
+              <span className="font-sans">1-tap client approvals with no login</span>
             </div>
             <div className="px-6 py-3.5 flex items-center gap-2.5">
               <Check className="w-3.5 h-3.5 text-[#0F7B6C] shrink-0" />
-              <span className="font-sans">Zero AI training on client IP</span>
+              <span className="font-sans">Client data never trains AI models</span>
             </div>
           </div>
         </section>
@@ -385,10 +382,10 @@ export default function LandingPage() {
 
           <div className="px-6 sm:px-10 lg:px-12 pt-16 pb-8 border-b border-[#EAE7DF]">
             <span className="text-[11px] font-mono uppercase tracking-wider text-[#6B6A65]">
-              02 // AGENCY ECONOMICS
+              02 // WHY AGENCIES SWITCH
             </span>
             <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111114] mt-2 max-w-3xl">
-              Why patched-together agency tools break at ten retainers.
+              Stop running client campaigns across five disconnected tools.
             </h2>
           </div>
 
@@ -396,30 +393,30 @@ export default function LandingPage() {
             <div className="p-8 sm:p-10 space-y-5">
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[11px] uppercase tracking-wider text-[#C93B2B] font-semibold">
-                  Old Agency Stack · Margin Leak
+                  The Old Way · Tool Bloat &amp; Delays
                 </span>
-                <span className="font-mono text-xs text-[#C93B2B] tabular-nums">$1,200+/mo Seat Tax</span>
+                <span className="font-mono text-xs text-[#C93B2B] tabular-nums">$1,200+/mo in Extra Seats</span>
               </div>
 
               <div className="space-y-4 text-sm">
                 <div className="pb-3.5 border-b border-[#EAE7DF]">
-                  <p className="font-heading font-semibold text-[#111114]">Five separate logins per specialist</p>
+                  <p className="font-heading font-semibold text-[#111114]">Too many subscriptions for every hire</p>
                   <p className="text-[13px] sm:text-sm text-[#6B6A65] mt-1 leading-relaxed">
-                    Disconnected task boards, shared folders, per-seat AI subscriptions, schedulers, and endless chat threads shrink margin every time you hire.
+                    Paying separately for task boards, ChatGPT seats, shared folders, social schedulers, and feedback tools eats into your profits every time you add someone.
                   </p>
                 </div>
 
                 <div className="pb-3.5 border-b border-[#EAE7DF]">
-                  <p className="font-heading font-semibold text-[#111114]">Brand rules buried in unread PDFs</p>
+                  <p className="font-heading font-semibold text-[#111114]">Generic AI that forgets client rules</p>
                   <p className="text-[13px] sm:text-sm text-[#6B6A65] mt-1 leading-relaxed">
-                    Account coordinators and generic prompts forget client taboos and offer boundaries the moment deadlines tighten.
+                    Standard AI prompts don&apos;t remember each client&apos;s forbidden words, pricing rules, or tone of voice—so your team wastes hours rewriting drafts.
                   </p>
                 </div>
 
                 <div>
-                  <p className="font-heading font-semibold text-[#111114]">Client approvals stuck in screenshots & emails</p>
+                  <p className="font-heading font-semibold text-[#111114]">Client approvals stuck in email &amp; WhatsApp</p>
                   <p className="text-[13px] sm:text-sm text-[#6B6A65] mt-1 leading-relaxed">
-                    Clients refuse to log into heavy portals, stalling final sign-off until Friday afternoon and holding up production schedules.
+                    Clients ignore clunky portals, leaving feedback scattered across screenshots and threads until Friday afternoon and delaying scheduled posts.
                   </p>
                 </div>
               </div>
@@ -428,30 +425,30 @@ export default function LandingPage() {
             <div className="p-8 sm:p-10 space-y-5 bg-[#FFFFFF]/70">
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[11px] uppercase tracking-wider text-[#0F7B6C] font-semibold">
-                  Breiva · Compounding Retainers
+                  With Breiva · One Connected Workflow
                 </span>
                 <span className="font-mono text-xs text-[#0F7B6C] tabular-nums">Unlimited Seats Included</span>
               </div>
 
               <div className="space-y-4 text-sm">
                 <div className="pb-3.5 border-b border-[#EAE7DF]">
-                  <p className="font-heading font-semibold text-[#111114]">Zero per-seat tax as your team grows</p>
+                  <p className="font-heading font-semibold text-[#111114]">Unlimited team members at one flat base</p>
                   <p className="text-[13px] sm:text-sm text-[#6B6A65] mt-1 leading-relaxed">
-                    Add strategists, copywriters, video editors, and freelancers freely. Pay strictly for actual AI campaign runs.
+                    Invite strategists, copywriters, video editors, and freelancers freely—with zero extra per-seat fees.
                   </p>
                 </div>
 
                 <div className="pb-3.5 border-b border-[#EAE7DF]">
-                  <p className="font-heading font-semibold text-[#111114]">Every client rule enforces itself pre-draft</p>
+                  <p className="font-heading font-semibold text-[#111114]">Every client&apos;s brand rules checked automatically</p>
                   <p className="text-[13px] sm:text-sm text-[#6B6A65] mt-1 leading-relaxed">
-                    Cortex blocks prohibited claims and forbidden discounts before any human spends a minute reviewing weak copy.
+                    Breiva catches banned claims, off-brand tone, and unapproved discounts before anyone on your team spends time reviewing weak copy.
                   </p>
                 </div>
 
                 <div>
-                  <p className="font-heading font-semibold text-[#111114]">One-tap phone sign-off triggers delivery</p>
+                  <p className="font-heading font-semibold text-[#111114]">Clients approve on their phone in 10 seconds</p>
                   <p className="text-[13px] sm:text-sm text-[#6B6A65] mt-1 leading-relaxed">
-                    Clients open a secure review link from their phone with zero passwords, approve in seconds, and unlock the publishing calendar automatically.
+                    Send a private review link—no password required. One tap approves the post and adds it straight to your publishing calendar.
                   </p>
                 </div>
               </div>
@@ -469,14 +466,14 @@ export default function LandingPage() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
             <div className="space-y-2 max-w-2xl">
               <span className="text-[11px] font-mono uppercase tracking-wider text-[#6B6A65]">
-                03 // LIVE APPLICATION PREVIEW
+                03 // TRY THE PRODUCT
               </span>
               <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111114]">
-                Touch the actual system across 14 agency screens.
+                Explore the live workspace right here.
               </h2>
             </div>
             <p className="text-sm sm:text-base text-[#6B6A65] max-w-md font-sans leading-relaxed">
-              Not a static screenshot. Switch between Osteria Solis, Linden & Clay, and Cairn Roasters or click any sidebar module to test the real Breiva interface.
+              Not a static mockup. Switch between sample clients or click any tab on the left to see how Breiva runs campaigns, content calendars, and client approvals.
             </p>
           </div>
 
@@ -495,19 +492,19 @@ export default function LandingPage() {
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div className="space-y-2.5 max-w-2xl">
                 <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-400 font-semibold">
-                  04 // SIX-AGENT CREATIVE SWARM
+                  04 // HOW THE AI WORKS
                 </span>
                 <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.035em] text-white leading-[1.08]">
-                  Six specialists chained like an actual creative department.
+                  Six AI specialists that plan and write like a real creative team.
                 </h2>
                 <p className="text-sm sm:text-base text-white/70 font-sans leading-relaxed">
-                  Generic prompts guess in one blind pass. Breiva grounds Brand Intelligence first, runs Market Research and Historical Performance in parallel, locks one Strategy, drafts deliverables, and self-heals rule violations in an automated Quality Gate loop.
+                  Normal AI tools guess in a single prompt. Breiva reads your client&apos;s brand rules first, researches competitors and past results, builds one clear campaign strategy, drafts ready-to-post content, and checks every line for quality automatically.
                 </p>
               </div>
 
               <div className="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-[#16161C] border border-[#26262B] text-[11px] font-mono text-white/80">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 motion-safe:animate-pulse" />
-                <span>AUTONOMOUS ORCHESTRATION · AUTO-QA LOOP</span>
+                <span>6-STEP WORKFLOW · BUILT-IN QUALITY CHECK</span>
               </div>
             </div>
 
@@ -527,13 +524,13 @@ export default function LandingPage() {
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div className="space-y-2 max-w-2xl">
                 <span className="text-[11px] font-mono uppercase tracking-wider text-[#0F7B6C] font-semibold">
-                  05A // CORTEX BRAND MEMORY
+                  05A // AUTOMATIC BRAND GUARDRAILS
                 </span>
                 <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111114]">
-                  Brand guidelines that enforce themselves.
+                  AI that never breaks your client&apos;s brand rules.
                 </h2>
                 <p className="text-sm sm:text-base text-[#6B6A65] font-sans leading-relaxed">
-                  Upload client brand books once. Cortex extracts forbidden claims and pricing rules with source page citations, catching violations live before drafts reach review.
+                  Upload a client&apos;s brand guidelines once. Breiva remembers banned claims, pricing rules, and tone of voice—catching mistakes and rewriting off-brand lines before your client ever sees them.
                 </p>
               </div>
 
@@ -675,13 +672,13 @@ export default function LandingPage() {
           <div id="signoff" className="pt-16">
             <div className="max-w-3xl space-y-2 mb-10">
               <span className="text-[11px] font-mono uppercase tracking-wider text-[#0F7B6C] font-semibold">
-                05B // POCKET CLIENT SIGN-OFF
+                05B // 1-TAP CLIENT APPROVALS
               </span>
               <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111114]">
-                Clients approve from their phone in ten seconds.
+                Send one link. Clients approve from their phone in 10 seconds.
               </h2>
               <p className="text-sm sm:text-base text-[#6B6A65] font-sans leading-relaxed">
-                Zero logins or portal passwords. Send a tokenized review room link; slide to sign off on the phone frame and watch the agency desktop update live.
+                No logins or forgotten passwords. Send a private review link, let your client swipe to approve on mobile, and watch your publishing calendar update live.
               </p>
             </div>
 
@@ -705,7 +702,7 @@ export default function LandingPage() {
                       </div>
                       <div className="flex justify-between">
                         <span className="text-[#8C8A84]">Review Link</span>
-                        <span className="text-[#0F7B6C]">agencyos.app/review/rk_52b19a</span>
+                        <span className="text-[#0F7B6C]">breiva.vercel.app/review/rk_52b19a</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-[#8C8A84]">Audit Trail</span>
@@ -831,10 +828,10 @@ export default function LandingPage() {
 
           <div className="px-6 sm:px-10 lg:px-12 pt-18 pb-10 border-b border-[#EAE7DF]">
             <span className="text-[11px] font-mono uppercase tracking-wider text-[#6B6A65]">
-              06 // PRODUCTION & DAILY DISPATCH
+              06 // SHOOT DAY, INBOX &amp; TEAM
             </span>
             <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111114] mt-2 max-w-2xl">
-              Everything from shoot day to live publish, connected.
+              From creative brief to shoot day to published post—all in one place.
             </h2>
           </div>
 
@@ -844,17 +841,17 @@ export default function LandingPage() {
               <div className="flex items-center justify-between">
                 <span className="font-mono text-[11px] text-[#111114] font-semibold flex items-center gap-2">
                   {upstreamApproved ? <Unlock className="w-4 h-4 text-[#0F7B6C]" /> : <Lock className="w-4 h-4 text-[#9A6700]" />}
-                  AUTO-UNLOCKED WORKFLOWS
+                  APPROVAL-LOCKED TASKS
                 </span>
                 <span className="text-[10px] font-mono text-[#8C8A84]">Task Dependencies</span>
               </div>
 
               <div>
                 <h3 className="font-heading text-lg font-bold text-[#111114]">
-                  No Design Starts Before the Brief Clears
+                  Design Only Starts After the Brief Is Approved
                 </h3>
                 <p className="text-[13px] sm:text-sm text-[#6B6A65] mt-1 leading-relaxed">
-                  Downstream editing and scheduling tasks stay paused until upstream sign-off lands, ending wasted studio hours.
+                  Editing and scheduling tasks stay paused until the brief is signed off—so your creative team never wastes hours on unapproved work.
                 </p>
               </div>
 
@@ -1079,13 +1076,13 @@ export default function LandingPage() {
 
           <div className="max-w-3xl space-y-2 mb-10">
             <span className="text-[11px] font-mono uppercase tracking-wider text-[#6B6A65]">
-              07 // AGENCY ECONOMICS
+              07 // PRICING &amp; SAVINGS
             </span>
             <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111114]">
-              Scale retainers without seat penalties.
+              Grow your client roster without per-seat software fees.
             </h2>
             <p className="text-sm sm:text-base text-[#6B6A65] font-sans leading-relaxed">
-              One base workspace with unlimited team members and clients. Model your monthly margin savings against multi-tool seat subscriptions below.
+              One workspace with unlimited team members and clients. Estimate how much you save every month by replacing separate tools below.
             </p>
           </div>
 
@@ -1102,10 +1099,10 @@ export default function LandingPage() {
               BREIVA
             </span>
             <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.035em] text-[#111114] leading-[1.08]">
-              Run every client on one brand brain and six specialist agents.
+              Run every client&apos;s social marketing from one AI workspace.
             </h2>
             <p className="text-sm sm:text-base text-[#6B6A65] max-w-2xl mx-auto leading-relaxed font-sans">
-              Stop losing margin to disconnected software and slow approvals. Launch your workspace in minutes with unlimited seats included.
+              Go from brand guidelines to approved, scheduled social campaigns in minutes—with unlimited team seats included.
             </p>
 
             <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
@@ -1120,7 +1117,7 @@ export default function LandingPage() {
                 href="#intelligence"
                 className="min-h-[44px] px-6 py-3 rounded-full text-sm font-medium bg-[#FFFFFF] border border-[#EAE7DF] text-[#111114] hover:bg-[#F3F1EC] btn-press flex items-center font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] focus-visible:ring-offset-2"
               >
-                Inspect 6-Agent Graph
+                See How It Works
               </a>
             </div>
           </div>
@@ -1131,29 +1128,26 @@ export default function LandingPage() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
             <div className="space-y-2">
               <div className="flex items-center gap-2">
-                <div className="w-6 h-6 rounded bg-[#111114] text-white flex items-center justify-center font-mono text-xs font-bold">
-                  A
-                </div>
                 <span className="font-heading font-bold text-sm text-[#111114]">Breiva</span>
               </div>
               <p className="text-[11px] leading-relaxed font-sans">
-                The Operating System for Modern Marketing Agencies. Built by Brieva.
+                The AI Marketing Operating System for Modern Agencies.
               </p>
             </div>
 
             <div className="space-y-1.5 font-sans">
-              <p className="font-semibold text-[#111114]">Platform</p>
-              <p><a href="#preview" className="nav-link-underline hover:text-[#111114] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] rounded-sm">Live Workspace (14 Screens)</a></p>
-              <p><a href="#intelligence" className="nav-link-underline hover:text-[#111114] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] rounded-sm">6-Agent Creative Swarm</a></p>
-              <p><a href="#cortex" className="nav-link-underline hover:text-[#111114] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] rounded-sm">Cortex Brand Memory</a></p>
-              <p><a href="#signoff" className="nav-link-underline hover:text-[#111114] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] rounded-sm">Pocket Client Sign-Off</a></p>
+              <p className="font-semibold text-[#111114]">Product</p>
+              <p><a href="#preview" className="nav-link-underline hover:text-[#111114] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] rounded-sm">Live Workspace Demo</a></p>
+              <p><a href="#intelligence" className="nav-link-underline hover:text-[#111114] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] rounded-sm">How the 6 AI Agents Work</a></p>
+              <p><a href="#cortex" className="nav-link-underline hover:text-[#111114] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] rounded-sm">Automatic Brand Guardrails</a></p>
+              <p><a href="#signoff" className="nav-link-underline hover:text-[#111114] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] rounded-sm">1-Tap Client Approvals</a></p>
             </div>
 
             <div className="space-y-1.5 font-sans">
               <p className="font-semibold text-[#111114]">Operations</p>
-              <p><a href="#operations" className="nav-link-underline hover:text-[#111114] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] rounded-sm">Task Dependencies & CRM</a></p>
+              <p><a href="#operations" className="nav-link-underline hover:text-[#111114] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] rounded-sm">Task Dependencies &amp; Social Inbox</a></p>
               <p><a href="#darkroom" className="nav-link-underline hover:text-[#111114] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] rounded-sm">Shoot-Day Teleprompter</a></p>
-              <p><a href="#pricing" className="nav-link-underline hover:text-[#111114] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] rounded-sm">Agency Economics</a></p>
+              <p><a href="#pricing" className="nav-link-underline hover:text-[#111114] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] rounded-sm">Pricing &amp; Savings</a></p>
               <p><Link href="/login" className="nav-link-underline hover:text-[#111114] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] rounded-sm">Agency Sign In</Link></p>
             </div>
 

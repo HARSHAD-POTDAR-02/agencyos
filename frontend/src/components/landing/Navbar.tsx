@@ -47,19 +47,19 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
 
             <nav aria-label="Primary" className="hidden lg:flex items-center gap-6 text-xs font-medium text-[#6B6A65]">
               <a href="#preview" className="nav-link-underline hover:text-[#111114] transition-colors py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] rounded-sm">
-                Workspace
+                Product
               </a>
               <a href="#intelligence" className="nav-link-underline hover:text-[#111114] transition-colors py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] rounded-sm">
-                6-Agent Swarm
+                How It Works
               </a>
               <a href="#cortex" className="nav-link-underline hover:text-[#111114] transition-colors py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] rounded-sm">
-                Brand & Sign-Off
+                Brand & Approvals
               </a>
               <a href="#operations" className="nav-link-underline hover:text-[#111114] transition-colors py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] rounded-sm">
-                Operations
+                Publishing & Team
               </a>
               <a href="#pricing" className="nav-link-underline hover:text-[#111114] transition-colors py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] rounded-sm">
-                Economics
+                Pricing
               </a>
             </nav>
           </div>
@@ -122,19 +122,19 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
               </kbd>
             </button>
             <a href="#preview" onClick={() => setMobileMenuOpen(false)} className="min-h-[44px] flex items-center hover:text-[#111114]">
-              Workspace
+              Product
             </a>
             <a href="#intelligence" onClick={() => setMobileMenuOpen(false)} className="min-h-[44px] flex items-center hover:text-[#111114]">
-              6-Agent Swarm
+              How It Works
             </a>
             <a href="#cortex" onClick={() => setMobileMenuOpen(false)} className="min-h-[44px] flex items-center hover:text-[#111114]">
-              Brand & Sign-Off
+              Brand & Approvals
             </a>
             <a href="#operations" onClick={() => setMobileMenuOpen(false)} className="min-h-[44px] flex items-center hover:text-[#111114]">
-              Operations
+              Publishing & Team
             </a>
             <a href="#pricing" onClick={() => setMobileMenuOpen(false)} className="min-h-[44px] flex items-center hover:text-[#111114]">
-              Economics
+              Pricing
             </a>
             <div className="pt-3 border-t border-[#EAE7DF] flex flex-col gap-2">
               <Link href="/login" className="min-h-[44px] flex items-center justify-center text-sm font-medium text-[#6B6A65] hover:text-[#111114]">
