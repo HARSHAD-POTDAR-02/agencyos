@@ -26,7 +26,6 @@ import {
 import { Navbar } from "@/components/landing/Navbar";
 import { CommandPalette } from "@/components/landing/CommandPalette";
 import { InteractiveWorkspace, ClientKey } from "@/components/landing/InteractiveWorkspace";
-import { AgentSwarmShowcase } from "@/components/landing/AgentSwarmShowcase";
 import { TeleprompterPreview } from "@/components/landing/TeleprompterPreview";
 
 const STONE_GRAIN_STYLE: React.CSSProperties = {
@@ -424,31 +423,45 @@ export default function LandingPage() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#EAE7DF]">
-            <div className="p-8 sm:p-10 space-y-2 border-b border-[#EAE7DF]">
-              <p className="font-heading font-bold text-base text-[#111114]">Disconnected workflows</p>
-              <p className="text-sm text-[#6B6A65] leading-relaxed">
-                Your team constantly switches between platforms to get a single campaign completed.
-              </p>
-            </div>
-            <div className="p-8 sm:p-10 space-y-2 border-b border-[#EAE7DF] bg-[#FFFFFF]/50">
-              <p className="font-heading font-bold text-base text-[#111114]">Scattered client information</p>
-              <p className="text-sm text-[#6B6A65] leading-relaxed">
-                Brand guidelines, preferences, campaign history and feedback are spread across different places.
-              </p>
-            </div>
-            <div className="p-8 sm:p-10 space-y-2">
-              <p className="font-heading font-bold text-base text-[#111114]">Manual campaign planning</p>
-              <p className="text-sm text-[#6B6A65] leading-relaxed">
-                Research, strategy, content ideation and quality checks take time and effort.
-              </p>
-            </div>
-            <div className="p-8 sm:p-10 space-y-2 bg-[#FFFFFF]/50">
-              <p className="font-heading font-bold text-base text-[#111114]">Operational overhead</p>
-              <p className="text-sm text-[#6B6A65] leading-relaxed">
-                Managing people, deadlines, client feedback and delivery becomes harder with every new client.
-              </p>
-            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#EAE7DF]">
+            {[
+              {
+                num: "01",
+                title: "Disconnected workflows",
+                desc: "Your team constantly switches between platforms to get a single campaign completed.",
+                bg: "",
+              },
+              {
+                num: "02",
+                title: "Scattered client information",
+                desc: "Brand guidelines, preferences, campaign history and feedback are spread across different places.",
+                bg: "bg-[#FFFFFF]/60",
+              },
+              {
+                num: "03",
+                title: "Manual campaign planning",
+                desc: "Research, strategy, content ideation and quality checks take time and effort.",
+                bg: "md:border-t md:border-[#EAE7DF]",
+              },
+              {
+                num: "04",
+                title: "Operational overhead",
+                desc: "Managing people, deadlines, client feedback and delivery becomes harder with every new client.",
+                bg: "md:border-t md:border-[#EAE7DF] bg-[#FFFFFF]/60",
+              },
+            ].map((item) => (
+              <div key={item.num} className={`p-8 sm:p-10 space-y-3 ${item.bg}`}>
+                <span className="inline-block font-mono text-[11px] font-semibold text-[#C93B2B] tracking-wider">
+                  {item.num}
+                </span>
+                <h3 className="font-heading font-bold text-lg text-[#111114] tracking-tight">
+                  {item.title}
+                </h3>
+                <p className="text-sm text-[#6B6A65] leading-relaxed max-w-md">
+                  {item.desc}
+                </p>
+              </div>
+            ))}
           </div>
 
           <div className="px-6 sm:px-10 lg:px-12 py-5 border-t border-[#EAE7DF] bg-[#FFFFFF]/70 text-sm font-heading font-semibold text-[#111114]">
@@ -539,16 +552,21 @@ export default function LandingPage() {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-[#EAE7DF] bg-[#FFFFFF] divide-y sm:divide-y-0 sm:divide-x divide-[#EAE7DF] rounded-2xl overflow-hidden">
               {[
-                "Organize client brand information.",
-                "Define brand voice, tone and audience.",
-                "Maintain creative guidelines and content restrictions.",
-                "Bring relevant client context into campaign development.",
+                { num: "01", text: "Organize client brand information." },
+                { num: "02", text: "Define brand voice, tone and audience." },
+                { num: "03", text: "Maintain creative guidelines and content restrictions." },
+                { num: "04", text: "Bring relevant client context into campaign development." },
               ].map((cap) => (
-                <div key={cap} className="p-4 rounded-xl bg-[#FFFFFF] border border-[#EAE7DF] flex items-start gap-2.5 text-xs text-[#111114] font-medium">
-                  <Check className="w-4 h-4 text-[#0F7B6C] shrink-0 mt-0.5" />
-                  <span>{cap}</span>
+                <div key={cap.num} className="p-6 space-y-2.5 hover:bg-[#FAF9F6] transition-colors">
+                  <div className="flex items-center justify-between">
+                    <span className="font-mono text-[11px] font-semibold text-[#0F7B6C]">{cap.num}</span>
+                    <Check className="w-4 h-4 text-[#0F7B6C] shrink-0" />
+                  </div>
+                  <p className="text-sm font-heading font-semibold text-[#111114] leading-snug">
+                    {cap.text}
+                  </p>
                 </div>
               ))}
             </div>
@@ -698,28 +716,37 @@ export default function LandingPage() {
               </a>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-[#26262B] bg-[#16161C] divide-y sm:divide-y-0 sm:divide-x divide-[#26262B] rounded-2xl overflow-hidden">
               {[
                 {
+                  num: "01",
                   title: "Market and Trend Research",
                   desc: "Explore relevant market developments, competitors and audience opportunities.",
                 },
                 {
+                  num: "02",
                   title: "Historical Performance Analysis",
                   desc: "Use available campaign performance information to help inform future decisions.",
                 },
                 {
+                  num: "03",
                   title: "Campaign Strategy",
                   desc: "Develop campaign direction based on brand context, research and strategic objectives.",
                 },
                 {
+                  num: "04",
                   title: "Quality Evaluation",
                   desc: "Review campaign output against defined requirements before it moves forward.",
                 },
               ].map((item) => (
-                <div key={item.title} className="p-5 rounded-2xl bg-[#16161C] border border-[#26262B] space-y-2">
-                  <p className="font-heading font-bold text-sm text-white">{item.title}</p>
-                  <p className="text-xs text-white/70 leading-relaxed">{item.desc}</p>
+                <div key={item.num} className="p-6 sm:p-7 space-y-3 hover:bg-[#1C1C24] transition-colors">
+                  <span className="inline-block font-mono text-[11px] font-semibold text-emerald-400">
+                    {item.num}
+                  </span>
+                  <h3 className="font-heading font-bold text-base text-white leading-snug">
+                    {item.title}
+                  </h3>
+                  <p className="text-sm text-white/70 leading-relaxed">{item.desc}</p>
                 </div>
               ))}
             </div>
@@ -727,69 +754,6 @@ export default function LandingPage() {
             <p className="text-xs font-mono uppercase tracking-wider text-emerald-400">
               Less guesswork. More structured campaign thinking.
             </p>
-
-            {/* Interactive 6-Agent Graph */}
-            <AgentSwarmShowcase />
-
-            {/* 10. THE AI ARCHITECTURE */}
-            <div className="pt-12 border-t border-[#26262B] space-y-8">
-              <div className="space-y-3 max-w-3xl">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-400 font-semibold">
-                  THE INTELLIGENCE BEHIND BREIVA
-                </span>
-                <h3 className="font-heading text-2xl sm:text-4xl font-bold tracking-[-0.03em] text-white">
-                  Not another AI writing assistant. A team of specialists working together.
-                </h3>
-                <p className="text-sm sm:text-base text-white/75 leading-relaxed">
-                  Campaign development involves multiple disciplines. Research, brand understanding, performance analysis, strategy and creative development all play a role. Breiva brings these capabilities together through a coordinated multi-agent Campaign Intelligence workflow.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {[
-                  {
-                    num: "01",
-                    name: "Brand Intelligence Specialist",
-                    desc: "Understands client identity, positioning and brand guidelines.",
-                  },
-                  {
-                    num: "02",
-                    name: "Market & Trend Researcher",
-                    desc: "Researches market developments, competitors and relevant opportunities.",
-                  },
-                  {
-                    num: "03",
-                    name: "Historical Performance Analyst",
-                    desc: "Evaluates available performance data to identify useful insights.",
-                  },
-                  {
-                    num: "04",
-                    name: "Campaign Strategist",
-                    desc: "Transforms research and brand context into campaign direction.",
-                  },
-                  {
-                    num: "05",
-                    name: "Content Architect",
-                    desc: "Develops campaign concepts, content structures, scripts and storyboards.",
-                  },
-                  {
-                    num: "06",
-                    name: "Quality Evaluator",
-                    desc: "Reviews generated work against defined quality requirements.",
-                  },
-                ].map((agent) => (
-                  <div key={agent.num} className="p-5 rounded-2xl bg-[#16161C] border border-[#26262B] space-y-2">
-                    <span className="font-mono text-[11px] text-emerald-400 font-semibold">{agent.num}</span>
-                    <p className="font-heading font-bold text-sm text-white">{agent.name}</p>
-                    <p className="text-xs text-white/70 leading-relaxed">{agent.desc}</p>
-                  </div>
-                ))}
-              </div>
-
-              <p className="text-xs font-mono uppercase tracking-wider text-white/80">
-                Six specialized capabilities. One connected campaign workflow.
-              </p>
-            </div>
           </div>
         </section>
 
@@ -809,18 +773,21 @@ export default function LandingPage() {
                 A campaign strategy is only the beginning. Breiva helps transform campaign direction into structured creative deliverables that your team can review, refine and take into production.
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 border border-[#EAE7DF] bg-[#FAF9F6] divide-y sm:divide-y-0 divide-[#EAE7DF] rounded-2xl overflow-hidden">
                 {[
-                  "Generate campaign concepts and content ideas.",
-                  "Develop content plans.",
-                  "Create social media captions and copy.",
-                  "Generate video scripts and Reels concepts.",
-                  "Develop scene-by-scene storyboards.",
-                  "Refine individual content pieces before production.",
-                ].map((cap) => (
-                  <div key={cap} className="p-3.5 rounded-xl bg-[#FAF9F6] border border-[#EAE7DF] flex items-start gap-2 text-xs text-[#111114]">
-                    <Check className="w-3.5 h-3.5 text-[#0F7B6C] shrink-0 mt-0.5" />
-                    <span>{cap}</span>
+                  { num: "01", text: "Generate campaign concepts and content ideas." },
+                  { num: "02", text: "Develop content plans." },
+                  { num: "03", text: "Create social media captions and copy." },
+                  { num: "04", text: "Generate video scripts and Reels concepts." },
+                  { num: "05", text: "Develop scene-by-scene storyboards." },
+                  { num: "06", text: "Refine individual content pieces before production." },
+                ].map((cap, idx) => (
+                  <div
+                    key={cap.num}
+                    className={`p-4 sm:p-5 flex items-start gap-3 ${idx % 2 === 1 ? "sm:border-l sm:border-[#EAE7DF]" : ""} ${idx >= 2 ? "border-t border-[#EAE7DF]" : ""}`}
+                  >
+                    <span className="font-mono text-[11px] font-semibold text-[#0F7B6C] mt-0.5 shrink-0">{cap.num}</span>
+                    <span className="text-sm font-medium text-[#111114] leading-snug">{cap.text}</span>
                   </div>
                 ))}
               </div>
@@ -860,18 +827,21 @@ export default function LandingPage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border border-[#EAE7DF] bg-[#FFFFFF] rounded-2xl overflow-hidden">
               {[
-                "Manage multiple clients and projects.",
-                "Organize team responsibilities.",
-                "Create and assign tasks.",
-                "Track work across production stages.",
-                "Coordinate campaign execution.",
-                "Keep agency activities organized in one workspace.",
-              ].map((cap) => (
-                <div key={cap} className="p-3.5 rounded-xl bg-[#FFFFFF] border border-[#EAE7DF] flex items-start gap-2 text-xs text-[#111114] font-medium">
-                  <Check className="w-3.5 h-3.5 text-[#0F7B6C] shrink-0 mt-0.5" />
-                  <span>{cap}</span>
+                { num: "01", text: "Manage multiple clients and projects." },
+                { num: "02", text: "Organize team responsibilities." },
+                { num: "03", text: "Create and assign tasks." },
+                { num: "04", text: "Track work across production stages." },
+                { num: "05", text: "Coordinate campaign execution." },
+                { num: "06", text: "Keep agency activities organized in one workspace." },
+              ].map((cap, idx) => (
+                <div
+                  key={cap.num}
+                  className={`p-5 sm:p-6 space-y-2 border-[#EAE7DF] ${idx >= 3 ? "lg:border-t" : ""} ${idx % 3 !== 0 ? "lg:border-l" : ""} ${idx > 0 ? "border-t lg:border-t-0" : ""}`}
+                >
+                  <span className="font-mono text-[11px] font-semibold text-[#0F7B6C]">{cap.num}</span>
+                  <p className="text-sm font-heading font-semibold text-[#111114] leading-snug">{cap.text}</p>
                 </div>
               ))}
             </div>
@@ -1036,17 +1006,17 @@ export default function LandingPage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 border border-[#EAE7DF] bg-[#FAF9F6] divide-y sm:divide-y-0 sm:divide-x divide-[#EAE7DF] rounded-2xl overflow-hidden">
               {[
-                "Share content through secure review links.",
-                "Allow clients to approve or request changes.",
-                "Keep feedback connected to the relevant work.",
-                "Move approved work into the next production or publishing stage.",
-                "Manage social media publishing through supported integrations.",
+                { num: "01", text: "Share content through secure review links." },
+                { num: "02", text: "Allow clients to approve or request changes." },
+                { num: "03", text: "Keep feedback connected to the relevant work." },
+                { num: "04", text: "Move approved work into the next production or publishing stage." },
+                { num: "05", text: "Manage social media publishing through supported integrations." },
               ].map((cap) => (
-                <div key={cap} className="p-3.5 rounded-xl bg-[#FAF9F6] border border-[#EAE7DF] flex items-start gap-2 text-xs text-[#111114]">
-                  <Check className="w-3.5 h-3.5 text-[#0F7B6C] shrink-0 mt-0.5" />
-                  <span>{cap}</span>
+                <div key={cap.num} className="p-5 space-y-2 hover:bg-[#FFFFFF] transition-colors">
+                  <span className="font-mono text-[11px] font-semibold text-[#0F7B6C]">{cap.num}</span>
+                  <p className="text-sm font-medium text-[#111114] leading-snug">{cap.text}</p>
                 </div>
               ))}
             </div>
