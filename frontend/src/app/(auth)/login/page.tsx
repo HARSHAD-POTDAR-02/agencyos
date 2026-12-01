@@ -44,11 +44,8 @@ export default function LoginPage() {
       <div className="absolute bottom-10 right-10 w-80 h-80 bg-[#69A9D8]/10 rounded-full blur-[100px] pointer-events-none" />
 
       <div className="max-w-md w-full surface-card rounded-3xl border border-white/[0.08] p-8 shadow-2xl relative z-10 space-y-6 hero-enter">
-        {/* Logo and Title */}
+        {/* Title */}
         <div className="text-center space-y-2">
-          <div className="w-12 h-12 rounded-2xl bg-[#20202A] border border-white/[0.08] flex items-center justify-center text-[#A78BFA] font-heading font-extrabold text-xl shadow-xs mx-auto ring-1 ring-[#A78BFA]/20">
-            A
-          </div>
           <h1 className="text-2xl font-heading font-bold text-[#F2F0F7] tracking-tight">Breiva</h1>
           <p className="text-xs text-[#A3A0B0] max-w-xs mx-auto">
             Operating system for creative social media agencies
