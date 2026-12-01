@@ -38,9 +38,6 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
               href="/"
               className="flex items-center gap-2.5 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] focus-visible:ring-offset-2 rounded-md"
             >
-              <div className="w-8 h-8 rounded-md bg-[#111114] flex items-center justify-center text-white font-mono text-sm font-bold btn-press group-hover:scale-105">
-                A
-              </div>
               <div className="flex flex-col">
                 <span className="font-heading font-bold text-base tracking-tight text-[#111114] leading-tight">
                   Breiva
