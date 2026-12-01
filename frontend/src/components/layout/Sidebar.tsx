@@ -527,9 +527,6 @@ export function Sidebar() {
         {user ? (
           <div className={cn("flex items-center rounded-lg p-1 transition-colors w-full", isCollapsed ? "justify-center" : "justify-between gap-2 hover:bg-white/[0.03]")}>
             <div className="flex items-center gap-2 min-w-0">
-              <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-[#262630] to-[#17171E] border border-white/[0.1] shadow-inner flex items-center justify-center text-[#F2F0F7] font-semibold text-xs shrink-0 font-mono">
-                {user.full_name?.charAt(0).toUpperCase() || "A"}
-              </div>
               {!isCollapsed && (
                 <div className="min-w-0 flex-1">
                   <p className="text-xs font-semibold text-[#F2F0F7] truncate leading-tight">{user.full_name}</p>
