@@ -543,7 +543,7 @@ export default function LandingPage() {
                   Every great campaign starts with understanding the brand.
                 </h2>
                 <p className="text-sm sm:text-base text-[#6B6A65] font-sans leading-relaxed">
-                  Every client has a different voice, audience, positioning and creative direction. Breiva helps your team bring client context and brand guidelines into the campaign development process, so content isn&apos;t created in isolation.
+                  Keep each client&apos;s voice, audience, and content restrictions attached to every campaign.
                 </p>
               </div>
 
@@ -714,7 +714,7 @@ export default function LandingPage() {
                   Turn market insights into campaign strategies.
                 </h2>
                 <p className="text-sm sm:text-base text-white/75 font-sans leading-relaxed">
-                  A strong campaign needs more than a few AI-generated captions. It needs research, an understanding of the market, strategic direction and creative thinking. Breiva&apos;s Campaign Intelligence workflow brings specialized AI capabilities together to help your team move from research to structured campaign planning.
+                  Turn market research and past performance into clear campaign strategy—not generic captions.
                 </p>
               </div>
 
@@ -731,23 +731,23 @@ export default function LandingPage() {
               {[
                 {
                   num: "01",
-                  title: "Market and Trend Research",
-                  desc: "Explore relevant market developments, competitors and audience opportunities.",
+                  title: "Market & Trend Research",
+                  desc: "Competitors, trends, and audience opportunities.",
                 },
                 {
                   num: "02",
-                  title: "Historical Performance Analysis",
-                  desc: "Use available campaign performance information to help inform future decisions.",
+                  title: "Performance Analysis",
+                  desc: "Learn from past campaign results.",
                 },
                 {
                   num: "03",
                   title: "Campaign Strategy",
-                  desc: "Develop campaign direction based on brand context, research and strategic objectives.",
+                  desc: "Clear direction anchored to brand goals.",
                 },
                 {
                   num: "04",
                   title: "Quality Evaluation",
-                  desc: "Review campaign output against defined requirements before it moves forward.",
+                  desc: "Automated checks before work moves forward.",
                 },
               ].map((item) => (
                 <div key={item.num} className="p-6 sm:p-7 space-y-3 hover:bg-[#1C1C24] transition-colors">
@@ -781,7 +781,7 @@ export default function LandingPage() {
                 Turn campaign ideas into content your team can execute.
               </h2>
               <p className="text-sm sm:text-base text-[#6B6A65] leading-relaxed">
-                A campaign strategy is only the beginning. Breiva helps transform campaign direction into structured creative deliverables that your team can review, refine and take into production.
+                Transform strategy into captions, Reels scripts, and storyboards ready for production.
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 border border-[#EAE7DF] bg-[#FAF9F6] divide-y sm:divide-y-0 divide-[#EAE7DF] rounded-2xl overflow-hidden">
@@ -837,7 +837,7 @@ export default function LandingPage() {
                 Good campaigns need good operations.
               </h2>
               <p className="text-sm sm:text-base text-[#6B6A65] leading-relaxed">
-                Creative work involves more than creating content. People need responsibilities, deadlines and a clear understanding of what happens next. Breiva connects campaign planning with the work your team needs to execute.
+                Assign tasks, track production stages, and keep every client deliverable moving.
               </p>
             </div>
 
@@ -1019,7 +1019,7 @@ export default function LandingPage() {
                 Get work reviewed. Get feedback. Keep moving.
               </h2>
               <p className="text-sm sm:text-base text-[#6B6A65] font-sans leading-relaxed">
-                Client communication shouldn&apos;t become another production bottleneck. Breiva provides a straightforward approval workflow that allows clients to review shared work without navigating a complicated platform.
+                Share secure review links so clients approve in seconds—without logging into a complex portal.
               </p>
             </div>
 
@@ -1220,7 +1220,7 @@ export default function LandingPage() {
                 Every stage of the campaign connects.
               </h2>
               <p className="text-sm sm:text-base text-[#6B6A65] leading-relaxed">
-                A campaign shouldn&apos;t become a collection of disconnected tasks. Breiva brings the different stages of campaign execution into one workflow, helping your team maintain continuity from the initial brief through to delivery.
+                Every stage from brief to delivery—connected in one continuous workflow.
               </p>
             </div>
 
