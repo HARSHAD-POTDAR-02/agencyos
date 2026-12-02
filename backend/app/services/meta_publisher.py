@@ -700,8 +700,16 @@ async def publish_instagram_reel(
                 suffix = file_path.suffix.lower()
                 effective_content_type = "video/quicktime" if suffix in (".mov", ".qt") else "video/mp4"
 
-            with open(file_path, "rb") as f:
-                video_bytes = f.read()
+            async def _stream_video_chunks(path: Path, start_offset: int, chunk_size: int = 1024 * 1024):
+                import aiofiles
+                async with aiofiles.open(path, "rb") as af:
+                    if start_offset > 0:
+                        await af.seek(start_offset)
+                    while True:
+                        chunk = await af.read(chunk_size)
+                        if not chunk:
+                            break
+                        yield chunk
 
             upload_headers = {
                 "Authorization": f"OAuth {access_token}",
@@ -722,11 +730,10 @@ async def publish_instagram_reel(
             for attempt in range(max_upload_retries):
                 try:
                     upload_headers["offset"] = str(current_offset)
-                    chunk_to_send = video_bytes[current_offset:]
                     res_upload = await client.post(
                         upload_url,
                         headers=upload_headers,
-                        content=chunk_to_send,
+                        content=_stream_video_chunks(file_path, current_offset),
                         timeout=180.0,
                     )
                     if res_upload.status_code in (200, 201, 204):
