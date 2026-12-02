@@ -104,7 +104,7 @@ class Settings(BaseSettings):
     SMTP_PASSWORD: str = ""
     SMTP_USE_TLS: bool = True
     EMAIL_FROM: str = ""
-    EMAIL_FROM_NAME: str = "AgencyOS"
+    EMAIL_FROM_NAME: str = "Breiva"
     RESEND_API_KEY: str = ""
 
 
