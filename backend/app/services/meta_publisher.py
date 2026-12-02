@@ -651,16 +651,9 @@ async def publish_instagram_reel(
     version = _get_api_version()
     async with httpx.AsyncClient(timeout=180.0) as client:
         container_url = f"{GRAPH_API_BASE}/{version}/{instagram_business_id}/media"
-        is_public_remote_url = bool(
-            video_url
-            and video_url.lower().startswith("https://")
-            and not any(h in video_url.lower() for h in ("localhost", "127.0.0.1", "0.0.0.0"))
-        )
-        # Prefer direct public/presigned URL (e.g. Backblaze B2) first so Meta fetches
-        # directly without buffering video bytes through the API server's RAM.
-        use_resumable = bool(
-            not is_public_remote_url and local_file_path and Path(local_file_path).is_file()
-        )
+        # Prefer direct resumable binary upload (1 MB chunked streaming) when local_file_path
+        # is available so Meta never fails to fetch presigned B2 URLs (error 2207076).
+        use_resumable = bool(local_file_path and Path(local_file_path).is_file())
 
         if use_resumable:
             container_payload = {
@@ -1038,19 +1031,7 @@ async def publish_facebook_page_post(
 
         if is_video:
             video_url = f"{GRAPH_VIDEO_API_BASE}/{version}/{page_id}/videos"
-            is_public_remote_url = bool(
-                media_url
-                and media_url.lower().startswith("https://")
-                and not any(h in media_url.lower() for h in ("localhost", "127.0.0.1", "0.0.0.0"))
-            )
-            if is_public_remote_url:
-                payload = {
-                    "file_url": media_url,
-                    "description": caption,
-                    "access_token": page_token,
-                }
-                res = await client.post(video_url, data=payload)
-            elif local_file_path and Path(local_file_path).is_file():
+            if local_file_path and Path(local_file_path).is_file():
                 with open(local_file_path, "rb") as f:
                     mime = file_type or "video/mp4"
                     fname = file_name or Path(local_file_path).name

@@ -141,6 +141,7 @@ async def execute_publication_job(
     local_file_path = None
     file_type = None
     file_name = None
+    temp_downloaded_path: Path | None = None
     if version and version.storage_key:
         candidate_path = Path(settings.UPLOAD_DIR) / version.storage_key
         if not candidate_path.is_file():
@@ -152,6 +153,25 @@ async def execute_publication_job(
             local_file_path = str(candidate_path)
             file_type = version.file_type
             file_name = version.file_name
+        else:
+            # Ephemeral disk on Render may not have the file after a restart; stream from B2 to /tmp
+            try:
+                import tempfile
+                from app.services.storage_service import _get_boto3_client, _get_bucket_name, is_remote_storage_active
+                if is_remote_storage_active():
+                    s3 = _get_boto3_client()
+                    if s3:
+                        suffix = Path(version.file_name or version.storage_key).suffix or ".mp4"
+                        tmp_fd, tmp_name = tempfile.mkstemp(suffix=suffix)
+                        import os
+                        os.close(tmp_fd)
+                        await asyncio.to_thread(s3.download_file, _get_bucket_name(), version.storage_key, tmp_name)
+                        temp_downloaded_path = Path(tmp_name)
+                        local_file_path = str(temp_downloaded_path)
+                        file_type = version.file_type
+                        file_name = version.file_name
+            except Exception as dl_err:
+                logger.warning(f"Failed to stream {version.storage_key} from B2 to temp file: {dl_err}")
 
     from app.services.tunnel_service import get_effective_media_url, get_effective_public_base_url
     from app.services.storage_service import generate_presigned_url, is_remote_storage_active
@@ -444,3 +464,9 @@ async def execute_publication_job(
             last_error_category=category,
         )
         return False
+    finally:
+        if temp_downloaded_path and temp_downloaded_path.exists():
+            try:
+                temp_downloaded_path.unlink(missing_ok=True)
+            except Exception:
+                pass
