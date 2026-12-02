@@ -154,10 +154,24 @@ async def execute_publication_job(
             file_name = version.file_name
 
     from app.services.tunnel_service import get_effective_media_url, get_effective_public_base_url
+    from app.services.storage_service import generate_presigned_url, is_remote_storage_active
     effective_base = get_effective_public_base_url()
 
-    # Ensure media_url is a fully qualified URL for external provider download
+    # Ensure media_url is a fully qualified URL for external provider download.
+    # When remote object storage (Backblaze B2) is active and we have a storage_key,
+    # prefer a fresh B2 presigned URL so Meta pulls directly from B2 instead of Render RAM/disk.
     media_url = job.media_url_snapshot or ""
+    if (
+        version
+        and version.storage_key
+        and is_remote_storage_active()
+        and not media_url.strip().startswith("[")
+        and ("backblazeb2.com" not in media_url.lower())
+    ):
+        b2_url = generate_presigned_url(version.storage_key)
+        if b2_url:
+            media_url = b2_url
+
     if media_url and not media_url.startswith(("http://", "https://")):
         media_url = f"{effective_base}/uploads/{media_url.lstrip('/')}"
     elif any(h in media_url.lower() for h in ("localhost", "127.0.0.1", "0.0.0.0")) and not any(
