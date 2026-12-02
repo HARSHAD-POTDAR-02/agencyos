@@ -227,310 +227,323 @@ async def publish_deliverable(
         is_video = (latest_version.file_type or "").startswith("video/") or latest_version.storage_key.endswith(
             (".mp4", ".mov")
         )
+        temp_video_path: Path | None = None
+        if is_video and not local_file_str and not payload.media_url_override and latest_version.storage_key:
+            from app.services.storage_service import download_to_temp_file
+            temp_video_path = await download_to_temp_file(latest_version.storage_key, latest_version.file_name)
+            if temp_video_path:
+                local_file_str = str(temp_video_path)
 
-        if payload.platform in ("instagram", "facebook"):
+        try:
+            if payload.platform in ("instagram", "facebook"):
             # Lookup client's social account
-            account_res = await db.execute(
-                select(ClientSocialAccount).where(
-                    ClientSocialAccount.client_id == client.id,
-                    ClientSocialAccount.platform == payload.platform,
-                    ClientSocialAccount.is_active.is_(True),
+                account_res = await db.execute(
+                    select(ClientSocialAccount).where(
+                        ClientSocialAccount.client_id == client.id,
+                        ClientSocialAccount.platform == payload.platform,
+                        ClientSocialAccount.is_active.is_(True),
+                    )
                 )
-            )
-            social_account = account_res.scalar_one_or_none()
+                social_account = account_res.scalar_one_or_none()
 
-            if social_account is None:
-                raise HTTPException(
-                    status_code=status.HTTP_400_BAD_REQUEST,
-                    detail=(
-                        f"No active {payload.platform} account connected for client '{client.business_name}'. "
-                        "Please connect social credentials in the client workspace or choose manual publishing."
-                    ),
-                )
+                if social_account is None:
+                    raise HTTPException(
+                        status_code=status.HTTP_400_BAD_REQUEST,
+                        detail=(
+                            f"No active {payload.platform} account connected for client '{client.business_name}'. "
+                            "Please connect social credentials in the client workspace or choose manual publishing."
+                        ),
+                    )
 
-            try:
+                try:
+                    carousel_items = _resolve_carousel_items(payload, deliverable, latest_version)
+
+                    if payload.platform == "instagram":
+                        if not social_account.instagram_business_id:
+                            raise HTTPException(
+                                status_code=status.HTTP_400_BAD_REQUEST,
+                                detail="Instagram Business ID is missing from the connected social account.",
+                            )
+
+                        if len(carousel_items) >= 2:
+                            result = await publish_instagram_carousel(
+                                access_token=social_account.access_token,
+                                instagram_business_id=social_account.instagram_business_id,
+                                items=carousel_items,
+                                caption=caption,
+                            )
+                        elif is_video:
+                            result = await publish_instagram_reel(
+                                access_token=social_account.access_token,
+                                instagram_business_id=social_account.instagram_business_id,
+                                video_url=media_url,
+                                caption=caption,
+                                share_to_feed=payload.share_to_feed,
+                                local_file_path=local_file_str,
+                                file_type=latest_version.file_type,
+                            )
+                        else:
+                            # Ensure photo is converted to Instagram-compliant JPEG in sRGB
+                            ig_local_path, ig_storage_key = ensure_instagram_compatible_image(
+                                local_file_str, latest_version.storage_key
+                            )
+                            ig_media_url = payload.media_url_override or (
+                                get_effective_media_url(ig_storage_key) if ig_storage_key else media_url
+                            )
+
+                            result = await publish_instagram_photo(
+                                access_token=social_account.access_token,
+                                instagram_business_id=social_account.instagram_business_id,
+                                image_url=ig_media_url,
+                                caption=caption,
+                            )
+
+                        live_url = result.get("permalink")
+                        external_post_id = str(result.get("media_id"))
+                        success_message = f"Successfully published to Instagram profile {social_account.account_handle or ''}!"
+                        platform_results["instagram"] = {
+                            "success": True,
+                            "post_id": external_post_id,
+                            "permalink": live_url,
+                        }
+
+                    elif payload.platform == "facebook":
+                        if not social_account.facebook_page_id:
+                            raise HTTPException(
+                                status_code=status.HTTP_400_BAD_REQUEST,
+                                detail="Facebook Page ID is missing from the connected social account.",
+                            )
+
+                        if len(carousel_items) >= 2:
+                            result = await publish_facebook_carousel(
+                                access_token=social_account.access_token,
+                                page_id=social_account.facebook_page_id,
+                                items=carousel_items,
+                                caption=caption,
+                            )
+                        else:
+                            result = await publish_facebook_page_post(
+                                access_token=social_account.access_token,
+                                page_id=social_account.facebook_page_id,
+                                media_url=media_url,
+                                caption=caption,
+                                is_video=is_video,
+                                local_file_path=local_file_str,
+                                file_name=latest_version.file_name,
+                                file_type=latest_version.file_type,
+                            )
+                        live_url = result.get("permalink")
+                        external_post_id = str(result.get("post_id"))
+                        success_message = "Successfully published to Facebook Page!"
+                        platform_results["facebook"] = {
+                            "success": True,
+                            "post_id": external_post_id,
+                            "permalink": live_url,
+                        }
+
+                    existing_external_id = deliverable.external_post_id or ""
+                    already_has_ig = "ig:" in existing_external_id
+                    already_has_fb = "fb:" in existing_external_id
+
+                    if payload.platform == "instagram" and already_has_fb:
+                        fb_id = existing_external_id.split("fb:")[-1].split(",")[0]
+                        external_post_id = f"ig:{external_post_id},fb:{fb_id}"
+                        target_status = DeliverableStatus.published
+                        effective_platform = "both"
+                    elif payload.platform == "facebook" and already_has_ig:
+                        ig_id = existing_external_id.split("ig:")[-1].split(",")[0]
+                        external_post_id = f"ig:{ig_id},fb:{external_post_id}"
+                        target_status = DeliverableStatus.published
+                        effective_platform = "both"
+                    else:
+                        target_status = DeliverableStatus.published
+                        effective_platform = payload.platform
+
+                except MetaPublishingError as e:
+                    raise HTTPException(
+                        status_code=status.HTTP_400_BAD_REQUEST,
+                        detail=f"Meta Publishing failed: {str(e)}",
+                    )
+                except Exception as e:
+                    raise HTTPException(
+                        status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                        detail=f"Unexpected error during automated publishing: {str(e)}",
+                    )
+
+            elif payload.platform == "both":
+                # Dual-platform publishing: Instagram & Facebook
                 carousel_items = _resolve_carousel_items(payload, deliverable, latest_version)
+                accounts_res = await db.execute(
+                    select(ClientSocialAccount).where(
+                        ClientSocialAccount.client_id == client.id,
+                        ClientSocialAccount.is_active.is_(True),
+                    )
+                )
+                all_accounts = accounts_res.scalars().all()
+                ig_account = next((a for a in all_accounts if a.platform == "instagram" or a.instagram_business_id), None)
+                fb_account = next((a for a in all_accounts if a.platform == "facebook" or a.facebook_page_id), None)
 
-                if payload.platform == "instagram":
-                    if not social_account.instagram_business_id:
-                        raise HTTPException(
-                            status_code=status.HTTP_400_BAD_REQUEST,
-                            detail="Instagram Business ID is missing from the connected social account.",
-                        )
-
-                    if len(carousel_items) >= 2:
-                        result = await publish_instagram_carousel(
-                            access_token=social_account.access_token,
-                            instagram_business_id=social_account.instagram_business_id,
-                            items=carousel_items,
-                            caption=caption,
-                        )
-                    elif is_video:
-                        result = await publish_instagram_reel(
-                            access_token=social_account.access_token,
-                            instagram_business_id=social_account.instagram_business_id,
-                            video_url=media_url,
-                            caption=caption,
-                            share_to_feed=payload.share_to_feed,
-                            local_file_path=local_file_str,
-                            file_type=latest_version.file_type,
-                        )
-                    else:
-                        # Ensure photo is converted to Instagram-compliant JPEG in sRGB
-                        ig_local_path, ig_storage_key = ensure_instagram_compatible_image(
-                            local_file_str, latest_version.storage_key
-                        )
-                        ig_media_url = payload.media_url_override or (
-                            get_effective_media_url(ig_storage_key) if ig_storage_key else media_url
-                        )
-
-                        result = await publish_instagram_photo(
-                            access_token=social_account.access_token,
-                            instagram_business_id=social_account.instagram_business_id,
-                            image_url=ig_media_url,
-                            caption=caption,
-                        )
-
-                    live_url = result.get("permalink")
-                    external_post_id = str(result.get("media_id"))
-                    success_message = f"Successfully published to Instagram profile {social_account.account_handle or ''}!"
-                    platform_results["instagram"] = {
-                        "success": True,
-                        "post_id": external_post_id,
-                        "permalink": live_url,
-                    }
-
-                elif payload.platform == "facebook":
-                    if not social_account.facebook_page_id:
-                        raise HTTPException(
-                            status_code=status.HTTP_400_BAD_REQUEST,
-                            detail="Facebook Page ID is missing from the connected social account.",
-                        )
-
-                    if len(carousel_items) >= 2:
-                        result = await publish_facebook_carousel(
-                            access_token=social_account.access_token,
-                            page_id=social_account.facebook_page_id,
-                            items=carousel_items,
-                            caption=caption,
-                        )
-                    else:
-                        result = await publish_facebook_page_post(
-                            access_token=social_account.access_token,
-                            page_id=social_account.facebook_page_id,
-                            media_url=media_url,
-                            caption=caption,
-                            is_video=is_video,
-                            local_file_path=local_file_str,
-                            file_name=latest_version.file_name,
-                            file_type=latest_version.file_type,
-                        )
-                    live_url = result.get("permalink")
-                    external_post_id = str(result.get("post_id"))
-                    success_message = "Successfully published to Facebook Page!"
-                    platform_results["facebook"] = {
-                        "success": True,
-                        "post_id": external_post_id,
-                        "permalink": live_url,
-                    }
+                if not ig_account and not fb_account:
+                    raise HTTPException(
+                        status_code=status.HTTP_400_BAD_REQUEST,
+                        detail=f"No connected social accounts found for client '{client.business_name}'.",
+                    )
 
                 existing_external_id = deliverable.external_post_id or ""
-                already_has_ig = "ig:" in existing_external_id
-                already_has_fb = "fb:" in existing_external_id
+                already_has_ig = "ig:" in existing_external_id or (
+                    deliverable.publishing_platform == "instagram"
+                    and deliverable.status in (DeliverableStatus.published, DeliverableStatus.partially_published)
+                )
+                already_has_fb = "fb:" in existing_external_id or (
+                    deliverable.publishing_platform == "facebook"
+                    and deliverable.status in (DeliverableStatus.published, DeliverableStatus.partially_published)
+                )
 
-                if payload.platform == "instagram" and already_has_fb:
-                    fb_id = existing_external_id.split("fb:")[-1].split(",")[0]
-                    external_post_id = f"ig:{external_post_id},fb:{fb_id}"
+                # 1. Instagram (only if not already published)
+                if already_has_ig:
+                    existing_ig_id = (
+                        existing_external_id.split("ig:")[-1].split(",")[0]
+                        if "ig:" in existing_external_id
+                        else existing_external_id
+                    )
+                    platform_results["instagram"] = {
+                        "success": True,
+                        "post_id": existing_ig_id,
+                        "permalink": deliverable.live_post_url,
+                    }
+                elif ig_account and ig_account.instagram_business_id:
+                    try:
+                        if len(carousel_items) >= 2:
+                            ig_result = await publish_instagram_carousel(
+                                access_token=ig_account.access_token,
+                                instagram_business_id=ig_account.instagram_business_id,
+                                items=carousel_items,
+                                caption=caption,
+                            )
+                        elif is_video:
+                            ig_result = await publish_instagram_reel(
+                                access_token=ig_account.access_token,
+                                instagram_business_id=ig_account.instagram_business_id,
+                                video_url=media_url,
+                                caption=caption,
+                                share_to_feed=payload.share_to_feed,
+                                local_file_path=local_file_str,
+                                file_type=latest_version.file_type,
+                            )
+                        else:
+                            ig_local_path, ig_storage_key = ensure_instagram_compatible_image(
+                                local_file_str, latest_version.storage_key
+                            )
+                            ig_media_url = payload.media_url_override or (
+                                get_effective_media_url(ig_storage_key) if ig_storage_key else media_url
+                            )
+                            ig_result = await publish_instagram_photo(
+                                access_token=ig_account.access_token,
+                                instagram_business_id=ig_account.instagram_business_id,
+                                image_url=ig_media_url,
+                                caption=caption,
+                            )
+                        platform_results["instagram"] = {
+                            "success": True,
+                            "post_id": str(ig_result.get("media_id")),
+                            "permalink": ig_result.get("permalink"),
+                        }
+                    except Exception as e:
+                        platform_results["instagram"] = {
+                            "success": False,
+                            "error": str(e),
+                        }
+                else:
+                    platform_results["instagram"] = {
+                        "success": False,
+                        "error": "No connected Instagram Business account.",
+                    }
+
+                # 2. Facebook (only if not already published)
+                if already_has_fb:
+                    existing_fb_id = (
+                        existing_external_id.split("fb:")[-1].split(",")[0]
+                        if "fb:" in existing_external_id
+                        else existing_external_id
+                    )
+                    platform_results["facebook"] = {
+                        "success": True,
+                        "post_id": existing_fb_id,
+                        "permalink": deliverable.live_post_url,
+                    }
+                elif fb_account and fb_account.facebook_page_id:
+                    try:
+                        if len(carousel_items) >= 2:
+                            fb_result = await publish_facebook_carousel(
+                                access_token=fb_account.access_token,
+                                page_id=fb_account.facebook_page_id,
+                                items=carousel_items,
+                                caption=caption,
+                            )
+                        else:
+                            fb_result = await publish_facebook_page_post(
+                                access_token=fb_account.access_token,
+                                page_id=fb_account.facebook_page_id,
+                                media_url=media_url,
+                                caption=caption,
+                                is_video=is_video,
+                                local_file_path=local_file_str,
+                                file_name=latest_version.file_name,
+                                file_type=latest_version.file_type,
+                            )
+                        platform_results["facebook"] = {
+                            "success": True,
+                            "post_id": str(fb_result.get("post_id")),
+                            "permalink": fb_result.get("permalink"),
+                        }
+                    except Exception as e:
+                        platform_results["facebook"] = {
+                            "success": False,
+                            "error": str(e),
+                        }
+                else:
+                    platform_results["facebook"] = {
+                        "success": False,
+                        "error": "No connected Facebook Page.",
+                    }
+
+                ig_ok = platform_results.get("instagram", {}).get("success", False)
+                fb_ok = platform_results.get("facebook", {}).get("success", False)
+
+                if ig_ok and fb_ok:
+                    live_url = platform_results["instagram"].get("permalink") or platform_results["facebook"].get("permalink")
+                    external_post_id = f"ig:{platform_results['instagram']['post_id']},fb:{platform_results['facebook']['post_id']}"
+                    success_message = "Successfully published to both Instagram and Facebook Page!"
                     target_status = DeliverableStatus.published
                     effective_platform = "both"
-                elif payload.platform == "facebook" and already_has_ig:
-                    ig_id = existing_external_id.split("ig:")[-1].split(",")[0]
-                    external_post_id = f"ig:{ig_id},fb:{external_post_id}"
-                    target_status = DeliverableStatus.published
+                elif fb_ok and not ig_ok:
+                    live_url = platform_results["facebook"].get("permalink")
+                    external_post_id = f"fb:{platform_results['facebook']['post_id']}"
+                    success_message = f"Published to Facebook Page successfully. (Instagram failed: {platform_results['instagram'].get('error')})"
+                    target_status = DeliverableStatus.partially_published
+                    effective_platform = "both"
+                elif ig_ok and not fb_ok:
+                    live_url = platform_results["instagram"].get("permalink")
+                    external_post_id = f"ig:{platform_results['instagram']['post_id']}"
+                    success_message = f"Published to Instagram successfully. (Facebook failed: {platform_results['facebook'].get('error')})"
+                    target_status = DeliverableStatus.partially_published
                     effective_platform = "both"
                 else:
-                    target_status = DeliverableStatus.published
-                    effective_platform = payload.platform
-
-            except MetaPublishingError as e:
-                raise HTTPException(
-                    status_code=status.HTTP_400_BAD_REQUEST,
-                    detail=f"Meta Publishing failed: {str(e)}",
-                )
-            except Exception as e:
-                raise HTTPException(
-                    status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                    detail=f"Unexpected error during automated publishing: {str(e)}",
-                )
-
-        elif payload.platform == "both":
-            # Dual-platform publishing: Instagram & Facebook
-            carousel_items = _resolve_carousel_items(payload, deliverable, latest_version)
-            accounts_res = await db.execute(
-                select(ClientSocialAccount).where(
-                    ClientSocialAccount.client_id == client.id,
-                    ClientSocialAccount.is_active.is_(True),
-                )
-            )
-            all_accounts = accounts_res.scalars().all()
-            ig_account = next((a for a in all_accounts if a.platform == "instagram" or a.instagram_business_id), None)
-            fb_account = next((a for a in all_accounts if a.platform == "facebook" or a.facebook_page_id), None)
-
-            if not ig_account and not fb_account:
-                raise HTTPException(
-                    status_code=status.HTTP_400_BAD_REQUEST,
-                    detail=f"No connected social accounts found for client '{client.business_name}'.",
-                )
-
-            existing_external_id = deliverable.external_post_id or ""
-            already_has_ig = "ig:" in existing_external_id or (
-                deliverable.publishing_platform == "instagram"
-                and deliverable.status in (DeliverableStatus.published, DeliverableStatus.partially_published)
-            )
-            already_has_fb = "fb:" in existing_external_id or (
-                deliverable.publishing_platform == "facebook"
-                and deliverable.status in (DeliverableStatus.published, DeliverableStatus.partially_published)
-            )
-
-            # 1. Instagram (only if not already published)
-            if already_has_ig:
-                existing_ig_id = (
-                    existing_external_id.split("ig:")[-1].split(",")[0]
-                    if "ig:" in existing_external_id
-                    else existing_external_id
-                )
-                platform_results["instagram"] = {
-                    "success": True,
-                    "post_id": existing_ig_id,
-                    "permalink": deliverable.live_post_url,
-                }
-            elif ig_account and ig_account.instagram_business_id:
+                    # Both failed
+                    raise HTTPException(
+                        status_code=status.HTTP_400_BAD_REQUEST,
+                        detail=(
+                            f"Publishing failed on both platforms. "
+                            f"Instagram: {platform_results['instagram'].get('error')}. "
+                            f"Facebook: {platform_results['facebook'].get('error')}."
+                        ),
+                    )
+        finally:
+            if temp_video_path and temp_video_path.exists():
                 try:
-                    if len(carousel_items) >= 2:
-                        ig_result = await publish_instagram_carousel(
-                            access_token=ig_account.access_token,
-                            instagram_business_id=ig_account.instagram_business_id,
-                            items=carousel_items,
-                            caption=caption,
-                        )
-                    elif is_video:
-                        ig_result = await publish_instagram_reel(
-                            access_token=ig_account.access_token,
-                            instagram_business_id=ig_account.instagram_business_id,
-                            video_url=media_url,
-                            caption=caption,
-                            share_to_feed=payload.share_to_feed,
-                            local_file_path=local_file_str,
-                            file_type=latest_version.file_type,
-                        )
-                    else:
-                        ig_local_path, ig_storage_key = ensure_instagram_compatible_image(
-                            local_file_str, latest_version.storage_key
-                        )
-                        ig_media_url = payload.media_url_override or (
-                            get_effective_media_url(ig_storage_key) if ig_storage_key else media_url
-                        )
-                        ig_result = await publish_instagram_photo(
-                            access_token=ig_account.access_token,
-                            instagram_business_id=ig_account.instagram_business_id,
-                            image_url=ig_media_url,
-                            caption=caption,
-                        )
-                    platform_results["instagram"] = {
-                        "success": True,
-                        "post_id": str(ig_result.get("media_id")),
-                        "permalink": ig_result.get("permalink"),
-                    }
-                except Exception as e:
-                    platform_results["instagram"] = {
-                        "success": False,
-                        "error": str(e),
-                    }
-            else:
-                platform_results["instagram"] = {
-                    "success": False,
-                    "error": "No connected Instagram Business account.",
-                }
-
-            # 2. Facebook (only if not already published)
-            if already_has_fb:
-                existing_fb_id = (
-                    existing_external_id.split("fb:")[-1].split(",")[0]
-                    if "fb:" in existing_external_id
-                    else existing_external_id
-                )
-                platform_results["facebook"] = {
-                    "success": True,
-                    "post_id": existing_fb_id,
-                    "permalink": deliverable.live_post_url,
-                }
-            elif fb_account and fb_account.facebook_page_id:
-                try:
-                    if len(carousel_items) >= 2:
-                        fb_result = await publish_facebook_carousel(
-                            access_token=fb_account.access_token,
-                            page_id=fb_account.facebook_page_id,
-                            items=carousel_items,
-                            caption=caption,
-                        )
-                    else:
-                        fb_result = await publish_facebook_page_post(
-                            access_token=fb_account.access_token,
-                            page_id=fb_account.facebook_page_id,
-                            media_url=media_url,
-                            caption=caption,
-                            is_video=is_video,
-                            local_file_path=local_file_str,
-                            file_name=latest_version.file_name,
-                            file_type=latest_version.file_type,
-                        )
-                    platform_results["facebook"] = {
-                        "success": True,
-                        "post_id": str(fb_result.get("post_id")),
-                        "permalink": fb_result.get("permalink"),
-                    }
-                except Exception as e:
-                    platform_results["facebook"] = {
-                        "success": False,
-                        "error": str(e),
-                    }
-            else:
-                platform_results["facebook"] = {
-                    "success": False,
-                    "error": "No connected Facebook Page.",
-                }
-
-            ig_ok = platform_results.get("instagram", {}).get("success", False)
-            fb_ok = platform_results.get("facebook", {}).get("success", False)
-
-            if ig_ok and fb_ok:
-                live_url = platform_results["instagram"].get("permalink") or platform_results["facebook"].get("permalink")
-                external_post_id = f"ig:{platform_results['instagram']['post_id']},fb:{platform_results['facebook']['post_id']}"
-                success_message = "Successfully published to both Instagram and Facebook Page!"
-                target_status = DeliverableStatus.published
-                effective_platform = "both"
-            elif fb_ok and not ig_ok:
-                live_url = platform_results["facebook"].get("permalink")
-                external_post_id = f"fb:{platform_results['facebook']['post_id']}"
-                success_message = f"Published to Facebook Page successfully. (Instagram failed: {platform_results['instagram'].get('error')})"
-                target_status = DeliverableStatus.partially_published
-                effective_platform = "both"
-            elif ig_ok and not fb_ok:
-                live_url = platform_results["instagram"].get("permalink")
-                external_post_id = f"ig:{platform_results['instagram']['post_id']}"
-                success_message = f"Published to Instagram successfully. (Facebook failed: {platform_results['facebook'].get('error')})"
-                target_status = DeliverableStatus.partially_published
-                effective_platform = "both"
-            else:
-                # Both failed
-                raise HTTPException(
-                    status_code=status.HTTP_400_BAD_REQUEST,
-                    detail=(
-                        f"Publishing failed on both platforms. "
-                        f"Instagram: {platform_results['instagram'].get('error')}. "
-                        f"Facebook: {platform_results['facebook'].get('error')}."
-                    ),
-                )
+                    temp_video_path.unlink(missing_ok=True)
+                except Exception:
+                    pass
 
     # 4. Update Deliverable Status and Publishing Metadata
     deliverable.status = target_status if payload.mode == "automated" else DeliverableStatus.published

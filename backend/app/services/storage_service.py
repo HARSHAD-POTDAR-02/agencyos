@@ -271,3 +271,33 @@ def generate_presigned_url(storage_key: str, expires_in: int | None = None) -> s
     except Exception as e:
         logger.error(f"Error generating presigned URL for {storage_key}: {e}")
         return None
+
+
+async def download_to_temp_file(storage_key: str, file_name: str | None = None) -> Path | None:
+    """
+    Streams a remote B2/S3 object directly to a temporary file on disk (avoiding RAM buffering).
+    Returns the temp Path, or None if remote storage is inactive or download fails.
+    """
+    if not is_remote_storage_active():
+        return None
+    s3 = _get_boto3_client()
+    if not s3:
+        return None
+
+    import asyncio
+    import os
+    import tempfile
+
+    suffix = Path(file_name or storage_key).suffix or ".mp4"
+    tmp_fd, tmp_name = tempfile.mkstemp(suffix=suffix)
+    os.close(tmp_fd)
+    try:
+        await asyncio.to_thread(s3.download_file, _get_bucket_name(), storage_key, tmp_name)
+        return Path(tmp_name)
+    except Exception as e:
+        logger.warning(f"Failed to stream {storage_key} from B2 to temp file: {e}")
+        try:
+            Path(tmp_name).unlink(missing_ok=True)
+        except Exception:
+            pass
+        return None
