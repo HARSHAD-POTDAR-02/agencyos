@@ -228,11 +228,25 @@ async def publish_deliverable(
             (".mp4", ".mov")
         )
         temp_video_path: Path | None = None
-        if is_video and not local_file_str and not payload.media_url_override and latest_version.storage_key:
-            from app.services.storage_service import download_to_temp_file
+        is_media_asset = is_video or (latest_version.file_type or "").startswith("image/") or latest_version.storage_key.lower().endswith(
+            (".jpg", ".jpeg", ".png", ".webp", ".gif", ".mp4", ".mov")
+        )
+        if not local_file_str and not payload.media_url_override and latest_version.storage_key and is_media_asset:
+            from app.services.storage_service import download_to_temp_file, is_remote_storage_active
             temp_video_path = await download_to_temp_file(latest_version.storage_key, latest_version.file_name)
             if temp_video_path:
                 local_file_str = str(temp_video_path)
+            elif payload.mode == "automated" and is_remote_storage_active():
+                carousel_check = _resolve_carousel_items(payload, deliverable, latest_version)
+                if len(carousel_check) < 2 and not latest_version.storage_key.startswith(("http://", "https://")):
+                    raise HTTPException(
+                        status_code=status.HTTP_400_BAD_REQUEST,
+                        detail=(
+                            "Media file could not be found in Backblaze B2 or local storage "
+                            "(it may have been uploaded before B2 storage was configured). "
+                            "Please re-upload the video/asset to this deliverable and try publishing again."
+                        ),
+                    )
 
         try:
             if payload.platform in ("instagram", "facebook"):

@@ -732,6 +732,7 @@ async def publish_instagram_reel(
             for attempt in range(max_upload_retries):
                 try:
                     upload_headers["offset"] = str(current_offset)
+                    upload_headers["Content-Length"] = str(max(0, file_size - current_offset))
                     res_upload = await client.post(
                         upload_url,
                         headers=upload_headers,

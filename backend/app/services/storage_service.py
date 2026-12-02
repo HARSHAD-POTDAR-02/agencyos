@@ -85,47 +85,56 @@ def _upload_root() -> Path:
 async def save_file(file: UploadFile, deliverable_id: uuid.UUID) -> tuple[str, str, int]:
     """
     Persist an uploaded file to Backblaze B2 (if configured) and mirror to local cache.
+    Streams in 1 MB chunks to keep RAM flat on 512 MB containers.
 
     Returns:
         (storage_key, checksum_sha256, file_size_bytes)
     """
-    # 1. Read bytes to compute checksum and size
-    file_bytes = await file.read()
-    checksum = hashlib.sha256(file_bytes).hexdigest()
-    file_size = len(file_bytes)
-
-    # 2. Build unique storage key
     suffix = Path(file.filename or "file").suffix
     unique_name = f"{uuid.uuid4().hex}{suffix}"
     storage_key = f"{deliverable_id}/{unique_name}"
 
-    # 3. Always mirror to local cache for fast aspect-ratio conversion & preview
     local_root = _upload_root()
     dest_dir = local_root / str(deliverable_id)
     dest_dir.mkdir(parents=True, exist_ok=True)
     dest_path = dest_dir / unique_name
-    async with aiofiles.open(dest_path, "wb") as f:
-        await f.write(file_bytes)
 
-    # 4. Upload to Backblaze B2 / S3 if active
+    hasher = hashlib.sha256()
+    file_size = 0
+    chunk_size = 1024 * 1024
+
+    async with aiofiles.open(dest_path, "wb") as f:
+        while True:
+            chunk = await file.read(chunk_size)
+            if not chunk:
+                break
+            await f.write(chunk)
+            hasher.update(chunk)
+            file_size += len(chunk)
+
+    checksum = hasher.hexdigest()
+
+    # Upload to Backblaze B2 / S3 using streaming upload_file (avoids loading file into RAM)
     s3 = _get_boto3_client()
     if s3:
         bucket = _get_bucket_name()
         content_type = file.content_type or "application/octet-stream"
 
         def _sync_upload():
-            s3.put_object(
-                Bucket=bucket,
-                Key=storage_key,
-                Body=file_bytes,
-                ContentType=content_type,
+            s3.upload_file(
+                str(dest_path),
+                bucket,
+                storage_key,
+                ExtraArgs={"ContentType": content_type},
             )
 
         try:
             await asyncio.to_thread(_sync_upload)
             logger.info(f"Successfully uploaded {storage_key} ({file_size} bytes) to Backblaze B2 [{bucket}].")
         except Exception as e:
-            logger.error(f"Error uploading to Backblaze B2, fell back to local storage: {e}")
+            logger.error(f"Error uploading to Backblaze B2: {e}")
+            if (settings.APP_ENV or "").lower() == "production":
+                raise RuntimeError(f"Failed to persist media to Backblaze B2: {e}") from e
 
     return storage_key, checksum, file_size
 
