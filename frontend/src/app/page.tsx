@@ -408,43 +408,35 @@ export default function LandingPage() {
             <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111114] max-w-3xl">
               Your agency shouldn&apos;t run on ten different tools.
             </h2>
-            <div className="text-sm sm:text-base text-[#6B6A65] max-w-3xl space-y-3 leading-relaxed">
-              <p>
-                Client information lives in spreadsheets. Campaign strategies sit in documents. Creative teams work across separate platforms. Feedback arrives through emails and messages. Tasks get lost between conversations.
-              </p>
-              <p>
-                And somehow, your team is expected to keep everything moving.
-              </p>
-              <p className="font-medium text-[#111114]">
-                The problem isn&apos;t that agencies lack tools. It&apos;s that those tools don&apos;t work together.
-              </p>
-            </div>
+            <p className="text-sm sm:text-base text-[#6B6A65] max-w-3xl leading-relaxed">
+              Client briefs in docs, feedback in WhatsApp, tasks in spreadsheets—the problem isn&apos;t a lack of tools, it&apos;s that they don&apos;t work together.
+            </p>
           </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#EAE7DF]">
+          <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#EAE7DF]">
             {[
               {
                 num: "01",
                 title: "Disconnected workflows",
-                desc: "Your team constantly switches between platforms to get a single campaign completed.",
+                desc: "Constant tab-switching to ship a single campaign.",
                 bg: "",
               },
               {
                 num: "02",
-                title: "Scattered client information",
-                desc: "Brand guidelines, preferences, campaign history and feedback are spread across different places.",
+                title: "Scattered client context",
+                desc: "Brand rules and history buried across drives.",
                 bg: "bg-[#FFFFFF]/60",
               },
               {
                 num: "03",
-                title: "Manual campaign planning",
-                desc: "Research, strategy, content ideation and quality checks take time and effort.",
+                title: "Manual planning",
+                desc: "Research, strategy, and QA eat up hours.",
                 bg: "md:border-t md:border-[#EAE7DF]",
               },
               {
                 num: "04",
                 title: "Operational overhead",
-                desc: "Managing people, deadlines, client feedback and delivery becomes harder with every new client.",
+                desc: "Every new client adds coordination chaos.",
                 bg: "md:border-t md:border-[#EAE7DF] bg-[#FFFFFF]/60",
               },
             ].map((item) => (
