@@ -210,17 +210,12 @@ export default function LandingPage() {
                 Run campaigns. Manage clients. Grow your agency.
               </h1>
 
-              <div
-                className="space-y-3 text-base sm:text-lg text-[#6B6A65] max-w-xl leading-[1.6] font-sans hero-enter"
+              <p
+                className="text-base sm:text-lg text-[#6B6A65] max-w-xl leading-[1.6] font-sans hero-enter"
                 style={{ "--enter-delay": "95ms" } as React.CSSProperties}
               >
-                <p>
-                  From the first client brief to the final delivered campaign, Breiva brings your agency&apos;s entire workflow into one intelligent workspace.
-                </p>
-                <p>
-                  Research opportunities, develop campaign strategies, create content, coordinate your team and manage client approvals — without juggling disconnected tools.
-                </p>
-              </div>
+                Plan campaigns, write on-brand content, coordinate your team, and collect client approvals—in one workspace.
+              </p>
 
               <div
                 className="flex flex-wrap items-center gap-3 pt-2 hero-enter"
@@ -495,15 +490,9 @@ export default function LandingPage() {
               <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111114]">
                 One workspace. Your entire agency.
               </h2>
-              <div className="space-y-2 text-sm sm:text-base text-[#6B6A65] font-sans leading-relaxed">
-                <p>Breiva connects the people, processes and intelligence behind your agency&apos;s work.</p>
-                <p>
-                  Manage client relationships, develop campaigns, generate creative direction, organize production, collect approvals and manage delivery — through one connected platform.
-                </p>
-                <p>
-                  Instead of coordinating work across disconnected applications, your team can work from a shared operating environment.
-                </p>
-              </div>
+              <p className="text-sm sm:text-base text-[#6B6A65] font-sans leading-relaxed">
+                Manage clients, strategy, content, approvals, and delivery from one shared operating environment.
+              </p>
             </div>
 
             <div className="shrink-0">
