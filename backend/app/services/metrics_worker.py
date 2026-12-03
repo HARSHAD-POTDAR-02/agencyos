@@ -63,6 +63,46 @@ async def sync_account_metrics(account: ClientSocialAccount, db: AsyncSession) -
                     deliv.shares_count = int(post.get("shares"))
                 updated_posts += 1
 
+                # Compounding Cortex Loop: record high-performing posts as active winning_pattern facts
+                views = deliv.views_count or 0
+                likes = deliv.likes_count or 0
+                shares = deliv.shares_count or 0
+                if views >= 500 or likes >= 25 or shares >= 5:
+                    try:
+                        import uuid
+                        from app.models.cortex import BrandFact, FactStatusEnum, FactTypeEnum
+                        prov_key = f"meta_post:{post_id}"
+                        existing_win = (
+                            await db.execute(
+                                select(BrandFact.id).where(
+                                    BrandFact.client_id == account.client_id,
+                                    BrandFact.provenance_location == prov_key,
+                                )
+                            )
+                        ).scalar_one_or_none()
+                        if not existing_win:
+                            caption_snippet = (post.get("caption") or deliv.title or "").strip().replace("\n", " ")[:120]
+                            db.add(
+                                BrandFact(
+                                    id=uuid.uuid4(),
+                                    client_id=account.client_id,
+                                    scope="client",
+                                    fact_type=FactTypeEnum.winning_pattern.value,
+                                    status=FactStatusEnum.active.value,
+                                    statement=(
+                                        f"High-performing {deliv.format_type or 'social'} post "
+                                        f"({views} views, {likes} likes, {shares} shares): \"{caption_snippet}\""
+                                    ),
+                                    rationale="Auto-captured from live Meta Insights performance telemetry.",
+                                    channels=[account.platform or "instagram"],
+                                    confidence_score=0.9,
+                                    provenance_quote=caption_snippet,
+                                    provenance_location=prov_key,
+                                )
+                            )
+                    except Exception as cortex_win_err:
+                        logger.debug(f"Could not record winning pattern in Cortex: {cortex_win_err}")
+
         # Also pull engagement comments as backup sync
         sync_res = await sync_client_social_engagement(agency_id, account.client_id, db)
         comments_synced = sync_res.get("comments_synced", 0)

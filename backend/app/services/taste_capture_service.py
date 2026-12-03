@@ -10,6 +10,7 @@ from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm.attributes import flag_modified
 
+from app.core.config import settings
 from app.core.llm import invoke_structured_llm
 from app.models.brand_profile import BrandProfile
 
@@ -93,7 +94,7 @@ async def capture_cortex_taste_memory(
         extraction: TasteExtractionResult = await invoke_structured_llm(
             prompt=prompt,
             schema_class=TasteExtractionResult,
-            model="nvidia/nemotron-3.5-bolt-e4b",
+            model=settings.MARKET_RESEARCH_MODEL,
             temperature=0.1,
             max_tokens=1500,
         )
@@ -131,22 +132,31 @@ async def capture_cortex_taste_memory(
         brand_profile.taste_memory = existing_memory
         flag_modified(brand_profile, "taste_memory")
 
-        # Also surface extracted taste rules in Cortex Memory Review Queue
+        # Also surface extracted taste rules in Cortex Memory (auto-activate client-sourced rules)
         try:
-            from app.models.cortex import BrandFact
+            from app.models.cortex import BrandFact, FactStatusEnum, FactTypeEnum
+            is_client_source = any(k in source.lower() for k in ("client", "review", "portal"))
+            target_status = FactStatusEnum.active.value if is_client_source else FactStatusEnum.proposed.value
+            existing_facts_res = await db.execute(
+                select(BrandFact.statement).where(BrandFact.client_id == client_id)
+            )
+            existing_statements = {s.lower() for s in existing_facts_res.scalars().all() if s}
+
             for r in new_rules_records:
-                fact_type = "taboo" if r["category"] == "dont" else "guardrail"
+                if r["rule"].lower() in existing_statements:
+                    continue
+                fact_type = FactTypeEnum.taboo.value if r["category"] == "dont" else FactTypeEnum.guardrail.value
                 db.add(
                     BrandFact(
                         id=uuid.uuid4(),
                         client_id=client_id,
                         scope="client",
                         fact_type=fact_type,
-                        status="proposed",
+                        status=target_status,
                         statement=r["rule"],
-                        rationale=f"Extracted from client/manager revision feedback ({r['source']}): {r['reason']}",
+                        rationale=f"Extracted from {r['source']} feedback: {r['reason']}",
                         channels=["all"],
-                        confidence_score=0.85,
+                        confidence_score=0.9 if is_client_source else 0.85,
                         provenance_quote=r["extracted_from"],
                         provenance_location=r["source"],
                     )
