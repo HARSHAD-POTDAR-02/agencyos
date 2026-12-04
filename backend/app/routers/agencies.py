@@ -120,6 +120,10 @@ async def update_agency(
         agency.name = payload.name.strip()
     if payload.timezone is not None and payload.timezone.strip():
         agency.timezone = payload.timezone.strip()
+    if payload.logo_url is not None:
+        agency.logo_url = payload.logo_url.strip() or None
+    if payload.brand_color is not None:
+        agency.brand_color = payload.brand_color.strip() or None
 
     await db.commit()
     await db.refresh(agency)

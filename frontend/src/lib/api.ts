@@ -138,6 +138,8 @@ export interface AgencyDetail {
   name: string;
   slug: string;
   timezone: string;
+  logo_url?: string | null;
+  brand_color?: string | null;
   credits_balance: number;
   is_active: boolean;
   created_at: string;
@@ -156,7 +158,11 @@ export const agencyApi = {
   get: (agencyId: string, token: string) =>
     apiFetch<AgencyDetail>(`/agencies/${agencyId}`, { token }),
 
-  update: (agencyId: string, data: { name?: string; timezone?: string }, token: string) =>
+  update: (
+    agencyId: string,
+    data: { name?: string; timezone?: string; logo_url?: string | null; brand_color?: string | null },
+    token: string
+  ) =>
     apiFetch<AgencyDetail>(`/agencies/${agencyId}`, { method: "PATCH", body: data, token }),
 
   topUpCredits: (agencyId: string, credits: number, token: string) =>
@@ -1797,6 +1803,9 @@ export interface PublicReviewRoom {
   live_post_url: string | null;
   client_id: string;
   client_name: string;
+  agency_name?: string | null;
+  agency_logo_url?: string | null;
+  agency_brand_color?: string | null;
   brand_voice: string | null;
   campaign_id: string;
   campaign_name: string;

@@ -17,6 +17,8 @@ class AgencyCreate(BaseModel):
 class AgencyUpdate(BaseModel):
     name: str | None = None
     timezone: str | None = None
+    logo_url: str | None = None
+    brand_color: str | None = None
 
 
 class AgencyCreditsTopUpRequest(BaseModel):
@@ -30,6 +32,8 @@ class AgencyOut(BaseModel):
     name: str
     slug: str
     timezone: str
+    logo_url: str | None = None
+    brand_color: str | None = None
     credits_balance: int = 1000
     is_active: bool
     created_at: datetime

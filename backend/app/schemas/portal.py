@@ -33,6 +33,9 @@ class PortalDeliverableOut(BaseModel):
     campaign_name: str | None = None
     client_id: uuid.UUID
     client_name: str | None = None
+    agency_name: str | None = None
+    agency_logo_url: str | None = None
+    agency_brand_color: str | None = None
     title: str
     deliverable_type: str
     platform: str

@@ -36,6 +36,9 @@ interface QueueItem {
   title: string;
   client_id: string;
   client_name: string | null;
+  agency_name?: string | null;
+  agency_logo_url?: string | null;
+  agency_brand_color?: string | null;
   campaign_id?: string;
   campaign_name?: string | null;
   deliverable_type: string;
@@ -250,6 +253,10 @@ function PortalHomeContent() {
   }
 
   const primaryClient = clients.length > 0 ? clients[0] : null;
+  const brandedDeliverable = deliverables.find((d) => d.agency_name || d.agency_logo_url) || deliverables[0];
+  const agencyName = brandedDeliverable?.agency_name || (primaryClient ? primaryClient.business_name : "Breiva");
+  const agencyLogoUrl = brandedDeliverable?.agency_logo_url || null;
+  const agencyBrandColor = brandedDeliverable?.agency_brand_color || "#A78BFA";
 
   return (
     <div className="min-h-screen bg-[#101014] text-[#F2F0F7] pb-24">
@@ -257,14 +264,28 @@ function PortalHomeContent() {
       <header className="sticky top-0 z-30 bg-[#17171E] border-b border-white/[0.08] shadow-sm">
         <div className="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-xl bg-[#20202A] border border-white/[0.08] flex items-center justify-center text-[#A78BFA] shadow-xs">
-              <Sparkles className="w-4 h-4 text-[#A78BFA]" />
+            <div
+              className="w-8 h-8 rounded-xl bg-[#20202A] border border-white/[0.08] flex items-center justify-center shadow-xs overflow-hidden"
+              style={{ color: agencyBrandColor }}
+            >
+              {agencyLogoUrl ? (
+                <img src={agencyLogoUrl} alt={agencyName} className="w-full h-full object-contain p-1" />
+              ) : (
+                <Sparkles className="w-4 h-4" style={{ color: agencyBrandColor }} />
+              )}
             </div>
             <div className="flex items-center gap-2">
               <span className="text-sm font-heading font-bold tracking-tight text-[#F2F0F7]">
-                {primaryClient ? primaryClient.business_name : "Breiva"}
+                {agencyName}
               </span>
-              <span className="text-[10px] font-mono font-bold text-[#A78BFA] bg-[#A78BFA]/10 px-2.5 py-0.5 rounded-full border border-[#A78BFA]/30 uppercase">
+              <span
+                className="text-[10px] font-mono font-bold px-2.5 py-0.5 rounded-full border uppercase"
+                style={{
+                  color: agencyBrandColor,
+                  backgroundColor: `${agencyBrandColor}1A`,
+                  borderColor: `${agencyBrandColor}4D`,
+                }}
+              >
                 Client Review Portal
               </span>
             </div>

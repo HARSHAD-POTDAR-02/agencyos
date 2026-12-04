@@ -12,6 +12,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from app.core.config import settings
 from app.core.database import get_db
 from app.dependencies import get_current_user
+from app.models.agency import Agency
 from app.models.approval import Approval, ApprovalDecision
 from app.models.campaign import Campaign
 from app.models.client import Client
@@ -104,6 +105,7 @@ async def _build_portal_deliverable_out(
         )
 
     sorted_versions = sorted(deliv.content_versions, key=lambda v: v.version_number)
+    agency = await db.get(Agency, cl.agency_id)
 
     return PortalDeliverableOut(
         id=deliv.id,
@@ -111,6 +113,9 @@ async def _build_portal_deliverable_out(
         campaign_name=camp.name,
         client_id=cl.id,
         client_name=cl.business_name,
+        agency_name=agency.name if agency else None,
+        agency_logo_url=agency.logo_url if agency else None,
+        agency_brand_color=agency.brand_color if agency else None,
         title=deliv.title,
         deliverable_type=deliv.deliverable_type,
         platform=deliv.platform,

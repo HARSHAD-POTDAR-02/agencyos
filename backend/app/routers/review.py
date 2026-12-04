@@ -355,9 +355,10 @@ async def get_public_review_room(
 
     # Fetch deliverable with full relations
     deliv_res = await db.execute(
-        select(Deliverable, Campaign, Client)
+        select(Deliverable, Campaign, Client, Agency)
         .join(Campaign, Deliverable.campaign_id == Campaign.id)
         .join(Client, Campaign.client_id == Client.id)
+        .join(Agency, Client.agency_id == Agency.id)
         .options(
             selectinload(Deliverable.content_versions),
             selectinload(Deliverable.comments),
@@ -372,7 +373,7 @@ async def get_public_review_room(
             detail="Deliverable associated with this review link could not be found.",
         )
 
-    deliverable, campaign, client = row
+    deliverable, campaign, client, agency = row
 
     # Commit view count update
     await db.commit()
@@ -435,6 +436,9 @@ async def get_public_review_room(
         live_post_url=deliverable.live_post_url,
         client_id=client.id,
         client_name=client.business_name,
+        agency_name=agency.name,
+        agency_logo_url=agency.logo_url,
+        agency_brand_color=agency.brand_color,
         brand_voice=client.brand_profiles[0].brand_voice if client.brand_profiles else None,
         campaign_id=campaign.id,
         campaign_name=campaign.name,

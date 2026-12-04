@@ -307,11 +307,25 @@ function PortalDeliverableContent() {
       <header className="sticky top-0 z-30 bg-[#17171E] border-b border-white/[0.08] shadow-sm">
         <div className="max-w-6xl mx-auto px-6 h-14 flex items-center justify-between">
           <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-[#20202A] border border-white/[0.08] flex items-center justify-center text-[#A78BFA] shadow-xs">
-              <Sparkles className="w-4 h-4 text-[#A78BFA]" />
+            <div
+              className="w-8 h-8 rounded-xl bg-[#20202A] border border-white/[0.08] flex items-center justify-center shadow-xs overflow-hidden"
+              style={{ color: (deliverable as any).agency_brand_color || "#A78BFA" }}
+            >
+              {(deliverable as any).agency_logo_url ? (
+                <img
+                  src={(deliverable as any).agency_logo_url}
+                  alt={(deliverable as any).agency_name || "Agency"}
+                  className="w-full h-full object-contain p-1"
+                />
+              ) : (
+                <Sparkles
+                  className="w-4 h-4"
+                  style={{ color: (deliverable as any).agency_brand_color || "#A78BFA" }}
+                />
+              )}
             </div>
             <span className="text-sm font-heading font-bold text-[#F2F0F7] tracking-tight">
-              Breiva
+              {(deliverable as any).agency_name || "Breiva"}
             </span>
             <span className="text-white/[0.2] mx-1">|</span>
             <Link

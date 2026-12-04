@@ -19,6 +19,8 @@ class Agency(Base):
     name: Mapped[str] = mapped_column(String(255), nullable=False)
     slug: Mapped[str] = mapped_column(String(100), unique=True, nullable=False, index=True)
     timezone: Mapped[str] = mapped_column(String(64), default="Asia/Kolkata", nullable=False)
+    logo_url: Mapped[str | None] = mapped_column(String(1000), nullable=True)
+    brand_color: Mapped[str | None] = mapped_column(String(32), nullable=True)
     credits_balance: Mapped[int] = mapped_column(Integer, default=1000, nullable=False)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True, nullable=False)
     created_at: Mapped[datetime] = mapped_column(

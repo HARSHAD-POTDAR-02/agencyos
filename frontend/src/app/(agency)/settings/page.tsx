@@ -29,6 +29,8 @@ export default function SettingsPage() {
 
   const [agencyName, setAgencyName] = useState(currentAgency?.agency_name || "Breiva Workspace");
   const [timezone, setTimezone] = useState("Asia/Kolkata");
+  const [logoUrl, setLogoUrl] = useState("");
+  const [brandColor, setBrandColor] = useState("#7C3AED");
   const [currency, setCurrency] = useState("USD ($)");
   const [primaryModel, setPrimaryModel] = useState("claude-3-5-sonnet");
   const [strictBrandEnforcement, setStrictBrandEnforcement] = useState(true);
@@ -48,6 +50,8 @@ export default function SettingsPage() {
       .then((detail) => {
         setAgencyName(detail.name);
         setTimezone(detail.timezone || "Asia/Kolkata");
+        setLogoUrl(detail.logo_url || "");
+        setBrandColor(detail.brand_color || "#7C3AED");
       })
       .catch(() => {});
   }, [token, effectiveAgencyId]);
@@ -85,7 +89,12 @@ export default function SettingsPage() {
     try {
       await agencyApi.update(
         effectiveAgencyId,
-        { name: agencyName.trim(), timezone },
+        {
+          name: agencyName.trim(),
+          timezone,
+          logo_url: logoUrl.trim() || null,
+          brand_color: brandColor.trim() || null,
+        },
         token
       );
       if (refreshAgencies) await refreshAgencies();
@@ -204,6 +213,49 @@ export default function SettingsPage() {
             </label>
             <div className="h-9 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-black/[0.02] dark:bg-white/[0.02] px-3 flex items-center text-xs font-mono text-emerald-600 dark:text-emerald-400 font-semibold">
               Strict Multi-Tenant Row Security (Active)
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-[11px] font-mono font-medium text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider mb-1">
+              White-Label Logo URL (Client Portal)
+            </label>
+            <div className="flex items-center gap-2">
+              <input
+                type="url"
+                placeholder="https://youragency.com/logo.png"
+                value={logoUrl}
+                onChange={(e) => setLogoUrl(e.target.value)}
+                className="w-full h-9 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[#FBFBFA] dark:bg-[#101014] px-3 text-xs text-[#191919] dark:text-[#F2F0F7] focus:outline-none focus:border-purple-500"
+              />
+              {logoUrl.trim() && (
+                <img
+                  src={logoUrl.trim()}
+                  alt="Agency logo preview"
+                  className="w-9 h-9 rounded-xl object-contain border border-black/[0.08] dark:border-white/[0.08] bg-white dark:bg-[#101014] shrink-0 p-1"
+                />
+              )}
+            </div>
+          </div>
+
+          <div>
+            <label className="block text-[11px] font-mono font-medium text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider mb-1">
+              Client Portal Accent Color
+            </label>
+            <div className="flex items-center gap-2">
+              <input
+                type="color"
+                value={brandColor || "#7C3AED"}
+                onChange={(e) => setBrandColor(e.target.value)}
+                className="w-10 h-9 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-transparent p-0.5 cursor-pointer shrink-0"
+              />
+              <input
+                type="text"
+                value={brandColor}
+                onChange={(e) => setBrandColor(e.target.value)}
+                placeholder="#7C3AED"
+                className="w-full h-9 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[#FBFBFA] dark:bg-[#101014] px-3 text-xs font-mono text-[#191919] dark:text-[#F2F0F7] focus:outline-none focus:border-purple-500"
+              />
             </div>
           </div>
         </div>

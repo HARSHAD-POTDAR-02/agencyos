@@ -92,6 +92,9 @@ class PublicReviewRoomOut(BaseModel):
     live_post_url: str | None = None
     client_id: uuid.UUID
     client_name: str
+    agency_name: str | None = None
+    agency_logo_url: str | None = None
+    agency_brand_color: str | None = None
     brand_voice: str | None = None
     campaign_id: uuid.UUID
     campaign_name: str
