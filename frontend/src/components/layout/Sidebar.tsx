@@ -204,6 +204,12 @@ export function Sidebar() {
           icon: FileCheck2,
           badge: approvalCount !== null && approvalCount > 0 ? String(approvalCount) : null,
         },
+        {
+          name: "Discussion",
+          href: "/discussion",
+          icon: MessagesSquare,
+          badge: null,
+        },
       ],
     },
     {

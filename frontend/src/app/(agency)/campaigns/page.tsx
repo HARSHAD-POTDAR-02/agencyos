@@ -2838,18 +2838,6 @@ function CampaignStudioContent() {
             <span className="hidden sm:inline text-[11px]">History ({chatSessions.length})</span>
           </button>
 
-          {/* Discussion Button (Active when campaign exists) */}
-          {activeCampaignId && clientCampaigns.some((c) => c.id === activeCampaignId) && (
-            <button
-              type="button"
-              onClick={() => setIsDiscussionOpen(true)}
-              className="flex items-center gap-1.5 px-2.5 py-1 text-xs font-medium rounded-lg bg-white hover:bg-[#F1F1EF] text-[#37352F] hover:text-[#191919] border border-[#E3E2DE] dark:bg-white/[0.06] dark:hover:bg-white/[0.1] dark:text-[#F2F0F7] dark:border-white/[0.08] transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer shadow-2xs"
-              title="Open Campaign Discussion"
-            >
-              <span className="text-[11px]">Discussion</span>
-            </button>
-          )}
-
           {/* Pitch Deck Button (Active when campaign exists) */}
           {activeCampaignId && clientCampaigns.some((c) => c.id === activeCampaignId) && (
             <button
