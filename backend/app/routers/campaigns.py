@@ -2705,9 +2705,7 @@ async def list_campaign_discussion(
     _: Membership = Depends(require_agency_member),
     db: AsyncSession = Depends(get_db),
 ) -> list[CampaignDiscussionMessageOut]:
-    campaign = await db.get(Campaign, campaign_id)
-    if not campaign or campaign.agency_id != agency_id:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Campaign not found.")
+    await assert_campaign_belongs_to_agency(campaign_id, agency_id, db)
 
     res = await db.execute(
         select(_CampaignDiscussionMessage)
@@ -2733,9 +2731,7 @@ async def create_campaign_discussion_message(
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> CampaignDiscussionMessageOut:
-    campaign = await db.get(Campaign, campaign_id)
-    if not campaign or campaign.agency_id != agency_id:
-        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Campaign not found.")
+    await assert_campaign_belongs_to_agency(campaign_id, agency_id, db)
 
     role_str = membership.role.value if hasattr(membership.role, "value") else str(membership.role)
     msg = _CampaignDiscussionMessage(
