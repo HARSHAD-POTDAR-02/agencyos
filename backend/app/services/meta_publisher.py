@@ -1687,7 +1687,10 @@ async def like_instagram_comment(
                 data={"access_token": access_token},
             )
             data = res.json()
-            return res.status_code == 200 and data.get("success", False)
+            if res.status_code == 200 and data.get("success", False):
+                return True
+            logger.warning(f"Meta like_instagram_comment rejected ({res.status_code}): {data}")
+            return False
         except Exception as e:
             logger.warning(f"Failed to like Instagram comment: {e}")
             return False
@@ -1713,7 +1716,10 @@ async def hide_instagram_comment(
                 },
             )
             data = res.json()
-            return res.status_code == 200 and data.get("success", False)
+            if res.status_code == 200 and data.get("success", False):
+                return True
+            logger.warning(f"Meta like_instagram_comment rejected ({res.status_code}): {data}")
+            return False
         except Exception as e:
             logger.warning(f"Failed to hide Instagram comment: {e}")
             return False

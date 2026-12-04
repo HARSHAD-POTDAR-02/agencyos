@@ -317,6 +317,12 @@ async def like_comment(
     if not account:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="Linked social account not found.")
 
+    if comment.is_liked_by_brand:
+        out = SocialCommentOut.model_validate(comment)
+        if comment.client:
+            out.client_name = comment.client.business_name
+        return out
+
     try:
         success = await like_instagram_comment(
             access_token=account.access_token,
@@ -326,11 +332,16 @@ async def like_comment(
         logger.warning(f"Error liking comment on Meta: {e}")
         success = False
 
-    if success or True:  # Mark liked in AgencyOS state
-        comment.is_liked_by_brand = True
-        comment.like_count += 1
-        await db.commit()
-        await db.refresh(comment)
+    if not success:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Meta did not accept the comment like (Instagram Graph API may restrict liking this comment).",
+        )
+
+    comment.is_liked_by_brand = True
+    comment.like_count += 1
+    await db.commit()
+    await db.refresh(comment)
 
     out = SocialCommentOut.model_validate(comment)
     if comment.client:

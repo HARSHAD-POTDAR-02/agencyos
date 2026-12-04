@@ -4,6 +4,7 @@ import React, { useEffect, useState, useCallback, useMemo, useRef, Suspense } fr
 import Link from "next/link";
 import { useAuth } from "@/lib/auth-context";
 import { useAgencyWebSocket } from "@/lib/websocket-context";
+import { useLiveRefresh } from "@/lib/use-live-refresh";
 import { engagementApi, clientApi, API_BASE } from "@/lib/api";
 import {
   MessagesSquare,
@@ -219,8 +220,10 @@ function EngagementContent() {
   const [replyText, setReplyText] = useState<string>("");
   const [dmText, setDmText] = useState<string>("");
   const [sendingReply, setSendingReply] = useState<boolean>(false);
+  const [likingComment, setLikingComment] = useState<boolean>(false);
   const [generatingAI, setGeneratingAI] = useState<boolean>(false);
   const [aiSuggestions, setAiSuggestions] = useState<Array<{ tone: string; title: string; reply: string }>>([]);
+  const lastCommentIdRef = useRef<string | null>(null);
 
   // Toast notification
   const [toast, setToast] = useState<{ text: string; type: "success" | "error" } | null>(null);
@@ -329,14 +332,18 @@ function EngagementContent() {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [sortedMessages]);
 
-  // Load AI suggestions whenever active comment changes
+  // Load AI suggestions only when switching to a different comment (never clobber typed replyText on background refresh)
   useEffect(() => {
     if (!activeComment) {
+      lastCommentIdRef.current = null;
       setReplyText("");
       setAiSuggestions([]);
       return;
     }
-    setReplyText(activeComment.reply_text || activeComment.ai_suggested_reply || "");
+    if (lastCommentIdRef.current !== activeComment.id) {
+      lastCommentIdRef.current = activeComment.id;
+      setReplyText(activeComment.reply_text || activeComment.ai_suggested_reply || "");
+    }
     if (activeComment.ai_suggested_reply_options && activeComment.ai_suggested_reply_options.length > 0) {
       setAiSuggestions(
         activeComment.ai_suggested_reply_options.map((opt, idx) => ({
@@ -349,6 +356,8 @@ function EngagementContent() {
       setAiSuggestions([]);
     }
   }, [activeComment]);
+
+  useLiveRefresh(() => fetchData(true), 15000, Boolean(effectiveAgencyId && token));
 
   // Sync feed with Meta Graph API
   const handleSyncFeed = async () => {
@@ -381,15 +390,19 @@ function EngagementContent() {
   // Like comment
   const handleLikeComment = async () => {
     if (!activeComment || !effectiveAgencyId || !token) return;
+    if (activeComment.is_liked_by_brand || likingComment) return;
 
+    setLikingComment(true);
     try {
-      await engagementApi.likeComment(effectiveAgencyId, activeComment.id, token);
+      const updated = await engagementApi.likeComment(effectiveAgencyId, activeComment.id, token);
       setComments((prev) =>
-        prev.map((c) => (c.id === activeComment.id ? { ...c, is_liked_by_brand: true, like_count: c.like_count + 1 } : c))
+        prev.map((c) => (c.id === activeComment.id ? { ...c, ...updated, is_liked_by_brand: true } : c))
       );
       showToast("Liked comment on Instagram!", "success");
     } catch (err: any) {
       showToast(err.message || "Failed to like comment", "error");
+    } finally {
+      setLikingComment(false);
     }
   };
 
@@ -856,7 +869,8 @@ function EngagementContent() {
                     <div className="flex items-center gap-1.5">
                       <button
                         onClick={handleLikeComment}
-                        className={`p-1.5 rounded-lg border text-xs font-medium flex items-center gap-1 transition-colors ${
+                        disabled={activeComment.is_liked_by_brand || likingComment}
+                        className={`p-1.5 rounded-lg border text-xs font-medium flex items-center gap-1 transition-colors disabled:opacity-70 disabled:cursor-not-allowed ${
                           activeComment.is_liked_by_brand
                             ? "bg-rose-500/15 border-rose-500/30 text-rose-600 dark:text-rose-400"
                             : "bg-[#EFEFED] hover:bg-[#E5E5E2] border-black/[0.08] text-[#37352F] dark:bg-[#20202B] dark:border-[#2C2C3C] dark:text-[#8A8797] dark:hover:text-white"

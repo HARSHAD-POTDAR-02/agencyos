@@ -4,6 +4,7 @@ import React, { useState, useEffect, useCallback, Suspense, useMemo } from "reac
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";
+import { useLiveRefresh } from "@/lib/use-live-refresh";
 import { clientApi, publishingApi, analyticsApi, MonthlyReport, LiveMetaPostItem, ClientAnalyticsBenchmarks } from "@/lib/api";
 import {
   BarChart3,
@@ -767,6 +768,8 @@ function ReportsContent() {
       loadReport();
     }
   }, [selectedClientId, selectedMonth, selectedYear, loadReport]);
+
+  useLiveRefresh(() => loadReport(true), 20000, Boolean(selectedClientId && token && effectiveAgencyId));
 
   // Load Historical Benchmarks & Outliers
   const fetchBenchmarks = useCallback(async () => {

@@ -1492,7 +1492,7 @@ async def review_task_work(
                 "assignee_id": str(task.assignee_id) if task.assignee_id else None,
             },
         )
-        if target_status in (TaskStatus.approved, TaskStatus.done):
+        if task.status in (TaskStatus.approved, TaskStatus.done):
             await ws_manager.broadcast_to_agency(
                 agency_id=agency_id,
                 event=AgencyWSEvent.PIPELINE_STAGE_UNLOCKED,

@@ -4,6 +4,7 @@ import React, { useEffect, useState, useCallback, Suspense } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";
+import { useLiveRefresh } from "@/lib/use-live-refresh";
 import { approvalApi, publishingApi } from "@/lib/api";
 import {
   FileCheck2,
@@ -244,6 +245,8 @@ function ApprovalsContent() {
   useEffect(() => {
     load();
   }, [load]);
+
+  useLiveRefresh(() => load(true), 15000, Boolean(token && effectiveAgencyId));
 
   // Keyboard navigation: 'R' to refresh
   useEffect(() => {

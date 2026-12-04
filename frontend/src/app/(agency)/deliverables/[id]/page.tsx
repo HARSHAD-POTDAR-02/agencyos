@@ -4,6 +4,7 @@ import React, { useEffect, useState, useCallback, Suspense, useRef } from "react
 import { useParams, useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/lib/auth-context";
+import { useLiveRefresh } from "@/lib/use-live-refresh";
 import { deliverableApi, approvalApi, publishingApi, reviewApi, API_BASE } from "@/lib/api";
 import { useAgencyWebSocket } from "@/lib/websocket-context";
 import PublishModal from "@/components/publishing/PublishModal";
@@ -333,6 +334,8 @@ function DeliverableDetailContent() {
   useEffect(() => {
     fetchDeliverable();
   }, [fetchDeliverable]);
+
+  useLiveRefresh(fetchDeliverable, 15000, Boolean(token && effectiveAgencyId && id));
 
   useEffect(() => {
     if (taskIdParam) {

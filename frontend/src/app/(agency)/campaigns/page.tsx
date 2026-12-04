@@ -4,6 +4,7 @@ import React, { useEffect, useState, useCallback, useRef, Suspense } from "react
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/lib/auth-context";
+import { useLiveRefresh } from "@/lib/use-live-refresh";
 import { clientApi, campaignApi, studioApi, agencyApi, operationalWorkflowApi } from "@/lib/api";
 import { ContextualCanvas } from "@/components/campaign-studio/ContextualCanvas";
 import { ExportPreviewModal } from "@/components/campaign-studio/ExportPreviewModal";
@@ -553,6 +554,14 @@ function CampaignStudioContent() {
       loadClientCampaigns(selectedClientId);
     }
   }, [selectedClientId, loadClientCampaigns]);
+
+  useLiveRefresh(
+    () => {
+      if (selectedClientId) void loadClientCampaigns(selectedClientId);
+    },
+    15000,
+    Boolean(selectedClientId && token && effectiveAgencyId)
+  );
 
   // Cancel / dismiss campaign generation suggestion
   const handleCancelGenerationSuggestion = () => {
