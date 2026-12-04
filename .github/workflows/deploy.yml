@@ -1,0 +1,43 @@
+name: Deploy Backend to OCI
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "backend/**"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy via SSH to OCI
+        env:
+          OCI_HOST: ${{ secrets.OCI_HOST }}
+          OCI_USER: ${{ secrets.OCI_USER }}
+          OCI_SSH_KEY: ${{ secrets.OCI_SSH_KEY }}
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$OCI_SSH_KEY" > ~/.ssh/id_ed25519
+          chmod 600 ~/.ssh/id_ed25519
+          ssh-keyscan -H "$OCI_HOST" >> ~/.ssh/known_hosts
+
+          ssh -i ~/.ssh/id_ed25519 "${OCI_USER}@${OCI_HOST}" <<'EOF'
+            set -e
+            cd ~/agencyos
+            git fetch origin main
+            git reset --hard origin/main
+            sudo docker build -t breiva-backend:latest backend
+            sudo docker rm -f breiva-backend || true
+            sudo docker run -d \
+              --name breiva-backend \
+              --restart unless-stopped \
+              -p 127.0.0.1:8000:8000 \
+              --env-file ~/agencyos/backend/.env \
+              breiva-backend:latest
+            sleep 10
+            curl -fsS http://127.0.0.1:8000/health
+            sudo docker image prune -f
+          EOF
