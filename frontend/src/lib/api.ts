@@ -331,6 +331,40 @@ export const campaignApi = {
   get: (agencyId: string, campaignId: string, token: string) =>
     apiFetch(`/agencies/${agencyId}/campaigns/${campaignId}`, { token }),
 
+  listDiscussion: (agencyId: string, campaignId: string, token: string) =>
+    apiFetch<Array<{
+      id: string;
+      agency_id: string;
+      campaign_id: string;
+      author_user_id?: string | null;
+      author_name: string;
+      author_role: string;
+      content: string;
+      created_at: string;
+    }>>(`/agencies/${agencyId}/campaigns/${campaignId}/discussion`, { token }),
+
+  postDiscussion: (agencyId: string, campaignId: string, content: string, token: string) =>
+    apiFetch<{
+      id: string;
+      agency_id: string;
+      campaign_id: string;
+      author_user_id?: string | null;
+      author_name: string;
+      author_role: string;
+      content: string;
+      created_at: string;
+    }>(`/agencies/${agencyId}/campaigns/${campaignId}/discussion`, {
+      method: "POST",
+      body: { content },
+      token,
+    }),
+
+  deleteDiscussion: (agencyId: string, campaignId: string, messageId: string, token: string) =>
+    apiFetch<void>(`/agencies/${agencyId}/campaigns/${campaignId}/discussion/${messageId}`, {
+      method: "DELETE",
+      token,
+    }),
+
   generatePlan: (agencyId: string, clientId: string, data: Record<string, unknown>, token: string) =>
     apiFetch(`/agencies/${agencyId}/clients/${clientId}/campaigns/generate-plan`, { method: "POST", body: data, token }),
 

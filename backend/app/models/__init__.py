@@ -66,3 +66,4 @@ from app.models.cortex import (  # noqa: F401
     MemoryScopeEnum,
     SourceTypeEnum,
 )
+from app.models.campaign_discussion import CampaignDiscussionMessage  # noqa: F401

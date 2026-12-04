@@ -333,7 +333,16 @@ class ContentArchitectAgent:
 
         slots_prompt = "\n\n".join(slot_blocks)
 
+        from app.services.discussion_service import get_campaign_discussion_context
+        discussion_notes = await get_campaign_discussion_context(state.get("campaign_id"))
+        discussion_block = (
+            f"\n### TEAM DISCUSSION NOTES (MUST RESPECT)\n{discussion_notes}\n"
+            if discussion_notes
+            else ""
+        )
+
         prompt = f"""You are the Lead Creative Director and Content Architect for AgencyOS.
+{discussion_block}
 Your task is to generate high-density, production-ready deliverable plans for EXACTLY {len(batch_slots)} slots:
 
 {revision_section}

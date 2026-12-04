@@ -2668,3 +2668,111 @@ async def sync_campaign_from_run(
     return CampaignOut.model_validate(campaign)
 
 
+
+
+# ---------------------------------------------------------------------------
+# Campaign Discussion (Team Collaboration + Agent Context)
+# ---------------------------------------------------------------------------
+from pydantic import BaseModel as _DiscussionBaseModel, Field as _DiscussionField
+from app.dependencies import get_current_user
+from app.models.campaign_discussion import CampaignDiscussionMessage as _CampaignDiscussionMessage
+
+
+class CampaignDiscussionMessageCreate(_DiscussionBaseModel):
+    content: str = _DiscussionField(..., min_length=1, max_length=4000)
+
+
+class CampaignDiscussionMessageOut(_DiscussionBaseModel):
+    id: uuid.UUID
+    agency_id: uuid.UUID
+    campaign_id: uuid.UUID
+    author_user_id: uuid.UUID | None = None
+    author_name: str
+    author_role: str
+    content: str
+    created_at: datetime
+
+    model_config = {"from_attributes": True}
+
+
+@router.get(
+    "/{campaign_id}/discussion",
+    response_model=list[CampaignDiscussionMessageOut],
+)
+async def list_campaign_discussion(
+    agency_id: uuid.UUID,
+    campaign_id: uuid.UUID,
+    _: Membership = Depends(require_agency_member),
+    db: AsyncSession = Depends(get_db),
+) -> list[CampaignDiscussionMessageOut]:
+    campaign = await db.get(Campaign, campaign_id)
+    if not campaign or campaign.agency_id != agency_id:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Campaign not found.")
+
+    res = await db.execute(
+        select(_CampaignDiscussionMessage)
+        .where(
+            _CampaignDiscussionMessage.agency_id == agency_id,
+            _CampaignDiscussionMessage.campaign_id == campaign_id,
+        )
+        .order_by(_CampaignDiscussionMessage.created_at.asc())
+    )
+    return [CampaignDiscussionMessageOut.model_validate(m) for m in res.scalars().all()]
+
+
+@router.post(
+    "/{campaign_id}/discussion",
+    response_model=CampaignDiscussionMessageOut,
+    status_code=status.HTTP_201_CREATED,
+)
+async def create_campaign_discussion_message(
+    agency_id: uuid.UUID,
+    campaign_id: uuid.UUID,
+    payload: CampaignDiscussionMessageCreate,
+    membership: Membership = Depends(require_agency_member),
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> CampaignDiscussionMessageOut:
+    campaign = await db.get(Campaign, campaign_id)
+    if not campaign or campaign.agency_id != agency_id:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Campaign not found.")
+
+    role_str = membership.role.value if hasattr(membership.role, "value") else str(membership.role)
+    msg = _CampaignDiscussionMessage(
+        id=uuid.uuid4(),
+        agency_id=agency_id,
+        campaign_id=campaign_id,
+        author_user_id=current_user.id,
+        author_name=current_user.full_name or current_user.email.split("@")[0],
+        author_role=role_str,
+        content=payload.content.strip(),
+    )
+    db.add(msg)
+    await db.commit()
+    await db.refresh(msg)
+    return CampaignDiscussionMessageOut.model_validate(msg)
+
+
+@router.delete(
+    "/{campaign_id}/discussion/{message_id}",
+    status_code=status.HTTP_200_OK,
+)
+async def delete_campaign_discussion_message(
+    agency_id: uuid.UUID,
+    campaign_id: uuid.UUID,
+    message_id: uuid.UUID,
+    membership: Membership = Depends(require_agency_member),
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, bool]:
+    msg = await db.get(_CampaignDiscussionMessage, message_id)
+    if not msg or msg.agency_id != agency_id or msg.campaign_id != campaign_id:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Discussion message not found.")
+
+    role_str = membership.role.value if hasattr(membership.role, "value") else str(membership.role)
+    if msg.author_user_id != current_user.id and role_str not in ("owner", "manager"):
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Not authorized to delete this message.")
+
+    await db.delete(msg)
+    await db.commit()
+    return {"deleted": True}

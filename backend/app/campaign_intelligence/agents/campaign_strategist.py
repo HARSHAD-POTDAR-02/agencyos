@@ -628,6 +628,14 @@ class CampaignStrategistAgent:
             for t in slot_targets
         ])
 
+        from app.services.discussion_service import get_campaign_discussion_context
+        discussion_notes = await get_campaign_discussion_context(state.get("campaign_id"))
+        discussion_block = (
+            f"\n### 7. TEAM DISCUSSION NOTES (MUST RESPECT)\n{discussion_notes}\n"
+            if discussion_notes
+            else ""
+        )
+
         prompt = f"""You are the Campaign Strategist Agent for AgencyOS.
 Synthesize the internal brand reality, external market research, and historical campaign track record to formulate a comprehensive, high-converting social media campaign strategy.
 
@@ -657,7 +665,7 @@ Synthesize the internal brand reality, external market research, and historical 
 ### 6. PLANNED DELIVERABLE SLOTS TARGETS
 Construct exactly {len(slot_targets)} slots in `deliverable_slots` matching these pre-planned quotas:
 {targets_prompt}
-
+{discussion_block}
 ### STRATEGIC QUALITY & ANTI-FLUFF MANDATE
 - **Zero Agency Clichés:** Strictly forbid generic marketing buzzwords and filler phrases: "elevate", "unlock", "seamless", "unleash", "next-level", "game-changer", "revolutionize", "curated experience", "secret society", "hidden gem", "holistic journey", or "synergy". Write like a sharp, category-defining strategist—not a template.
 - **Contrarian Specificity:** Every claim must be anchored to a concrete mechanism, named trade-off, or verifiable brand/research fact from the context above. If a sentence could apply to any competitor in the same category, rewrite it until it is unmistakably about *this* brand.
