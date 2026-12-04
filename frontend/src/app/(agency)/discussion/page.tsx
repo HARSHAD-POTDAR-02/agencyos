@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useCallback, useRef } from "react";
-import { MessagesSquare, Send, Trash2, Loader2, Sparkles, Building2, Layers } from "lucide-react";
+import { MessagesSquare, Send, Trash2, Loader2, Sparkles, Building2, Layers, Plus } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 import { clientApi, campaignApi } from "@/lib/api";
 import { useLiveRefresh } from "@/lib/use-live-refresh";
@@ -34,6 +34,9 @@ export default function DiscussionPage() {
   const [sending, setSending] = useState(false);
   const [draft, setDraft] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const [showNewCampaign, setShowNewCampaign] = useState(false);
+  const [newCampaignTitle, setNewCampaignTitle] = useState("");
+  const [creatingCampaign, setCreatingCampaign] = useState(false);
   const listEndRef = useRef<HTMLDivElement | null>(null);
 
   // Load clients
@@ -135,6 +138,34 @@ export default function DiscussionPage() {
     }
   };
 
+  const handleCreateCampaign = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newCampaignTitle.trim() || !effectiveAgencyId || !selectedClientId || !token || creatingCampaign) return;
+    setCreatingCampaign(true);
+    setError(null);
+    try {
+      const now = new Date();
+      const created = (await campaignApi.create(
+        effectiveAgencyId,
+        selectedClientId,
+        {
+          title: newCampaignTitle.trim(),
+          period_month: now.getMonth() + 1,
+          period_year: now.getFullYear(),
+        },
+        token
+      )) as CampaignItem;
+      setCampaigns((prev) => [created, ...prev]);
+      setSelectedCampaignId(created.id);
+      setNewCampaignTitle("");
+      setShowNewCampaign(false);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Failed to create campaign");
+    } finally {
+      setCreatingCampaign(false);
+    }
+  };
+
   return (
     <div className="h-[calc(100vh-3.5rem)] flex flex-col bg-[#FBFBFA] dark:bg-[#101014] text-[#191919] dark:text-[#F2F0F7]">
       {/* Top Bar */}
@@ -192,8 +223,51 @@ export default function DiscussionPage() {
               )}
             </select>
           </div>
+
+          <button
+            type="button"
+            disabled={!selectedClientId}
+            onClick={() => setShowNewCampaign((v) => !v)}
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#191919] hover:bg-[#2F2E2B] dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] text-white dark:text-[#101014] text-xs font-semibold disabled:opacity-50 cursor-pointer"
+          >
+            <Plus className="w-3.5 h-3.5" />
+            <span>New Campaign</span>
+          </button>
         </div>
       </div>
+
+      {showNewCampaign && (
+        <form
+          onSubmit={handleCreateCampaign}
+          className="px-6 py-3 bg-[#F7F6F3] dark:bg-[#17171E] border-b border-black/[0.08] dark:border-white/[0.08] flex flex-wrap items-center gap-2.5"
+        >
+          <input
+            type="text"
+            value={newCampaignTitle}
+            onChange={(e) => setNewCampaignTitle(e.target.value)}
+            placeholder="Campaign name (e.g. Diwali Gifting Launch)..."
+            className="flex-1 min-w-[220px] rounded-xl border border-black/[0.1] dark:border-white/[0.1] bg-white dark:bg-[#1C1C24] px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#2383E2]/40 dark:focus:ring-[#A78BFA]/40"
+            autoFocus
+          />
+          <button
+            type="submit"
+            disabled={!newCampaignTitle.trim() || creatingCampaign}
+            className="px-3.5 py-1.5 rounded-xl bg-[#191919] dark:bg-[#A78BFA] text-white dark:text-[#101014] text-xs font-semibold disabled:opacity-50 cursor-pointer"
+          >
+            {creatingCampaign ? "Creating..." : "Create"}
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setShowNewCampaign(false);
+              setNewCampaignTitle("");
+            }}
+            className="px-3 py-1.5 rounded-xl text-xs text-[#6B6A65] dark:text-[#A3A0B0] hover:bg-black/[0.05] dark:hover:bg-white/[0.06] cursor-pointer"
+          >
+            Cancel
+          </button>
+        </form>
+      )}
 
       {/* Agent Context Banner */}
       <div className="px-6 py-2 bg-[#F7F6F3] dark:bg-white/[0.03] border-b border-black/[0.06] dark:border-white/[0.06] flex items-center gap-2 text-xs text-[#6B6A65] dark:text-[#A3A0B0]">
