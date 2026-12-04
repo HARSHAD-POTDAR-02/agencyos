@@ -19,6 +19,9 @@ import {
   Plus,
   Briefcase,
   UserCheck,
+  UserCog,
+  BadgeCheck,
+  MessageCircle,
   PanelLeftClose,
   PanelLeftOpen,
   Command,
@@ -201,14 +204,8 @@ export function Sidebar() {
         {
           name: "Approvals",
           href: "/approvals",
-          icon: FileCheck2,
+          icon: BadgeCheck,
           badge: approvalCount !== null && approvalCount > 0 ? String(approvalCount) : null,
-        },
-        {
-          name: "Discussion",
-          href: "/discussion",
-          icon: MessagesSquare,
-          badge: null,
         },
       ],
     },
@@ -231,6 +228,12 @@ export function Sidebar() {
           name: "Content Calendar",
           href: "/calendar",
           icon: CalendarDays,
+          badge: null,
+        },
+        {
+          name: "Discussion",
+          href: "/discussion",
+          icon: MessageCircle,
           badge: null,
         },
       ],
@@ -260,7 +263,7 @@ export function Sidebar() {
               {
                 name: "Team",
                 href: "/team",
-                icon: UserCheck,
+                icon: UserCog,
                 badge: null,
               },
               {
