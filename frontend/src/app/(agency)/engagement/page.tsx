@@ -867,19 +867,21 @@ function EngagementContent() {
                     </div>
 
                     <div className="flex items-center gap-1.5">
-                      <button
-                        onClick={handleLikeComment}
-                        disabled={activeComment.is_liked_by_brand || likingComment}
-                        className={`p-1.5 rounded-lg border text-xs font-medium flex items-center gap-1 transition-colors disabled:opacity-70 disabled:cursor-not-allowed ${
-                          activeComment.is_liked_by_brand
-                            ? "bg-rose-500/15 border-rose-500/30 text-rose-600 dark:text-rose-400"
-                            : "bg-[#EFEFED] hover:bg-[#E5E5E2] border-black/[0.08] text-[#37352F] dark:bg-[#20202B] dark:border-[#2C2C3C] dark:text-[#8A8797] dark:hover:text-white"
-                        }`}
-                        title="Like comment as brand"
-                      >
-                        <Heart className={`w-3.5 h-3.5 ${activeComment.is_liked_by_brand ? "fill-rose-500" : ""}`} />
-                        <span>{activeComment.like_count}</span>
-                      </button>
+                      {activeComment.platform !== "instagram" && (
+                        <button
+                          onClick={handleLikeComment}
+                          disabled={activeComment.is_liked_by_brand || likingComment}
+                          className={`p-1.5 rounded-lg border text-xs font-medium flex items-center gap-1 transition-colors disabled:opacity-70 disabled:cursor-not-allowed ${
+                            activeComment.is_liked_by_brand
+                              ? "bg-rose-500/15 border-rose-500/30 text-rose-600 dark:text-rose-400"
+                              : "bg-[#EFEFED] hover:bg-[#E5E5E2] border-black/[0.08] text-[#37352F] dark:bg-[#20202B] dark:border-[#2C2C3C] dark:text-[#8A8797] dark:hover:text-white"
+                          }`}
+                          title="Like comment as brand"
+                        >
+                          <Heart className={`w-3.5 h-3.5 ${activeComment.is_liked_by_brand ? "fill-rose-500" : ""}`} />
+                          <span>{activeComment.like_count}</span>
+                        </button>
+                      )}
 
                       <button
                         onClick={handleHideComment}
