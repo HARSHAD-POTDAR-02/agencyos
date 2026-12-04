@@ -2696,7 +2696,7 @@ class CampaignDiscussionMessageOut(_DiscussionBaseModel):
 
 
 @router.get(
-    "/{campaign_id}/discussion",
+    "/agencies/{agency_id}/campaigns/{campaign_id}/discussion",
     response_model=list[CampaignDiscussionMessageOut],
 )
 async def list_campaign_discussion(
@@ -2721,7 +2721,7 @@ async def list_campaign_discussion(
 
 
 @router.post(
-    "/{campaign_id}/discussion",
+    "/agencies/{agency_id}/campaigns/{campaign_id}/discussion",
     response_model=CampaignDiscussionMessageOut,
     status_code=status.HTTP_201_CREATED,
 )
@@ -2754,7 +2754,7 @@ async def create_campaign_discussion_message(
 
 
 @router.delete(
-    "/{campaign_id}/discussion/{message_id}",
+    "/agencies/{agency_id}/campaigns/{campaign_id}/discussion/{message_id}",
     status_code=status.HTTP_200_OK,
 )
 async def delete_campaign_discussion_message(
