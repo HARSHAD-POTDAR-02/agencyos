@@ -149,7 +149,7 @@ export default function DiscussionPage() {
         effectiveAgencyId,
         selectedClientId,
         {
-          title: newCampaignTitle.trim(),
+          name: newCampaignTitle.trim(),
           period_month: now.getMonth() + 1,
           period_year: now.getFullYear(),
         },
