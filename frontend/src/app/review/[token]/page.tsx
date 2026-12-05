@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState, useCallback, useRef } from "react";
+import React, { Suspense, useEffect, useState, useCallback, useRef } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
 import {
@@ -95,7 +95,7 @@ const STATUS_MAP: Record<
   },
 };
 
-export default function MagicLinkReviewRoomPage() {
+function MagicLinkReviewRoomContent() {
   const params = useParams();
   const token = (params?.token as string) || "";
 
@@ -832,5 +832,19 @@ export default function MagicLinkReviewRoomPage() {
         </div>
       )}
     </div>
+  );
+}
+
+export default function MagicLinkReviewRoomPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#09090D] text-[#F2F0F7] flex items-center justify-center">
+          <p className="text-xs font-mono text-[#A3A0B0]">Loading review room...</p>
+        </div>
+      }
+    >
+      <MagicLinkReviewRoomContent />
+    </Suspense>
   );
 }

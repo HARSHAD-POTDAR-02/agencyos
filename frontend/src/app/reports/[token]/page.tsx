@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { Suspense, useEffect, useState } from "react";
 import { useParams } from "next/navigation";
 import { analyticsApi, PublicClientReport } from "@/lib/api";
 import {
@@ -21,7 +21,7 @@ const MONTHS = [
   "July", "August", "September", "October", "November", "December",
 ];
 
-export default function PublicClientReportPage() {
+function PublicClientReportContent() {
   const params = useParams();
   const token = (params?.token as string) || "";
 
@@ -197,5 +197,19 @@ export default function PublicClientReportPage() {
         </div>
       </main>
     </div>
+  );
+}
+
+export default function PublicClientReportPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen bg-[#101014] text-[#F2F0F7] flex items-center justify-center">
+          <p className="text-xs font-mono text-[#A3A0B0]">Loading client report...</p>
+        </div>
+      }
+    >
+      <PublicClientReportContent />
+    </Suspense>
   );
 }
