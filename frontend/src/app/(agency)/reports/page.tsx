@@ -769,6 +769,14 @@ function ReportsContent() {
     }
   }, [selectedClientId, selectedMonth, selectedYear, loadReport]);
 
+  useEffect(() => {
+    if (!token || !effectiveAgencyId || !selectedClientId) return;
+    analyticsApi
+      .getOverview(effectiveAgencyId, selectedClientId, token)
+      .then((ov) => setOverview(ov))
+      .catch(() => {});
+  }, [token, effectiveAgencyId, selectedClientId]);
+
   useLiveRefresh(() => loadReport(true), 20000, Boolean(selectedClientId && token && effectiveAgencyId));
 
   // Load Historical Benchmarks & Outliers
@@ -778,8 +786,6 @@ function ReportsContent() {
       setLoadingBenchmarks(true);
       const data = await analyticsApi.getBenchmarks(effectiveAgencyId, selectedClientId, token);
       setBenchmarks(data);
-      const ov = await analyticsApi.getOverview(effectiveAgencyId, selectedClientId, token).catch(() => null);
-      if (ov) setOverview(ov);
     } catch (e: unknown) {
       console.warn("Failed to load benchmarks:", e);
     } finally {
