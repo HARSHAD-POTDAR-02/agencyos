@@ -390,7 +390,7 @@ async def get_public_client_report(
             likes_count=d.likes_count or 0,
             comments_count=d.comments_count or 0,
             shares_count=d.shares_count or 0,
-            reach_count=d.reach_count or 0,
+            reach_count=d.views_count or 0,
         )
         for d in posts_res.scalars().all()
     ]
