@@ -16,10 +16,11 @@ from app.models.agency import Agency
 from app.models.approval import Approval, ApprovalDecision
 from app.models.campaign import Campaign
 from app.models.client import Client
+from app.models.content_version import ContentVersion
 from app.models.deliverable import Deliverable, DeliverableStatus
 from app.models.historical_post import ClientHistoricalPost
 from app.models.report_token import ReportToken
-from app.models.social_comment import CommentSentiment, SocialComment
+from app.models.social_comment import CommentSentiment, EngagementStatus, SocialComment
 from app.models.user import Membership
 from app.schemas.analytics import (
     BackfillRequest,
@@ -233,18 +234,19 @@ async def _compute_client_overview(client_id: uuid.UUID, db: AsyncSession) -> Cl
     revision_rate = 0.0
     if deliv_ids:
         app_res = await db.execute(
-            select(Approval, Deliverable.created_at)
-            .join(Deliverable, Approval.deliverable_id == Deliverable.id)
-            .where(Approval.deliverable_id.in_(deliv_ids))
+            select(Approval, ContentVersion.deliverable_id, Deliverable.created_at)
+            .join(ContentVersion, Approval.content_version_id == ContentVersion.id)
+            .join(Deliverable, ContentVersion.deliverable_id == Deliverable.id)
+            .where(ContentVersion.deliverable_id.in_(deliv_ids))
         )
         rows = app_res.all()
         approval_hours = []
         revised_ids = set()
-        for app_row, d_created in rows:
+        for app_row, d_id, d_created in rows:
             if app_row.decision == ApprovalDecision.changes_requested:
-                revised_ids.add(app_row.deliverable_id)
-            elif app_row.decision == ApprovalDecision.approved and app_row.created_at and d_created:
-                diff = (app_row.created_at - d_created).total_seconds() / 3600.0
+                revised_ids.add(d_id)
+            elif app_row.decision == ApprovalDecision.approved and app_row.reviewed_at and d_created:
+                diff = (app_row.reviewed_at - d_created).total_seconds() / 3600.0
                 if diff >= 0:
                     approval_hours.append(diff)
         if approval_hours:
@@ -258,9 +260,15 @@ async def _compute_client_overview(client_id: uuid.UUID, db: AsyncSession) -> Cl
     comments = comm_res.scalars().all()
     total_c = len(comments)
     pos_c = sum(1 for c in comments if c.sentiment == CommentSentiment.positive)
-    neu_c = sum(1 for c in comments if c.sentiment == CommentSentiment.neutral)
-    neg_c = sum(1 for c in comments if c.sentiment == CommentSentiment.negative)
-    rep_c = sum(1 for c in comments if getattr(c, "replied_at", None) is not None or getattr(c, "reply_text", None))
+    neu_c = sum(1 for c in comments if c.sentiment in (CommentSentiment.neutral, CommentSentiment.inquiry))
+    neg_c = sum(1 for c in comments if c.sentiment == CommentSentiment.complaint)
+    rep_c = sum(
+        1
+        for c in comments
+        if c.status in (EngagementStatus.replied, EngagementStatus.resolved)
+        or getattr(c, "replied_at", None) is not None
+        or getattr(c, "reply_text", None)
+    )
     reply_rate = round((rep_c / total_c) * 100, 1) if total_c else 0.0
 
     return ClientAnalyticsOverviewOut(
