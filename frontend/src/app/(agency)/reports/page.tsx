@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";
 import { useLiveRefresh } from "@/lib/use-live-refresh";
-import { clientApi, publishingApi, analyticsApi, MonthlyReport, LiveMetaPostItem, ClientAnalyticsBenchmarks } from "@/lib/api";
+import { clientApi, publishingApi, analyticsApi, MonthlyReport, LiveMetaPostItem, ClientAnalyticsBenchmarks, ClientAnalyticsOverview } from "@/lib/api";
 import {
   BarChart3,
   TrendingUp,
@@ -778,6 +778,8 @@ function ReportsContent() {
       setLoadingBenchmarks(true);
       const data = await analyticsApi.getBenchmarks(effectiveAgencyId, selectedClientId, token);
       setBenchmarks(data);
+      const ov = await analyticsApi.getOverview(effectiveAgencyId, selectedClientId, token).catch(() => null);
+      if (ov) setOverview(ov);
     } catch (e: unknown) {
       console.warn("Failed to load benchmarks:", e);
     } finally {
@@ -836,6 +838,32 @@ function ReportsContent() {
       setTimeout(() => setCopiedSummary(false), 2000);
     } catch {
       // Fallback
+    }
+  };
+
+  const [overview, setOverview] = useState<ClientAnalyticsOverview | null>(null);
+  const [sharingReport, setSharingReport] = useState(false);
+  const [shareCopied, setShareCopied] = useState(false);
+
+  const handleShareReport = async () => {
+    if (!token || !effectiveAgencyId || !selectedClientId) return;
+    setSharingReport(true);
+    try {
+      const res = await analyticsApi.shareReport(
+        effectiveAgencyId,
+        selectedClientId,
+        selectedMonth,
+        selectedYear,
+        token
+      );
+      const fullUrl = `${window.location.origin}${res.share_url}`;
+      await navigator.clipboard.writeText(fullUrl);
+      setShareCopied(true);
+      setTimeout(() => setShareCopied(false), 3000);
+    } catch {
+      // ignore clipboard/share errors
+    } finally {
+      setSharingReport(false);
     }
   };
 
@@ -960,6 +988,20 @@ function ReportsContent() {
           </button>
 
           <button
+            onClick={handleShareReport}
+            disabled={sharingReport || !selectedClientId}
+            title="Copy White-Label Client Report Link"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#F2F0F7] surface-card border border-white/[0.08] hover:bg-[#20202A] rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer disabled:opacity-50 shadow-xs active:scale-[0.98]"
+          >
+            {shareCopied ? (
+              <Check className="w-3.5 h-3.5 text-[#45B88A]" />
+            ) : (
+              <Share2 className="w-3.5 h-3.5 text-[#A78BFA]" />
+            )}
+            <span>{shareCopied ? "Link Copied!" : sharingReport ? "Sharing..." : "Share Report"}</span>
+          </button>
+
+          <button
             onClick={handlePrint}
             disabled={!report}
             title="Print or Save as PDF (Shortcut: ⌘P)"
@@ -971,6 +1013,71 @@ function ReportsContent() {
           </button>
         </div>
       </div>
+
+      {overview && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-5 space-y-3 shadow-xs">
+            <div className="flex items-center justify-between">
+              <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#6B6A65] dark:text-[#A3A0B0] flex items-center gap-2">
+                <CheckCircle2 className="w-4 h-4 text-[#45B88A]" />
+                Delivery &amp; Approval Velocity
+              </h3>
+              <span className="text-[11px] font-mono text-[#A3A0B0]">{overview.execution.total_deliverables} total</span>
+            </div>
+            <div className="grid grid-cols-4 gap-2.5">
+              <div className="rounded-xl bg-black/[0.03] dark:bg-white/[0.03] p-2.5">
+                <div className="text-[10px] font-mono text-[#A3A0B0] uppercase">Published</div>
+                <div className="text-lg font-bold mt-0.5">{overview.execution.published_count}</div>
+              </div>
+              <div className="rounded-xl bg-black/[0.03] dark:bg-white/[0.03] p-2.5">
+                <div className="text-[10px] font-mono text-[#A3A0B0] uppercase">On-Time</div>
+                <div className="text-lg font-bold mt-0.5 text-[#45B88A]">{overview.execution.on_time_rate}%</div>
+              </div>
+              <div className="rounded-xl bg-black/[0.03] dark:bg-white/[0.03] p-2.5">
+                <div className="text-[10px] font-mono text-[#A3A0B0] uppercase">Revision</div>
+                <div className="text-lg font-bold mt-0.5">{overview.execution.revision_rate}%</div>
+              </div>
+              <div className="rounded-xl bg-black/[0.03] dark:bg-white/[0.03] p-2.5">
+                <div className="text-[10px] font-mono text-[#A3A0B0] uppercase">Approval</div>
+                <div className="text-lg font-bold mt-0.5">
+                  {overview.execution.avg_approval_hours !== null ? `${overview.execution.avg_approval_hours}h` : "—"}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-5 space-y-3 shadow-xs">
+            <div className="flex items-center justify-between">
+              <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#6B6A65] dark:text-[#A3A0B0] flex items-center gap-2">
+                <TrendingUp className="w-4 h-4 text-[#A78BFA]" />
+                Community Sentiment &amp; Inbox SLA
+              </h3>
+              <span className="text-[11px] font-mono text-[#A3A0B0]">{overview.sentiment.total_comments} comments</span>
+            </div>
+            {(() => {
+              const tot = overview.sentiment.positive_count + overview.sentiment.neutral_count + overview.sentiment.negative_count;
+              const pos = tot ? Math.round((overview.sentiment.positive_count / tot) * 100) : 0;
+              const neu = tot ? Math.round((overview.sentiment.neutral_count / tot) * 100) : 0;
+              const neg = tot ? Math.max(0, 100 - pos - neu) : 0;
+              return (
+                <>
+                  <div className="h-2.5 w-full rounded-full bg-black/[0.06] dark:bg-white/[0.06] overflow-hidden flex">
+                    {pos > 0 && <div style={{ width: `${pos}%` }} className="bg-emerald-500" />}
+                    {neu > 0 && <div style={{ width: `${neu}%` }} className="bg-slate-400" />}
+                    {neg > 0 && <div style={{ width: `${neg}%` }} className="bg-rose-500" />}
+                  </div>
+                  <div className="flex items-center justify-between text-[11px] font-mono text-[#A3A0B0]">
+                    <span className="text-[#45B88A]">Positive {pos}%</span>
+                    <span>Neutral {neu}%</span>
+                    <span className="text-rose-400">Negative {neg}%</span>
+                    <span>Reply Rate {overview.sentiment.reply_rate}%</span>
+                  </div>
+                </>
+              );
+            })()}
+          </div>
+        </div>
+      )}
 
       {/* ── Selector Filters Bar (Linear Toolstrip) ── */}
       <div className="surface-card rounded-xl border border-black/[0.08] dark:border-white/[0.08] p-3 flex flex-wrap items-center justify-between gap-3 shadow-xs print:hidden">

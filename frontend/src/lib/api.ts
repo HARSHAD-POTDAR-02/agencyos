@@ -1704,7 +1704,83 @@ export interface BackfillResponse {
   message: string;
 }
 
+export interface ExecutionMetrics {
+  total_deliverables: number;
+  published_count: number;
+  scheduled_count: number;
+  approved_count: number;
+  in_review_count: number;
+  changes_requested_count: number;
+  on_time_rate: number;
+  revision_rate: number;
+  avg_approval_hours: number | null;
+}
+
+export interface SentimentMetrics {
+  total_comments: number;
+  positive_count: number;
+  neutral_count: number;
+  negative_count: number;
+  replied_count: number;
+  reply_rate: number;
+}
+
+export interface ClientAnalyticsOverview {
+  execution: ExecutionMetrics;
+  sentiment: SentimentMetrics;
+}
+
+export interface ShareReportOut {
+  token: string;
+  share_url: string;
+  views_count: number;
+  month: number;
+  year: number;
+}
+
+export interface PublicReportPost {
+  id: string;
+  title: string;
+  platform: string;
+  deliverable_type: string;
+  published_at: string | null;
+  live_post_url: string | null;
+  likes_count: number;
+  comments_count: number;
+  shares_count: number;
+  reach_count: number;
+}
+
+export interface PublicClientReport {
+  token: string;
+  client_name: string;
+  agency_name: string | null;
+  agency_logo_url: string | null;
+  agency_brand_color: string | null;
+  month: number;
+  year: number;
+  views_count: number;
+  execution: ExecutionMetrics;
+  sentiment: SentimentMetrics;
+  top_posts: PublicReportPost[];
+}
+
 export const analyticsApi = {
+  getOverview: (agencyId: string, clientId: string, token?: string) =>
+    apiFetch<ClientAnalyticsOverview>(`/agencies/${agencyId}/clients/${clientId}/analytics/overview`, {
+      token,
+    }),
+
+  shareReport: (agencyId: string, clientId: string, month: number, year: number, token?: string) =>
+    apiFetch<ShareReportOut>(`/agencies/${agencyId}/clients/${clientId}/analytics/share-report`, {
+      method: "POST",
+      body: { month, year },
+      token,
+    }),
+
+  getPublicReport: (reportToken: string) =>
+    apiFetch<PublicClientReport>(`/public/reports/${reportToken}`),
+
   backfill: (agencyId: string, clientId: string, params?: { limit?: number; days?: number }, token?: string) =>
     apiFetch<BackfillResponse>(`/agencies/${agencyId}/clients/${clientId}/analytics/backfill`, {
       method: "POST",
