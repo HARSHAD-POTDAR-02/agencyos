@@ -2673,9 +2673,33 @@ async def sync_campaign_from_run(
 # ---------------------------------------------------------------------------
 # Campaign Discussion (Team Collaboration + Agent Context)
 # ---------------------------------------------------------------------------
+from fastapi import BackgroundTasks
 from pydantic import BaseModel as _DiscussionBaseModel, Field as _DiscussionField
+from app.core.database import AsyncSessionLocal
 from app.dependencies import get_current_user
 from app.models.campaign_discussion import CampaignDiscussionMessage as _CampaignDiscussionMessage
+
+
+async def _capture_discussion_taste_bg(
+    client_id: uuid.UUID,
+    content: str,
+    source: str,
+) -> None:
+    """Extract durable creative taste rules from discussion messages into Cortex."""
+    try:
+        from app.services.taste_capture_service import capture_cortex_taste_memory
+
+        async with AsyncSessionLocal() as bg_db:
+            rules = await capture_cortex_taste_memory(
+                client_id=client_id,
+                feedback_text=content,
+                source=source,
+                db=bg_db,
+            )
+            if rules:
+                await bg_db.commit()
+    except Exception as exc:
+        logger.warning("Background discussion Cortex taste capture failed: %s", exc)
 
 
 class CampaignDiscussionMessageCreate(_DiscussionBaseModel):
@@ -2727,11 +2751,12 @@ async def create_campaign_discussion_message(
     agency_id: uuid.UUID,
     campaign_id: uuid.UUID,
     payload: CampaignDiscussionMessageCreate,
+    background_tasks: BackgroundTasks,
     membership: Membership = Depends(require_agency_member),
     current_user: User = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ) -> CampaignDiscussionMessageOut:
-    await assert_campaign_belongs_to_agency(campaign_id, agency_id, db)
+    campaign = await assert_campaign_belongs_to_agency(campaign_id, agency_id, db)
 
     role_str = membership.role.value if hasattr(membership.role, "value") else str(membership.role)
     msg = _CampaignDiscussionMessage(
@@ -2746,6 +2771,15 @@ async def create_campaign_discussion_message(
     db.add(msg)
     await db.commit()
     await db.refresh(msg)
+
+    if len(msg.content) >= 15:
+        background_tasks.add_task(
+            _capture_discussion_taste_bg,
+            campaign.client_id,
+            msg.content,
+            f"campaign_discussion:{msg.author_name}",
+        )
+
     return CampaignDiscussionMessageOut.model_validate(msg)
 
 
