@@ -5,7 +5,7 @@ import { useParams, useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { useAuth } from "@/lib/auth-context";
 import { useLiveRefresh } from "@/lib/use-live-refresh";
-import { deliverableApi, approvalApi, publishingApi, reviewApi, API_BASE } from "@/lib/api";
+import { agencyApi, deliverableApi, approvalApi, publishingApi, reviewApi, API_BASE } from "@/lib/api";
 import { useAgencyWebSocket } from "@/lib/websocket-context";
 import PublishModal from "@/components/publishing/PublishModal";
 import { ShareReviewModal } from "@/components/ShareReviewModal";
@@ -1346,9 +1346,25 @@ function DeliverableDetailContent() {
                 </div>
                 <div>
                   <span className="text-[10px] uppercase font-mono font-medium text-[#A3A0B0] block">File Size</span>
-                  <span className="font-mono text-xs text-[#F2F0F7] block mt-0.5">
-                    {formatBytes(currentPreviewVersion.file_size_bytes)}
-                  </span>
+                  <div className="flex items-center gap-2 mt-0.5">
+                    <span className="font-mono text-xs text-[#F2F0F7]">
+                      {formatBytes(currentPreviewVersion.file_size_bytes)}
+                    </span>
+                    {currentPreviewVersion.storage_key && effectiveAgencyId && token && (
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          if (!confirm("Delete this media file from storage to free up space? The deliverable record will be kept.")) return;
+                          await agencyApi.deleteVersionMedia(effectiveAgencyId, currentPreviewVersion.id, token);
+                          window.location.reload();
+                        }}
+                        className="text-[10px] font-mono text-rose-400 hover:text-rose-300 underline cursor-pointer"
+                        title="Delete uploaded file from B2 storage to free space"
+                      >
+                        Delete Media
+                      </button>
+                    )}
+                  </div>
                 </div>
                 <div>
                   <span className="text-[10px] uppercase font-mono font-medium text-[#A3A0B0] block">Uploaded On</span>

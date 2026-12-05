@@ -64,6 +64,75 @@ async def create_agency(
     return AgencyOut.model_validate(agency)
 
 
+@router.get("/{agency_id}/storage")
+async def get_agency_storage_usage(
+    agency_id: uuid.UUID,
+    _: Membership = Depends(require_agency_member),
+    db: AsyncSession = Depends(get_db),
+) -> dict:
+    """Return total Backblaze B2 / local media storage used by this agency."""
+    from app.models.content_version import ContentVersion
+
+    res = await db.execute(
+        select(
+            func.coalesce(func.sum(ContentVersion.file_size_bytes), 0),
+            func.count(ContentVersion.id),
+        )
+        .join(Deliverable, ContentVersion.deliverable_id == Deliverable.id)
+        .join(Campaign, Deliverable.campaign_id == Campaign.id)
+        .join(Client, Campaign.client_id == Client.id)
+        .where(
+            Client.agency_id == agency_id,
+            ContentVersion.storage_key.isnot(None),
+            ContentVersion.storage_key != "",
+        )
+    )
+    used_bytes, file_count = res.one()
+    used_bytes = int(used_bytes or 0)
+    quota_bytes = 2 * 1024 * 1024 * 1024  # 2 GB pilot quota per agency
+    used_percent = round(min(100.0, (used_bytes / quota_bytes) * 100), 1) if quota_bytes else 0.0
+    return {
+        "used_bytes": used_bytes,
+        "quota_bytes": quota_bytes,
+        "file_count": int(file_count or 0),
+        "used_percent": used_percent,
+    }
+
+
+@router.delete("/{agency_id}/content-versions/{version_id}/media")
+async def delete_content_version_media(
+    agency_id: uuid.UUID,
+    version_id: uuid.UUID,
+    _: Membership = Depends(require_role(RoleEnum.owner, RoleEnum.manager)),
+    db: AsyncSession = Depends(get_db),
+) -> dict:
+    """Delete an uploaded media file from B2/storage to free up space while keeping the deliverable record."""
+    from app.models.content_version import ContentVersion
+    from app.services.storage_service import delete_file
+
+    res = await db.execute(
+        select(ContentVersion)
+        .join(Deliverable, ContentVersion.deliverable_id == Deliverable.id)
+        .join(Campaign, Deliverable.campaign_id == Campaign.id)
+        .join(Client, Campaign.client_id == Client.id)
+        .where(ContentVersion.id == version_id, Client.agency_id == agency_id)
+    )
+    version = res.scalar_one_or_none()
+    if not version:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Content version not found.")
+
+    freed_bytes = int(version.file_size_bytes or 0)
+    if version.storage_key:
+        try:
+            delete_file(version.storage_key)
+        except Exception:
+            pass
+    version.storage_key = ""
+    version.file_size_bytes = 0
+    await db.commit()
+    return {"deleted": True, "freed_bytes": freed_bytes}
+
+
 @router.get("/me", response_model=list[AgencyOut])
 async def list_my_agencies(
     current_user: User = Depends(get_current_user),
@@ -130,6 +199,75 @@ async def update_agency(
     return AgencyOut.model_validate(agency)
 
 
+@router.get("/{agency_id}/storage")
+async def get_agency_storage_usage(
+    agency_id: uuid.UUID,
+    _: Membership = Depends(require_agency_member),
+    db: AsyncSession = Depends(get_db),
+) -> dict:
+    """Return total Backblaze B2 / local media storage used by this agency."""
+    from app.models.content_version import ContentVersion
+
+    res = await db.execute(
+        select(
+            func.coalesce(func.sum(ContentVersion.file_size_bytes), 0),
+            func.count(ContentVersion.id),
+        )
+        .join(Deliverable, ContentVersion.deliverable_id == Deliverable.id)
+        .join(Campaign, Deliverable.campaign_id == Campaign.id)
+        .join(Client, Campaign.client_id == Client.id)
+        .where(
+            Client.agency_id == agency_id,
+            ContentVersion.storage_key.isnot(None),
+            ContentVersion.storage_key != "",
+        )
+    )
+    used_bytes, file_count = res.one()
+    used_bytes = int(used_bytes or 0)
+    quota_bytes = 2 * 1024 * 1024 * 1024  # 2 GB pilot quota per agency
+    used_percent = round(min(100.0, (used_bytes / quota_bytes) * 100), 1) if quota_bytes else 0.0
+    return {
+        "used_bytes": used_bytes,
+        "quota_bytes": quota_bytes,
+        "file_count": int(file_count or 0),
+        "used_percent": used_percent,
+    }
+
+
+@router.delete("/{agency_id}/content-versions/{version_id}/media")
+async def delete_content_version_media(
+    agency_id: uuid.UUID,
+    version_id: uuid.UUID,
+    _: Membership = Depends(require_role(RoleEnum.owner, RoleEnum.manager)),
+    db: AsyncSession = Depends(get_db),
+) -> dict:
+    """Delete an uploaded media file from B2/storage to free up space while keeping the deliverable record."""
+    from app.models.content_version import ContentVersion
+    from app.services.storage_service import delete_file
+
+    res = await db.execute(
+        select(ContentVersion)
+        .join(Deliverable, ContentVersion.deliverable_id == Deliverable.id)
+        .join(Campaign, Deliverable.campaign_id == Campaign.id)
+        .join(Client, Campaign.client_id == Client.id)
+        .where(ContentVersion.id == version_id, Client.agency_id == agency_id)
+    )
+    version = res.scalar_one_or_none()
+    if not version:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Content version not found.")
+
+    freed_bytes = int(version.file_size_bytes or 0)
+    if version.storage_key:
+        try:
+            delete_file(version.storage_key)
+        except Exception:
+            pass
+    version.storage_key = ""
+    version.file_size_bytes = 0
+    await db.commit()
+    return {"deleted": True, "freed_bytes": freed_bytes}
+
+
 @router.post("/{agency_id}/credits/top-up", response_model=AgencyOut)
 async def top_up_agency_credits(
     agency_id: uuid.UUID,
@@ -154,6 +292,75 @@ async def top_up_agency_credits(
     await db.commit()
     await db.refresh(agency)
     return AgencyOut.model_validate(agency)
+
+
+@router.get("/{agency_id}/storage")
+async def get_agency_storage_usage(
+    agency_id: uuid.UUID,
+    _: Membership = Depends(require_agency_member),
+    db: AsyncSession = Depends(get_db),
+) -> dict:
+    """Return total Backblaze B2 / local media storage used by this agency."""
+    from app.models.content_version import ContentVersion
+
+    res = await db.execute(
+        select(
+            func.coalesce(func.sum(ContentVersion.file_size_bytes), 0),
+            func.count(ContentVersion.id),
+        )
+        .join(Deliverable, ContentVersion.deliverable_id == Deliverable.id)
+        .join(Campaign, Deliverable.campaign_id == Campaign.id)
+        .join(Client, Campaign.client_id == Client.id)
+        .where(
+            Client.agency_id == agency_id,
+            ContentVersion.storage_key.isnot(None),
+            ContentVersion.storage_key != "",
+        )
+    )
+    used_bytes, file_count = res.one()
+    used_bytes = int(used_bytes or 0)
+    quota_bytes = 2 * 1024 * 1024 * 1024  # 2 GB pilot quota per agency
+    used_percent = round(min(100.0, (used_bytes / quota_bytes) * 100), 1) if quota_bytes else 0.0
+    return {
+        "used_bytes": used_bytes,
+        "quota_bytes": quota_bytes,
+        "file_count": int(file_count or 0),
+        "used_percent": used_percent,
+    }
+
+
+@router.delete("/{agency_id}/content-versions/{version_id}/media")
+async def delete_content_version_media(
+    agency_id: uuid.UUID,
+    version_id: uuid.UUID,
+    _: Membership = Depends(require_role(RoleEnum.owner, RoleEnum.manager)),
+    db: AsyncSession = Depends(get_db),
+) -> dict:
+    """Delete an uploaded media file from B2/storage to free up space while keeping the deliverable record."""
+    from app.models.content_version import ContentVersion
+    from app.services.storage_service import delete_file
+
+    res = await db.execute(
+        select(ContentVersion)
+        .join(Deliverable, ContentVersion.deliverable_id == Deliverable.id)
+        .join(Campaign, Deliverable.campaign_id == Campaign.id)
+        .join(Client, Campaign.client_id == Client.id)
+        .where(ContentVersion.id == version_id, Client.agency_id == agency_id)
+    )
+    version = res.scalar_one_or_none()
+    if not version:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Content version not found.")
+
+    freed_bytes = int(version.file_size_bytes or 0)
+    if version.storage_key:
+        try:
+            delete_file(version.storage_key)
+        except Exception:
+            pass
+    version.storage_key = ""
+    version.file_size_bytes = 0
+    await db.commit()
+    return {"deleted": True, "freed_bytes": freed_bytes}
 
 
 @router.post("/{agency_id}/members", response_model=MembershipOut, status_code=201)

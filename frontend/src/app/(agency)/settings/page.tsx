@@ -31,6 +31,7 @@ export default function SettingsPage() {
   const [timezone, setTimezone] = useState("Asia/Kolkata");
   const [logoUrl, setLogoUrl] = useState("");
   const [brandColor, setBrandColor] = useState("#7C3AED");
+  const [storageInfo, setStorageInfo] = useState<{ used_bytes: number; quota_bytes: number; file_count: number; used_percent: number } | null>(null);
   const [currency, setCurrency] = useState("USD ($)");
   const [primaryModel, setPrimaryModel] = useState("claude-3-5-sonnet");
   const [strictBrandEnforcement, setStrictBrandEnforcement] = useState(true);
@@ -53,6 +54,10 @@ export default function SettingsPage() {
         setLogoUrl(detail.logo_url || "");
         setBrandColor(detail.brand_color || "#7C3AED");
       })
+      .catch(() => {});
+    agencyApi
+      .getStorage(effectiveAgencyId, token)
+      .then((s) => setStorageInfo(s))
       .catch(() => {});
   }, [token, effectiveAgencyId]);
 
@@ -259,6 +264,27 @@ export default function SettingsPage() {
             </div>
           </div>
         </div>
+
+        {storageInfo && (
+          <div className="pt-3 border-t border-black/[0.06] dark:border-white/[0.06] space-y-2">
+            <div className="flex items-center justify-between text-xs">
+              <span className="font-mono font-medium text-[#6B6A65] dark:text-[#A3A0B0] uppercase text-[11px]">
+                Media Storage Usage ({storageInfo.file_count} files)
+              </span>
+              <span className="font-mono font-semibold text-[#191919] dark:text-[#F2F0F7]">
+                {(storageInfo.used_bytes / (1024 * 1024)).toFixed(1)} MB / {(storageInfo.quota_bytes / (1024 * 1024 * 1024)).toFixed(0)} GB ({storageInfo.used_percent}%)
+              </span>
+            </div>
+            <div className="h-2 w-full rounded-full bg-black/[0.06] dark:bg-white/[0.06] overflow-hidden">
+              <div
+                className={`h-full rounded-full transition-all ${
+                  storageInfo.used_percent >= 80 ? "bg-rose-500" : "bg-purple-600"
+                }`}
+                style={{ width: `${Math.max(2, storageInfo.used_percent)}%` }}
+              />
+            </div>
+          </div>
+        )}
       </div>
 
       {/* ── Section 2: AI Pipeline & Intelligence Defaults ── */}

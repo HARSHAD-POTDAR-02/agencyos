@@ -165,6 +165,18 @@ export const agencyApi = {
   ) =>
     apiFetch<AgencyDetail>(`/agencies/${agencyId}`, { method: "PATCH", body: data, token }),
 
+  getStorage: (agencyId: string, token: string) =>
+    apiFetch<{ used_bytes: number; quota_bytes: number; file_count: number; used_percent: number }>(
+      `/agencies/${agencyId}/storage`,
+      { token }
+    ),
+
+  deleteVersionMedia: (agencyId: string, versionId: string, token: string) =>
+    apiFetch<{ deleted: boolean; freed_bytes: number }>(
+      `/agencies/${agencyId}/content-versions/${versionId}/media`,
+      { method: "DELETE", token }
+    ),
+
   topUpCredits: (agencyId: string, credits: number, token: string) =>
     apiFetch<AgencyDetail>(`/agencies/${agencyId}/credits/top-up`, {
       method: "POST",
