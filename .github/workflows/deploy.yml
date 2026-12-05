@@ -37,10 +37,10 @@ jobs:
               -p 127.0.0.1:8000:8000 \
               --env-file ~/agencyos/backend/.env \
               breiva-backend:latest
+            set +e
             for i in $(seq 1 15); do
               if curl -fsS http://127.0.0.1:8000/health; then
                 echo ""
-                sudo docker image prune -f --filter "until=24h" || true
                 exit 0
               fi
               sleep 2
