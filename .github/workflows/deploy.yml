@@ -20,7 +20,7 @@ jobs:
           OCI_SSH_KEY: ${{ secrets.OCI_SSH_KEY }}
         run: |
           mkdir -p ~/.ssh
-          printf '%s\n' "$OCI_SSH_KEY" > ~/.ssh/id_ed25519
+          printf '%s\n' "$OCI_SSH_KEY" | tr -d '\r' > ~/.ssh/id_ed25519
           chmod 600 ~/.ssh/id_ed25519
           ssh-keyscan -H "$OCI_HOST" >> ~/.ssh/known_hosts
 
