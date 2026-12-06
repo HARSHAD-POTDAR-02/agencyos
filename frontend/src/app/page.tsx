@@ -1348,12 +1348,12 @@ export default function LandingPage() {
               </div>
 
               <div className="p-6 space-y-2">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#111114] font-semibold">
-                  Plans &amp; Top-Ups
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#0F7B6C] font-semibold">
+                  Agency Starter
                 </span>
-                <p className="text-2xl font-heading font-bold text-[#111114]">Flexible Allocation</p>
+                <p className="text-2xl font-heading font-bold text-[#111114]">$50 / month</p>
                 <p className="text-xs text-[#6B6A65] leading-relaxed">
-                  Subscription tiers, included monthly credits, and top-up options are finalized and shared during onboarding.
+                  Unlimited team members, up to 5 client workspaces, 10 GB media storage, 1,500 AI credits/mo, white-label portals &amp; reports, and direct Meta publishing.
                 </p>
               </div>
             </div>
