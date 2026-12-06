@@ -1,0 +1,17 @@
+# Breiva (https://breiva.in)
+
+> Breiva is an AI-powered social media and creative agency operating system built for multi-client marketing agencies.
+
+## What Breiva Does
+- **Multi-Client Workspaces:** Manage multiple client brands, team roles, and deliverables from one workspace.
+- **Cortex Brand Memory:** Learns each client's creative dos, don'ts, tone, and visual taste from approvals and team discussions.
+- **AI Campaign Studio:** Generates monthly campaign plans, scripts, captions, and creative deliverables aligned with each client's brand profile.
+- **White-Label Client Review & Portal:** Zero-login magic review links (`/review/[token]`) and branded client portals (`/portal`) with agency logos and accent colors.
+- **Visual Content Calendar & Publishing:** Drag-and-drop scheduling and direct Instagram/Meta publishing.
+- **Community Inbox & Analytics:** Unified comment/DM triage with sentiment analysis, delivery velocity, and shareable client performance reports.
+
+## Key Public Pages
+- Home: https://breiva.in
+- Sign Up: https://breiva.in/signup
+- Privacy Policy: https://breiva.in/privacy
+- Terms of Service: https://breiva.in/terms
