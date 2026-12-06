@@ -26,8 +26,44 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Breiva — The AI Operating System for Marketing Agencies",
-  description: "From the first client brief to the final delivered campaign, Breiva brings your agency's entire workflow into one intelligent workspace.",
+  metadataBase: new URL("https://breiva.in"),
+  title: {
+    default: "Breiva — The AI Operating System for Marketing Agencies",
+    template: "%s | Breiva",
+  },
+  description:
+    "From the first client brief to the final delivered campaign, Breiva brings your agency's entire workflow into one intelligent workspace.",
+  keywords: [
+    "Breiva",
+    "AI marketing agency software",
+    "social media agency OS",
+    "client approval portal",
+    "Instagram scheduler for agencies",
+    "AI campaign planning",
+    "white label client reports",
+  ],
+  alternates: {
+    canonical: "/",
+  },
+  openGraph: {
+    title: "Breiva — The AI Operating System for Marketing Agencies",
+    description:
+      "Manage multiple clients, AI campaign planning, zero-login client approvals, scheduling, and white-label reports in one workspace.",
+    url: "https://breiva.in",
+    siteName: "Breiva",
+    type: "website",
+    locale: "en_US",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Breiva — The AI Operating System for Marketing Agencies",
+    description:
+      "Manage multiple clients, AI campaign planning, zero-login client approvals, scheduling, and white-label reports in one workspace.",
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
 };
 
 export default function RootLayout({
@@ -38,6 +74,21 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning className={`${inter.variable} ${manrope.variable} ${jetbrainsMono.variable}`}>
       <head>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify({
+              "@context": "https://schema.org",
+              "@type": "SoftwareApplication",
+              name: "Breiva",
+              applicationCategory: "BusinessApplication",
+              operatingSystem: "Web",
+              url: "https://breiva.in",
+              description:
+                "AI operating system for marketing agencies: multi-client workspaces, Cortex brand memory, AI campaign planning, client review portals, social scheduling, and analytics.",
+            }),
+          }}
+        />
         <script
           dangerouslySetInnerHTML={{
             __html: `
