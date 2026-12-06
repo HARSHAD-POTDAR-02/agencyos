@@ -777,7 +777,7 @@ function ReportsContent() {
       .catch(() => {});
   }, [token, effectiveAgencyId, selectedClientId]);
 
-  useLiveRefresh(() => loadReport(true), 20000, Boolean(selectedClientId && token && effectiveAgencyId));
+  // Manual Sync Meta button handles live refreshes on /reports without 20s background polling.
 
   // Load Historical Benchmarks & Outliers
   const fetchBenchmarks = useCallback(async () => {

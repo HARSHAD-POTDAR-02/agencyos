@@ -9,7 +9,7 @@ import { useEffect, useRef } from "react";
  */
 export function useLiveRefresh(
   onRefresh: () => void | Promise<void>,
-  intervalMs = 15000,
+  intervalMs = 120000,
   enabled = true
 ) {
   const callbackRef = useRef(onRefresh);
