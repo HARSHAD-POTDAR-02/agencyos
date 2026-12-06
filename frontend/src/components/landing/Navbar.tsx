@@ -89,7 +89,7 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
                 href="/waitlist"
                 className="px-4 py-2 rounded-full text-xs font-medium bg-[#111114] text-white hover:bg-[#2F2E2B] btn-press flex items-center gap-1.5 font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] focus-visible:ring-offset-2"
               >
-                <span>Get started</span>
+                <span>Join waitlist</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             </div>
@@ -144,7 +144,7 @@ export function Navbar({ onOpenCommandPalette }: NavbarProps) {
                 href="/waitlist"
                 className="min-h-[44px] flex items-center justify-center rounded-full text-sm font-medium bg-[#111114] text-white btn-press"
               >
-                Get started
+                Join waitlist
               </Link>
             </div>
           </div>

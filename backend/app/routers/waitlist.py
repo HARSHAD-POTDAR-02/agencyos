@@ -3,7 +3,9 @@ from __future__ import annotations
 from collections import defaultdict
 import time
 import uuid
-from fastapi import APIRouter, Depends, HTTPException, Request, status
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request, status
+import httpx
+from app.core.config import settings
 from pydantic import BaseModel, EmailStr, Field
 from sqlalchemy import text
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -46,9 +48,38 @@ class WaitlistJoinOut(BaseModel):
     work_email: str
 
 
+async def _notify_waitlist_lead(lead: dict) -> None:
+    if not settings.RESEND_API_KEY:
+        return
+    try:
+        async with httpx.AsyncClient(timeout=10.0) as client:
+            await client.post(
+                "https://api.resend.com/emails",
+                headers={"Authorization": f"Bearer {settings.RESEND_API_KEY}"},
+                json={
+                    "from": f"{settings.EMAIL_FROM_NAME} <{settings.EMAIL_FROM}>",
+                    "to": ["harshad@breiva.in"],
+                    "subject": f"New Breiva Waitlist Lead: {lead['agency_name']}",
+                    "text": (
+                        f"New waitlist submission:\n\n"
+                        f"Name: {lead['full_name']}\n"
+                        f"Email: {lead['work_email']}\n"
+                        f"Agency: {lead['agency_name']}\n"
+                        f"Role: {lead['role']}\n"
+                        f"Team Size: {lead['team_size']}\n"
+                        f"Active Retainers: {lead['active_retainers']}\n"
+                        f"Bottleneck: {lead.get('biggest_bottleneck') or '-'}\n"
+                    ),
+                },
+            )
+    except Exception:
+        pass
+
+
 @router.post("/waitlist", response_model=WaitlistJoinOut, status_code=status.HTTP_201_CREATED)
 async def join_waitlist(
     payload: WaitlistJoinRequest,
+    background_tasks: BackgroundTasks,
     request: Request,
     db: AsyncSession = Depends(get_db),
 ) -> WaitlistJoinOut:
@@ -89,4 +120,16 @@ async def join_waitlist(
         },
     )
     await db.commit()
+    background_tasks.add_task(
+        _notify_waitlist_lead,
+        {
+            "full_name": payload.full_name.strip(),
+            "work_email": normalized_email,
+            "agency_name": payload.agency_name.strip(),
+            "role": payload.role.strip(),
+            "team_size": payload.team_size.strip(),
+            "active_retainers": payload.active_retainers.strip(),
+            "biggest_bottleneck": (payload.biggest_bottleneck or "").strip() or None,
+        },
+    )
     return WaitlistJoinOut(id=str(lead_id), work_email=normalized_email)

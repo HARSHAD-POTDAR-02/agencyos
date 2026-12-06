@@ -226,7 +226,7 @@ export default function LandingPage() {
                   href="/waitlist"
                   className="min-h-[44px] px-6 py-3 rounded-full text-sm font-medium bg-[#111114] text-white hover:bg-[#2F2E2B] btn-press flex items-center gap-2 font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] focus-visible:ring-offset-2"
                 >
-                  <span>Get started</span>
+                  <span>Join waitlist</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
 
@@ -1435,7 +1435,7 @@ export default function LandingPage() {
                 href="/waitlist"
                 className="min-h-[44px] px-6 py-3 rounded-full text-sm font-medium bg-[#111114] text-white hover:bg-[#2F2E2B] btn-press flex items-center gap-2 font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] focus-visible:ring-offset-2"
               >
-                <span>Get started</span>
+                <span>Join waitlist</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <a
@@ -1476,6 +1476,8 @@ export default function LandingPage() {
               <p className="font-semibold text-[#111114]">Company</p>
               <p><a href="#solutions" className="nav-link-underline hover:text-[#111114]">About</a></p>
               <p><Link href="/waitlist" className="nav-link-underline hover:text-[#111114]">Contact</Link></p>
+              <p><a href="mailto:hello@breiva.in" className="nav-link-underline hover:text-[#111114]">hello@breiva.in</a></p>
+              <p><a href="mailto:support@breiva.in" className="nav-link-underline hover:text-[#111114]">support@breiva.in</a></p>
               <p><a href="#pricing" className="nav-link-underline hover:text-[#111114]">Pricing</a></p>
             </div>
 
