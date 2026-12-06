@@ -1477,7 +1477,6 @@ export default function LandingPage() {
               <p><a href="#solutions" className="nav-link-underline hover:text-[#111114]">About</a></p>
               <p><Link href="/waitlist" className="nav-link-underline hover:text-[#111114]">Contact</Link></p>
               <p><a href="mailto:hello@breiva.in" className="nav-link-underline hover:text-[#111114]">hello@breiva.in</a></p>
-              <p><a href="mailto:support@breiva.in" className="nav-link-underline hover:text-[#111114]">support@breiva.in</a></p>
               <p><a href="#pricing" className="nav-link-underline hover:text-[#111114]">Pricing</a></p>
             </div>
 
