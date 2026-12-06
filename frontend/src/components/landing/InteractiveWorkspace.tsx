@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import {
   LayoutDashboard,
@@ -1271,7 +1272,7 @@ export function InteractiveWorkspace({
                         }`}
                       >
                         <div className="aspect-[16/10] rounded-lg overflow-hidden border border-[rgba(55,53,47,0.1)]">
-                          <img src={c.image} alt={c.name} className="w-full h-full object-cover" />
+                          <Image src={c.image} alt={c.name} width={160} height={100} className="w-full h-full object-cover" />
                         </div>
                         <div>
                           <p className={`font-semibold text-xs font-heading ${headingTxt}`}>{c.name}</p>
@@ -1719,7 +1720,7 @@ export function InteractiveWorkspace({
                   <div className={`p-4 rounded-xl border ${recessedBg}`}>
                     <div className={`grid grid-cols-1 sm:grid-cols-12 gap-4 items-center p-3.5 rounded-xl border ${cardBg}`}>
                       <div className="sm:col-span-4 relative aspect-[4/5] max-h-40 w-full rounded-lg overflow-hidden border border-[rgba(55,53,47,0.1)]">
-                        <img src={currentClient.image} alt={currentClient.name} className="w-full h-full object-cover" />
+                        <Image src={currentClient.image} alt={currentClient.name} width={160} height={200} className="w-full h-full object-cover" />
                         <div className="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-[#191919]/85 text-white font-mono text-[9px]">
                           4:5 COVER
                         </div>

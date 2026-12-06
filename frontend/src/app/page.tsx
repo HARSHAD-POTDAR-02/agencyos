@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import {
   Brain,
@@ -184,7 +185,7 @@ export default function LandingPage() {
 
       <Navbar onOpenCommandPalette={() => setIsCommandPaletteOpen(true)} />
 
-      <div className="max-w-7xl mx-auto border-x border-[#EAE7DF] relative">
+      <main className="max-w-7xl mx-auto border-x border-[#EAE7DF] relative">
         <div className="absolute -top-2.5 -left-2.5 select-none font-mono text-xs text-[#8C8A84] pointer-events-none">+</div>
         <div className="absolute -top-2.5 -right-2.5 select-none font-mono text-xs text-[#8C8A84] pointer-events-none">+</div>
 
@@ -1119,9 +1120,11 @@ export default function LandingPage() {
                 </div>
 
                 <div className="relative aspect-[4/4.6] w-full rounded-xl overflow-hidden border border-[#EAE7DF]">
-                  <img
+                  <Image
                     src="/landing/linden-elixir.jpg"
                     alt="Linden and Clay Botanical Elixir Proof"
+                    width={400}
+                    height={400}
                     className="w-full h-full object-cover landing-photo-zoom"
                   />
                   <div className="absolute top-2 left-2 px-1.5 py-0.5 rounded bg-[#111114]/80 text-white text-[9px] font-mono">
@@ -1490,7 +1493,7 @@ export default function LandingPage() {
             <span className="text-[#0F7B6C] font-mono text-[10px]">All Systems Operational</span>
           </div>
         </footer>
-      </div>
+      </main>
     </div>
   );
 }
