@@ -1353,7 +1353,7 @@ export default function LandingPage() {
                 </span>
                 <p className="text-2xl font-heading font-bold text-[#111114]">$50 / month</p>
                 <p className="text-xs text-[#6B6A65] leading-relaxed">
-                  Unlimited team members, up to 5 client workspaces, 10 GB media storage, 1,500 AI credits/mo, white-label portals &amp; reports, and direct Meta publishing.
+                  Unlimited team members, up to 5 client workspaces, 1,500 AI credits/mo, white-label portals &amp; reports, and direct Meta publishing.
                 </p>
               </div>
             </div>
