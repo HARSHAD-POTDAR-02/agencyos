@@ -34,8 +34,8 @@ const SCRIPT_PRESETS: Record<TeleprompterClientKey, ClientScriptPreset> = {
       {
         marker: "Scene 2 · [00:13 - 00:28]",
         cue: "Sensory Detail & Kitchen Atmosphere",
-        copy: "Our executive chef simmered this reduction for forty-eight hours with cultured Normandy butter and fresh mountain thyme.",
-        directorNote: "Pan across the wood-fired hearth copper pans. Keep speaking cadence warm and unhurried.",
+        copy: "Every plate is finished by hand, with black winter truffle shaved at the table.",
+        directorNote: "Facts sourced from client brief. Pan across the wood-fired hearth copper pans. Keep speaking cadence warm and unhurried.",
       },
       {
         marker: "Scene 3 · [00:29 - 00:46]",
@@ -245,7 +245,7 @@ export function TeleprompterPreview({
                   isDark ? "bg-[#26262B] text-white/80" : "bg-[#F3F1EC] text-[#6B6A65]"
                 }`}
               >
-                Viral Teleprompter
+                Reel Teleprompter
               </span>
             </div>
             <p

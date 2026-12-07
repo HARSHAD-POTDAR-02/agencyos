@@ -143,7 +143,7 @@ export default function LandingPage() {
       vertical: "Hospitality",
       campaign: "Winter Truffle Tasting Launch",
       stage: "Review Link Ready · Pending Client Approval",
-      rule: "BRAND VERIFIED",
+      rule: "Passed brand check",
       channel: "IG Carousel",
       image: "/landing/solis-truffle.jpg",
       statusTone: "emerald",
@@ -154,7 +154,7 @@ export default function LandingPage() {
       vertical: "D2C Skincare",
       campaign: "Botanical Elixir Batch 09",
       stage: "Quality Gate Passed · Ready for Production",
-      rule: "QA VERIFIED",
+      rule: "Passed QA check",
       channel: "IG Reel + Copy",
       image: "/landing/linden-elixir.jpg",
       statusTone: "emerald",
@@ -293,7 +293,7 @@ export default function LandingPage() {
                       Pillar 02 · Campaign Intelligence
                     </p>
                     <p className="font-heading font-semibold text-xs text-white mt-0.5">
-                      6-Specialist AI Architecture
+                      Research, strategy, content and QA agents working from your client&apos;s brand rules.
                     </p>
                     <p className="text-[11px] text-white/65 mt-0.5 leading-snug">
                       Research, strategy, content &amp; QA evaluation
@@ -565,6 +565,9 @@ export default function LandingPage() {
             </div>
 
             {/* Interactive Brand Context Proofreader */}
+            <p className="text-xs text-[#6B6A65] font-sans">
+              Every draft is checked against that client&apos;s rules (restricted claims, banned phrases, tone) before it reaches review. Final approval stays with your team.
+            </p>
             <div className="grid grid-cols-1 lg:grid-cols-12 rounded-2xl border border-[#EAE7DF] bg-[#FFFFFF] shadow-sm overflow-hidden">
               <div className="lg:col-span-5 p-6 bg-[#FAF9F6] border-b lg:border-b-0 lg:border-r border-[#EAE7DF] space-y-4">
                 <div className="flex items-center justify-between">
@@ -653,8 +656,11 @@ export default function LandingPage() {
                           Compliant Rewrite Ready for Review:
                         </span>
                         <p className="text-[#111114] text-sm leading-relaxed font-medium">
-                          &quot;Crafted with wild forest mushrooms, simmered forty-eight hours over oak fire for deep umami richness. Thirty tables served each Friday evening.&quot;
+                          &quot;Every plate is finished by hand, with black winter truffle shaved at the table. Thirty tables served each Friday evening.&quot;
                         </p>
+                        <span className="inline-block mt-2 text-[10px] font-mono text-[#0F7B6C] bg-[#DDEDEA] px-2 py-0.5 rounded">
+                          Facts sourced from client brief.
+                        </span>
                       </div>
                     </div>
                   ) : (
@@ -1040,7 +1046,7 @@ export default function LandingPage() {
                       </div>
                       <div className="flex justify-between">
                         <span className="text-[#8C8A84]">Review Link</span>
-                        <span className="text-[#0F7B6C]">breiva.vercel.app/review/rk_52b19a</span>
+                        <span className="text-[#0F7B6C]">www.breiva.in/review/rk_52b19a</span>
                       </div>
                       <div className="flex justify-between">
                         <span className="text-[#8C8A84]">Publishing Integration</span>
@@ -1080,10 +1086,18 @@ export default function LandingPage() {
                     <p className="font-semibold text-[#111114]">
                       &quot;Is the Botanical Elixir safe for sensitive skin, and when does Batch 09 ship?&quot;
                     </p>
+                    <div className="px-2.5 py-1.5 rounded-lg bg-[#FDF2F2] border border-[#F2CACA] text-[10px] font-mono text-[#C93B2B]">
+                      Health claim detected. Needs team review.
+                    </div>
                     <div className="flex items-center justify-between gap-2 pt-1">
-                      <span className="text-[11px] text-[#6B6A65] truncate">
-                        Reply: &quot;Yes—formulated for sensitive skin. Batch 09 ships Friday!&quot;
-                      </span>
+                      <div className="min-w-0">
+                        <span className="block text-[9px] font-mono uppercase tracking-wider text-[#9A6700] font-semibold">
+                          Draft · awaiting approval
+                        </span>
+                        <span className="text-[11px] text-[#6B6A65] block truncate">
+                          &quot;Batch 09 ships Friday! We&apos;ll share tracking once it&apos;s on its way.&quot;
+                        </span>
+                      </div>
                       <button
                         onClick={() => setCrmReplied(!crmReplied)}
                         aria-pressed={crmReplied}
@@ -1091,7 +1105,7 @@ export default function LandingPage() {
                           crmReplied ? "bg-[#DDEDEA] text-[#0F7B6C]" : "bg-[#111114] text-white hover:bg-[#2F2E2B]"
                         }`}
                       >
-                        {crmReplied ? "✓ Sent" : "Send Reply"}
+                        {crmReplied ? "✓ Sent" : "Approve & Send"}
                       </button>
                     </div>
                   </div>
@@ -1131,7 +1145,7 @@ export default function LandingPage() {
                     SLIDE 1 / 5
                   </div>
                   <div className="absolute bottom-2 inset-x-2 p-2 rounded-lg bg-[#111114]/85 text-white text-[10px] leading-snug">
-                    Cold-pressed squalane poured into 100% recyclable amber glass.
+                    Cold-pressed squalane poured into recyclable amber glass.
                   </div>
                 </div>
 
@@ -1358,14 +1372,17 @@ export default function LandingPage() {
               </div>
             </div>
 
-            <div>
+            <div className="space-y-2">
               <Link
                 href="/waitlist"
                 className="min-h-[44px] px-6 py-3 rounded-full text-sm font-medium bg-[#111114] text-white hover:bg-[#2F2E2B] btn-press inline-flex items-center gap-2 font-sans"
               >
-                <span>Explore pricing</span>
+                <span>Join waitlist</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
+              <p className="text-[11px] font-mono text-[#6B6A65]">
+                Early access: Breiva is in early access. Features and limits may change.
+              </p>
             </div>
           </div>
         </section>
@@ -1474,16 +1491,12 @@ export default function LandingPage() {
 
             <div className="space-y-1.5 font-sans">
               <p className="font-semibold text-[#111114]">Company</p>
-              <p><a href="#solutions" className="nav-link-underline hover:text-[#111114]">About</a></p>
               <p><Link href="/waitlist" className="nav-link-underline hover:text-[#111114]">Contact</Link></p>
               <p><a href="mailto:hello@breiva.in" className="nav-link-underline hover:text-[#111114]">hello@breiva.in</a></p>
-              <p><a href="#pricing" className="nav-link-underline hover:text-[#111114]">Pricing</a></p>
             </div>
 
             <div className="space-y-1.5 font-sans">
-              <p className="font-semibold text-[#111114]">Resources</p>
-              <p><a href="#faq" className="nav-link-underline hover:text-[#111114]">Help Center</a></p>
-              <p><a href="#workflow" className="nav-link-underline hover:text-[#111114]">Documentation</a></p>
+              <p className="font-semibold text-[#111114]">Legal</p>
               <p><Link href="/privacy" className="nav-link-underline hover:text-[#111114]">Privacy Policy</Link></p>
               <p><Link href="/terms" className="nav-link-underline hover:text-[#111114]">Terms of Service</Link></p>
             </div>
@@ -1491,7 +1504,7 @@ export default function LandingPage() {
 
           <div className="pt-6 border-t border-[#EAE7DF] flex flex-wrap items-center justify-between gap-4 font-mono text-[11px]">
             <span>© Breiva. All rights reserved.</span>
-            <span className="text-[#0F7B6C] font-mono text-[10px]">All Systems Operational</span>
+            <span className="text-[#6B6A65] font-mono text-[10px]">Sample data shown on this page is for illustration.</span>
           </div>
         </footer>
       </main>

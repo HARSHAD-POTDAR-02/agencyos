@@ -158,7 +158,7 @@ const AGENT_NODES: AgentNodeSpec[] = [
       linden: {
         inputSummary: "All 3 upstream packets converged",
         outputSummary:
-          "Selected Hero Entity: Botanical Elixir Batch 09 (100% recyclable amber glass). Locked 14-day morning barrier ritual arc.",
+          "Selected Hero Entity: Botanical Elixir Batch 09 (recyclable amber glass). Locked 14-day morning barrier ritual arc.",
         latency: "2.2s",
       },
       cairn: {
@@ -191,7 +191,7 @@ const AGENT_NODES: AgentNodeSpec[] = [
       linden: {
         inputSummary: "Batch 09 ritual strategy + carousel/reel spec",
         outputSummary:
-          "Slide 1: 'Three cold-pressed drops over damp linen-toweled skin. Poured into 100% recyclable amber glass.' + tactile lighting direction.",
+          "Slide 1: 'Three cold-pressed drops over damp linen-toweled skin. Poured into recyclable amber glass.' + tactile lighting direction.",
         revisionNote:
           "Auto-Revision 1/2 applied: Removed flagged word 'dermatologically cures' -> replaced with 'calms visible morning dryness'.",
         latency: "2.9s",

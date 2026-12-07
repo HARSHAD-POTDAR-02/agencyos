@@ -255,7 +255,7 @@ export function InteractiveWorkspace({
       industry: "Wood-Fired Hospitality",
       city: "Mumbai · Bandra",
       status: "active" as const,
-      activeAccounts: 8,
+      activeAccounts: 3,
       activeTasks: 19,
       reviewQueue: 2,
       deliveredRatio: "28/32",
@@ -316,7 +316,7 @@ export function InteractiveWorkspace({
       industry: "D2C Botanical Skincare",
       city: "Bengaluru · Indiranagar",
       status: "active" as const,
-      activeAccounts: 6,
+      activeAccounts: 3,
       activeTasks: 14,
       reviewQueue: 1,
       deliveredRatio: "21/24",
@@ -328,7 +328,7 @@ export function InteractiveWorkspace({
       campaignTitle: "Cold-Pressed Botanical Serum Launch",
       campaignTheme: "Quiet botanical barrier ritual anchored in recyclable amber glass",
       carouselTopic: "Bio-Fermented Squalane & Wild Rosemary Facial Nectar",
-      pendingRule: "Mandatory mention of 100% recyclable amber glass vessel on all product launch carousels.",
+      pendingRule: "Mandatory mention of recyclable amber glass vessel on all product launch carousels.",
       pendingDoc: "Extracted from Linden Formulation & Packaging Guide v3.1 PDF (p. 2)",
       deliverable: "Botanical Elixir Batch 09 Deliverable",
       image: "/landing/linden-elixir.jpg",
@@ -377,7 +377,7 @@ export function InteractiveWorkspace({
       industry: "Specialty Micro-Lot Coffee",
       city: "New Delhi · Mehrauli",
       status: "onboarding" as const,
-      activeAccounts: 4,
+      activeAccounts: 3,
       activeTasks: 11,
       reviewQueue: 1,
       deliveredRatio: "18/20",
@@ -453,7 +453,7 @@ export function InteractiveWorkspace({
     });
 
   const teamMembers = [
-    { name: "Harshad Potdar", email: "owner@breiva.studio", role: "owner", label: "Owner", tasks: 2 },
+    { name: "Harshad Potdar", email: "hello@breiva.in", role: "owner", label: "Owner", tasks: 2 },
     { name: "Mira Kapoor", email: "mira@breiva.studio", role: "writer", label: "Scriptwriter", tasks: 6 },
     { name: "Elena Vance", email: "elena@breiva.studio", role: "editor", label: "Video Editor", tasks: 5 },
     { name: "Arjun Nair", email: "arjun@breiva.studio", role: "designer", label: "Designer", tasks: 4 },
@@ -733,7 +733,7 @@ export function InteractiveWorkspace({
               </div>
               <div className="min-w-0">
                 <p className={`text-xs font-semibold truncate leading-tight ${headingTxt}`}>Harshad Potdar</p>
-                <p className={`text-[10px] font-mono truncate ${mutedTxt}`}>owner@breiva.studio</p>
+                <p className={`text-[10px] font-mono truncate ${mutedTxt}`}>hello@breiva.in</p>
               </div>
             </div>
             <LogOut className={`w-3.5 h-3.5 shrink-0 ${mutedTxt}`} />
@@ -851,7 +851,6 @@ export function InteractiveWorkspace({
                   <div className="p-3.5 space-y-1">
                     <div className="flex items-center justify-between text-[10px] font-mono uppercase">
                       <span className={mutedTxt}>Active Retainers</span>
-                      <span className="px-1.5 py-0.2 rounded bg-[#DDEDEA] text-[#0F7B6C] font-semibold">100% SLA</span>
                     </div>
                     <div className="flex items-baseline gap-1.5">
                       <span className={`text-xl font-bold font-mono tabular-nums ${headingTxt}`}>{currentClient.activeAccounts}</span>
