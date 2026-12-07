@@ -13,7 +13,7 @@ logger = logging.getLogger(__name__)
 
 
 async def get_campaign_discussion_context(
-    campaign_id: uuid.UUID | None,
+    campaign_id: uuid.UUID | str | None,
     db: AsyncSession | None = None,
     limit: int = 30,
 ) -> str:
@@ -23,6 +23,11 @@ async def get_campaign_discussion_context(
     """
     if not campaign_id:
         return ""
+    if isinstance(campaign_id, str):
+        try:
+            campaign_id = uuid.UUID(campaign_id)
+        except ValueError:
+            return ""
 
     async def _query(session: AsyncSession) -> list[CampaignDiscussionMessage]:
         stmt = (

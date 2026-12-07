@@ -353,6 +353,7 @@ async def execute_campaign_strategy(
         brand_context=brand_context,
         market_research=market_research,
         performance_playbook=performance_playbook,
+        campaign_id=getattr(run, "campaign_id", None) or (task.input_payload or {}).get("campaign_id"),
     )
     latency_ms = int((time.monotonic() - start_time) * 1000)
 
@@ -407,6 +408,7 @@ async def execute_content_architecture(
     slots_count = len(strategy.deliverable_slots or []) if strategy else 0
     batch_size = 3 if slots_count >= 6 else 2
     agent = ContentArchitectAgent(batch_size=batch_size, max_concurrency=2)
+    campaign_id = getattr(run, "campaign_id", None) or (task.input_payload or {}).get("campaign_id")
     if strategy:
         if existing_deliverables and failing_indices:
             deliverables = await agent.repair_deliverables(
@@ -415,6 +417,8 @@ async def execute_content_architecture(
                 findings=findings,
                 strategy=strategy,
                 brand_context=brand_context,
+                brief=brief,
+                campaign_id=campaign_id,
             )
         else:
             deliverables = await agent.run(
@@ -422,6 +426,7 @@ async def execute_content_architecture(
                 brief=brief,
                 brand_context=brand_context,
                 revision_instructions=repair_instructions,
+                campaign_id=campaign_id,
             )
     else:
         deliverables = []

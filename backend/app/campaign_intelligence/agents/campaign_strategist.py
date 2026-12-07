@@ -533,6 +533,7 @@ class CampaignStrategistAgent:
         market_research: MarketResearchReport | None = None,
         performance_playbook: PerformancePlaybook | None = None,
         revision_instructions: str | None = None,
+        campaign_id: Any = None,
     ) -> CampaignStrategy:
         """
         Execute strategic synthesis across all intelligence inputs.
@@ -629,7 +630,7 @@ class CampaignStrategistAgent:
         ])
 
         from app.services.discussion_service import get_campaign_discussion_context
-        discussion_notes = await get_campaign_discussion_context(state.get("campaign_id"))
+        discussion_notes = await get_campaign_discussion_context(campaign_id)
         discussion_block = (
             f"\n### 7. TEAM DISCUSSION NOTES (MUST RESPECT)\n{discussion_notes}\n"
             if discussion_notes
@@ -813,6 +814,7 @@ async def campaign_strategist_node(
             market_research=state.get("market_research"),
             performance_playbook=state.get("performance_playbook"),
             revision_instructions=rev_instructions,
+            campaign_id=state.get("campaign_id"),
         )
 
         duration_ms = (time.perf_counter() - start_perf) * 1000.0

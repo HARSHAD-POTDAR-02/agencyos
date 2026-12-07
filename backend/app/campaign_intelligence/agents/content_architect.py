@@ -249,6 +249,7 @@ class ContentArchitectAgent:
         brand_context: BrandContext | None,
         previously_generated_summary: list[dict[str, Any]],
         revision_instructions: list[str] | None = None,
+        campaign_id: Any = None,
     ) -> list[DeliverablePlan]:
         """
         Generate a micro-batch of at most 2 deliverables for the given DeliverableSlots.
@@ -334,7 +335,7 @@ class ContentArchitectAgent:
         slots_prompt = "\n\n".join(slot_blocks)
 
         from app.services.discussion_service import get_campaign_discussion_context
-        discussion_notes = await get_campaign_discussion_context(state.get("campaign_id"))
+        discussion_notes = await get_campaign_discussion_context(campaign_id)
         discussion_block = (
             f"\n### TEAM DISCUSSION NOTES (MUST RESPECT)\n{discussion_notes}\n"
             if discussion_notes
@@ -505,6 +506,7 @@ Your task is to generate high-density, production-ready deliverable plans for EX
         brief: CampaignBrief,
         brand_context: BrandContext | None = None,
         revision_instructions: list[str] | None = None,
+        campaign_id: Any = None,
     ) -> list[DeliverablePlan]:
         """
         Generate production-ready deliverable plans using adaptive micro-batching.
@@ -544,6 +546,7 @@ Your task is to generate high-density, production-ready deliverable plans for EX
                 brand_context=brand_context,
                 previously_generated_summary=memory_snapshot,
                 revision_instructions=revision_instructions,
+                campaign_id=campaign_id,
             )
             if len(batch_delivs) < len(batch_slots):
                 for missing_slot_idx in range(len(batch_delivs), len(batch_slots)):
@@ -557,6 +560,7 @@ Your task is to generate high-density, production-ready deliverable plans for EX
                             brand_context=brand_context,
                             previously_generated_summary=memory_snapshot,
                             revision_instructions=revision_instructions,
+                            campaign_id=campaign_id,
                         )
                         if single_delivs:
                             batch_delivs.append(single_delivs[0])
@@ -657,6 +661,7 @@ Your task is to generate high-density, production-ready deliverable plans for EX
         strategy: CampaignStrategy,
         brand_context: BrandContext | None = None,
         brief: CampaignBrief | None = None,
+        campaign_id: Any = None,
     ) -> list[DeliverablePlan]:
         """
         Targeted repair of failing deliverables:
@@ -721,6 +726,7 @@ Your task is to generate high-density, production-ready deliverable plans for EX
                 brand_context=brand_context,
                 previously_generated_summary=passing_summary,
                 revision_instructions=rev_instructions,
+                campaign_id=campaign_id,
             )
 
             if len(batch_delivs) < len(chunk):
@@ -740,6 +746,7 @@ Your task is to generate high-density, production-ready deliverable plans for EX
                             brand_context=brand_context,
                             previously_generated_summary=passing_summary,
                             revision_instructions=rev_instructions,
+                            campaign_id=campaign_id,
                         )
                         if single_res:
                             batch_delivs.append(single_res[0])
@@ -826,6 +833,7 @@ async def content_architect_node(
                 strategy=strategy,
                 brand_context=state.get("brand_context"),
                 brief=state.get("brief"),
+                campaign_id=state.get("campaign_id"),
             )
         else:
             plans = await agent.run(
@@ -833,6 +841,7 @@ async def content_architect_node(
                 brief=state["brief"],
                 brand_context=state.get("brand_context"),
                 revision_instructions=rev_instructions,
+                campaign_id=state.get("campaign_id"),
             )
 
         duration_ms = (time.perf_counter() - start_perf) * 1000.0
