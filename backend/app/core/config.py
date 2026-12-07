@@ -81,6 +81,14 @@ class Settings(BaseSettings):
     S3_BUCKET: str = "agencyos-assets"
     S3_REGION: str = "us-east-005"
 
+    # AWS Bedrock (AI Models)
+    AWS_ACCESS_KEY_ID: str = ""
+    AWS_SECRET_ACCESS_KEY: str = ""
+    BEDROCK_ENABLED: bool = False
+    BEDROCK_REGION: str = "us-east-1"
+    BEDROCK_FAST_MODEL: str = "us.anthropic.claude-haiku-5-5"
+    BEDROCK_HEAVY_MODEL: str = "us.anthropic.claude-sonnet-5-5"
+
     # File storage (local filesystem fallback/cache)
     UPLOAD_DIR: str = "uploads"
 

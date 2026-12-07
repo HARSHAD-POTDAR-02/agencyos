@@ -443,6 +443,53 @@ async def invoke_structured_llm(
     prompt_scale = (total_prompt_chars / 500.0) * 5.0
     effective_timeout = max(float(timeout or settings.LLM_TIMEOUT_SECONDS), 90.0) + min(60.0, prompt_scale)
 
+    # 0. AWS Bedrock Primary Path (falls through automatically to NVIDIA/Groq on any error)
+    if settings.BEDROCK_ENABLED and (settings.AWS_ACCESS_KEY_ID or settings.S3_ACCESS_KEY):
+        try:
+            import boto3
+            req_model_lower = (model or "").lower()
+            is_heavy = any(k in req_model_lower for k in ("sonnet", "120b", "super", "pro", "opus"))
+            bedrock_model = settings.BEDROCK_HEAVY_MODEL if is_heavy else settings.BEDROCK_FAST_MODEL
+
+            bedrock_messages = []
+            system_prompts = []
+            for m in messages:
+                role = getattr(m, "type", "user")
+                text = str(getattr(m, "content", ""))
+                if role == "system":
+                    system_prompts.append({"text": text})
+                else:
+                    bedrock_messages.append({
+                        "role": "assistant" if role == "ai" else "user",
+                        "content": [{"text": text}],
+                    })
+
+            def _call_bedrock() -> str:
+                client = boto3.client(
+                    "bedrock-runtime",
+                    region_name=settings.BEDROCK_REGION or "us-east-1",
+                    aws_access_key_id=settings.AWS_ACCESS_KEY_ID or settings.S3_ACCESS_KEY,
+                    aws_secret_access_key=settings.AWS_SECRET_ACCESS_KEY or settings.S3_SECRET_KEY,
+                )
+                kwargs: dict[str, Any] = {
+                    "modelId": bedrock_model,
+                    "messages": bedrock_messages,
+                    "inferenceConfig": {
+                        "maxTokens": max_tokens or 4096,
+                        "temperature": temperature if temperature is not None else 0.2,
+                    },
+                }
+                if system_prompts:
+                    kwargs["system"] = system_prompts
+                resp = client.converse(**kwargs)
+                return resp["output"]["message"]["content"][0]["text"]
+
+            raw_bedrock = await asyncio.wait_for(asyncio.to_thread(_call_bedrock), timeout=effective_timeout)
+            parsed = extract_json_from_llm(raw_bedrock)
+            return schema_class.model_validate(parsed)
+        except Exception as bedrock_exc:
+            logger.warning("Bedrock fallback to NVIDIA/Groq (%s): %s", settings.BEDROCK_FAST_MODEL, bedrock_exc)
+
     last_error: Exception | None = None
     tried_keys: set[str] = set()
 

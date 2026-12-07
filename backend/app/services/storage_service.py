@@ -41,16 +41,16 @@ def _get_boto3_client() -> Any | None:
         return None
 
     backend = (settings.STORAGE_BACKEND or "local").lower()
-    if backend == "b2" or settings.B2_KEY_ID:
+    if backend == "b2" or (backend != "s3" and settings.B2_KEY_ID):
         endpoint = settings.B2_ENDPOINT
         access_key = settings.B2_KEY_ID
         secret_key = settings.B2_APPLICATION_KEY
         region = settings.B2_REGION or "us-east-005"
     else:
-        endpoint = settings.S3_ENDPOINT
+        endpoint = settings.S3_ENDPOINT if (settings.S3_ENDPOINT and "localhost" not in settings.S3_ENDPOINT) else None
         access_key = settings.S3_ACCESS_KEY
         secret_key = settings.S3_SECRET_KEY
-        region = settings.S3_REGION or "us-east-005"
+        region = settings.S3_REGION or "ap-south-1"
 
     try:
         client = boto3.client(
@@ -70,6 +70,8 @@ def _get_boto3_client() -> Any | None:
 def _get_bucket_name() -> str:
     """Returns the target bucket name for Backblaze B2 or S3."""
     backend = (settings.STORAGE_BACKEND or "local").lower()
+    if backend == "s3":
+        return settings.S3_BUCKET
     if backend == "b2" or settings.B2_BUCKET_NAME:
         return settings.B2_BUCKET_NAME
     return settings.S3_BUCKET
