@@ -378,10 +378,10 @@ async def step_workflow_run(
             worker_id=worker.worker_id,
             batch_size=5,
             agency_id=agency_id,
-            workflow_run_id=run.id,
+            workflow_run_id=run_id,
         )
         if not claims:
-            tasks_check_stmt = select(WorkflowTask).where(WorkflowTask.workflow_run_id == run.id)
+            tasks_check_stmt = select(WorkflowTask).where(WorkflowTask.workflow_run_id == run_id)
             tasks_check = (await db.execute(tasks_check_stmt)).scalars().all()
             has_waiting_human = any(t.status == WorkflowTaskStatus.waiting_for_human for t in tasks_check)
             all_done = all(t.status in (WorkflowTaskStatus.completed, WorkflowTaskStatus.failed, WorkflowTaskStatus.cancelled) for t in tasks_check)
