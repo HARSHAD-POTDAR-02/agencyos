@@ -86,7 +86,7 @@ class Settings(BaseSettings):
     AWS_SECRET_ACCESS_KEY: str = ""
     BEDROCK_ENABLED: bool = False
     BEDROCK_REGION: str = "us-east-1"
-    BEDROCK_FAST_MODEL: str = "us.amazon.nova-2-lite-v1:0"
+    BEDROCK_FAST_MODEL: str = "zai.glm-4.7-flash"
     BEDROCK_STRATEGY_MODEL: str = "us.moonshotai.kimi-k3.1"
     BEDROCK_CONTENT_MODEL: str = "us.moonshotai.kimi-k3.1"
     BEDROCK_HEAVY_MODEL: str = "us.moonshotai.kimi-k3.1"
