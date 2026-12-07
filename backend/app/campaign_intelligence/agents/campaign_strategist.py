@@ -718,6 +718,7 @@ The previous campaign strategy failed QA review. You MUST fix every issue below 
             schema_class=CampaignStrategy,
             temperature=self.temperature,
             model=self.model_name,
+            bedrock_model_override=settings.BEDROCK_STRATEGY_MODEL,
         )
 
         # 6. Reconcile, Pad, and Apply Deterministic Post-Validators
@@ -746,6 +747,7 @@ The previous campaign strategy failed QA review. You MUST fix every issue below 
                     schema_class=CampaignStrategy,
                     temperature=max(0.1, self.temperature - 0.2),
                     model=self.model_name,
+            bedrock_model_override=settings.BEDROCK_STRATEGY_MODEL,
                 )
                 strategy = reconcile_and_pad_slots(
                     strategy=strategy,

@@ -395,6 +395,7 @@ async def invoke_structured_llm(
     max_tokens: int | None = None,
     timeout: float | None = None,
     max_retries: int = 3,
+    bedrock_model_override: str | None = None,
 ) -> T:
     """
     Invoke LLM with strict structured output, automated multi-key rotation,
@@ -449,7 +450,7 @@ async def invoke_structured_llm(
             import boto3
             req_model_lower = (model or "").lower()
             is_heavy = any(k in req_model_lower for k in ("sonnet", "120b", "super", "pro", "opus"))
-            bedrock_model = settings.BEDROCK_HEAVY_MODEL if is_heavy else settings.BEDROCK_FAST_MODEL
+            bedrock_model = bedrock_model_override or (settings.BEDROCK_HEAVY_MODEL if is_heavy else settings.BEDROCK_FAST_MODEL)
 
             bedrock_messages = []
             system_prompts = []
