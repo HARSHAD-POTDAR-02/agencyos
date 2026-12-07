@@ -394,7 +394,7 @@ async def step_workflow_run(
                 worker_id=worker.worker_id,
                 batch_size=5,
                 agency_id=agency_id,
-                workflow_run_id=run.id,
+                workflow_run_id=run_id,
             )
             if not claims:
                 break
@@ -413,7 +413,7 @@ async def step_workflow_run(
                 if res is True:
                     total_completed += 1
                 elif isinstance(res, Exception):
-                    logger.error(f"Error executing parallel job in workflow run {run.id}: {res}", exc_info=True)
+                    logger.error(f"Error executing parallel job in workflow run {run_id}: {res}", exc_info=True)
 
     await db.refresh(run)
 
