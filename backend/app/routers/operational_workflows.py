@@ -447,11 +447,15 @@ async def get_task_output(
     if not run or run.agency_id != agency_id:
         raise HTTPException(status_code=403, detail="Unauthorized access to task.")
 
-    output_stmt = select(TaskOutputVersion).where(
-        TaskOutputVersion.task_id == task_id,
-        TaskOutputVersion.is_active == True,
+    output_stmt = (
+        select(TaskOutputVersion)
+        .where(
+            TaskOutputVersion.task_id == task_id,
+            TaskOutputVersion.is_active == True,
+        )
+        .order_by(TaskOutputVersion.version_number.desc())
     )
-    output_version = (await db.execute(output_stmt)).scalar_one_or_none()
+    output_version = (await db.execute(output_stmt)).scalars().first()
 
     return {
         "task_id": task.id,
