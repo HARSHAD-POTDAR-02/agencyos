@@ -478,7 +478,7 @@ async def invoke_structured_llm(
                     tag in bedrock_lower for tag in ("kimi-k3", "kimi-k2-thinking", "ergo")
                 )
                 inference_cfg: dict[str, Any] = {
-                    "maxTokens": max(max_tokens or 4096, 8192) if "kimi-k3" in bedrock_lower else (max_tokens or 4096),
+                    "maxTokens": max(max_tokens or 4096, 8192),
                 }
                 if supports_temperature:
                     inference_cfg["temperature"] = temperature if temperature is not None else 0.2
