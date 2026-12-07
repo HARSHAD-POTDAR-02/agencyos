@@ -28,7 +28,14 @@ from app.campaign_intelligence.agents.content_architect import (
 from app.campaign_intelligence.schemas.studio_context import CampaignStudioContext
 from app.campaign_intelligence.specialists.base import SpecialistAdapter, SpecialistResult
 from app.core.config import settings
-from app.core.llm import invoke_structured_llm
+from app.core.llm import invoke_structured_llm as _base_invoke_structured_llm
+
+
+async def invoke_structured_llm(*args: Any, **kwargs: Any) -> Any:
+    """Route Content Architect specialist calls to the configured Bedrock content model."""
+    kwargs.setdefault("bedrock_model_override", settings.BEDROCK_CONTENT_MODEL)
+    kwargs.setdefault("bedrock_reasoning_effort", "high")
+    return await _base_invoke_structured_llm(*args, **kwargs)
 
 logger = logging.getLogger(__name__)
 

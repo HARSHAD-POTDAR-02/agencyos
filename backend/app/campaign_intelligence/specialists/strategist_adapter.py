@@ -173,6 +173,8 @@ Architect a multi-stage campaign sprint blueprint matching BlueprintOutput schem
                 schema_class=BlueprintOutput,
                 temperature=0.3,
                 model=getattr(settings, "CAMPAIGN_STRATEGY_MODEL", settings.FALLBACK_MODEL),
+                bedrock_model_override=settings.BEDROCK_STRATEGY_MODEL,
+                bedrock_reasoning_effort="high",
             )
 
             # Slogan Cliché Scrubber

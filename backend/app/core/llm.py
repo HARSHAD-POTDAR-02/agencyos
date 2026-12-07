@@ -450,9 +450,8 @@ async def invoke_structured_llm(
     if settings.BEDROCK_ENABLED and (settings.AWS_ACCESS_KEY_ID or settings.S3_ACCESS_KEY):
         try:
             import boto3
-            req_model_lower = (model or "").lower()
-            is_heavy = any(k in req_model_lower for k in ("sonnet", "120b", "super", "pro", "opus"))
-            bedrock_model = bedrock_model_override or (settings.BEDROCK_HEAVY_MODEL if is_heavy else settings.BEDROCK_FAST_MODEL)
+            # Route all callers to BEDROCK_FAST_MODEL unless an explicit bedrock_model_override is provided.
+            bedrock_model = bedrock_model_override or settings.BEDROCK_FAST_MODEL
 
             bedrock_messages = []
             system_prompts = []
