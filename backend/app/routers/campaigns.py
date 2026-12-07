@@ -1340,6 +1340,7 @@ CRITICAL SYSTEM RULES:
             schema_class=ChatBriefLLMOutput,
             temperature=0.7,
             model=settings.GROQ_MODEL,
+            bedrock_model_override=settings.BEDROCK_FAST_MODEL,
         )
 
         extracted = extract_date_range_from_text(combined_user_text, default_year=ref_year, reference_start_date=payload.start_date)
