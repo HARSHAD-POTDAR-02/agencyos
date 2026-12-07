@@ -370,6 +370,7 @@ Your task is to generate high-density, production-ready deliverable plans for EX
 ### PRODUCTION REQUIREMENTS PER FORMAT:
 
 1. REELS (15–60 Seconds Total Duration):
+   - Single Core Takeaway & 4-Beat Arc: Commit to ONE memorable takeaway per reel structured as **3s Hook (pattern interrupt) → Conflict/Setup → Proof/Twist Climax → CTA**.
    - Primary Hook (0-3s): High tension, physical pattern interrupt + spoken opening line.
    - Pacing & Spoken Cadence: Voiceover MUST be calibrated to 2.2–2.8 spoken words per second.
      * 3-second hook: 6–8 words
@@ -394,8 +395,11 @@ Your task is to generate high-density, production-ready deliverable plans for EX
    - When a slot has no verified proof points or mentions NONE_USE_PLACEHOLDER, emit '[CLIENT_INPUT_NEEDED: <specific missing fact>]' instead of fabricating metrics!
    - NEVER recite compliance rules aloud in spoken scripts (e.g. NEVER speak 'We will not present numbers until approved').
 
-4. ANTI-CLICHÉ PROHIBITIONS (STRICT):
-   - NEVER use marketing slop: "delve", "game-changer", "unleash", "revolutionize", "elevate", "in today's fast-paced world", "skyrocket", "supercharge", "dive into", "unlock your potential", "look no further", "secret sauce".
+4. ANTI-CLICHÉ & CONVERSION COPY RULES (STRICT):
+   - **Clarity > Cleverness & Benefits > Features:** State what changes for the customer in plain, everyday buyer language rather than clever wordplay or feature lists ("use" not "utilize", "help" not "empower").
+   - **Specific > Vague:** Replace vague promises ("save workflow time") with concrete, verifiable specifics or exact client-brief numbers/timeframes.
+   - **One Idea Per Block:** Each slide, scene, or paragraph must advance one clear point.
+   - NEVER use marketing slop: "delve", "game-changer", "unleash", "revolutionize", "elevate", "in today's fast-paced world", "skyrocket", "supercharge", "dive into", "unlock your potential", "look no further", "secret sauce", "empower", "leverage", "optimize".
 
 5. TOPIC, FRAMEWORK & CONCRETE SPECIFICITY RULES (ALL INDUSTRIES):
    - NEVER repeat the same core thesis, metaphor, or slide framework across deliverables in this batch or across prior batches! If Deliverable A explains a broad problem, Deliverable B MUST zoom into a concrete moment, teardown, tactile craft step, customer objection, or real-world use case.

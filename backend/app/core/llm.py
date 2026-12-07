@@ -472,24 +472,35 @@ async def invoke_structured_llm(
                     aws_access_key_id=settings.AWS_ACCESS_KEY_ID or settings.S3_ACCESS_KEY,
                     aws_secret_access_key=settings.AWS_SECRET_ACCESS_KEY or settings.S3_SECRET_KEY,
                 )
+                bedrock_lower = bedrock_model.lower()
+                supports_temperature = not any(
+                    tag in bedrock_lower for tag in ("kimi-k3", "kimi-k2-thinking", "ergo")
+                )
+                inference_cfg: dict[str, Any] = {
+                    "maxTokens": max(max_tokens or 4096, 4096) if "kimi-k3" in bedrock_lower else (max_tokens or 4096),
+                }
+                if supports_temperature:
+                    inference_cfg["temperature"] = temperature if temperature is not None else 0.2
+
                 kwargs: dict[str, Any] = {
                     "modelId": bedrock_model,
                     "messages": bedrock_messages,
-                    "inferenceConfig": {
-                        "maxTokens": max_tokens or 4096,
-                        "temperature": temperature if temperature is not None else 0.2,
-                    },
+                    "inferenceConfig": inference_cfg,
                 }
                 if system_prompts:
                     kwargs["system"] = system_prompts
                 resp = client.converse(**kwargs)
-                return resp["output"]["message"]["content"][0]["text"]
+                blocks = resp["output"]["message"]["content"]
+                text_block = next((b["text"] for b in blocks if isinstance(b, dict) and "text" in b), None)
+                if text_block is None:
+                    raise ValueError(f"Bedrock response missing text block for {bedrock_model}")
+                return text_block
 
             raw_bedrock = await asyncio.wait_for(asyncio.to_thread(_call_bedrock), timeout=effective_timeout)
             parsed = extract_json_from_llm(raw_bedrock)
             return schema_class.model_validate(parsed)
         except Exception as bedrock_exc:
-            logger.warning("Bedrock fallback to NVIDIA/Groq (%s): %s", settings.BEDROCK_FAST_MODEL, bedrock_exc)
+            logger.warning("Bedrock fallback to NVIDIA/Groq (%s): %s", locals().get("bedrock_model", settings.BEDROCK_FAST_MODEL), bedrock_exc)
 
     last_error: Exception | None = None
     tried_keys: set[str] = set()

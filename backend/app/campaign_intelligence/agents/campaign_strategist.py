@@ -668,8 +668,9 @@ Construct exactly {len(slot_targets)} slots in `deliverable_slots` matching thes
 {discussion_block}
 ### STRATEGIC QUALITY & ANTI-FLUFF MANDATE
 - **Zero Agency Clichés:** Strictly forbid generic marketing buzzwords and filler phrases: "elevate", "unlock", "seamless", "unleash", "next-level", "game-changer", "revolutionize", "curated experience", "secret society", "hidden gem", "holistic journey", or "synergy". Write like a sharp, category-defining strategist—not a template.
+- **Clarity & Specificity Over Fluff:** Prefer plain, customer-facing language over corporate jargon ("use" not "utilize", "help" not "empower") and concrete, measurable outcomes over vague promises.
 - **Contrarian Specificity:** Every claim must be anchored to a concrete mechanism, named trade-off, or verifiable brand/research fact from the context above. If a sentence could apply to any competitor in the same category, rewrite it until it is unmistakably about *this* brand.
-- **No Overlapping Angles:** Each strategic angle and messaging pillar must represent a genuinely distinct psychological lever (e.g., status/identity, economic/ROI, sensory/craft, contrarian myth-busting)—never three rewordings of the same point.
+- **No Overlapping Angles & Stage-Matched Proof:** Each strategic angle and messaging pillar must represent a genuinely distinct psychological lever (e.g., status/identity, economic/ROI, sensory/craft, contrarian myth-busting) mapped explicitly to a buying stage (Awareness, Consideration, or Decision) and a concrete audience pain point—never three rewordings of the same point.
 
 ### YOUR TASK
 Formulate a master Campaign Strategy strictly conforming to the JSON schema:
