@@ -87,9 +87,9 @@ class Settings(BaseSettings):
     BEDROCK_ENABLED: bool = False
     BEDROCK_REGION: str = "us-east-1"
     BEDROCK_FAST_MODEL: str = "zai.glm-4.7-flash"
-    BEDROCK_STRATEGY_MODEL: str = "us.moonshotai.kimi-k3.1"
-    BEDROCK_CONTENT_MODEL: str = "us.moonshotai.kimi-k3.1"
-    BEDROCK_HEAVY_MODEL: str = "us.moonshotai.kimi-k3.1"
+    BEDROCK_STRATEGY_MODEL: str = "global.moonshotai.kimi-k3.1"
+    BEDROCK_CONTENT_MODEL: str = "global.moonshotai.kimi-k3.1"
+    BEDROCK_HEAVY_MODEL: str = "global.moonshotai.kimi-k3.1"
 
     # File storage (local filesystem fallback/cache)
     UPLOAD_DIR: str = "uploads"
