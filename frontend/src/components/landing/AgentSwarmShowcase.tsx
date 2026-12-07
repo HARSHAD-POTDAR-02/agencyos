@@ -51,25 +51,25 @@ const AGENT_NODES: AgentNodeSpec[] = [
     name: "Brand Intelligence",
     stageLabel: "Entry Node · Grounding",
     headline: "Loads the client's real rules before any research begins.",
-    inputsRead: ["Cortex Brand Guidelines", "Forbidden Taboo Rules", "Verified Menu / SKU Catalog"],
+    inputsRead: ["Mind Brand Guidelines", "Forbidden Taboo Rules", "Verified Menu / SKU Catalog"],
     responsibility:
       "Distills brand voice, banned phrases, legal boundaries, and verified pricing into a strict grounding brief so downstream agents cannot invent off-brand claims.",
     icon: Brain,
     artifacts: {
       solis: {
-        inputSummary: "14 Cortex rules · Winter hearth menu catalog",
+        inputSummary: "14 Mind rules · Winter hearth menu catalog",
         outputSummary:
           "Enforced TABOO-01 (no health/therapeutic food claims) and RULE-04 (never discount wood-fired tasting tables). Locked warm, unhurried hospitality voice.",
         latency: "1.4s",
       },
       linden: {
-        inputSummary: "18 Cortex rules · Batch 09 apothecary sheet",
+        inputSummary: "18 Mind rules · Batch 09 apothecary sheet",
         outputSummary:
           "Enforced TABOO-02 (no synthetic-brand attacks) and RULE-05 (recyclable amber glass callout required on every launch asset).",
         latency: "1.3s",
       },
       cairn: {
-        inputSummary: "11 Cortex rules · Roast harvest ledger",
+        inputSummary: "11 Mind rules · Roast harvest ledger",
         outputSummary:
           "Enforced RULE-03 (exact roast window within 48h of dispatch) and banned generic freshness slogans across all captions.",
         latency: "1.2s",
@@ -212,7 +212,7 @@ const AGENT_NODES: AgentNodeSpec[] = [
     name: "Quality Evaluator",
     stageLabel: "Self-Healing Gate · Approval Filter",
     headline: "Catches guideline violations and loops back automatically before humans review.",
-    inputsRead: ["Drafted Deliverables", "Cortex Negative Taboos", "Quality & Voice Rubric"],
+    inputsRead: ["Drafted Deliverables", "Mind Negative Taboos", "Quality & Voice Rubric"],
     responsibility:
       "Audits every word against brand rules. If a deliverable fails or violates a taboo, it routes straight back to Content Architect for autonomous rewrite (up to 2 revisions).",
     icon: ShieldCheck,

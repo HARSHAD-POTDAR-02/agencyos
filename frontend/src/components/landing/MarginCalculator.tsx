@@ -33,7 +33,7 @@ export function MarginCalculator() {
           <div className="space-y-2 text-xs text-[#111114] pt-4 border-t border-[#EAE7DF] font-sans">
             {[
               "Unlimited team members & specialist seats",
-              "Cortex Living Brand Vaults",
+              "Mind Living Brand Vaults",
               "6-Agent Campaign Intelligence Studio",
               "Magic-Link Review Rooms",
               "Darkroom Teleprompter Suite",
@@ -116,7 +116,7 @@ export function MarginCalculator() {
               </li>
               <li className="flex items-start gap-2">
                 <Sparkles className="w-3.5 h-3.5 text-[#9A6700] mt-0.5 shrink-0" />
-                <span>Extracting rules from client PDFs into Cortex</span>
+                <span>Extracting rules from client PDFs into Mind</span>
               </li>
               <li className="flex items-start gap-2">
                 <Sparkles className="w-3.5 h-3.5 text-[#9A6700] mt-0.5 shrink-0" />

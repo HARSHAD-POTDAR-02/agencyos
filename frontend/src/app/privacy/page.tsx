@@ -38,7 +38,7 @@ export default function PrivacyPage() {
           <section className="space-y-2 text-sm text-[#37352F] leading-relaxed">
             <h2 className="font-heading font-bold text-base text-[#111114]">2. Zero AI Training on Client IP</h2>
             <p>
-              Your client brand charters, Cortex Memory Vault rules, deliverables, and campaign performance data are strictly isolated per agency tenant and are never used to train external foundation models.
+              Your client brand charters, Mind Memory Vault rules, deliverables, and campaign performance data are strictly isolated per agency tenant and are never used to train external foundation models.
             </p>
           </section>
 

@@ -80,10 +80,10 @@ export default function CortexMemoryPage() {
           setSelectedClientId(clientList[0].id);
         }
       })
-      .catch((err) => console.error("Failed to load clients for Cortex:", err));
+      .catch((err) => console.error("Failed to load clients for Mind:", err));
   }, [token, effectiveAgencyId]);
 
-  // Load Cortex data when client changes
+  // Load Mind data when client changes
   useEffect(() => {
     if (!token || !selectedClientId) return;
     loadCortexData();
@@ -100,7 +100,7 @@ export default function CortexMemoryPage() {
       setReviewQueue(queue || []);
       setVaultData(vault);
     } catch (err) {
-      console.error("Error loading Cortex data:", err);
+      console.error("Error loading Mind data:", err);
     } finally {
       setLoading(false);
     }
@@ -230,12 +230,12 @@ export default function CortexMemoryPage() {
             <span className="text-black/[0.2] dark:text-white/[0.2]">/</span>
             <span className="text-[#2383E2] dark:text-[#A78BFA] font-medium">Institutional Memory</span>
             <span className="px-1.5 py-0.2 rounded bg-black/[0.06] dark:bg-white/[0.06] text-[10px] font-bold text-[#191919] dark:text-white">
-              v2.0 Cortex
+              v2.0 Mind
             </span>
           </div>
           <h1 className="text-2xl font-heading font-bold text-[#191919] dark:text-[#F2F0F7] tracking-tight flex items-center gap-2.5">
             <Brain className="w-6 h-6 text-[#191919] dark:text-white" />
-            Breiva Cortex
+            Breiva Mind
           </h1>
           <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0] max-w-2xl leading-relaxed">
             Deterministic brand guardrails, negative taboo enforcement, and pgvector semantic playbooks.
@@ -327,7 +327,7 @@ export default function CortexMemoryPage() {
         <button
           onClick={loadCortexData}
           disabled={loading}
-          title="Refresh Cortex state"
+          title="Refresh Mind state"
           className="p-1.5 rounded-lg text-[#6B6A65] hover:text-[#191919] hover:bg-black/[0.04] dark:text-[#A3A0B0] dark:hover:text-white transition-colors cursor-pointer"
         >
           <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin" : ""}`} />

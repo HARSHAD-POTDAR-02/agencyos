@@ -85,7 +85,7 @@ export function CommandPalette({
       id: "stage-05",
       category: "Stage Index",
       title: "05 · Brand Safety & Pocket Sign-Off",
-      subtitle: "Cortex rule enforcement + 10-second mobile client approvals",
+      subtitle: "Mind rule enforcement + 10-second mobile client approvals",
       badge: "Stage 05",
       action: () => {
         document.getElementById("cortex")?.scrollIntoView({ behavior: "smooth" });
@@ -117,7 +117,7 @@ export function CommandPalette({
     {
       id: "view-cortex",
       category: "Workspace Views",
-      title: "Open Cortex Memory in Workspace",
+      title: "Open Mind Memory in Workspace",
       subtitle: "Inspect taboo enforcement and review queue inside Stage 03",
       badge: "Workspace",
       action: () => {

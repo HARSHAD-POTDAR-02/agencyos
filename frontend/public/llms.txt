@@ -4,7 +4,7 @@
 
 ## Core Capabilities
 - **Multi-Client Workspaces:** Manage multiple client brands, team roles, and deliverables from one workspace.
-- **Cortex Brand Memory:** Learns each client's creative dos, don'ts, tone, and visual taste from approvals and team discussions.
+- **Mind Brand Memory:** Learns each client's creative dos, don'ts, tone, and visual taste from approvals and team discussions.
 - **AI Campaign Studio:** Generates monthly campaign plans, scripts, captions, and creative deliverables aligned with each client's brand profile.
 - **White-Label Client Review & Portal:** Zero-login magic review links and branded client portals with agency logos and accent colors.
 - **Visual Content Calendar & Publishing:** Drag-and-drop scheduling and direct Instagram/Meta publishing.

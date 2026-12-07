@@ -370,7 +370,7 @@ export default function BillingPage() {
               share: "19%",
             },
             {
-              feature: "Cortex Institutional Memory & Vector RAG",
+              feature: "Mind Institutional Memory & Vector RAG",
               desc: "Living brand vault embedding updates, negative taboo checks & fact queries",
               used: "1,200 Credits",
               share: "10%",

@@ -93,7 +93,7 @@ const ROUTE_TITLES: Record<WorkspaceRoute, string> = {
   dashboard: "Dashboard",
   workspace: "Workspace",
   clients: "Clients",
-  cortex: "Cortex Memory",
+  cortex: "Mind Memory",
   tasks: "Tasks",
   approvals: "Approvals",
   studio: "Campaign Studio",
@@ -121,7 +121,7 @@ const NAV_GROUPS: {
     group: "OPERATIONS",
     items: [
       { id: "clients", name: "Clients" },
-      { id: "cortex", name: "Cortex Memory" },
+      { id: "cortex", name: "Mind Memory" },
       { id: "tasks", name: "Tasks" },
       { id: "approvals", name: "Approvals" },
     ],
@@ -181,7 +181,7 @@ export function InteractiveWorkspace({
   const [clientsStatusFilter, setClientsStatusFilter] = useState<string>("all");
   const [clientsSearch, setClientsSearch] = useState("");
 
-  // Cortex state (mirrors cortex/page.tsx)
+  // Mind state (mirrors cortex/page.tsx)
   const [cortexTab, setCortexTab] = useState<"queue" | "vault" | "ingest" | "ask">("vault");
   const [cortexViewMode, setCortexViewMode] = useState<"cards" | "document">("cards");
   const [cortexQueueCount, setCortexQueueCount] = useState<number>(3);
@@ -1285,7 +1285,7 @@ export function InteractiveWorkspace({
               </div>
             )}
 
-            {/* ── 4. CORTEX MEMORY (cortex/page.tsx) ── */}
+            {/* ── 4. MIND MEMORY (cortex/page.tsx) ── */}
             {activeRoute === "cortex" && (
               <div className="space-y-4 animate-in fade-in duration-150">
                 <div className={`flex flex-wrap items-center justify-between gap-3 pb-3 border-b ${hairline}`}>
@@ -1294,11 +1294,11 @@ export function InteractiveWorkspace({
                       <span>System</span>
                       <span>/</span>
                       <span className="text-[#0F7B6C] font-semibold">Institutional Memory</span>
-                      <span className={`px-1.5 py-0.2 rounded font-bold ${inputBg}`}>v2.0 Cortex</span>
+                      <span className={`px-1.5 py-0.2 rounded font-bold ${inputBg}`}>v2.0 Mind</span>
                     </div>
                     <h3 className={`text-lg font-heading font-bold flex items-center gap-2 mt-0.5 ${headingTxt}`}>
                       <Brain className="w-4 h-4" />
-                      <span>Breiva Cortex · {currentClient.name}</span>
+                      <span>Breiva Mind · {currentClient.name}</span>
                     </h3>
                   </div>
 
@@ -1390,7 +1390,7 @@ export function InteractiveWorkspace({
                   <div className={`p-6 rounded-xl border space-y-2 text-xs ${recessedBg}`}>
                     <p className={`font-semibold ${headingTxt}`}>PDF & Call Transcript Extraction Ready</p>
                     <p className={mutedTxt}>
-                      Drop client Brand Bibles or onboarding transcripts here. Cortex proposes verifiable rules with provenance citations into your review queue.
+                      Drop client Brand Bibles or onboarding transcripts here. Mind proposes verifiable rules with provenance citations into your review queue.
                     </p>
                   </div>
                 ) : cortexTab === "ask" ? (
@@ -1683,7 +1683,7 @@ export function InteractiveWorkspace({
                       <span className={`font-heading font-bold ${headingTxt}`}>Campaign Director</span>
                     </div>
                     <p className={`leading-relaxed text-[11px] ${mutedTxt}`}>
-                      Synced {currentClient.rules.length} Cortex rules and pinned Hero Entities for {currentClient.name}. Ready to review 5-slide cover copy and 60s Teleprompter cues.
+                      Synced {currentClient.rules.length} Mind rules and pinned Hero Entities for {currentClient.name}. Ready to review 5-slide cover copy and 60s Teleprompter cues.
                     </p>
                     <div className="grid grid-cols-3 gap-1.5 text-[9px] font-mono pt-1">
                       {["Brand Intel", "Trend Res.", "Hist. Lift", "Strategist", "Architect", "QA Gate"].map((name) => (
@@ -2004,7 +2004,7 @@ export function InteractiveWorkspace({
                   <p className={`font-semibold ${headingTxt}`}>&quot;{currentClient.inboundComment}&quot;</p>
                   <div className={`p-3 rounded-lg border space-y-2 ${recessedBg}`}>
                     <span className="text-[10px] font-mono text-[#0F7B6C] flex items-center gap-1 font-semibold">
-                      <Check className="w-3 h-3" /> Cortex Brand-Rule Verified Reply:
+                      <Check className="w-3 h-3" /> Mind Brand-Rule Verified Reply:
                     </span>
                     <p className={mutedTxt}>&quot;{currentClient.draftReply}&quot;</p>
                     <div className="flex justify-end">
@@ -2331,11 +2331,11 @@ export function InteractiveWorkspace({
                   </div>
                 </div>
 
-                {/* Cortex Compliance Toggles matching settings/page.tsx line 217 */}
+                {/* Mind Compliance Toggles matching settings/page.tsx line 217 */}
                 <div className={`p-4 rounded-xl border space-y-3 text-xs ${cardBg}`}>
                   <p className={`font-heading font-bold flex items-center gap-1.5 ${headingTxt}`}>
                     <ShieldAlert className="w-3.5 h-3.5 text-[#9A6700]" />
-                    Cortex Memory & Brand Compliance Guardrails
+                    Mind Memory & Brand Compliance Guardrails
                   </p>
 
                   <div className={`p-3 rounded-lg border flex items-center justify-between gap-3 ${recessedBg}`}>

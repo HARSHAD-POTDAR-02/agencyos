@@ -2592,7 +2592,7 @@ function CampaignStudioContent() {
         {
           id: `client-appr-${Date.now()}`,
           role: "assistant",
-          content: "🚀 **Campaign Authorized & Scheduled for Publishing!**\nAttribution listeners active. Persistent institutional memory proposals saved to Cortex.",
+          content: "🚀 **Campaign Authorized & Scheduled for Publishing!**\nAttribution listeners active. Persistent institutional memory proposals saved to Mind.",
           timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
           agent_id: "director",
           agent_name: "Campaign Director",
@@ -3133,10 +3133,10 @@ function CampaignStudioContent() {
                       <Link
                         href="/cortex"
                         className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-[#EDF6ED] text-[#285E34] border border-[#CCE3CC] dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/20 flex items-center gap-0.5 hover:underline"
-                        title="Grounded with Cortex Institutional Memory"
+                        title="Grounded with Mind Institutional Memory"
                       >
                         <Brain className="w-2.5 h-2.5 text-emerald-600 dark:text-emerald-400" />
-                        <span>Cortex Active</span>
+                        <span>Mind Active</span>
                       </Link>
                       <button
                         type="button"

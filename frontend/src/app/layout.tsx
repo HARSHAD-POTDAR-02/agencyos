@@ -85,7 +85,7 @@ export default function RootLayout({
               operatingSystem: "Web",
               url: "https://breiva.in",
               description:
-                "AI operating system for marketing agencies: multi-client workspaces, Cortex brand memory, AI campaign planning, client review portals, social scheduling, and analytics.",
+                "AI operating system for marketing agencies: multi-client workspaces, Mind brand memory, AI campaign planning, client review portals, social scheduling, and analytics.",
             }),
           }}
         />

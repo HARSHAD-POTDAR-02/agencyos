@@ -236,7 +236,7 @@ function ClientWorkspaceContent() {
   // Campaigns State
   const [campaigns, setCampaigns] = useState<Campaign[]>([]);
 
-  // Cortex Taste Memory State
+  // Mind Taste Memory State
   const [tasteRules, setTasteRules] = useState<any[]>([]);
   const [showAddTasteModal, setShowAddTasteModal] = useState(false);
   const [newTasteCategory, setNewTasteCategory] = useState<"do" | "dont" | "style" | "pacing" | "tone">("dont");
@@ -307,7 +307,7 @@ function ClientWorkspaceContent() {
         // ignore
       }
 
-      // 7. Fetch Cortex Taste Memory
+      // 7. Fetch Mind Taste Memory
       try {
         const rules = await clientApi.getTasteMemory(effectiveAgencyId, clientId, token);
         setTasteRules(Array.isArray(rules) ? rules : []);
@@ -1215,7 +1215,7 @@ function ClientWorkspaceContent() {
             </div>
           </div>
 
-          {/* ── Cortex Continuous Brand Memory ("Taste Capture") Card ── */}
+          {/* ── Mind Continuous Brand Memory ("Taste Capture") Card ── */}
           <div className="surface-card rounded-2xl border border-white/[0.08] p-5 md:p-6 shadow-[0_4px_24px_rgba(0,0,0,0.4)] space-y-5">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-white/[0.08]">
               <div className="flex items-start gap-3">
@@ -1225,7 +1225,7 @@ function ClientWorkspaceContent() {
                 <div>
                   <div className="flex items-center gap-2 flex-wrap">
                     <h3 className="font-heading text-sm font-semibold text-[#F2F0F7]">
-                      Cortex Continuous Brand Memory (Taste Capture)
+                      Mind Continuous Brand Memory (Taste Capture)
                     </h3>
                     <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#A78BFA]/10 text-[#A78BFA] border border-[#A78BFA]/30">
                       <Sparkles className="w-3 h-3 text-[#A78BFA]" />
@@ -1254,7 +1254,7 @@ function ClientWorkspaceContent() {
                 <Sparkles className="w-6 h-6 text-[#A78BFA]/60 mx-auto" />
                 <h4 className="text-xs font-semibold text-[#F2F0F7]">No creative taste rules captured yet</h4>
                 <p className="text-[11px] text-[#A3A0B0] max-w-md mx-auto leading-relaxed">
-                  As managers reject internal drafts in Specialist Workbench or clients request revisions via the Magic-Link Review Room, Cortex automatically parses and saves creative taste benchmarks here.
+                  As managers reject internal drafts in Specialist Workbench or clients request revisions via the Magic-Link Review Room, Mind automatically parses and saves creative taste benchmarks here.
                 </p>
               </div>
             ) : (

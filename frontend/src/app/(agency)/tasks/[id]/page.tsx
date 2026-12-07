@@ -347,7 +347,7 @@ function TaskWorkspaceContent() {
     suggestedName?: string | null;
   }>({ open: false, reviewUrl: "" });
 
-  // Cortex In-Task Compliance State
+  // Mind In-Task Compliance State
   const [auditingCompliance, setAuditingCompliance] = useState(false);
   const [complianceResult, setComplianceResult] = useState<any | null>(null);
 
@@ -465,7 +465,7 @@ function TaskWorkspaceContent() {
       );
       setComplianceResult(res);
     } catch (err: any) {
-      console.error("Cortex draft compliance audit error:", err);
+      console.error("Mind draft compliance audit error:", err);
     } finally {
       setAuditingCompliance(false);
     }
@@ -2743,13 +2743,13 @@ function TaskWorkspaceContent() {
                   </div>
                 )}
 
-                {/* Cortex In-Task Brand Compliance Copilot Gate */}
+                {/* Mind In-Task Brand Compliance Copilot Gate */}
                 <div className="pt-2 border-t border-black/[0.08] dark:border-white/[0.06] space-y-2">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-1.5">
                       <Brain className="w-3.5 h-3.5 text-[#2383E2] dark:text-[#A78BFA]" />
                       <span className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7]">
-                        Cortex Brand Compliance Gate
+                        Mind Brand Compliance Gate
                       </span>
                     </div>
                     <button
@@ -2763,7 +2763,7 @@ function TaskWorkspaceContent() {
                       ) : (
                         <ShieldCheck className="w-3 h-3 text-[#2383E2]" />
                       )}
-                      <span>{auditingCompliance ? "Auditing with Cortex..." : "Check Brand Compliance"}</span>
+                      <span>{auditingCompliance ? "Auditing with Mind..." : "Check Brand Compliance"}</span>
                     </button>
                   </div>
 

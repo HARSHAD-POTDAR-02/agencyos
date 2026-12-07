@@ -129,7 +129,7 @@ export default function SettingsPage() {
             <span>Workspace Settings</span>
           </h1>
           <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0] mt-1">
-            Configure agency details, AI pipeline default models, Cortex brand compliance, and integration keys.
+            Configure agency details, AI pipeline default models, Mind brand compliance, and integration keys.
           </p>
         </div>
 
@@ -330,12 +330,12 @@ export default function SettingsPage() {
         </div>
       </div>
 
-      {/* ── Section 3: Brand Safety & Cortex Guardrails ── */}
+      {/* ── Section 3: Brand Safety & Mind Guardrails ── */}
       <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-6 shadow-xs bg-white dark:bg-[#17171E] space-y-4">
         <div className="border-b border-black/[0.06] dark:border-white/[0.06] pb-3 flex items-center gap-2">
           <ShieldAlert className="w-4 h-4 text-purple-600 dark:text-[#A78BFA]" />
           <h3 className="font-heading font-bold text-sm text-[#191919] dark:text-[#F2F0F7]">
-            Cortex Memory &amp; Brand Compliance Guardrails
+            Mind Memory &amp; Brand Compliance Guardrails
           </h3>
         </div>
 

@@ -158,7 +158,7 @@ export function Sidebar() {
 
   // Grouped navigation structure requested by user:
   // 1. WORKSPACE: Dashboard, My Workspace
-  // 2. OPERATIONS: Clients, Cortex Memory, Tasks, Approvals
+  // 2. OPERATIONS: Clients, Mind Memory, Tasks, Approvals
   // 3. CAMPAIGN PIPELINE: Campaign Studio, Campaign Plans, Content Calendar
   // 4. ENGAGEMENT & ROI: Community Inbox, Reports & ROI
   // 5. ADMIN (Bottom): Team, Billing & Credits, Settings (only for owners/managers)
@@ -190,7 +190,7 @@ export function Sidebar() {
           badge: null,
         },
         {
-          name: "Cortex Memory",
+          name: "Mind Memory",
           href: "/cortex",
           icon: Brain,
           badge: null,
