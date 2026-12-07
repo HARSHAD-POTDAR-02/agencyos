@@ -422,6 +422,8 @@ Your task is to generate high-density, production-ready deliverable plans for EX
                     temperature=self.temperature,
                     model=self.model_name,
                     bedrock_model_override=settings.BEDROCK_CONTENT_MODEL,
+                    bedrock_reasoning_effort="high",
+                    bedrock_service_tier="flex",
                     max_tokens=4096,
                 )
                 deliverables = list(batch_output.deliverables)

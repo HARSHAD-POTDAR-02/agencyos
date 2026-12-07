@@ -720,6 +720,8 @@ The previous campaign strategy failed QA review. You MUST fix every issue below 
             temperature=self.temperature,
             model=self.model_name,
             bedrock_model_override=settings.BEDROCK_STRATEGY_MODEL,
+            bedrock_reasoning_effort="high",
+            bedrock_service_tier="flex",
         )
 
         # 6. Reconcile, Pad, and Apply Deterministic Post-Validators
@@ -749,6 +751,8 @@ The previous campaign strategy failed QA review. You MUST fix every issue below 
                     temperature=max(0.1, self.temperature - 0.2),
                     model=self.model_name,
             bedrock_model_override=settings.BEDROCK_STRATEGY_MODEL,
+                    bedrock_reasoning_effort="high",
+                    bedrock_service_tier="flex",
                 )
                 strategy = reconcile_and_pad_slots(
                     strategy=strategy,

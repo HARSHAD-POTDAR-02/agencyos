@@ -396,6 +396,8 @@ async def invoke_structured_llm(
     timeout: float | None = None,
     max_retries: int = 3,
     bedrock_model_override: str | None = None,
+    bedrock_reasoning_effort: str | None = None,
+    bedrock_service_tier: str | None = None,
 ) -> T:
     """
     Invoke LLM with strict structured output, automated multi-key rotation,
@@ -487,6 +489,13 @@ async def invoke_structured_llm(
                     "messages": bedrock_messages,
                     "inferenceConfig": inference_cfg,
                 }
+                if "kimi-k3" in bedrock_lower:
+                    # Kimi K3.1 on Bedrock accepts "low", "high", "max" (defaults to "max" if omitted).
+                    effort = bedrock_reasoning_effort or "high"
+                    if effort in ("low", "high", "max"):
+                        kwargs["additionalModelRequestFields"] = {"reasoning_effort": effort}
+                if bedrock_service_tier:
+                    kwargs["serviceTier"] = {"type": bedrock_service_tier}
                 if system_prompts:
                     kwargs["system"] = system_prompts
                 resp = client.converse(**kwargs)
