@@ -292,8 +292,35 @@ class QualityEvaluatorAgent:
         # -------------------------------------------------------------
         # Calculate Objective Compliance Score & Failing Deliverable Indices
         # -------------------------------------------------------------
+        # Check for unresolved client-input placeholders and duplicate deliverable titles
+        seen_titles: set[str] = set()
+        placeholder_count = 0
+        for idx, d in enumerate(deliverables):
+            t_norm = (d.title or "").strip().lower()
+            if t_norm and t_norm in seen_titles:
+                findings.append(
+                    QualityFinding(
+                        category=FindingCategory.platform_best_practice,
+                        severity=FindingSeverity.warning,
+                        deliverable_index=idx,
+                        deliverable_title=d.title,
+                        issue_description="Duplicate deliverable title within the same campaign batch.",
+                        remediation_instruction="Give each deliverable a distinct title reflecting its format and angle.",
+                    )
+                )
+            elif t_norm:
+                seen_titles.add(t_norm)
+
+            d_blob = f"{d.title} {d.primary_hook} {d.caption} {d.call_to_action}"
+            if d.reel_scenes:
+                d_blob += " " + " ".join(
+                    f"{sc.spoken_audio_or_voiceover} {sc.on_screen_text}" for sc in d.reel_scenes
+                )
+            if "[CLIENT_INPUT_NEEDED" in d_blob:
+                placeholder_count += 1
+
         total_checks = max(total_checks, 1)
-        compliance_score = round(checks_passed / total_checks, 2)
+        raw_score = checks_passed / total_checks
 
         critical_findings = [
             f for f in findings
@@ -303,6 +330,14 @@ class QualityEvaluatorAgent:
             f for f in findings
             if f.severity == FindingSeverity.warning
         ]
+
+        # Honest compliance scoring: penalize critical/warning findings and cap when critical gaps or placeholders exist
+        penalty = (len(critical_findings) * 0.08) + (len(warning_findings) * 0.03) + (placeholder_count * 0.04)
+        compliance_score = round(max(0.0, raw_score - penalty), 2)
+        if critical_findings:
+            compliance_score = min(compliance_score, 0.74)
+        elif placeholder_count > 0:
+            compliance_score = min(compliance_score, 0.85)
 
         failing_deliverable_indices: list[int] = sorted(
             list(set(

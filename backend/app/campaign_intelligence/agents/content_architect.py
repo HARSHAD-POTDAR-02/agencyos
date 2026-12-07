@@ -378,7 +378,8 @@ Your task is to generate high-density, production-ready deliverable plans for EX
      * 8-second breakdown: 18–22 words
      * 12-second demonstration: 26–33 words
    - Storyboards (`reel_scenes`): 4 to 6 timestamped scenes with STRICTLY sequential, non-overlapping timestamps:
-     (e.g., 0:00-0:03 Hook, 0:03-0:10 Mechanism, 0:10-0:22 Demo, 0:22-0:35 Proof, 0:35-0:45 CTA). Total reel duration MUST be between 20 and 45 seconds (never under 15 seconds)!
+     (e.g., 0:00-0:03 Hook, 0:03-0:10 Mechanism, 0:10-0:22 Demo, 0:22-0:26 Proof, 0:26-0:30 CTA). Total reel duration MUST be between 20 and 45 seconds (never under 15 seconds)!
+   - Mandatory Final CTA Scene: The LAST scene of EVERY reel MUST be a clear, steady CTA frame with both spoken and on-screen CTA matching a verified offer or booking path.
    - Visual Motifs & Feasibility (Constraint 3):
      * Recommended Motifs: {industry_visual_motifs}
      * Zero-budget feasibility: Every direction MUST be physically filmable with an everyday smartphone and available workspace/props.
@@ -398,8 +399,10 @@ Your task is to generate high-density, production-ready deliverable plans for EX
 
 4. ANTI-CLICHÉ & CONVERSION COPY RULES (STRICT):
    - **Clarity > Cleverness & Benefits > Features:** State what changes for the customer in plain, everyday buyer language rather than clever wordplay or feature lists ("use" not "utilize", "help" not "empower").
+   - **Show, Don't Narrate Obvious Visuals:** Put sensory details (steam, condensation, plating, pours) in `visual_action`—NEVER waste spoken voiceover narrating what the viewer already sees ("steam rises", "the glass fogs", "ice clicks"). Use voiceover for commercial intent, buyer tension, or a clear reason to act.
    - **Specific > Vague:** Replace vague promises ("save workflow time") with concrete, verifiable specifics or exact client-brief numbers/timeframes.
    - **One Idea Per Block:** Each slide, scene, or paragraph must advance one clear point.
+   - **Unique Titles:** Every deliverable in the batch MUST have a distinct `title`—never reuse the same title or subtitle across two deliverables.
    - NEVER use marketing slop: "delve", "game-changer", "unleash", "revolutionize", "elevate", "in today's fast-paced world", "skyrocket", "supercharge", "dive into", "unlock your potential", "look no further", "secret sauce", "empower", "leverage", "optimize".
 
 5. TOPIC, FRAMEWORK & CONCRETE SPECIFICITY RULES (ALL INDUSTRIES):
@@ -498,6 +501,15 @@ Your task is to generate high-density, production-ready deliverable plans for EX
                     d.title = f"{d.hero_entity}: {d.title}"
 
             enriched.append(d)
+
+        # Deduplicate deliverable titles within the batch so no two deliverables share an identical title.
+        seen_titles: set[str] = set()
+        for d in enriched:
+            norm_title = (d.title or "").strip().lower()
+            if norm_title in seen_titles:
+                d.title = f"{d.title} ({d.deliverable_type.replace('_', ' ').title()} · Day {d.planned_day})"
+            seen_titles.add((d.title or "").strip().lower())
+
         return enriched
 
     async def run(
