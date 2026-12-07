@@ -86,7 +86,7 @@ class Settings(BaseSettings):
     AWS_SECRET_ACCESS_KEY: str = ""
     BEDROCK_ENABLED: bool = False
     BEDROCK_REGION: str = "us-east-1"
-    BEDROCK_FAST_MODEL: str = "us.openai.gpt-6-luna"
+    BEDROCK_FAST_MODEL: str = "us.anthropic.claude-haiku-5-5"
     BEDROCK_STRATEGY_MODEL: str = "us.openai.gpt-6.1-sol"
     BEDROCK_CONTENT_MODEL: str = "us.anthropic.claude-sonnet-5-5"
     BEDROCK_HEAVY_MODEL: str = "us.anthropic.claude-sonnet-5-5"
