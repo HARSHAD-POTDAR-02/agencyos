@@ -37,6 +37,7 @@ from app.models.operational_workflow import (
     WorkflowTaskStatus,
 )
 from app.services.dag_engine import DAGEngine
+from app.services.live_progress import emit_live_event
 from app.services.workflow_worker import WorkflowWorkerDaemon
 
 logger = logging.getLogger(__name__)
@@ -300,10 +301,17 @@ async def execute_brand_intelligence(
     brief_data = task.input_payload.get("brief", {}) if task.input_payload else {}
     brief = CampaignBrief.model_validate(brief_data)
 
+    emit_live_event(run.id, "brand_intelligence", "Loading brand voice, verified offers & compliance boundaries...")
     start_time = time.monotonic()
     agent = BrandIntelligenceAgent()
     brand_context = await agent.run(brief=brief, db=db)
     latency_ms = int((time.monotonic() - start_time) * 1000)
+    emit_live_event(
+        run.id,
+        "brand_intelligence",
+        f"Loaded {len(brand_context.verified_offers)} verified offers & {len(brand_context.prohibited_terms)} prohibited terms",
+        status="completed",
+    )
 
     output = brand_context.model_dump(mode="json")
     invocations = _build_invocation_telemetry(agent.model_name, latency_ms)
@@ -325,6 +333,7 @@ async def execute_strategy_ideation(
     brand_context = BrandContext.model_validate(parents["brand_intelligence"]) if "brand_intelligence" in parents else None
     performance_playbook = PerformancePlaybook.model_validate(parents["historical_performance"]) if "historical_performance" in parents else None
 
+    emit_live_event(run.id, "strategy_ideation", "Ideating 2-3 distinct creative territories & research questions...")
     start_time = time.monotonic()
     agent = CampaignStrategistAgent()
     territories = await agent.ideate(
@@ -334,6 +343,8 @@ async def execute_strategy_ideation(
         campaign_id=getattr(run, "campaign_id", None) or (task.input_payload or {}).get("campaign_id"),
     )
     latency_ms = int((time.monotonic() - start_time) * 1000)
+    names = ", ".join(t.name for t in territories.territories[:3])
+    emit_live_event(run.id, "strategy_ideation", f"Proposed territories: {names}", status="completed")
     output = territories.model_dump(mode="json")
     invocations = _build_invocation_telemetry(agent.model_name, latency_ms)
     return output, invocations
@@ -356,6 +367,7 @@ async def execute_market_research(
     brief_data = task.input_payload.get("brief", {}) if task.input_payload else {}
     brief = CampaignBrief.model_validate(brief_data)
 
+    emit_live_event(run.id, "market_research", "Researching market trends & validating territory hypotheses...")
     start_time = time.monotonic()
     agent = MarketResearchAgent()
     research_report = await agent.run(
@@ -364,6 +376,13 @@ async def execute_market_research(
         creative_territories=creative_territories,
     )
     latency_ms = int((time.monotonic() - start_time) * 1000)
+    verified_cnt = sum(1 for f in (research_report.findings or []) if getattr(f, "provenance_validated", False))
+    emit_live_event(
+        run.id,
+        "market_research",
+        f"Synthesized {len(research_report.findings or [])} findings ({verified_cnt} source-verified)",
+        status="completed",
+    )
 
     output = research_report.model_dump(mode="json")
     invocations = _build_invocation_telemetry(agent.model_name, latency_ms)
@@ -386,10 +405,17 @@ async def execute_historical_performance(
     brief_data = task.input_payload.get("brief", {}) if task.input_payload else {}
     brief = CampaignBrief.model_validate(brief_data)
 
+    emit_live_event(run.id, "historical_performance", "Analyzing historical campaign metrics & data sufficiency...")
     start_time = time.monotonic()
     agent = HistoricalPerformanceAgent()
     playbook = await agent.run(brief=brief, db=db, brand_context=brand_context)
     latency_ms = int((time.monotonic() - start_time) * 1000)
+    emit_live_event(
+        run.id,
+        "historical_performance",
+        f"Performance check: {playbook.data_sufficiency_status.value}",
+        status="completed",
+    )
 
     output = playbook.model_dump(mode="json")
     invocations = _build_invocation_telemetry(agent.model_name, latency_ms)
@@ -419,6 +445,7 @@ async def execute_campaign_strategy(
     performance_playbook = PerformancePlaybook.model_validate(perf_data) if perf_data else None
     creative_territories = CreativeTerritories.model_validate(territories_data) if territories_data else None
 
+    emit_live_event(run.id, "campaign_strategy", "Evaluating territories, rejecting weak directions & locking blueprint...")
     start_time = time.monotonic()
     agent = CampaignStrategistAgent()
     revision_instructions = (task.input_payload or {}).get("revision_instructions")
@@ -432,6 +459,12 @@ async def execute_campaign_strategy(
         campaign_id=getattr(run, "campaign_id", None) or (task.input_payload or {}).get("campaign_id"),
     )
     latency_ms = int((time.monotonic() - start_time) * 1000)
+    emit_live_event(
+        run.id,
+        "campaign_strategy",
+        f"Locked blueprint v{strategy.blueprint_version}: '{strategy.campaign_theme}' ({len(strategy.deliverable_slots)} slots)",
+        status="completed",
+    )
 
     output = strategy.model_dump(mode="json")
     invocations = _build_invocation_telemetry(agent.model_name, latency_ms)
@@ -486,6 +519,7 @@ async def execute_content_architecture(
     campaign_id = getattr(run, "campaign_id", None) or (task.input_payload or {}).get("campaign_id")
     if strategy:
         if existing_deliverables and failing_indices:
+            emit_live_event(run.id, "content_architecture", f"Selectively repairing failing deliverable(s) {failing_indices}...")
             deliverables = await agent.repair_deliverables(
                 existing_deliverables=existing_deliverables,
                 failing_indices=[int(i) for i in failing_indices],
@@ -495,14 +529,18 @@ async def execute_content_architecture(
                 brief=brief,
                 campaign_id=campaign_id,
             )
+            emit_live_event(run.id, "content_architecture", f"Repaired deliverable(s) {failing_indices} & verified hook diversity", status="completed")
         else:
+            emit_live_event(run.id, "content_architecture", f"Architecting {len(strategy.deliverable_slots)} deliverables in parallel...")
             deliverables = await agent.run(
                 strategy=strategy,
                 brief=brief,
                 brand_context=brand_context,
                 revision_instructions=repair_instructions,
                 campaign_id=campaign_id,
+                run_id=run.id,
             )
+            emit_live_event(run.id, "content_architecture", f"Completed {len(deliverables)} deliverables with captions, hashtags & storyboards", status="completed")
     else:
         deliverables = []
     latency_ms = int((time.monotonic() - start_time) * 1000)
@@ -533,6 +571,7 @@ async def execute_quality_evaluation(
     brand_data = all_ancestors.get("brand_intelligence")
     brand_context = BrandContext.model_validate(brand_data) if brand_data else None
 
+    emit_live_event(run.id, "quality_evaluator", f"Auditing {len(deliverables)} deliverables against hard gates & brand compliance...")
     start_time = time.monotonic()
     agent = QualityEvaluatorAgent()
     eval_result: QualityEvaluation = await agent.evaluate(
@@ -542,6 +581,12 @@ async def execute_quality_evaluation(
         brand_context=brand_context,
     )
     latency_ms = int((time.monotonic() - start_time) * 1000)
+    emit_live_event(
+        run.id,
+        "quality_evaluator",
+        f"Content QA: {int(round(eval_result.compliance_score * 100))}% compliant ({'Approved' if eval_result.is_approved_for_human_review else 'Repairing flagged slots'})",
+        status="completed",
+    )
 
     output = eval_result.model_dump(mode="json")
     if eval_result.revision_required:
@@ -606,6 +651,7 @@ async def execute_strategic_qa(
     territories_data = all_ancestors.get("strategy_ideation")
     creative_territories = CreativeTerritories.model_validate(territories_data) if territories_data else None
 
+    emit_live_event(run.id, "strategic_qa", "Evaluating strategic hard gates, research grounding & differentiation...")
     start_time = time.monotonic()
     agent = QualityEvaluatorAgent()
     if strategy:
@@ -623,6 +669,12 @@ async def execute_strategic_qa(
             revision_required=True,
         )
     latency_ms = int((time.monotonic() - start_time) * 1000)
+    emit_live_event(
+        run.id,
+        "strategic_qa",
+        f"Strategic QA: {'Passed' if eval_result.is_approved_for_human_review else 'Revision requested'} ({int(round(eval_result.compliance_score * 100))}%)",
+        status="completed",
+    )
     return eval_result.model_dump(mode="json"), _build_invocation_telemetry(agent.model_name, latency_ms)
 
 

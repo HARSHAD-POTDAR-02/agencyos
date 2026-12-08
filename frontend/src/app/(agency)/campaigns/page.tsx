@@ -324,6 +324,14 @@ interface ChatMsg {
     status: "in_progress" | "completed" | "error";
     activeStep: number;
     stepDetails?: Record<string, string>;
+    liveEvents?: Array<{
+      id: string;
+      agent: string;
+      action: string;
+      detail?: string | null;
+      status: string;
+      timestamp: string;
+    }>;
     errorMessage?: string;
     result?: {
       campaignId: string;
@@ -2138,14 +2146,19 @@ function CampaignStudioContent() {
           if (completedKeys.has("market_research")) stepIdx = 3;
           if (completedKeys.has("campaign_strategy") || completedKeys.has("strategic_qa")) stepIdx = 4;
 
+          const liveEvents = runCheck.live_events || [];
+          const latestEvent = liveEvents.length > 0 ? liveEvents[liveEvents.length - 1] : null;
+
           setChatMessages((prev) =>
             prev.map((m) => {
               if (m.id === pipelineMsgId && m.agentPipeline) {
                 return {
                   ...m,
+                  streamingStatus: latestEvent ? latestEvent.action : m.streamingStatus,
                   agentPipeline: {
                     ...m.agentPipeline,
                     activeStep: Math.max(m.agentPipeline.activeStep, stepIdx),
+                    liveEvents,
                   },
                 };
               }
@@ -2155,7 +2168,7 @@ function CampaignStudioContent() {
         } catch (e) {
           // ignore transient polling errors
         }
-      }, 1500);
+      }, 1000);
 
       let stepTries = 0;
       let runUpdated: any = null;
@@ -2442,14 +2455,19 @@ function CampaignStudioContent() {
           if (completedKeys.has("content_architecture")) stepIdx = 5;
           if (completedKeys.has("final_quality_audit")) stepIdx = 6;
 
+          const liveEvents = runCheck.live_events || [];
+          const latestEvent = liveEvents.length > 0 ? liveEvents[liveEvents.length - 1] : null;
+
           setChatMessages((prev) =>
             prev.map((m) => {
               if (m.id === approvalMsgId && m.agentPipeline) {
                 return {
                   ...m,
+                  streamingStatus: latestEvent ? latestEvent.action : m.streamingStatus,
                   agentPipeline: {
                     ...m.agentPipeline,
                     activeStep: Math.max(m.agentPipeline.activeStep, stepIdx),
+                    liveEvents,
                     status: stepIdx >= 6 ? "completed" : "in_progress",
                   },
                 };
@@ -2460,7 +2478,7 @@ function CampaignStudioContent() {
         } catch (e) {
           // ignore transient polling errors
         }
-      }, 1500);
+      }, 1000);
 
       let stepApprTries = 0;
       let runUpdated: any = null;
@@ -2962,37 +2980,9 @@ function CampaignStudioContent() {
         </div>
       </div>
 
-      {/* Mobile Tab Control (< lg only) */}
-      <div className="flex lg:hidden items-center p-0.5 bg-[#17171E] rounded-lg border border-[#30303D] my-1.5 shrink-0">
-        <button
-          type="button"
-          onClick={() => setMobileTab("canvas")}
-          className={`flex-1 py-1 rounded-md text-xs font-bold transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer flex items-center justify-center gap-1.5 ${
-            mobileTab === "canvas" ? "bg-[#A78BFA] text-[#101014]" : "text-[#A3A0B0]"
-          }`}
-        >
-          <Sparkles className="w-3 h-3" />
-          <span>Canvas</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => setMobileTab("intel")}
-          className={`flex-1 py-1 rounded-md text-xs font-bold transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer ${
-            mobileTab === "intel" ? "bg-[#20202A] text-[#F2F0F7] border border-[#30303D]" : "text-[#A3A0B0]"
-          }`}
-        >
-          Intelligence & Chat
-        </button>
-      </div>
-
-      {/* ── 2. Two-Region Workspace: Primary Canvas + Right Intelligence ── */}
-      <div className="flex-1 flex min-h-0 overflow-hidden pt-2 gap-2.5">
-        {/* ── LEFT/CENTRE REGION: Primary Creative Workspace & Contextual Canvas ── */}
-        <main
-          className={`flex-1 min-w-0 flex flex-col h-full bg-white dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-2xl overflow-hidden shadow-xs ${
-            mobileTab === "canvas" ? "flex" : "hidden lg:flex"
-          }`}
-        >
+      {/* ── 2. Unified Full-Width Gemini-Style Studio Workspace ── */}
+      <div className="flex-1 flex min-h-0 overflow-hidden pt-2">
+        <main className="flex-1 min-w-0 flex flex-col h-full bg-white dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-2xl overflow-hidden shadow-xs">
           {/* ── DEDICATED ARTIFACTS & VERSIONS WORKSTATION BAR ── */}
           <div className="px-3.5 py-2.5 bg-[#F7F6F3] dark:bg-[#14141B] border-b border-black/[0.08] dark:border-white/[0.08] flex items-center justify-between gap-3 shrink-0 overflow-x-auto scrollbar-none">
             <div className="flex items-center gap-2 shrink-0">
@@ -3017,7 +3007,13 @@ function CampaignStudioContent() {
                       <button
                         key={`${art.id}-v${art.version}`}
                         type="button"
-                        onClick={() => handleViewOnCanvas(art)}
+                        onClick={() => {
+                          if (activeArtifact?.id === art.id) {
+                            setActiveArtifact(null);
+                          } else {
+                            handleViewOnCanvas(art);
+                          }
+                        }}
                         className={`group flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer border ${
                           isActive
                             ? "bg-[#191919] text-white border-transparent dark:bg-[#20202A] dark:border-[#A78BFA] dark:text-[#F2F0F7] shadow-xs font-semibold"
@@ -3192,51 +3188,65 @@ function CampaignStudioContent() {
             </div>
           )}
 
-          <ContextualCanvas
-            artifact={activeArtifact}
-            versions={activeArtifactVersions}
-            pinnedEntities={pinnedEntities}
-            discoveredEntities={discoveredEntities}
-            onTogglePinEntity={handleTogglePinEntity}
-            onAddCustomEntity={handleAddCustomEntity}
-            onSelectVersion={(versionNumber) => {
-              const targetVer = activeArtifactVersions.find((v: any) => v.version_number === versionNumber);
-              if (targetVer && activeArtifact) {
-                setActiveArtifact({
-                  ...activeArtifact,
-                  version: targetVer.version_number,
-                  status: targetVer.is_approved ? "approved" : (activeArtifact.status || "draft"),
-                  payload: targetVer.payload || activeArtifact.payload,
-                });
-              }
-            }}
-            onApproveVersion={handleApproveVersion}
-            onReviseArtifact={handleReviseArtifact}
-            onExportClick={() => {
-              setIsExportModalOpen(true);
-            }}
-            onPitchDeckClick={() => {
-              setIsPitchDeckModalOpen(true);
-            }}
-            onSelectPrompt={(agentId, promptText) => {
-              setActiveSpecialistId(agentId);
-              setStudioMode("specialists");
-              handleSendMessage(promptText);
-              setMobileTab("intel");
-            }}
-            onCloseCanvas={() => setActiveArtifact(null)}
-          />
-        </main>
-
-        {/* ── RIGHT REGION: Contextual Intelligence & Agent Stream ── */}
-        {(isRightIntelOpen || mobileTab === "intel") && (
-          <aside
-            className={`w-full lg:w-96 xl:w-[420px] shrink-0 flex flex-col h-full bg-white dark:bg-[#17171E] rounded-2xl border border-black/[0.08] dark:border-white/[0.08] overflow-hidden ${
-              mobileTab === "intel" ? "flex" : "hidden lg:flex"
-            }`}
-          >
-            {/* Intelligence & Specialist Copilot Header */}
-            <div className="p-3 border-b border-black/[0.08] dark:border-white/[0.06] bg-[#F7F6F3] dark:bg-[#101014]/60 shrink-0 space-y-2">
+          {activeArtifact ? (
+            <div className="flex-1 min-h-0 flex flex-col">
+              <div className="px-4 py-2 bg-[#F7F6F3] dark:bg-[#14141B] border-b border-black/[0.08] dark:border-white/[0.08] flex items-center justify-between shrink-0">
+                <span className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] flex items-center gap-2">
+                  <span>Viewing Artifact: {activeArtifact.title}</span>
+                  <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#A78BFA]/15 text-[#A78BFA]">
+                    v{activeArtifact.version}
+                  </span>
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setActiveArtifact(null)}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white dark:bg-white/[0.06] hover:bg-[#EFEFED] dark:hover:bg-white/[0.12] border border-black/[0.08] dark:border-white/[0.1] text-xs font-medium text-[#37352F] dark:text-[#F2F0F7] cursor-pointer transition"
+                  title="Close artifact and return to full-width chat"
+                >
+                  <X className="w-3.5 h-3.5" />
+                  <span>Close to Chat</span>
+                </button>
+              </div>
+              <ContextualCanvas
+                artifact={activeArtifact}
+                versions={activeArtifactVersions}
+                pinnedEntities={pinnedEntities}
+                discoveredEntities={discoveredEntities}
+                onTogglePinEntity={handleTogglePinEntity}
+                onAddCustomEntity={handleAddCustomEntity}
+                onSelectVersion={(versionNumber) => {
+                  const targetVer = activeArtifactVersions.find((v: any) => v.version_number === versionNumber);
+                  if (targetVer && activeArtifact) {
+                    setActiveArtifact({
+                      ...activeArtifact,
+                      version: targetVer.version_number,
+                      status: targetVer.is_approved ? "approved" : (activeArtifact.status || "draft"),
+                      payload: targetVer.payload || activeArtifact.payload,
+                    });
+                  }
+                }}
+                onApproveVersion={handleApproveVersion}
+                onReviseArtifact={handleReviseArtifact}
+                onExportClick={() => {
+                  setIsExportModalOpen(true);
+                }}
+                onPitchDeckClick={() => {
+                  setIsPitchDeckModalOpen(true);
+                }}
+                onSelectPrompt={(agentId, promptText) => {
+                  setActiveSpecialistId(agentId);
+                  setStudioMode("specialists");
+                  setActiveArtifact(null);
+                  handleSendMessage(promptText);
+                }}
+                onCloseCanvas={() => setActiveArtifact(null)}
+              />
+            </div>
+          ) : (
+            <div className="flex-1 flex flex-col min-h-0 bg-white dark:bg-[#101014]">
+              {/* Intelligence & Specialist Copilot Header */}
+              <div className="px-4 py-2.5 border-b border-black/[0.08] dark:border-white/[0.06] bg-[#F7F6F3] dark:bg-[#14141B]/80 shrink-0 space-y-2">
+                <div className="max-w-4xl mx-auto w-full space-y-2">
               {/* Campaign Director Copilot Banner */}
               <div className="flex items-center justify-between p-2 rounded-xl bg-white dark:bg-violet-500/10 border border-black/[0.08] dark:border-violet-500/20 text-xs shadow-2xs">
                 <div className="flex items-center gap-2 min-w-0">
@@ -3343,10 +3353,12 @@ function CampaignStudioContent() {
                   </button>
                 ))}
               </div>
+              </div>
             </div>
 
             {/* Stream Messages Container */}
-            <div className="flex-1 overflow-y-auto p-3 space-y-3 pr-2 min-h-0">
+            <div className="flex-1 overflow-y-auto px-4 py-4 min-h-0">
+              <div className="max-w-4xl mx-auto w-full space-y-4">
               {displayedMessages.map((msg) => {
                 const isUser = msg.role === "user";
                 const msgAgentId = msg.agent_id || "director";
@@ -3444,11 +3456,7 @@ function CampaignStudioContent() {
                             handleViewOnCanvas(msg.artifact_summary!);
                             setMobileTab("canvas");
                           }}
-                          className={`flex items-center justify-between w-full p-2.5 rounded-xl border text-xs cursor-pointer transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] ${
-                            activeArtifact?.id === msg.artifact_summary.id
-                              ? "bg-[#20202A] border-[#A78BFA] text-[#F2F0F7] shadow-[0_0_12px_rgba(167,139,250,0.2)]"
-                              : "surface-card surface-card-hover border-white/[0.06] text-[#A3A0B0] hover:text-[#F2F0F7]"
-                          }`}
+                          className="flex items-center justify-between w-full p-2.5 rounded-xl border text-xs cursor-pointer transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] surface-card surface-card-hover border-white/[0.06] text-[#A3A0B0] hover:text-[#F2F0F7]"
                         >
                           <div className="flex items-center gap-2 truncate">
                             <span className="font-mono text-[9px] font-bold px-1.5 py-0.5 rounded bg-white/[0.06] text-[#A78BFA] border border-white/[0.08]">
@@ -3459,63 +3467,112 @@ function CampaignStudioContent() {
                             </span>
                           </div>
                           <span className="text-[10px] text-[#A78BFA] font-mono shrink-0 flex items-center gap-1 font-semibold">
-                            Canvas →
+                            Open Artifact →
                           </span>
                         </button>
                       )}
 
-                      {/* Inline Agent Pipeline Progress Card */}
+                      {/* Inline Live IDE-Style Agent Activity Feed */}
                       {msg.agentPipeline && (
-                        <div className="rounded-xl border border-white/[0.08] surface-card p-3 space-y-2.5 shadow-xs">
-                          <div className="flex items-center justify-between pb-1.5 border-b border-white/[0.06]">
-                            <span className="font-semibold text-xs text-[#F2F0F7] tracking-tight">
-                              {msg.agentPipeline.status === "in_progress"
-                                ? "Multi-Agent Engine Running..."
-                                : msg.agentPipeline.status === "completed"
-                                ? "6 Agents Synthesized • 100% Complete"
-                                : "Pipeline Error"}
-                            </span>
+                        <div className="rounded-xl border border-white/[0.08] surface-card p-3.5 space-y-2.5 shadow-xs">
+                          <div className="flex items-center justify-between pb-2 border-b border-white/[0.06]">
+                            <div className="flex items-center gap-2">
+                              {msg.agentPipeline.status === "in_progress" ? (
+                                <Loader2 className="w-3.5 h-3.5 text-[#A78BFA] animate-spin shrink-0" />
+                              ) : msg.agentPipeline.status === "completed" ? (
+                                <Check className="w-3.5 h-3.5 text-[#45B88A] shrink-0" />
+                              ) : (
+                                <Ban className="w-3.5 h-3.5 text-rose-400 shrink-0" />
+                              )}
+                              <span className="font-semibold text-xs text-[#F2F0F7] tracking-tight">
+                                {msg.agentPipeline.status === "in_progress"
+                                  ? "Agents Working Live..."
+                                  : msg.agentPipeline.status === "completed"
+                                  ? "Workflow Complete"
+                                  : "Pipeline Error"}
+                              </span>
+                            </div>
                             <span className="text-[10px] font-mono text-[#A3A0B0]">
-                              {msg.agentPipeline.status === "in_progress"
-                                ? `Step ${msg.agentPipeline.activeStep + 1}/6`
+                              {msg.agentPipeline.liveEvents && msg.agentPipeline.liveEvents.length > 0
+                                ? `${msg.agentPipeline.liveEvents.length} actions`
+                                : msg.agentPipeline.status === "in_progress"
+                                ? `Stage ${msg.agentPipeline.activeStep + 1}/6`
                                 : "Done"}
                             </span>
                           </div>
 
-                          <div className="space-y-1">
-                            {AGENT_STEPS.map((step, idx) => {
-                              const isDone =
-                                msg.agentPipeline!.status === "completed" ||
-                                idx < msg.agentPipeline!.activeStep;
-                              const isActive =
-                                msg.agentPipeline!.status === "in_progress" &&
-                                idx === msg.agentPipeline!.activeStep;
+                          {/* Live granular action feed (IDE-style) */}
+                          {msg.agentPipeline.liveEvents && msg.agentPipeline.liveEvents.length > 0 ? (
+                            <div className="space-y-1.5 max-h-60 overflow-y-auto pr-1 font-mono text-[11px]">
+                              {msg.agentPipeline.liveEvents.map((evt, eIdx) => {
+                                const isLatest =
+                                  msg.agentPipeline!.status === "in_progress" &&
+                                  eIdx === msg.agentPipeline!.liveEvents!.length - 1 &&
+                                  evt.status !== "completed";
+                                return (
+                                  <div
+                                    key={evt.id || eIdx}
+                                    className={`flex items-start gap-2 px-2.5 py-1.5 rounded-lg border transition-colors ${
+                                      isLatest
+                                        ? "bg-[#A78BFA]/10 border-[#A78BFA]/30 text-[#F2F0F7]"
+                                        : "bg-[#101014]/60 border-white/[0.04] text-[#A3A0B0]"
+                                    }`}
+                                  >
+                                    {isLatest ? (
+                                      <Loader2 className="w-3 h-3 text-[#A78BFA] animate-spin shrink-0 mt-0.5" />
+                                    ) : evt.status === "completed" ? (
+                                      <Check className="w-3 h-3 text-[#45B88A] shrink-0 mt-0.5" />
+                                    ) : (
+                                      <ChevronRight className="w-3 h-3 text-[#A78BFA] shrink-0 mt-0.5" />
+                                    )}
+                                    <div className="min-w-0 flex-1">
+                                      <span className="text-[10px] uppercase tracking-wider text-[#A78BFA] mr-1.5">
+                                        [{evt.agent.replace(/_/g, " ")}]
+                                      </span>
+                                      <span className={isLatest ? "text-[#F2F0F7]" : "text-[#C8C5D4]"}>
+                                        {evt.action}
+                                      </span>
+                                    </div>
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          ) : (
+                            <div className="space-y-1">
+                              {AGENT_STEPS.map((step, idx) => {
+                                const isDone =
+                                  msg.agentPipeline!.status === "completed" ||
+                                  idx < msg.agentPipeline!.activeStep;
+                                const isActive =
+                                  msg.agentPipeline!.status === "in_progress" &&
+                                  idx === msg.agentPipeline!.activeStep;
 
-                              return (
-                                <div
-                                  key={step.id}
-                                  className={`flex items-center gap-2 p-1.5 rounded-lg text-xs transition-colors ${
-                                    isActive
-                                      ? "bg-[#A78BFA]/10 border border-[#A78BFA]/30 text-[#F2F0F7]"
-                                      : isDone
-                                      ? "text-[#F2F0F7]"
-                                      : "text-[#A3A0B0]/60"
-                                  }`}
-                                >
-                                  {isDone ? (
-                                    <Check className="w-3 h-3 text-[#45B88A] shrink-0" />
-                                  ) : isActive ? (
-                                    <Loader2 className="w-3 h-3 text-[#A78BFA] animate-spin shrink-0" />
-                                  ) : (
-                                    <Clock className="w-3 h-3 text-[#A3A0B0]/60 shrink-0" />
-                                  )}
-                                  <span className="truncate text-[11px] font-medium">
-                                    {idx + 1}. {step.name}
-                                  </span>
-                                </div>
-                              );
-                            })}
-                          </div>
+                                return (
+                                  <div
+                                    key={step.id}
+                                    className={`flex items-center gap-2 p-1.5 rounded-lg text-xs transition-colors ${
+                                      isActive
+                                        ? "bg-[#A78BFA]/10 border border-[#A78BFA]/30 text-[#F2F0F7]"
+                                        : isDone
+                                        ? "text-[#F2F0F7]"
+                                        : "text-[#A3A0B0]/60"
+                                    }`}
+                                  >
+                                    {isDone ? (
+                                      <Check className="w-3 h-3 text-[#45B88A] shrink-0" />
+                                    ) : isActive ? (
+                                      <Loader2 className="w-3 h-3 text-[#A78BFA] animate-spin shrink-0" />
+                                    ) : (
+                                      <Clock className="w-3 h-3 text-[#A3A0B0]/60 shrink-0" />
+                                    )}
+                                    <span className="truncate text-[11px] font-medium">
+                                      {idx + 1}. {step.name}
+                                    </span>
+                                  </div>
+                                );
+                              })}
+                            </div>
+                          )}
                         </div>
                       )}
                     </div>
@@ -3530,6 +3587,7 @@ function CampaignStudioContent() {
               })}
 
               <div ref={chatEndRef} />
+              </div>
             </div>
 
             {/* Prompt Starters */}
@@ -3599,13 +3657,13 @@ function CampaignStudioContent() {
             )}
 
             {/* Input Box Footer (Raycast-Style Floating Command Bar) */}
-            <footer className="p-2.5 border-t border-black/[0.08] dark:border-white/[0.06] bg-[#F7F6F3] dark:bg-[#101014]/70 shrink-0">
+            <footer className="p-3 border-t border-black/[0.08] dark:border-white/[0.06] bg-[#F7F6F3] dark:bg-[#101014]/70 shrink-0">
               <form
                 onSubmit={(e) => {
                   e.preventDefault();
                   handleSendMessage();
                 }}
-                className="relative flex items-center"
+                className="relative flex items-center max-w-4xl mx-auto w-full"
               >
                 <input
                   ref={chatInputRef}
@@ -3640,8 +3698,9 @@ function CampaignStudioContent() {
                 </div>
               </form>
             </footer>
-          </aside>
-        )}
+            </div>
+          )}
+        </main>
       </div>
 
       <ExportPreviewModal

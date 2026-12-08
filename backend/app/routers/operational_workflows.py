@@ -45,6 +45,7 @@ from app.services.campaign_workflow_bridge import (
     register_all_campaign_executors,
 )
 from app.services.dag_engine import DAGEngine
+from app.services.live_progress import get_live_events
 from app.services.workflow_worker import WorkflowWorkerDaemon, claim_workflow_jobs
 
 logger = logging.getLogger(__name__)
@@ -103,6 +104,7 @@ class WorkflowRunDetailOut(BaseModel):
     completed_at: datetime | None
     tasks: list[WorkflowTaskSummary]
     dependencies: list[dict[str, str]]
+    live_events: list[dict[str, Any]] = Field(default_factory=list)
 
 
 class ReviewTaskRequest(BaseModel):
@@ -615,4 +617,5 @@ async def _fetch_run_detail(db: AsyncSession, run_id: uuid.UUID, agency_id: uuid
         completed_at=run.completed_at,
         tasks=task_summaries,
         dependencies=dep_list,
+        live_events=get_live_events(run.id),
     )

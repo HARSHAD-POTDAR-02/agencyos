@@ -539,6 +539,7 @@ Your task is to generate high-density, production-ready deliverable plans for EX
         brand_context: BrandContext | None = None,
         revision_instructions: list[str] | None = None,
         campaign_id: Any = None,
+        run_id: Any = None,
     ) -> list[DeliverablePlan]:
         """
         Generate production-ready deliverable plans using adaptive micro-batching.
@@ -567,6 +568,17 @@ Your task is to generate high-density, production-ready deliverable plans for EX
         concurrency = max(1, self.max_concurrency)
 
         async def _execute_single_chunk(chunk_idx: int, batch_slots: list[DeliverableSlot], memory_snapshot: list[dict[str, Any]]) -> list[DeliverablePlan]:
+            from app.services.live_progress import emit_live_event
+
+            slot_desc = ", ".join(
+                f"D{s.slot_index + 1} ({s.deliverable_type} • {s.strategic_angle_ref})"
+                for s in batch_slots
+            )
+            emit_live_event(
+                run_id,
+                "content_architecture",
+                f"Generating deliverable {chunk_idx + 1}/{len(slot_chunks)}: {slot_desc}",
+            )
             logger.info(
                 f"Executing Content Architect micro-batch {chunk_idx + 1}/{len(slot_chunks)} "
                 f"(slots {[s.slot_index for s in batch_slots]})"
@@ -579,6 +591,12 @@ Your task is to generate high-density, production-ready deliverable plans for EX
                 previously_generated_summary=memory_snapshot,
                 revision_instructions=revision_instructions,
                 campaign_id=campaign_id,
+            )
+            emit_live_event(
+                run_id,
+                "content_architecture",
+                f"Drafted {slot_desc}",
+                status="completed",
             )
             if len(batch_delivs) < len(batch_slots):
                 for missing_slot_idx in range(len(batch_delivs), len(batch_slots)):

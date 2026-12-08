@@ -1392,6 +1392,14 @@ export interface WorkflowRunDetail {
   completed_at: string | null;
   tasks: WorkflowTaskSummary[];
   dependencies: { parent: string; child: string }[];
+  live_events?: Array<{
+    id: string;
+    agent: string;
+    action: string;
+    detail?: string | null;
+    status: string;
+    timestamp: string;
+  }>;
 }
 
 export interface StepRunResponse {
