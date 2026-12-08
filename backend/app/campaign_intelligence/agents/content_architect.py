@@ -281,6 +281,21 @@ class ContentArchitectAgent:
                 f"Prominently designate `hero_entity` and include in `hero_focus` on relevant scenes/slides.\n"
             )
 
+        # Sibling slots context so parallel waves stay distinct from other slots in the same campaign
+        batch_indices = {s.slot_index for s in batch_slots}
+        sibling_slots = [s for s in (strategy.deliverable_slots or []) if s.slot_index not in batch_indices]
+        sibling_section = ""
+        if sibling_slots:
+            sib_lines = [
+                f"  * Slot {s.slot_index} ({s.deliverable_type}, {s.hook_category}): {s.strategic_angle_ref} — {s.core_message[:90]}"
+                for s in sibling_slots[:8]
+            ]
+            sibling_section = (
+                "\n### SIBLING SLOTS IN THIS CAMPAIGN (STAY IN YOUR OWN LANE):\n"
+                + "\n".join(sib_lines)
+                + "\nDo NOT duplicate the angles, opening scenes, or dish/drink pairings assigned to sibling slots.\n"
+            )
+
         # Cross-Batch Anti-Repetition Memory
         memory_section = ""
         if previously_generated_summary:
@@ -364,6 +379,7 @@ Your task is to generate high-density, production-ready deliverable plans for EX
 - FORBIDDEN TERMS (NEVER USE): {prohibited_terms}
 - EMOJI & TONE POLICY: {emoji_policy}
 {hero_section}
+{sibling_section}
 {memory_section}
 ### TARGET SLOTS FOR THIS BATCH (Generate EXACTLY {len(batch_slots)} DeliverablePlans):
 {slots_prompt}

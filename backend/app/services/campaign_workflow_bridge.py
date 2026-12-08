@@ -405,9 +405,8 @@ async def execute_content_architecture(
         existing_deliverables = [DeliverablePlan.model_validate(d) for d in prior_delivs]
 
     start_time = time.monotonic()
-    # Generate sequentially one deliverable at a time so each piece gets full focus
-    # and sees all prior hooks/structures in cross-batch memory.
-    agent = ContentArchitectAgent(batch_size=1, max_concurrency=1)
+    # Generate 1 deliverable per LLM call (full focus per piece) with up to 3 parallel slots per wave.
+    agent = ContentArchitectAgent(batch_size=1, max_concurrency=3)
     campaign_id = getattr(run, "campaign_id", None) or (task.input_payload or {}).get("campaign_id")
     if strategy:
         if existing_deliverables and failing_indices:
