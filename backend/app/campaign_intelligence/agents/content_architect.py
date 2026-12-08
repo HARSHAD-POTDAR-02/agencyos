@@ -388,6 +388,7 @@ Your task is to generate high-density, production-ready deliverable plans for EX
 
 1. REELS (15–60 Seconds Total Duration):
    - Single Core Takeaway & 4-Beat Arc: Commit to ONE memorable takeaway per reel structured as **3s Hook (pattern interrupt) → Conflict/Setup → Proof/Twist Climax → CTA**.
+   - Hero-Coherent Opening (Scene 1): Scene 1 MUST open directly on THIS slot's hero product/experience—never open a food-hero reel with an unrelated bar/shaker shot unless the slot is explicitly a drink or pairing.
    - Primary Hook (0-3s): High tension, physical pattern interrupt + spoken opening line.
    - Pacing & Spoken Cadence: Voiceover MUST be calibrated to 2.2–2.8 spoken words per second.
      * 3-second hook: 6–8 words
@@ -418,6 +419,9 @@ Your task is to generate high-density, production-ready deliverable plans for EX
    - **Show, Don't Narrate Obvious Visuals:** Put sensory details (steam, condensation, plating, pours) in `visual_action`—NEVER waste spoken voiceover narrating what the viewer already sees ("steam rises", "the glass fogs", "ice clicks"). Use voiceover for commercial intent, buyer tension, or a clear reason to act.
    - **Specific > Vague:** Replace vague promises ("save workflow time") with concrete, verifiable specifics or exact client-brief numbers/timeframes.
    - **One Idea Per Block:** Each slide, scene, or paragraph must advance one clear point.
+   - **Appetite & Desire Over Adversarial Copy:** Make the audience want the product/outcome—NEVER write confrontational or courtroom-style copy ("judge before you book", "you cannot judge the food", "book on hope", "adjectives don't feed you").
+   - **Emotional Diversity Across Batch:** Match the slot's distinct emotional goal (e.g., Craving, Curiosity, or Social Confidence) instead of repeating "watch the process / proof before you book" across deliverables.
+   - **Complete Publishing Package (MANDATORY):** Always populate `caption` (2–4 engaging, ready-to-publish lines ending with a CTA), `hashtags` (3–5 relevant niche/brand/location tags), `call_to_action`, and `visual_asset_prompt`.
    - **Unique Titles:** Every deliverable in the batch MUST have a distinct `title`—never reuse the same title or subtitle across two deliverables.
    - NEVER use marketing slop: "delve", "game-changer", "unleash", "revolutionize", "elevate", "in today's fast-paced world", "skyrocket", "supercharge", "dive into", "unlock your potential", "look no further", "secret sauce", "empower", "leverage", "optimize".
 

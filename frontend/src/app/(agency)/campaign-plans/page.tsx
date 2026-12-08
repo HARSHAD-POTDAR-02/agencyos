@@ -66,6 +66,9 @@ interface QualityFindingItem {
 interface QualityEvaluationItem {
   is_approved_for_human_review: boolean;
   compliance_score: number;
+  brand_compliance_score?: number;
+  completeness_score?: number;
+  marketing_effectiveness_score?: number;
   findings: QualityFindingItem[];
   revision_required: boolean;
 }
@@ -570,11 +573,28 @@ function CampaignPlansContent() {
                   )}
 
                   {quality && (
-                    <span className="px-2.5 py-0.5 text-[10px] font-mono font-bold rounded-md bg-[#A78BFA]/10 text-[#A78BFA] border border-[#A78BFA]/30">
-                      🛡️ {typeof quality.compliance_score === "number" && !isNaN(quality.compliance_score)
-                        ? (quality.compliance_score <= 1 ? Math.round(quality.compliance_score * 100) : Math.round(quality.compliance_score))
-                        : 95}% Brand Compliant
-                    </span>
+                    <div className="flex flex-wrap items-center gap-1.5">
+                      <span className="px-2.5 py-0.5 text-[10px] font-mono font-bold rounded-md bg-[#A78BFA]/10 text-[#A78BFA] border border-[#A78BFA]/30">
+                        🛡️ {typeof quality.compliance_score === "number" && !isNaN(quality.compliance_score)
+                          ? (quality.compliance_score <= 1 ? Math.round(quality.compliance_score * 100) : Math.round(quality.compliance_score))
+                          : 95}% Overall Ready
+                      </span>
+                      {typeof quality.brand_compliance_score === "number" && (
+                        <span className="px-2 py-0.5 text-[10px] font-mono rounded-md bg-white/[0.04] text-[#A3A0B0] border border-white/[0.08]">
+                          Brand {Math.round(quality.brand_compliance_score * 100)}%
+                        </span>
+                      )}
+                      {typeof quality.completeness_score === "number" && (
+                        <span className="px-2 py-0.5 text-[10px] font-mono rounded-md bg-white/[0.04] text-[#A3A0B0] border border-white/[0.08]">
+                          Complete {Math.round(quality.completeness_score * 100)}%
+                        </span>
+                      )}
+                      {typeof quality.marketing_effectiveness_score === "number" && (
+                        <span className="px-2 py-0.5 text-[10px] font-mono rounded-md bg-white/[0.04] text-[#A3A0B0] border border-white/[0.08]">
+                          Impact {Math.round(quality.marketing_effectiveness_score * 100)}%
+                        </span>
+                      )}
+                    </div>
                   )}
                 </div>
                 {strategy?.campaign_theme && (
@@ -1174,12 +1194,41 @@ function CampaignPlansContent() {
                       </div>
 
                       <div>
-                        <span className="font-mono uppercase text-[10px] tracking-wider text-[#A3A0B0] block mb-1">
-                          Caption & CTA
-                        </span>
+                        <div className="flex items-center justify-between mb-1">
+                          <span className="font-mono uppercase text-[10px] tracking-wider text-[#A3A0B0] block">
+                            Caption & CTA
+                          </span>
+                          {(item.caption || (item.hashtags && item.hashtags.length > 0)) && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                const tags = (item.hashtags || [])
+                                  .map((h) => (h.startsWith("#") ? h : `#${h}`))
+                                  .join(" ");
+                                const fullText = [item.caption, tags].filter(Boolean).join("\n\n");
+                                navigator.clipboard?.writeText(fullText);
+                              }}
+                              className="inline-flex items-center gap-1 text-[10px] font-mono text-[#A3A0B0] hover:text-[#F2F0F7] cursor-pointer"
+                            >
+                              <Copy className="w-3 h-3" /> Copy Caption
+                            </button>
+                          )}
+                        </div>
                         <p className="text-[#F2F0F7] leading-relaxed italic whitespace-pre-line bg-[#101014] p-3 rounded-xl border border-white/[0.06]">
-                          {item.caption}
+                          {item.caption || "Caption pending generation."}
                         </p>
+                        {item.hashtags && item.hashtags.length > 0 && (
+                          <div className="flex flex-wrap gap-1.5 mt-2">
+                            {item.hashtags.map((tag, tIdx) => (
+                              <span
+                                key={tIdx}
+                                className="px-2 py-0.5 rounded-md bg-[#A78BFA]/10 border border-[#A78BFA]/20 text-[#A78BFA] font-mono text-[10px]"
+                              >
+                                {tag.startsWith("#") ? tag : `#${tag}`}
+                              </span>
+                            ))}
+                          </div>
+                        )}
                         {item.cta && (
                           <p className="mt-2 text-[#45B88A] font-semibold text-xs">
                             Call to Action: {item.cta}

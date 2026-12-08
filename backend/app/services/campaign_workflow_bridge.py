@@ -348,11 +348,13 @@ async def execute_campaign_strategy(
 
     start_time = time.monotonic()
     agent = CampaignStrategistAgent()
+    revision_instructions = (task.input_payload or {}).get("revision_instructions")
     strategy = await agent.run(
         brief=brief,
         brand_context=brand_context,
         market_research=market_research,
         performance_playbook=performance_playbook,
+        revision_instructions=revision_instructions,
         campaign_id=getattr(run, "campaign_id", None) or (task.input_payload or {}).get("campaign_id"),
     )
     latency_ms = int((time.monotonic() - start_time) * 1000)
@@ -563,7 +565,23 @@ async def record_human_approval(
         )
         return unblocked
     elif decision == ReviewDecision.changes_requested:
-        # Request changes: unblocks selective repair or revision
+        # Request changes on human_strategy_approval: re-queue campaign_strategy with human feedback
+        if task.task_key == "human_strategy_approval":
+            strat_stmt = select(WorkflowTask).where(
+                WorkflowTask.workflow_run_id == task.workflow_run_id,
+                WorkflowTask.task_key == "campaign_strategy",
+            )
+            strat_task = (await db.execute(strat_stmt)).scalars().first()
+            if strat_task:
+                payload_copy = dict(strat_task.input_payload or {})
+                payload_copy["revision_instructions"] = (
+                    feedback_notes or "Revise the strategy based on Creative Director feedback."
+                )
+                strat_task.input_payload = payload_copy
+                strat_task.status = WorkflowTaskStatus.ready
+                task.status = WorkflowTaskStatus.pending
+                await db.commit()
+                return [strat_task.id]
         task.status = WorkflowTaskStatus.waiting_for_human
         await db.commit()
         return []

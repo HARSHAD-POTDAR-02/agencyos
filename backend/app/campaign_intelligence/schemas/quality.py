@@ -84,7 +84,10 @@ class QualityEvaluation(BaseModel):
     Determines whether campaign proceeds to Human Approval or routes back for revision.
     """
     is_approved_for_human_review: bool
-    compliance_score: float = Field(ge=0.0, le=1.0, description="Calculated ratio of compliance checks passed")
+    compliance_score: float = Field(ge=0.0, le=1.0, description="Calculated overall readiness score")
+    brand_compliance_score: float | None = Field(default=None, ge=0.0, le=1.0, description="Brand voice, guardrails, and factual compliance score")
+    completeness_score: float | None = Field(default=None, ge=0.0, le=1.0, description="Deliverable completeness score (caption, CTA, hashtags, visuals, placeholders)")
+    marketing_effectiveness_score: float | None = Field(default=None, ge=0.0, le=1.0, description="Hook, clarity, diversity, and conversion effectiveness score")
     findings: list[QualityFinding] = Field(default_factory=list)
     failing_deliverable_indices: list[int] = Field(
         default_factory=list,

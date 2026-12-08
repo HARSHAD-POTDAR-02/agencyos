@@ -380,6 +380,7 @@ function CampaignStudioContent() {
     runId: string;
   } | null>(null);
   const [isReviewingApproval, setIsReviewingApproval] = useState(false);
+  const [strategyFeedback, setStrategyFeedback] = useState("");
 
   // Hero Entity Tray State (Cross-Agent Context & Grounding)
   const [pinnedEntities, setPinnedEntities] = useState<string[]>([]);
@@ -2288,6 +2289,101 @@ function CampaignStudioContent() {
     }
   };
 
+  // Human Checkpoint 1b: Request Strategy Changes with Feedback
+  const handleRequestStrategyChanges = async () => {
+    const notes = strategyFeedback.trim();
+    if (!token || !effectiveAgencyId || !pendingApproval || pendingApproval.stage !== "strategy" || isReviewingApproval || !notes) return;
+
+    setIsReviewingApproval(true);
+    setIsPipelineRunning(true);
+    isPipelineRunningRef.current = true;
+    const runId = pendingApproval.runId;
+    const approvalTaskId = pendingApproval.taskId;
+
+    try {
+      await operationalWorkflowApi.reviewTask(
+        effectiveAgencyId,
+        approvalTaskId,
+        {
+          decision: "changes_requested",
+          feedback_notes: notes,
+        },
+        token
+      );
+      setPendingApproval(null);
+      setStrategyFeedback("");
+      setChatMessages((prev) => [
+        ...prev,
+        {
+          id: `strat-rev-${Date.now()}`,
+          role: "assistant",
+          content: `🔄 **Revision Requested on Strategy:** "${notes}"\n\nRe-running Campaign Strategist with your feedback...`,
+          timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+          agent_id: "director",
+          agent_name: "Campaign Director",
+        },
+      ]);
+
+      let tries = 0;
+      while (tries < 20) {
+        tries++;
+        const stepRes = await operationalWorkflowApi.stepRun(effectiveAgencyId, runId, token, 10);
+        const runCheck = await operationalWorkflowApi.getRun(effectiveAgencyId, runId, token);
+        const humanTask = (runCheck.tasks || []).find((t: any) => t.task_key === "human_strategy_approval");
+        if (humanTask && humanTask.status === "waiting_for_human") {
+          const stratTask = (runCheck.tasks || []).find((t: any) => t.task_key === "campaign_strategy");
+          let stratSummary = "Revised strategy ready for your review.";
+          if (stratTask) {
+            try {
+              const outRes = await operationalWorkflowApi.getTaskOutput(effectiveAgencyId, stratTask.id, token);
+              const out = outRes?.output || {};
+              stratSummary = `🎯 **Revised Strategy Ready**\n* **Theme:** ${out.campaign_theme || "Updated Strategy"}\n* **Thesis:** ${out.strategic_thesis || ""}\n\nReview and click **Approve Strategy** or request further changes.`;
+            } catch {
+              // ignore output fetch failure
+            }
+          }
+          setChatMessages((prev) => [
+            ...prev,
+            {
+              id: `strat-rev-done-${Date.now()}`,
+              role: "assistant",
+              content: stratSummary,
+              timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+              agent_id: "director",
+              agent_name: "Campaign Director",
+            },
+          ]);
+          setPendingApproval({
+            runId,
+            taskId: humanTask.id,
+            stage: "strategy",
+          });
+          break;
+        }
+        if (runCheck.status === "failed") break;
+        if (stepRes.completed_tasks_count === 0) {
+          await new Promise((r) => setTimeout(r, 500));
+        }
+      }
+    } catch (err: any) {
+      setChatMessages((prev) => [
+        ...prev,
+        {
+          id: `strat-rev-err-${Date.now()}`,
+          role: "assistant",
+          content: `⚠️ Could not submit strategy revision: ${err?.message || "Unknown error"}`,
+          timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+          agent_id: "director",
+          agent_name: "Campaign Director",
+        },
+      ]);
+    } finally {
+      setIsReviewingApproval(false);
+      setIsPipelineRunning(false);
+      isPipelineRunningRef.current = false;
+    }
+  };
+
   // Human Checkpoint 1: Approve Strategy in Studio
   const handleApproveStrategyCheckpoint = async () => {
     if (!token || !effectiveAgencyId || !pendingApproval || pendingApproval.stage !== "strategy" || isReviewingApproval) return;
@@ -3032,18 +3128,35 @@ function CampaignStudioContent() {
                     </span>
                   </h4>
                   <p className="text-[11px] text-amber-900/85 dark:text-amber-200/80">
-                    Review the Strategy Blueprint on your canvas. Approve to unblock parallel content generation.
+                    Review the Strategy Blueprint on your canvas. Approve to unblock parallel content generation, or request changes below.
                   </p>
                 </div>
               </div>
-              <button
-                onClick={handleApproveStrategyCheckpoint}
-                disabled={isReviewingApproval}
-                className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-md shadow-emerald-600/30 flex items-center gap-1.5 transition cursor-pointer"
-              >
-                {isReviewingApproval ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />}
-                Approve Strategy
-              </button>
+              <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto">
+                <input
+                  type="text"
+                  value={strategyFeedback}
+                  onChange={(e) => setStrategyFeedback(e.target.value)}
+                  placeholder="Feedback or changes for strategist..."
+                  disabled={isReviewingApproval}
+                  className="px-3 py-1.5 rounded-lg bg-white/90 dark:bg-black/30 border border-amber-400/50 text-xs text-slate-900 dark:text-amber-100 placeholder:text-amber-800/50 dark:placeholder:text-amber-200/40 min-w-[220px] flex-1 sm:flex-initial focus:outline-none focus:ring-1 focus:ring-amber-500"
+                />
+                <button
+                  onClick={handleRequestStrategyChanges}
+                  disabled={isReviewingApproval || !strategyFeedback.trim()}
+                  className="px-3 py-1.5 rounded-lg bg-amber-600/90 hover:bg-amber-600 disabled:opacity-40 text-white text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer"
+                >
+                  Request Changes
+                </button>
+                <button
+                  onClick={handleApproveStrategyCheckpoint}
+                  disabled={isReviewingApproval}
+                  className="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-md shadow-emerald-600/30 flex items-center gap-1.5 transition cursor-pointer"
+                >
+                  {isReviewingApproval ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Check className="w-3.5 h-3.5" />}
+                  Approve Strategy
+                </button>
+              </div>
             </div>
           )}
 

@@ -292,9 +292,11 @@ class QualityEvaluatorAgent:
         # -------------------------------------------------------------
         # Calculate Objective Compliance Score & Failing Deliverable Indices
         # -------------------------------------------------------------
-        # Check for unresolved client-input placeholders and duplicate deliverable titles
+        # Check for unresolved client-input placeholders, missing publishing fields, and duplicate titles
         seen_titles: set[str] = set()
         placeholder_count = 0
+        completeness_checks_passed = 0
+        completeness_checks_total = 0
         for idx, d in enumerate(deliverables):
             t_norm = (d.title or "").strip().lower()
             if t_norm and t_norm in seen_titles:
@@ -310,6 +312,28 @@ class QualityEvaluatorAgent:
                 )
             elif t_norm:
                 seen_titles.add(t_norm)
+
+            # Completeness checks: caption, CTA, hashtags, and visual prompt/scenes
+            completeness_checks_total += 4
+            if (d.caption or "").strip():
+                completeness_checks_passed += 1
+            else:
+                findings.append(
+                    QualityFinding(
+                        category=FindingCategory.platform_best_practice,
+                        severity=FindingSeverity.warning,
+                        deliverable_index=idx,
+                        deliverable_title=d.title,
+                        issue_description="Missing publish-ready caption.",
+                        remediation_instruction="Write a complete 2-4 line platform-native caption.",
+                    )
+                )
+            if (d.call_to_action or "").strip():
+                completeness_checks_passed += 1
+            if d.hashtags and len(d.hashtags) >= 1:
+                completeness_checks_passed += 1
+            if (d.visual_asset_prompt or "").strip() or (d.reel_scenes and len(d.reel_scenes) > 0) or (d.carousel_slides and len(d.carousel_slides) > 0):
+                completeness_checks_passed += 1
 
             d_blob = f"{d.title} {d.primary_hook} {d.caption} {d.call_to_action}"
             if d.reel_scenes:
@@ -331,9 +355,31 @@ class QualityEvaluatorAgent:
             if f.severity == FindingSeverity.warning
         ]
 
-        # Honest compliance scoring: penalize critical/warning findings and cap when critical gaps or placeholders exist
-        penalty = (len(critical_findings) * 0.08) + (len(warning_findings) * 0.03) + (placeholder_count * 0.04)
-        compliance_score = round(max(0.0, raw_score - penalty), 2)
+        brand_cats = {
+            FindingCategory.brand_compliance, FindingCategory.brand_voice,
+            FindingCategory.prohibited_term, FindingCategory.prohibited_claim,
+            FindingCategory.brand_boundary, FindingCategory.commercial_unverified_claim,
+        }
+        mkt_cats = {
+            FindingCategory.strategic_alignment, FindingCategory.hook_length_cta,
+            FindingCategory.cliche_slop, FindingCategory.production_feasibility,
+            FindingCategory.visual_production_feasibility,
+        }
+        brand_penalty = sum(0.09 if f in critical_findings else 0.03 for f in findings if f.category in brand_cats)
+        mkt_penalty = sum(0.08 if f in critical_findings else 0.03 for f in findings if f.category in mkt_cats)
+
+        brand_compliance_score = round(max(0.0, min(1.0, raw_score - brand_penalty)), 2)
+        completeness_score = round(
+            max(0.0, min(1.0, (completeness_checks_passed / max(completeness_checks_total, 1)) - (placeholder_count * 0.08))),
+            2,
+        )
+        marketing_effectiveness_score = round(max(0.0, min(1.0, raw_score - mkt_penalty)), 2)
+
+        # Honest overall score: weighted across all 3 axes, capped when critical issues or placeholders exist
+        blended = (0.4 * brand_compliance_score) + (0.3 * completeness_score) + (0.3 * marketing_effectiveness_score)
+        if completeness_score < 0.80:
+            blended = min(blended, completeness_score)
+        compliance_score = round(max(0.0, min(1.0, blended)), 2)
         if critical_findings:
             compliance_score = min(compliance_score, 0.74)
         elif placeholder_count > 0:
@@ -398,6 +444,9 @@ class QualityEvaluatorAgent:
         return QualityEvaluation(
             is_approved_for_human_review=is_approved,
             compliance_score=compliance_score,
+            brand_compliance_score=brand_compliance_score,
+            completeness_score=completeness_score,
+            marketing_effectiveness_score=marketing_effectiveness_score,
             findings=findings,
             failing_deliverable_indices=failing_deliverable_indices,
             revision_required=revision_required,

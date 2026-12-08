@@ -1478,7 +1478,7 @@ export const operationalWorkflowApi = {
   reviewTask: (
     agencyId: string,
     taskId: string,
-    data: { decision: "approved" | "rejected" | "revision_requested"; feedback_notes?: string },
+    data: { decision: "approved" | "rejected" | "changes_requested"; feedback_notes?: string },
     token: string
   ) =>
     apiFetch<{ task_id: string; decision: string; unblocked_tasks: string[]; message: string }>(

@@ -684,7 +684,7 @@ Formulate a master Campaign Strategy strictly conforming to the JSON schema:
    - "top_of_funnel": Pattern interrupt & named tension (what makes them stop scrolling)
    - "middle_of_funnel": Concrete mechanism, verifiable proof point, & category re-frame
    - "bottom_of_funnel": Verified low-friction conversion climax matching an approved offer
-7. strategic_angles: 3-4 distinct, non-overlapping conceptual angles, each attacking a different audience belief or objection.
+7. strategic_angles: {min(max(len(slot_targets), 1), 4)} distinct, non-overlapping conceptual angles (never define more angles than deliverable slots when slot count <= 4), each targeting ONE clear primary audience motivation and emotional driver (e.g. Craving, Curiosity, Social Confidence).
 8. messaging_pillars: 3 foundational message pillars, each with a concrete core message grounded in verified proof points, a CTA (strictly matching verified offers), and specific target emotions.
 9. platform_distribution_strategy: Distinct strategic role and native content job for each platform in {', '.join(target_platforms)} (do not copy-paste the same role across platforms).
 10. pacing_and_cadence: {pacing_instruction}
@@ -696,9 +696,9 @@ Formulate a master Campaign Strategy strictly conforming to the JSON schema:
    - deliverable_type: reel, carousel, static, or text_thread
    - target_platform: instagram, linkedin, etc.
    - funnel_stage: top_of_funnel_awareness, middle_of_funnel_consideration, or bottom_of_funnel_conversion
-   - target_persona: Target audience persona
+   - target_persona: ONE focused primary audience segment for this specific deliverable (do not mash multiple conflicting personas into one slot)
    - hook_category: One of [sensory_showcase, behind_the_scenes, pain_mirror, counter_intuitive_myth, live_proof_demo, social_proof, founder_or_expert_pov, direct_offer]. MANDATORY: Consecutive slots MUST have distinct hook_categories (never repeat back-to-back)!
-   - strategic_angle_ref: Reference to the aligned strategic angle
+   - strategic_angle_ref: Reference to the aligned strategic angle. MANDATORY: Assign EVERY defined strategic angle across slots before repeating any angle!
    - core_message: Concise core message for this piece
    - allowed_proof_points: List of verified proof points strictly from confirmed facts/offers. If no verified proof supports the angle, emit ["NONE_USE_PLACEHOLDER"].
    - buyer_language_refs: Verbatim buyer quotes from Market Research to ground the copy

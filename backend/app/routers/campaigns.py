@@ -2611,6 +2611,15 @@ async def sync_campaign_from_run(
             else:
                 carousel_slides.append(cs)
 
+        visual_concept = (
+            d.get("visual_concept")
+            or d.get("visual_asset_prompt")
+            or (reel_scenes[0].get("visual_action", "") if reel_scenes and isinstance(reel_scenes[0], dict) else "")
+            or (carousel_slides[0].get("visual_layout", "") if carousel_slides and isinstance(carousel_slides[0], dict) else "")
+        )
+        caption_val = d.get("caption") or d.get("core_message_summary") or ""
+        cta_val = d.get("call_to_action") or d.get("cta") or "Learn more"
+
         item = {
             "day_number": day_num,
             "slot_index": idx,
@@ -2620,8 +2629,11 @@ async def sync_campaign_from_run(
             "platform": d.get("platform") or "instagram",
             "pillar": d.get("strategic_angle") or "Authority & Growth",
             "hook": d.get("primary_hook") or (d.get("hook_options", [""])[0] if d.get("hook_options") else d.get("hook_or_title") or ""),
-            "core_message_summary": d.get("caption") or d.get("core_message_summary") or "",
-            "call_to_action": d.get("call_to_action") or "Learn more",
+            "visual_concept": visual_concept,
+            "caption": caption_val,
+            "cta": cta_val,
+            "core_message_summary": caption_val,
+            "call_to_action": cta_val,
             "hero_entity": d.get("hero_entity") or client.business_name,
             "scheduled_date": d.get("scheduled_date"),
             "date_label": d.get("date_label") or slot_label,
