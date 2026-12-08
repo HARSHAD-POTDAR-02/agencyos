@@ -902,7 +902,6 @@ function CampaignStudioContent() {
 
         if (loadedArtifacts.length > 0) {
           setPersistedArtifacts(loadedArtifacts);
-          setActiveArtifact(loadedArtifacts[0]);
         }
       } catch (err) {
         console.error("Failed to load operational run artifacts:", err);
@@ -1123,8 +1122,6 @@ function CampaignStudioContent() {
 
         if (parsed.activeArtifactId && sessionArts.some((a) => a.id === parsed.activeArtifactId)) {
           setActiveArtifact(sessionArts.find((a) => a.id === parsed.activeArtifactId) || null);
-        } else if (sessionArts.length > 0) {
-          setActiveArtifact(sessionArts[0]);
         } else {
           setActiveArtifact(null);
         }
@@ -1361,8 +1358,6 @@ function CampaignStudioContent() {
           setPersistedArtifacts(parsed.artifacts || []);
           if (parsed.activeArtifactId && parsed.artifacts?.some((a) => a.id === parsed.activeArtifactId)) {
             setActiveArtifact(parsed.artifacts.find((a) => a.id === parsed.activeArtifactId) || null);
-          } else if (parsed.artifacts && parsed.artifacts.length > 0) {
-            setActiveArtifact(parsed.artifacts[0]);
           } else {
             setActiveArtifact(null);
           }
