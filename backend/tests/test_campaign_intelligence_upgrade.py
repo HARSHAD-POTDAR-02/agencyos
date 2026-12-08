@@ -437,7 +437,7 @@ async def test_scenario_3_weak_creative_direction_rejected():
 async def test_scenario_4_copilot_interrupt_and_resume_no_upstream_rerun():
     brief = _make_brief()
     brand = _make_brand(brief.client_id)
-    perf = PerformancePlaybook(data_sufficiency_status=DataSufficiency.cold_start)
+    perf = PerformancePlaybook(data_sufficiency=DataSufficiency.cold_start)
     territories = _make_territories()
     research = MarketResearchReport(industry="Hospitality & Dining", confidence_score=0.85)
     strategy = _make_strategy(brief)
@@ -552,7 +552,7 @@ async def test_scenario_4_copilot_interrupt_and_resume_no_upstream_rerun():
 async def test_scenario_5_autopilot_mode_runs_end_to_end():
     brief = _make_brief()
     brand = _make_brand(brief.client_id)
-    perf = PerformancePlaybook(data_sufficiency_status=DataSufficiency.sufficient)
+    perf = PerformancePlaybook(data_sufficiency=DataSufficiency.sufficient)
     territories = _make_territories()
     research = MarketResearchReport(industry="Hospitality & Dining", confidence_score=0.9)
     strategy = _make_strategy(brief)

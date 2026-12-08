@@ -2950,7 +2950,7 @@ async def generate_post_campaign_learnings(
     return {
         "campaign_id": str(campaign_id),
         "execution_mode": "post_campaign",
-        "data_sufficiency_status": playbook.data_sufficiency_status,
+        "data_sufficiency": playbook.data_sufficiency,
         "post_campaign_learnings": playbook.post_campaign_learnings,
         "measurement_limitations": playbook.measurement_limitations,
     }

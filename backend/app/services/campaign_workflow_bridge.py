@@ -413,7 +413,7 @@ async def execute_historical_performance(
     emit_live_event(
         run.id,
         "historical_performance",
-        f"Performance check: {playbook.data_sufficiency_status.value}",
+        f"Performance check: {playbook.data_sufficiency.value}",
         status="completed",
     )
 
