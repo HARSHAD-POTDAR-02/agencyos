@@ -134,6 +134,11 @@ class DeliverablePlan(BaseModel):
             d["platform"] = "instagram" if "reel" in d["deliverable_type"] else "linkedin"
         d["platform"] = str(d["platform"]).lower()
 
+        if d.get("qa_status") not in ("pending", "passed", "failed", "escalated"):
+            d["qa_status"] = "pending"
+        if d.get("artifact_status") not in ("active", "stale", "superseded"):
+            d["artifact_status"] = "active"
+
         # Sanitize non-UUID deliverable_id (e.g. LLM generates "deliv-001")
         raw_deliv_id = d.get("deliverable_id")
         if raw_deliv_id is not None:
