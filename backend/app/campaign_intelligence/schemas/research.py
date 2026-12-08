@@ -1,6 +1,28 @@
 from __future__ import annotations
 
+from enum import Enum
+from typing import Any
 from pydantic import BaseModel, Field
+
+
+class FindingClassification(str, Enum):
+    verified = "verified"
+    observation = "observation"
+    hypothesis = "hypothesis"
+
+
+class ResearchFinding(BaseModel):
+    """Structured hypothesis-driven research finding with provenance validation."""
+    claim: str
+    evidence_type: FindingClassification = FindingClassification.observation
+    supporting_source_reference: str = Field(default="")
+    source_url: str | None = None
+    cortex_document_ref: str | None = None
+    confidence: float = Field(ge=0.0, le=1.0, default=0.5)
+    research_date: str | None = None
+    relevant_creative_hypothesis: str = Field(default="")
+    implications_for_strategy: str = Field(default="")
+    provenance_validated: bool = Field(default=False)
 
 
 class ResearchEvidence(BaseModel):
@@ -54,5 +76,11 @@ class MarketResearchReport(BaseModel):
         description="Verbatim colloquial customer quotes, pain phrases, and unfiltered voice-of-customer snippets",
     )
     evidence_sources: list[ResearchEvidence] = Field(default_factory=list)
+    findings: list[ResearchFinding] = Field(default_factory=list)
+    territory_validations: list[dict[str, Any]] = Field(
+        default_factory=list,
+        description="Per-territory validation verdicts (supported, challenged, weak, saturated, unsupported)",
+    )
+    rejected_or_challenged_hypotheses: list[str] = Field(default_factory=list)
     confidence_score: float = Field(ge=0.0, le=1.0, default=0.8)
 

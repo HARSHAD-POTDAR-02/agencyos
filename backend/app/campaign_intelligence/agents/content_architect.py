@@ -796,6 +796,7 @@ Your task is to generate high-density, production-ready deliverable plans for EX
                     continue
 
                 d = apply_deliverable_scrubber(raw_d.model_copy(deep=True))
+                prev_deliv = next((ed for ed in existing_deliverables if ed.slot_index == slot.slot_index), None)
                 d.slot_index = slot.slot_index
                 d.planned_day = slot.planned_day
                 d.deliverable_type = slot.deliverable_type
@@ -804,6 +805,11 @@ Your task is to generate high-density, production-ready deliverable plans for EX
                 d.hook_category = slot.hook_category
                 d.allowed_proof_points = slot.allowed_proof_points
                 d.factual_boundary_constraints = slot.factual_boundary_constraints
+                d.parent_blueprint_version = getattr(strategy, "blueprint_version", 1)
+                d.context_version = getattr(strategy, "context_version", 1)
+                d.revision_number = (getattr(prev_deliv, "revision_number", 0) if prev_deliv else 0) + 1
+                d.artifact_status = "active"
+                d.qa_status = "pending"
                 repaired_deliverables.append(d)
 
         # Merge repaired deliverables back into existing_deliverables keyed by slot_index
@@ -812,7 +818,57 @@ Your task is to generate high-density, production-ready deliverable plans for EX
             merged_map[rd.slot_index] = rd
 
         merged_list = [merged_map[k] for k in sorted(merged_map.keys())]
-        return merged_list
+        return check_deliverable_diversity(merged_list, repaired_indices=set(failing_indices))
+
+
+def check_deliverable_diversity(
+    deliverables: list[DeliverablePlan],
+    repaired_indices: set[int] | None = None,
+) -> list[DeliverablePlan]:
+    """
+    Post-generation / post-single-deliverable-repair diversity guard.
+    Ensures newly repaired or generated deliverables do not duplicate the
+    primary hook or opening visual beat of other active deliverables.
+    """
+    if not deliverables:
+        return deliverables
+
+    seen_hooks: dict[str, int] = {}
+    seen_openings: dict[str, int] = {}
+    repaired = repaired_indices or set()
+
+    # First pass: register non-repaired (passing) deliverables so repaired ones yield on collision
+    ordered = sorted(deliverables, key=lambda d: (d.slot_index in repaired, d.slot_index))
+    for d in ordered:
+        hook_key = (d.primary_hook or "").strip().lower()
+        opening = ""
+        if d.deliverable_type == "reel" and d.reel_scenes:
+            opening = (d.reel_scenes[0].visual_action or "").strip().lower()[:100]
+        elif d.deliverable_type == "carousel" and d.carousel_slides:
+            opening = (d.carousel_slides[0].visual_layout or "").strip().lower()[:100]
+
+        if hook_key and hook_key in seen_hooks:
+            logger.warning(
+                f"Diversity check: slot {d.slot_index} collided on primary_hook with slot {seen_hooks[hook_key]}; differentiating."
+            )
+            d.primary_hook = f"[{d.hook_category.replace('_', ' ').title()}] {d.strategic_angle}: {d.primary_hook}"
+            hook_key = d.primary_hook.strip().lower()
+
+        if opening and opening in seen_openings:
+            logger.warning(
+                f"Diversity check: slot {d.slot_index} collided on opening visual with slot {seen_openings[opening]}; annotating contrast."
+            )
+            if d.deliverable_type == "reel" and d.reel_scenes:
+                d.reel_scenes[0].visual_action = f"{d.reel_scenes[0].visual_action} (distinct {d.hook_category} framing for {d.strategic_angle})"
+            elif d.deliverable_type == "carousel" and d.carousel_slides:
+                d.carousel_slides[0].visual_layout = f"{d.carousel_slides[0].visual_layout} (distinct layout for {d.strategic_angle})"
+
+        if hook_key:
+            seen_hooks[hook_key] = d.slot_index
+        if opening:
+            seen_openings[opening] = d.slot_index
+
+    return sorted(deliverables, key=lambda d: d.slot_index)
 
 
 async def content_architect_node(
@@ -876,6 +932,14 @@ async def content_architect_node(
                 campaign_id=state.get("campaign_id"),
             )
 
+        bp_ver = getattr(strategy, "blueprint_version", state.get("blueprint_version", 1))
+        ctx_ver = state.get("context_version", getattr(strategy, "context_version", 1))
+        for p in plans:
+            p.parent_blueprint_version = bp_ver
+            p.context_version = ctx_ver
+            if not getattr(p, "artifact_status", None):
+                p.artifact_status = "active"
+
         duration_ms = (time.perf_counter() - start_perf) * 1000.0
         end_time = datetime.now(timezone.utc).isoformat()
 
@@ -893,6 +957,13 @@ async def content_architect_node(
             "pipeline_agents_executed": [agent_name],
             "agent_traces": [telemetry],
             "current_agent": agent_name,
+            "workflow_status": "evaluating_content",
+            "progress_events": [{
+                "stage": "content_architect",
+                "status": "completed",
+                "label": f"Generated {len(plans)} campaign deliverables",
+                "timestamp": end_time,
+            }],
         }
 
     except Exception as e:

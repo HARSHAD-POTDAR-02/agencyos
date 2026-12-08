@@ -1098,6 +1098,11 @@ function CampaignPlansContent() {
                                 <span>{item.hero_entity}</span>
                               </span>
                             )}
+                            {(item as any).artifact_status === "stale" && (
+                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/40">
+                                Stale • Blueprint Updated
+                              </span>
+                            )}
                           </div>
                           <div className="flex items-center gap-2 text-xs text-[#A3A0B0] mt-0.5 font-mono">
                             {item.date_label && (

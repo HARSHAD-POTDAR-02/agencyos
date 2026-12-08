@@ -17,6 +17,7 @@ from app.campaign_intelligence.schemas.performance import (
     AudienceFatigueSignal,
     DataSufficiency,
     FormatPerformanceSummary,
+    PerformanceExecutionMode,
     PerformancePlaybook,
 )
 from app.campaign_intelligence.schemas.trace import AgentTelemetry
@@ -144,15 +145,140 @@ class HistoricalPerformanceAgent:
         self.model_name = model_name or settings.GROQ_MODEL
         self.temperature = temperature
 
+    def assess_data_sufficiency(
+        self,
+        total_posts: int,
+        format_summaries: list[FormatPerformanceSummary],
+        brief: CampaignBrief,
+    ) -> tuple[DataSufficiency, str]:
+        """Evaluate usable historical signal across sample size, impressions, engagement, and objective alignment."""
+        if total_posts <= 0:
+            return DataSufficiency.cold_start, "cold_start: zero usable historical posts or campaign records."
+
+        total_views = sum(s.avg_views * s.total_published for s in format_summaries)
+        total_interactions = sum((s.avg_likes + s.avg_comments + s.avg_shares) * s.total_published for s in format_summaries)
+        has_conversion_goal = any(k in (brief.objective or "").lower() for k in ("lead", "book", "sale", "convert", "reserv", "signup"))
+
+        if total_posts < 5 or (total_views < 500 and total_interactions < 20):
+            return (
+                DataSufficiency.sparse,
+                f"limited_data: {total_posts} post(s), ~{int(total_views)} views, ~{int(total_interactions)} interactions; treat trends cautiously.",
+            )
+        if has_conversion_goal and total_posts < 8 and total_views < 2000:
+            return (
+                DataSufficiency.sparse,
+                f"limited_data: conversion objective with modest sample ({total_posts} posts, ~{int(total_views)} views).",
+            )
+        return (
+            DataSufficiency.sufficient,
+            f"sufficient_data: {total_posts} posts (~{int(total_views)} views, ~{int(total_interactions)} interactions).",
+        )
+
+    async def analyze_post_campaign(
+        self,
+        brief: CampaignBrief,
+        db: AsyncSession,
+        post_metrics: dict[str, Any],
+        brand_context: BrandContext | None = None,
+    ) -> PerformancePlaybook:
+        """
+        Post-publication learning mode: evaluates real campaign metrics while guarding against
+        correlation-as-causation errors and stores validated learnings in Cortex.
+        """
+        reach = float(post_metrics.get("reach") or 0)
+        impressions = float(post_metrics.get("impressions") or 0)
+        engagement = float(post_metrics.get("engagement") or 0)
+        saves = float(post_metrics.get("saves") or 0)
+        shares = float(post_metrics.get("shares") or 0)
+        clicks = float(post_metrics.get("clicks") or 0)
+        conversions = float(post_metrics.get("conversions") or 0)
+        spend = float(post_metrics.get("spend") or 0)
+        sample_size = int(post_metrics.get("posts_count") or post_metrics.get("sample_size") or 1)
+        platform = str(post_metrics.get("platform") or (brief.platforms[0] if brief.platforms else "instagram"))
+        fmt = str(post_metrics.get("format") or "reel")
+
+        limitations: list[str] = []
+        if sample_size < 5 or impressions < 1000:
+            limitations.append(
+                f"Small sample size (posts={sample_size}, impressions={int(impressions)}); observed differences are directional, not causal proof."
+            )
+        if spend <= 0:
+            limitations.append("Organic-only distribution (spend=0); reach depends heavily on timing and follower base.")
+        if conversions == 0 and clicks > 0:
+            limitations.append("Conversion tracking absent or zero attributed conversions; clicks reflect interest, not completed revenue.")
+
+        eng_rate = round((engagement / impressions) * 100.0, 2) if impressions > 0 else 0.0
+        save_share_rate = round(((saves + shares) / impressions) * 100.0, 2) if impressions > 0 else 0.0
+
+        summary = FormatPerformanceSummary(
+            deliverable_type=fmt,
+            platform=platform,
+            total_published=sample_size,
+            avg_views=round(impressions / max(sample_size, 1), 1),
+            avg_likes=round(engagement / max(sample_size, 1), 1),
+            avg_shares=round(shares / max(sample_size, 1), 1),
+            avg_engagement_rate=eng_rate,
+            top_performing_angles=list(post_metrics.get("top_angles") or []),
+        )
+
+        learnings: list[str] = [
+            f"Observed {platform} {fmt} performance: {int(impressions)} impressions, {int(reach)} reach, {eng_rate}% engagement, {save_share_rate}% save+share rate, {int(clicks)} clicks, {int(conversions)} conversions (correlation only; subject to sample and distribution limits).",
+        ]
+        if saves + shares > 0:
+            learnings.append(f"High-intent signal: {int(saves)} saves and {int(shares)} shares recorded on {fmt}.")
+
+        # Persist validated post-campaign learnings into Cortex (non-blocking if DB lacks Cortex rows)
+        try:
+            from app.cortex.service import cortex_service
+            from app.cortex.schemas import CortexFactCreate
+            for learning in learnings:
+                await cortex_service.create_fact(
+                    db=db,
+                    agency_id=brief.agency_id,
+                    client_id=brief.client_id,
+                    fact_in=CortexFactCreate(
+                        category="post_campaign_learning",
+                        fact_text=learning,
+                        source_type="post_campaign_analytics",
+                        confidence=0.75 if sample_size >= 5 else 0.55,
+                    ),
+                )
+        except Exception as cortex_exc:
+            logger.debug(f"Post-campaign Cortex storage skipped or deferred: {cortex_exc}")
+
+        sufficiency, reason = self.assess_data_sufficiency(sample_size, [summary], brief)
+        return PerformancePlaybook(
+            data_sufficiency=sufficiency,
+            execution_mode=PerformanceExecutionMode.post_campaign,
+            data_sufficiency_reason=reason,
+            historical_posts_analyzed=sample_size,
+            format_summaries=[summary],
+            winning_hooks_and_angles=list(post_metrics.get("top_angles") or []),
+            underperforming_patterns=list(post_metrics.get("underperforming_angles") or []),
+            fatigue_signals=[],
+            recommended_format_mix={fmt: sample_size},
+            post_campaign_learnings=learnings,
+            measurement_limitations=limitations,
+        )
+
     async def run(
         self,
         brief: CampaignBrief,
         db: AsyncSession,
         brand_context: BrandContext | None = None,
+        mode: PerformanceExecutionMode | str = PerformanceExecutionMode.pre_campaign,
+        post_metrics: dict[str, Any] | None = None,
     ) -> PerformancePlaybook:
         """
-        Execute deterministic historical performance analysis and strategic interpretation.
+        Execute deterministic historical performance analysis (pre_campaign or post_campaign).
         """
+        if str(mode) == PerformanceExecutionMode.post_campaign.value or mode == PerformanceExecutionMode.post_campaign:
+            return await self.analyze_post_campaign(
+                brief=brief,
+                db=db,
+                post_metrics=post_metrics or {},
+                brand_context=brand_context,
+            )
         # 1. Check ingested client historical social posts (Meta/IG/FB)
         from app.campaign_intelligence.tools.performance_tools import (
             calculate_historical_posts_metrics,
@@ -227,13 +353,8 @@ class HistoricalPerformanceAgent:
                 logger.warning(f"Connected Instagram fallback sync failed: {e}")
                 # Cleanly falls through to cold_start
 
-        # 3. Determine data sufficiency
-        if total_posts == 0:
-            data_sufficiency = DataSufficiency.cold_start
-        elif total_posts < 5:
-            data_sufficiency = DataSufficiency.sparse
-        else:
-            data_sufficiency = DataSufficiency.sufficient
+        # 3. Determine data sufficiency using multi-factor signal check
+        data_sufficiency, sufficiency_reason = self.assess_data_sufficiency(total_posts, format_summaries, brief)
 
         # 5. Handle Cold Start scenario (Zero Fabrication)
         if data_sufficiency == DataSufficiency.cold_start:
@@ -257,6 +378,8 @@ class HistoricalPerformanceAgent:
 
             return PerformancePlaybook(
                 data_sufficiency=DataSufficiency.cold_start,
+                execution_mode=PerformanceExecutionMode.pre_campaign,
+                data_sufficiency_reason=sufficiency_reason,
                 historical_posts_analyzed=0,
                 format_summaries=[],
                 winning_hooks_and_angles=[
@@ -391,6 +514,8 @@ RULES:
 
         return PerformancePlaybook(
             data_sufficiency=data_sufficiency,
+            execution_mode=PerformanceExecutionMode.pre_campaign,
+            data_sufficiency_reason=sufficiency_reason,
             historical_posts_analyzed=total_posts,
             format_summaries=format_summaries,
             winning_hooks_and_angles=winning_angles,

@@ -74,6 +74,7 @@ class LaunchWorkflowRequest(BaseModel):
     start_date: str | None = None
     end_date: str | None = None
     duration_days: int | None = None
+    execution_mode: str = "copilot"
 
 
 class WorkflowTaskSummary(BaseModel):
@@ -299,9 +300,11 @@ async def launch_operational_campaign(
         pinned_entities=payload.pinned_entities,
     )
 
+    execution_mode = payload.execution_mode if payload.execution_mode in ("copilot", "autopilot") else "copilot"
     tasks_def, dep_tuples = build_campaign_dag_definition(
         brief=brief,
         human_reviewer_id=current_user.id,
+        execution_mode=execution_mode,
     )
 
     # 1. Create a dedicated Campaign record for this sprint
@@ -323,6 +326,10 @@ async def launch_operational_campaign(
     db.add(new_campaign)
     await db.flush()
 
+    shared_contract = brief.model_dump(mode="json")
+    shared_contract["execution_mode"] = execution_mode
+    shared_contract["blueprint_version"] = 1
+    shared_contract["context_version"] = 1
     run = await DAGEngine.create_workflow_run(
         db=db,
         agency_id=agency_id,
@@ -332,7 +339,7 @@ async def launch_operational_campaign(
         dependencies_def=dep_tuples,
         created_by_id=current_user.id,
         objective_text=objective_str,
-        shared_contract=brief.model_dump(mode="json"),
+        shared_contract=shared_contract,
     )
     run.campaign_id = new_campaign.id
     await db.commit()

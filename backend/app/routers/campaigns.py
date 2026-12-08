@@ -2819,3 +2819,138 @@ async def delete_campaign_discussion_message(
     await db.delete(msg)
     await db.commit()
     return {"deleted": True}
+
+
+class BlueprintUpdateRequest(BaseModel):
+    campaign_theme: str | None = None
+    primary_objective: str | None = None
+    campaign_positioning: str | None = None
+    selected_territory_ids: list[str] | None = None
+    target_audience_segments: list[str] | None = None
+    core_strategic_angles: list[str] | None = None
+
+
+@router.patch(
+    "/clients/{client_id}/campaigns/{campaign_id}/blueprint",
+    status_code=status.HTTP_200_OK,
+)
+async def update_campaign_blueprint(
+    client_id: uuid.UUID,
+    campaign_id: uuid.UUID,
+    payload: BlueprintUpdateRequest,
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    """
+    Phase 5 3-Tier Versioning:
+    Edit a Campaign Blueprint or select an alternative creative territory,
+    increment blueprint_version, and mark downstream deliverables as 'stale'
+    without discarding existing work.
+    """
+    campaign = await assert_campaign_belongs_to_client(campaign_id, client_id, db)
+    draft = dict(campaign.ai_plan_draft or {})
+    prev_ver = int(draft.get("blueprint_version") or 1)
+    new_ver = prev_ver + 1
+
+    updates = payload.model_dump(exclude_none=True)
+    for k, v in updates.items():
+        draft[k] = v
+    draft["blueprint_version"] = new_ver
+
+    # Mark existing deliverables in draft as stale if they belong to an older blueprint
+    delivs = list(draft.get("deliverables") or [])
+    stale_count = 0
+    for d in delivs:
+        if isinstance(d, dict) and int(d.get("parent_blueprint_version") or 1) < new_ver:
+            d["artifact_status"] = "stale"
+            stale_count += 1
+    draft["deliverables"] = delivs
+
+    if payload.primary_objective:
+        campaign.objective = payload.primary_objective
+
+    campaign.ai_plan_draft = draft
+
+    # Sync stale status to linked operational WorkflowRun if present
+    from app.models.operational_workflow import WorkflowRun
+    from app.services.campaign_workflow_bridge import mark_deliverables_stale_for_blueprint_change
+
+    run_res = await db.execute(
+        select(WorkflowRun)
+        .where(WorkflowRun.campaign_id == campaign_id)
+        .order_by(WorkflowRun.created_at.desc())
+        .limit(1)
+    )
+    run = run_res.scalars().first()
+    if run:
+        await mark_deliverables_stale_for_blueprint_change(db, run.id, new_ver)
+
+    await db.commit()
+    return {
+        "campaign_id": str(campaign_id),
+        "blueprint_version": new_ver,
+        "stale_deliverables_count": stale_count,
+        "updated_fields": list(updates.keys()),
+    }
+
+
+class PostCampaignLearningsRequest(BaseModel):
+    campaign_metrics: dict[str, Any] = Field(default_factory=dict)
+    notes: str | None = None
+
+
+@router.post(
+    "/clients/{client_id}/campaigns/{campaign_id}/post-campaign-learnings",
+    status_code=status.HTTP_200_OK,
+)
+async def generate_post_campaign_learnings(
+    client_id: uuid.UUID,
+    campaign_id: uuid.UUID,
+    payload: PostCampaignLearningsRequest,
+    current_user: User = Depends(get_current_user),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    """
+    Phase 9 Post-Campaign Learning:
+    Runs HistoricalPerformanceAgent in mode='post_campaign' to evaluate actual
+    outcomes (with correlation-vs-causation & sample size guards) and stores
+    validated learnings in Cortex memory.
+    """
+    campaign = await assert_campaign_belongs_to_client(campaign_id, client_id, db)
+    client = await db.get(Client, client_id)
+    if not client:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Client not found.")
+
+    from app.campaign_intelligence.agents.historical_performance import HistoricalPerformanceAgent
+    from app.campaign_intelligence.schemas.campaign import CampaignBrief
+
+    brief = CampaignBrief(
+        client_id=client_id,
+        agency_id=client.agency_id,
+        period_month=campaign.period_month or datetime.now(timezone.utc).month,
+        period_year=campaign.period_year or datetime.now(timezone.utc).year,
+        objective=campaign.objective or campaign.name,
+        custom_brief=payload.notes or "",
+    )
+
+    agent = HistoricalPerformanceAgent()
+    playbook = await agent.run(
+        brief=brief,
+        db=db,
+        mode="post_campaign",
+        campaign_metrics=payload.campaign_metrics,
+        campaign_id=campaign_id,
+    )
+
+    draft = dict(campaign.ai_plan_draft or {})
+    draft["post_campaign_learnings"] = playbook.model_dump(mode="json")
+    campaign.ai_plan_draft = draft
+    await db.commit()
+
+    return {
+        "campaign_id": str(campaign_id),
+        "execution_mode": "post_campaign",
+        "data_sufficiency_status": playbook.data_sufficiency_status,
+        "post_campaign_learnings": playbook.post_campaign_learnings,
+        "measurement_limitations": playbook.measurement_limitations,
+    }

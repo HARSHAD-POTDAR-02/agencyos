@@ -355,6 +355,7 @@ function CampaignStudioContent() {
 
   // Workflow vs Specialist Mode State
   const [studioMode, setStudioMode] = useState<"workflow" | "specialists">("workflow");
+  const [executionMode, setExecutionMode] = useState<"copilot" | "autopilot">("copilot");
   const [activeSpecialistId, setActiveSpecialistId] = useState<string>("market_research");
   const [chatFilter, setChatFilter] = useState<"all" | "active">("all");
 
@@ -2062,6 +2063,7 @@ function CampaignStudioContent() {
           start_date: startDate || undefined,
           end_date: endDate || undefined,
           duration_days: durationDays || 1,
+          execution_mode: executionMode,
         },
         token
       );
@@ -2131,9 +2133,10 @@ function CampaignStudioContent() {
 
           let stepIdx = 0;
           if (completedKeys.has("brand_intelligence")) stepIdx = 1;
-          if (completedKeys.has("market_research")) stepIdx = 2;
-          if (completedKeys.has("historical_performance")) stepIdx = 3;
-          if (completedKeys.has("campaign_strategy")) stepIdx = 4;
+          if (completedKeys.has("historical_performance")) stepIdx = 1;
+          if (completedKeys.has("strategy_ideation")) stepIdx = 2;
+          if (completedKeys.has("market_research")) stepIdx = 3;
+          if (completedKeys.has("campaign_strategy") || completedKeys.has("strategic_qa")) stepIdx = 4;
 
           setChatMessages((prev) =>
             prev.map((m) => {
@@ -3309,6 +3312,18 @@ function CampaignStudioContent() {
                 >
                   <Sparkles className="w-3 h-3 text-[#2383E2] dark:text-[#A78BFA]" />
                   <span>Director</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setExecutionMode((m) => (m === "copilot" ? "autopilot" : "copilot"))}
+                  title="Toggle Co-Pilot (pause at Strategy Checkpoint) vs Autopilot (end-to-end execution)"
+                  className={`px-2 py-1 rounded-md text-[10px] font-mono font-semibold transition cursor-pointer shrink-0 border ${
+                    executionMode === "autopilot"
+                      ? "bg-[#45B88A]/15 text-[#45B88A] border-[#45B88A]/35"
+                      : "bg-[#A78BFA]/10 text-[#A78BFA] border-[#A78BFA]/30"
+                  }`}
+                >
+                  {executionMode === "autopilot" ? "⚡ Autopilot" : "🤝 Co-Pilot"}
                 </button>
                 {SPECIALIST_AGENTS.map((item) => (
                   <button

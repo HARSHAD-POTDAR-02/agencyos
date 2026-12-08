@@ -101,6 +101,18 @@ class DeliverablePlan(BaseModel):
     hero_focus: list[str] = Field(default_factory=list, description="All matching hero entities for this deliverable")
     scope_item_id: uuid.UUID | None = None
 
+    # Three-tier versioning & lifecycle metadata
+    parent_blueprint_version: int = Field(default=1, ge=1)
+    context_version: int = Field(default=1, ge=1)
+    revision_number: int = Field(default=1, ge=1)
+    qa_status: Literal["pending", "passed", "failed", "escalated"] = "pending"
+    artifact_status: Literal["active", "stale", "superseded"] = "active"
+    primary_audience: str = Field(default="")
+    objective: str = Field(default="")
+    emotional_objective: str = Field(default="")
+    required_assets: list[str] = Field(default_factory=list)
+    visual_concept: str = Field(default="")
+
     # Format-specific polymorphic fields
     reel_scenes: list[ReelScene] | None = Field(default_factory=list, description="Filled when deliverable_type == 'reel'")
     carousel_slides: list[CarouselSlide] | None = Field(default_factory=list, description="Filled when deliverable_type == 'carousel'")
@@ -207,3 +219,6 @@ class DeliverablePlan(BaseModel):
         return d
 
 
+
+
+Deliverable = DeliverablePlan

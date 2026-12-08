@@ -13,6 +13,7 @@ from app.campaign_intelligence.schemas.performance import PerformancePlaybook
 from app.campaign_intelligence.schemas.research import MarketResearchReport
 from app.campaign_intelligence.schemas.strategy import (
     CampaignStrategy,
+    CreativeTerritories,
     DeliverableSlot,
     HookCategory,
     MessagingPillar,
@@ -526,6 +527,76 @@ class CampaignStrategistAgent:
         self.model_name = model_name or settings.CAMPAIGN_STRATEGY_MODEL
         self.temperature = temperature
 
+    async def ideate(
+        self,
+        brief: CampaignBrief,
+        brand_context: BrandContext | None = None,
+        performance_playbook: PerformancePlaybook | None = None,
+        revision_instructions: str | None = None,
+        campaign_id: Any = None,
+    ) -> CreativeTerritories:
+        """
+        Strategy Agent — Initial Ideation Mode.
+        Generates 2-3 genuinely distinct creative territories with assumptions and research questions
+        to be validated or challenged by Market Trends Research.
+        """
+        perf_ctx = (
+            performance_playbook.data_sufficiency.value
+            if performance_playbook and performance_playbook.data_sufficiency
+            else "cold_start"
+        )
+        perf_summary = f"performance_context = {perf_ctx}"
+        if performance_playbook and perf_ctx != "cold_start":
+            perf_summary += (
+                f" ({performance_playbook.historical_posts_analyzed} posts; "
+                f"winning={'; '.join(performance_playbook.winning_hooks_and_angles[:2])})"
+            )
+
+        brand_summary = (
+            f"Business: {brand_context.business_name} | Industry: {brand_context.industry or 'Unspecified'}\n"
+            f"Positioning: {brand_context.brand_positioning or 'Unspecified'}\n"
+            f"Verified Offers: {', '.join(o.name for o in brand_context.verified_offers) if brand_context.verified_offers else 'None confirmed'}\n"
+            f"Audiences: {', '.join(brand_context.target_audience) if brand_context.target_audience else 'General'}"
+            if brand_context
+            else "Brand context minimal; do not invent unverified offers."
+        )
+
+        rev_block = f"\n### REVISION FEEDBACK\n{revision_instructions}\n" if revision_instructions else ""
+        prompt = f"""You are the Campaign Strategist Agent in INITIAL IDEATION MODE.
+Your job is to propose 2-3 genuinely distinct creative territories (creative hypotheses), NOT finalize a single campaign yet.
+
+### BRAND CONTEXT
+{brand_summary}
+
+### PERFORMANCE CONTEXT
+{perf_summary}
+RULE: If performance_context is cold_start, do NOT invent historical performance claims.
+
+### CAMPAIGN BRIEF
+- Objective: {brief.objective}
+- Custom Brief: {brief.custom_brief or 'None'}
+- Platforms: {', '.join(brief.platforms or ['instagram'])}
+- Formats: {', '.join(brief.deliverable_preferences or ['reel', 'carousel'])}
+{rev_block}
+### TASK
+Generate 2-3 meaningfully different creative territories (distinct creative directions, audiences, emotional objectives, and differentiation hypotheses—never 3 rewordings of the same idea).
+For each territory include:
+- territory_id, name, creative_direction, core_campaign_idea, central_audience, audience_motivation_or_pain_point, proposed_messaging_angle, potential_content_pillars, potential_deliverables, emotional_objective, differentiation_hypothesis, key_assumptions, research_questions.
+Also emit `research_requests` (targeted questions for Market Research to validate or challenge each territory) and set `performance_context_summary` to "{perf_ctx}".
+"""
+        result: CreativeTerritories = await invoke_structured_llm(
+            prompt=prompt,
+            schema_class=CreativeTerritories,
+            temperature=max(self.temperature, 0.6),
+            model=self.model_name,
+            bedrock_model_override=settings.BEDROCK_STRATEGY_MODEL,
+            bedrock_reasoning_effort="high",
+            bedrock_service_tier="flex",
+        )
+        if not result.performance_context_summary:
+            result.performance_context_summary = perf_ctx
+        return result
+
     async def run(
         self,
         brief: CampaignBrief,
@@ -534,6 +605,10 @@ class CampaignStrategistAgent:
         performance_playbook: PerformancePlaybook | None = None,
         revision_instructions: str | None = None,
         campaign_id: Any = None,
+        creative_territories: CreativeTerritories | None = None,
+        blueprint_version: int = 1,
+        context_version: int = 1,
+        execution_mode: str = "copilot",
     ) -> CampaignStrategy:
         """
         Execute strategic synthesis across all intelligence inputs.
@@ -578,6 +653,14 @@ class CampaignStrategistAgent:
                 market_text_parts.append("Platform Format Benchmarks:")
                 for tr in market_research.format_and_platform_trends[:3]:
                     market_text_parts.append(f"  * {tr.platform} ({tr.format}): {tr.trend_description}")
+            if market_research.territory_validations:
+                market_text_parts.append("Hypothesis & Territory Validations:")
+                for tv in market_research.territory_validations:
+                    market_text_parts.append(f"  * [{tv.get('territory_id')}] verdict={tv.get('verdict')}: {tv.get('reason')}")
+            if market_research.rejected_or_challenged_hypotheses:
+                market_text_parts.append("Challenged / Weak Hypotheses (DO NOT BLINDLY CARRY FORWARD):")
+                for ch in market_research.rejected_or_challenged_hypotheses:
+                    market_text_parts.append(f"  * {ch}")
             if market_research.strategic_opportunities:
                 market_text_parts.append(f"Strategic High-Leverage Opportunities: {'; '.join(market_research.strategic_opportunities[:3])}")
             if market_research.buyer_language_snippets:
@@ -637,7 +720,20 @@ class CampaignStrategistAgent:
             else ""
         )
 
-        prompt = f"""You are the Campaign Strategist Agent for AgencyOS.
+        territories_block = ""
+        if creative_territories and creative_territories.territories:
+            t_lines = [
+                f"- [{t.territory_id}] {t.name}: {t.creative_direction} | Idea: {t.core_campaign_idea} | Emotional Objective: {t.emotional_objective}"
+                for t in creative_territories.territories
+            ]
+            territories_block = (
+                "\n### INITIAL CREATIVE TERRITORIES TO CRITICALLY EVALUATE (FINALIZATION MODE)\n"
+                + "\n".join(t_lines)
+                + "\nCRITICAL DIRECTIVE: Critically reconsider these initial ideas against Market Research. Reject weak or unsupported territories (record them in `rejected_territories`), select or combine the strongest direction (`selected_territory_ids`), and explain why in `direction_rationale`.\n"
+            )
+
+        prompt = f"""You are the Campaign Strategist Agent for AgencyOS (FINALIZATION MODE).
+{territories_block}
 Synthesize the internal brand reality, external market research, and historical campaign track record to formulate a comprehensive, high-converting social media campaign strategy.
 
 ### 1. CLIENT & BRAND INTELLIGENCE (Agent 1)
@@ -773,7 +869,86 @@ The previous campaign strategy failed QA review. You MUST fix every issue below 
                     [f"RULE VIOLATION MITIGATION: {v}" for v in rule_violations]
                 )
 
+        strategy.blueprint_version = blueprint_version
+        strategy.context_version = context_version
+        strategy.execution_mode = "autopilot" if execution_mode == "autopilot" else "copilot"
+        if not strategy.primary_audience:
+            strategy.primary_audience = strategy.target_audience_definition
+        if not strategy.campaign_positioning:
+            strategy.campaign_positioning = strategy.strategic_thesis or strategy.campaign_theme
+
         return strategy
+
+
+async def strategy_ideation_node(
+    state: CampaignState,
+) -> dict[str, Any]:
+    """
+    LangGraph node for Strategy Agent — Initial Ideation Mode.
+    Generates 2-3 distinct creative territories and targeted research questions.
+    """
+    start_time = datetime.now(timezone.utc).isoformat()
+    start_perf = time.perf_counter()
+    agent_name = "strategy_ideation"
+    model_name = settings.CAMPAIGN_STRATEGY_MODEL
+
+    try:
+        qa_eval = state.get("strategic_qa_evaluation") or state.get("quality_evaluation")
+        rev_instructions = None
+        if (
+            qa_eval
+            and qa_eval.revision_required
+            and qa_eval.revision_instruction
+            and qa_eval.revision_instruction.target_agent in ("strategy_ideation", "campaign_strategist")
+        ):
+            rev_instructions = "; ".join(qa_eval.revision_instruction.instructions)
+
+        agent = CampaignStrategistAgent(model_name=model_name)
+        territories = await agent.ideate(
+            brief=state["brief"],
+            brand_context=state.get("brand_context"),
+            performance_playbook=state.get("performance_playbook"),
+            revision_instructions=rev_instructions,
+            campaign_id=state.get("campaign_id"),
+        )
+        duration_ms = (time.perf_counter() - start_perf) * 1000.0
+        telemetry = AgentTelemetry(
+            agent_name=agent_name,
+            start_time=start_time,
+            end_time=datetime.now(timezone.utc).isoformat(),
+            duration_ms=duration_ms,
+            model_name=model_name,
+            success=True,
+        )
+        return {
+            "creative_territories": territories,
+            "campaign_stage": "researching",
+            "workflow_status": "researching",
+            "pipeline_agents_executed": [agent_name],
+            "agent_traces": [telemetry],
+            "progress_events": [{"stage": "ideating", "message": "Generated creative territories for research validation."}],
+            "current_agent": agent_name,
+        }
+    except Exception as e:
+        duration_ms = (time.perf_counter() - start_perf) * 1000.0
+        err_msg = f"Strategy Ideation failed: {str(e)}"
+        logger.error(err_msg, exc_info=True)
+        return {
+            "pipeline_agents_executed": [agent_name],
+            "agent_traces": [
+                AgentTelemetry(
+                    agent_name=agent_name,
+                    start_time=start_time,
+                    end_time=datetime.now(timezone.utc).isoformat(),
+                    duration_ms=duration_ms,
+                    model_name=model_name,
+                    success=False,
+                    error_message=str(e),
+                )
+            ],
+            "errors": [err_msg],
+            "current_agent": agent_name,
+        }
 
 
 async def campaign_strategist_node(
@@ -794,19 +969,21 @@ async def campaign_strategist_node(
     model_name = settings.CAMPAIGN_STRATEGY_MODEL
 
     try:
-        quality_eval = state.get("quality_evaluation")
-        rev_instructions = None
+        quality_eval = state.get("strategic_qa_evaluation") or state.get("quality_evaluation")
+        rev_instructions = state.get("human_feedback")
         if (
             quality_eval
             and quality_eval.revision_required
             and quality_eval.revision_instruction
-            and quality_eval.revision_instruction.target_agent == "campaign_strategist"
+            and quality_eval.revision_instruction.target_agent in ("campaign_strategist", "strategy_finalization")
         ):
-            rev_instructions = (
+            qa_rev = (
                 f"Reason: {quality_eval.revision_instruction.reason}\n"
                 f"Instructions: {quality_eval.revision_instruction.instructions}"
             )
+            rev_instructions = f"{rev_instructions}\n{qa_rev}".strip() if rev_instructions else qa_rev
 
+        next_bp_ver = (state.get("blueprint_version") or 0) + 1
         agent = CampaignStrategistAgent(model_name=model_name)
         strategy = await agent.run(
             brief=state["brief"],
@@ -815,6 +992,10 @@ async def campaign_strategist_node(
             performance_playbook=state.get("performance_playbook"),
             revision_instructions=rev_instructions,
             campaign_id=state.get("campaign_id"),
+            creative_territories=state.get("creative_territories"),
+            blueprint_version=next_bp_ver,
+            context_version=state.get("context_version") or 1,
+            execution_mode=state.get("execution_mode") or "copilot",
         )
 
         duration_ms = (time.perf_counter() - start_perf) * 1000.0
@@ -831,8 +1012,12 @@ async def campaign_strategist_node(
 
         return {
             "campaign_strategy": strategy,
+            "blueprint_version": strategy.blueprint_version,
+            "campaign_stage": "strategic_qa",
+            "workflow_status": "strategic_qa",
             "pipeline_agents_executed": [agent_name],
             "agent_traces": [telemetry],
+            "progress_events": [{"stage": "finalizing_strategy", "message": f"Finalized campaign strategy v{strategy.blueprint_version}."}],
             "current_agent": agent_name,
         }
 

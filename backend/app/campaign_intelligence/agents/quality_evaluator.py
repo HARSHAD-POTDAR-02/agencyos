@@ -16,9 +16,13 @@ from app.campaign_intelligence.schemas.deliverables import DeliverablePlan
 from app.campaign_intelligence.schemas.quality import (
     FindingCategory,
     FindingSeverity,
+    HardGateResult,
+    QAEvaluationMode,
     QualityEvaluation,
     QualityFinding,
     RevisionInstruction,
+    RevisionRequest,
+    SoftSignal,
 )
 from app.campaign_intelligence.schemas.strategy import CampaignStrategy
 from app.campaign_intelligence.schemas.trace import AgentTelemetry
@@ -173,6 +177,228 @@ class QualityEvaluatorAgent:
             or settings.CAMPAIGN_EVALUATION_MODEL
         )
         self.temperature = temperature
+
+    async def evaluate_strategy(
+        self,
+        strategy: CampaignStrategy | None,
+        brief: CampaignBrief | None = None,
+        brand_context: BrandContext | None = None,
+        market_research: Any | None = None,
+        performance_playbook: Any | None = None,
+        revision_count: int = 0,
+        max_revisions: int = 2,
+    ) -> QualityEvaluation:
+        """
+        QA — Strategic Evaluation Mode.
+        Runs after Strategy Finalization and before Human Approval / Content Generation.
+        """
+        findings: list[QualityFinding] = []
+        hard_gates: list[HardGateResult] = []
+        soft_signals: list[SoftSignal] = []
+
+        if not strategy:
+            findings.append(
+                QualityFinding(
+                    category=FindingCategory.strategic_alignment,
+                    severity=FindingSeverity.critical,
+                    issue_description="No finalized CampaignStrategy was produced.",
+                    issue="No finalized CampaignStrategy was produced.",
+                    remediation_instruction="Run Campaign Strategist finalization to produce a valid blueprint.",
+                )
+            )
+            hard_gates.append(
+                HardGateResult(
+                    gate_name="strategy_present",
+                    passed=False,
+                    failure_explanation="Missing finalized campaign strategy.",
+                    recommended_correction="Generate CampaignStrategy.",
+                    responsible_agent="campaign_strategist",
+                )
+            )
+            return QualityEvaluation(
+                is_approved_for_human_review=False,
+                evaluation_mode=QAEvaluationMode.strategic,
+                compliance_score=0.0,
+                brand_compliance_score=0.0,
+                completeness_score=0.0,
+                marketing_effectiveness_score=0.0,
+                factual_accuracy_score=0.0,
+                strategic_alignment_score=0.0,
+                creative_quality_score=0.0,
+                hard_gates=hard_gates,
+                soft_signals=soft_signals,
+                findings=findings,
+                revision_required=True,
+                revision_instruction=RevisionInstruction(
+                    target_agent="human" if revision_count >= max_revisions else "campaign_strategist",
+                    reason="Missing CampaignStrategy.",
+                    instructions=["Generate a finalized campaign blueprint."],
+                ),
+                revision_request=RevisionRequest(
+                    failed_artifact_or_stage="strategy_finalization",
+                    failure_category="strategic_alignment",
+                    responsible_agent="campaign_strategist",
+                    required_correction="Produce a finalized CampaignStrategy.",
+                    regeneration_scope="strategy_finalization",
+                ),
+                evaluated_at=datetime.now(timezone.utc).isoformat(),
+            )
+
+        # Gate 1: Brand prohibited terms & claims check on strategy text
+        strat_text = " ".join([
+            strategy.campaign_theme or "",
+            strategy.strategic_thesis or "",
+            strategy.core_tension or "",
+            strategy.target_audience_definition or "",
+            " ".join(s.core_message for s in (strategy.deliverable_slots or [])),
+        ]).lower()
+        brand_ok = True
+        if brand_context:
+            for pt in brand_context.prohibited_terms:
+                term = pt.term.strip().lower()
+                if term and re.search(rf"\b{re.escape(term)}\b", strat_text):
+                    brand_ok = False
+                    findings.append(
+                        QualityFinding(
+                            category=FindingCategory.prohibited_term,
+                            severity=FindingSeverity.critical,
+                            issue_description=f"Strategy violates prohibited term '{pt.term}'.",
+                            issue=f"Strategy violates prohibited term '{pt.term}'.",
+                            remediation_instruction=f"Remove '{pt.term}' from campaign strategy and slots.",
+                        )
+                    )
+        hard_gates.append(
+            HardGateResult(
+                gate_name="strategic_brand_compliance",
+                passed=brand_ok,
+                failure_explanation="" if brand_ok else "Prohibited brand term detected in strategy.",
+                recommended_correction="Remove prohibited terms.",
+                responsible_agent="campaign_strategist",
+            )
+        )
+
+        # Gate 2: Strategic coherence & deliverable slot presence
+        slots = strategy.deliverable_slots or []
+        coherence_ok = bool((strategy.campaign_theme or "").strip() and (strategy.primary_objective or "").strip() and len(slots) > 0)
+        if not coherence_ok:
+            findings.append(
+                QualityFinding(
+                    category=FindingCategory.strategic_alignment,
+                    severity=FindingSeverity.critical,
+                    issue_description="Strategy is missing theme, primary objective, or deliverable slots.",
+                    issue="Strategy is missing theme, primary objective, or deliverable slots.",
+                    remediation_instruction="Populate campaign_theme, primary_objective, and deliverable_slots.",
+                )
+            )
+        hard_gates.append(
+            HardGateResult(
+                gate_name="strategic_coherence_and_slots",
+                passed=coherence_ok,
+                failure_explanation="" if coherence_ok else "Missing theme, objective, or deliverable slots.",
+                recommended_correction="Populate all required blueprint fields.",
+                responsible_agent="campaign_strategist",
+            )
+        )
+
+        # Gate 3: Research grounding — ensure rejected/challenged hypotheses are not blindly carried forward
+        research_ok = True
+        if market_research and getattr(market_research, "rejected_or_challenged_hypotheses", None):
+            rejected = [r.lower().strip() for r in market_research.rejected_or_challenged_hypotheses if r]
+            selected_set = {s.lower().strip() for s in (strategy.selected_territory_ids or [])}
+            for tv in (getattr(market_research, "territory_validations", None) or []):
+                tid = str(tv.get("territory_id") or "").lower().strip()
+                verdict = str(tv.get("verdict") or "").lower().strip()
+                if tid and tid in selected_set and verdict in ("weak", "unsupported"):
+                    research_ok = False
+                    findings.append(
+                        QualityFinding(
+                            category=FindingCategory.strategic_alignment,
+                            severity=FindingSeverity.critical,
+                            issue_description=f"Selected territory '{tid}' was marked '{verdict}' by Market Research.",
+                            issue=f"Selected territory '{tid}' was marked '{verdict}' by Market Research.",
+                            remediation_instruction=f"Reject or revise '{tid}' using supported research findings.",
+                        )
+                    )
+            if rejected and not (strategy.rejected_territories or strategy.direction_rationale):
+                soft_signals.append(
+                    SoftSignal(
+                        dimension="research_grounding_rationale",
+                        score=0.7,
+                        suggestion="Document why challenged hypotheses were excluded in direction_rationale.",
+                    )
+                )
+        hard_gates.append(
+            HardGateResult(
+                gate_name="research_grounding",
+                passed=research_ok,
+                failure_explanation="" if research_ok else "Unsupported territory carried forward despite research rejection.",
+                recommended_correction="Align blueprint with validated research findings.",
+                responsible_agent="campaign_strategist",
+            )
+        )
+
+        # Soft signals: Pillar diversity & audience focus (non-blocking)
+        distinct_angles = {s.strategic_angle_ref for s in slots if s.strategic_angle_ref}
+        if len(slots) >= 2 and len(distinct_angles) < min(len(slots), max(len(strategy.strategic_angles or []), 1)):
+            soft_signals.append(
+                SoftSignal(
+                    dimension="pillar_distribution",
+                    score=0.72,
+                    suggestion="Distribute defined strategic angles/pillars more evenly across deliverable slots.",
+                )
+            )
+        else:
+            soft_signals.append(
+                SoftSignal(
+                    dimension="differentiation_and_coherence",
+                    score=0.88,
+                    suggestion="Pillar distribution and audience focus are well-aligned.",
+                )
+            )
+
+        critical_findings = [f for f in findings if f.severity in (FindingSeverity.critical, FindingSeverity.blocking)]
+        is_approved = len(critical_findings) == 0
+        brand_score = 1.0 if brand_ok else 0.45
+        strat_score = 1.0 if (coherence_ok and research_ok) else 0.45
+        creative_score = round(sum(s.score for s in soft_signals) / max(len(soft_signals), 1), 2)
+        overall_score = round((0.4 * brand_score) + (0.4 * strat_score) + (0.2 * creative_score), 2)
+
+        rev_inst = None
+        rev_req = None
+        if not is_approved:
+            target = "human" if revision_count >= max_revisions else "campaign_strategist"
+            instructions = [f.remediation_instruction for f in critical_findings] or ["Revise campaign strategy."]
+            rev_inst = RevisionInstruction(
+                target_agent=target,
+                reason=f"Strategic QA failed {len(critical_findings)} hard gate(s).",
+                instructions=instructions,
+            )
+            rev_req = RevisionRequest(
+                failed_artifact_or_stage="strategy_finalization",
+                failure_category=str(getattr(critical_findings[0].category, "value", critical_findings[0].category)),
+                responsible_agent="campaign_strategist",
+                required_correction="; ".join(instructions),
+                regeneration_scope="strategy_finalization",
+            )
+
+        return QualityEvaluation(
+            is_approved_for_human_review=is_approved,
+            evaluation_mode=QAEvaluationMode.strategic,
+            compliance_score=overall_score,
+            brand_compliance_score=brand_score,
+            completeness_score=1.0 if coherence_ok else 0.5,
+            marketing_effectiveness_score=strat_score,
+            factual_accuracy_score=1.0 if research_ok else 0.5,
+            strategic_alignment_score=strat_score,
+            creative_quality_score=creative_score,
+            hard_gates=hard_gates,
+            soft_signals=soft_signals,
+            findings=findings,
+            revision_required=not is_approved,
+            revision_instruction=rev_inst,
+            revision_request=rev_req,
+            evaluated_at=datetime.now(timezone.utc).isoformat(),
+        )
 
     async def evaluate(
         self,
@@ -393,11 +619,48 @@ class QualityEvaluatorAgent:
             ))
         )
 
-        # Approval requires ZERO critical/blocking findings and compliance score >= 0.75
-        is_approved = (len(critical_findings) == 0) and (compliance_score >= 0.75)
+        # Hard gates vs Soft signals separation:
+        # Only critical/blocking findings fail hard gates and trigger automatic targeted revision.
+        hard_gates: list[HardGateResult] = [
+            HardGateResult(
+                gate_name=str(getattr(f.category, "value", f.category)),
+                passed=False,
+                deliverable_index=f.deliverable_index,
+                evidence=f.issue_description,
+                failure_explanation=f.issue_description,
+                recommended_correction=f.remediation_instruction,
+                responsible_agent=(
+                    "campaign_strategist"
+                    if f.category in (FindingCategory.strategic_alignment, FindingCategory.quota_mismatch, "strategic_alignment", "quota_mismatch")
+                    else "content_architect"
+                ),
+            )
+            for f in critical_findings
+        ]
+        if not critical_findings:
+            hard_gates.append(
+                HardGateResult(
+                    gate_name="content_hard_gates",
+                    passed=True,
+                    evidence="All brand boundary, factual, and technical hard gates passed.",
+                )
+            )
+        soft_signals: list[SoftSignal] = [
+            SoftSignal(
+                dimension=str(getattr(f.category, "value", f.category)),
+                score=0.72,
+                deliverable_index=f.deliverable_index,
+                suggestion=f.remediation_instruction or f.issue_description,
+            )
+            for f in warning_findings
+        ]
+
+        # Approval requires ZERO critical/blocking hard-gate failures (soft warnings alone never force regeneration)
+        is_approved = len(critical_findings) == 0
         revision_required = not is_approved
 
         revision_instruction: RevisionInstruction | None = None
+        revision_request: RevisionRequest | None = None
         if revision_required:
             if revision_count >= max_revisions:
                 # Escalation threshold reached
@@ -405,11 +668,6 @@ class QualityEvaluatorAgent:
                     f"[{getattr(f.category, 'value', f.category).upper()}] {f.deliverable_title or 'General'}: {f.issue_description} -> Remediation: {f.remediation_instruction}"
                     for f in critical_findings
                 ]
-                if not instruction_items:
-                    instruction_items = [
-                        f"[{getattr(f.category, 'value', f.category).upper()}] {f.deliverable_title or 'General'}: {f.issue_description} -> Remediation: {f.remediation_instruction}"
-                        for f in warning_findings[:3]
-                    ]
                 revision_instruction = RevisionInstruction(
                     target_agent="human",
                     reason=f"Maximum automated revision limit ({max_revisions}) reached with {len(critical_findings)} critical compliance finding(s). Escalating to human director.",
@@ -429,28 +687,41 @@ class QualityEvaluatorAgent:
                     f"[{getattr(f.category, 'value', f.category).upper()}] Deliverable #{int(f.deliverable_index) + 1 if f.deliverable_index is not None else 'Plan'} '{f.deliverable_title or 'Deliverable'}': {f.issue_description} (Action: {f.remediation_instruction})"
                     for f in critical_findings
                 ]
-                if not instruction_items:
-                    instruction_items = [
-                        f"[{getattr(f.category, 'value', f.category).upper()}] Deliverable #{int(f.deliverable_index) + 1 if f.deliverable_index is not None else 'Plan'} '{f.deliverable_title or 'Deliverable'}': {f.issue_description} (Action: {f.remediation_instruction})"
-                        for f in warning_findings[:4]
-                    ]
 
                 revision_instruction = RevisionInstruction(
                     target_agent=target_agent,
                     reason=f"Quality score {compliance_score:.2f} failed automated quality threshold ({len(critical_findings)} critical issue(s)).",
                     instructions=instruction_items or ["Review flagged issues and regenerate compliant deliverables."],
                 )
+                scope = "strategy_finalization" if target_agent == "campaign_strategist" else (
+                    "single_artifact" if len(failing_deliverable_indices) == 1 else "affected_artifacts"
+                )
+                revision_request = RevisionRequest(
+                    failed_artifact_or_stage=f"deliverable_{failing_deliverable_indices[0]}" if len(failing_deliverable_indices) == 1 else "content_architecture",
+                    failure_category=str(getattr(critical_findings[0].category, "value", critical_findings[0].category)),
+                    responsible_agent=target_agent,
+                    required_correction="; ".join(instruction_items),
+                    regeneration_scope=scope,
+                )
 
+        factual_score = round(max(0.0, min(1.0, brand_compliance_score - (placeholder_count * 0.05))), 2)
         return QualityEvaluation(
             is_approved_for_human_review=is_approved,
+            evaluation_mode=QAEvaluationMode.content,
             compliance_score=compliance_score,
             brand_compliance_score=brand_compliance_score,
             completeness_score=completeness_score,
             marketing_effectiveness_score=marketing_effectiveness_score,
+            factual_accuracy_score=factual_score,
+            strategic_alignment_score=marketing_effectiveness_score,
+            creative_quality_score=marketing_effectiveness_score,
+            hard_gates=hard_gates,
+            soft_signals=soft_signals,
             findings=findings,
             failing_deliverable_indices=failing_deliverable_indices,
             revision_required=revision_required,
             revision_instruction=revision_instruction,
+            revision_request=revision_request,
             evaluated_at=datetime.now(timezone.utc).isoformat(),
         )
 
@@ -1456,6 +1727,70 @@ async def quality_evaluator_node(state: CampaignState) -> dict[str, Any]:
         return {
             "pipeline_agents_executed": [agent_name],
             "agent_traces": [telemetry],
+            "errors": [err_msg],
+            "current_agent": agent_name,
+        }
+
+
+async def strategic_qa_node(
+    state: CampaignState,
+) -> dict[str, Any]:
+    """
+    LangGraph node entry point for QA Agent — Strategic Evaluation Mode.
+    Validates finalized strategy before Human Approval / Content Generation.
+    """
+    start_time = datetime.now(timezone.utc).isoformat()
+    start_perf = time.perf_counter()
+    agent_name = "strategic_qa"
+    model_name = getattr(settings, "CAMPAIGN_QUALITY_MODEL", None) or settings.CAMPAIGN_EVALUATION_MODEL
+    retry_counts = dict(state.get("stage_retry_counts") or {})
+    strat_retries = int(retry_counts.get("strategy_finalization", 0))
+    max_revisions = state.get("max_revisions", 2)
+
+    try:
+        evaluator = QualityEvaluatorAgent(model_name=model_name)
+        evaluation = await evaluator.evaluate_strategy(
+            strategy=state.get("campaign_strategy"),
+            brief=state.get("brief"),
+            brand_context=state.get("brand_context"),
+            market_research=state.get("market_research"),
+            performance_playbook=state.get("performance_playbook"),
+            revision_count=strat_retries,
+            max_revisions=max_revisions,
+        )
+        if evaluation.revision_required and strat_retries < max_revisions:
+            retry_counts["strategy_finalization"] = strat_retries + 1
+
+        duration_ms = (time.perf_counter() - start_perf) * 1000.0
+        telemetry = AgentTelemetry(
+            agent_name=agent_name,
+            start_time=start_time,
+            end_time=datetime.now(timezone.utc).isoformat(),
+            duration_ms=duration_ms,
+            model_name=model_name,
+            success=True,
+        )
+        next_stage = (
+            "awaiting_approval"
+            if evaluation.is_approved_for_human_review or strat_retries >= max_revisions
+            else "revision_required"
+        )
+        return {
+            "strategic_qa_evaluation": evaluation,
+            "stage_retry_counts": retry_counts,
+            "campaign_stage": next_stage,
+            "workflow_status": next_stage,
+            "pipeline_agents_executed": [agent_name],
+            "agent_traces": [telemetry],
+            "progress_events": [{"stage": "strategic_qa", "message": "Completed strategic quality checks."}],
+            "current_agent": agent_name,
+        }
+    except Exception as e:
+        duration_ms = (time.perf_counter() - start_perf) * 1000.0
+        err_msg = f"Strategic QA failed: {str(e)}"
+        logger.error(err_msg, exc_info=True)
+        return {
+            "pipeline_agents_executed": [agent_name],
             "errors": [err_msg],
             "current_agent": agent_name,
         }

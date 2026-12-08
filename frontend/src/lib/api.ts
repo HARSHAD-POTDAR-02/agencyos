@@ -1457,6 +1457,7 @@ export const operationalWorkflowApi = {
       start_date?: string;
       end_date?: string;
       duration_days?: number;
+      execution_mode?: "copilot" | "autopilot";
     },
     token: string
   ) =>

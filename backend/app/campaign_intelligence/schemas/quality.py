@@ -71,6 +71,49 @@ class QualityFinding(BaseModel):
         return d
 
 
+class QAEvaluationMode(str, Enum):
+    strategic = "strategic"
+    content = "content"
+
+
+class HardGateResult(BaseModel):
+    """Binary hard-gate check that can trigger targeted automatic revision."""
+    gate_name: str
+    passed: bool
+    deliverable_index: int | None = None
+    evidence: str = Field(default="")
+    failure_explanation: str = Field(default="")
+    recommended_correction: str = Field(default="")
+    responsible_agent: str = Field(default="content_architect")
+
+
+class SoftSignal(BaseModel):
+    """Subjective creative-quality signal surfaced to humans without triggering auto-regeneration."""
+    dimension: str
+    score: float = Field(ge=0.0, le=1.0, default=0.8)
+    deliverable_index: int | None = None
+    suggestion: str = Field(default="")
+
+
+class RevisionRequest(BaseModel):
+    """Structured targeted reinvocation contract produced by QA."""
+    failed_artifact_or_stage: str
+    failure_category: str
+    responsible_agent: str
+    original_output_ref: str = Field(default="")
+    required_correction: str
+    relevant_evidence: str = Field(default="")
+    regeneration_scope: Literal[
+        "single_artifact",
+        "affected_artifacts",
+        "strategy_finalization",
+        "strategy_ideation",
+        "market_research",
+        "brand_intelligence",
+        "performance",
+    ] = "affected_artifacts"
+
+
 class RevisionInstruction(BaseModel):
     """Actionable instruction for iterative agent refinement."""
     target_agent: Literal["content_architect", "campaign_strategist", "human"]
@@ -84,10 +127,16 @@ class QualityEvaluation(BaseModel):
     Determines whether campaign proceeds to Human Approval or routes back for revision.
     """
     is_approved_for_human_review: bool
+    evaluation_mode: QAEvaluationMode = QAEvaluationMode.content
     compliance_score: float = Field(ge=0.0, le=1.0, description="Calculated overall readiness score")
     brand_compliance_score: float | None = Field(default=None, ge=0.0, le=1.0, description="Brand voice, guardrails, and factual compliance score")
     completeness_score: float | None = Field(default=None, ge=0.0, le=1.0, description="Deliverable completeness score (caption, CTA, hashtags, visuals, placeholders)")
     marketing_effectiveness_score: float | None = Field(default=None, ge=0.0, le=1.0, description="Hook, clarity, diversity, and conversion effectiveness score")
+    factual_accuracy_score: float | None = Field(default=None, ge=0.0, le=1.0)
+    strategic_alignment_score: float | None = Field(default=None, ge=0.0, le=1.0)
+    creative_quality_score: float | None = Field(default=None, ge=0.0, le=1.0)
+    hard_gates: list[HardGateResult] = Field(default_factory=list)
+    soft_signals: list[SoftSignal] = Field(default_factory=list)
     findings: list[QualityFinding] = Field(default_factory=list)
     failing_deliverable_indices: list[int] = Field(
         default_factory=list,
@@ -95,6 +144,7 @@ class QualityEvaluation(BaseModel):
     )
     revision_required: bool = False
     revision_instruction: RevisionInstruction | None = None
+    revision_request: RevisionRequest | None = None
     evaluated_at: str = Field(description="ISO timestamp of evaluation")
 
     @model_validator(mode="before")
@@ -120,3 +170,11 @@ class QualityEvaluation(BaseModel):
                         pass
             d["failing_deliverable_indices"] = sorted(list(indices))
         return d
+
+
+QAResult = QualityEvaluation
+QAFinding = QualityFinding
+
+
+QAResult = QualityEvaluation
+QAFinding = QualityFinding
