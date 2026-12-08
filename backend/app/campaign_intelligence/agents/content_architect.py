@@ -700,8 +700,8 @@ Your task is to generate high-density, production-ready deliverable plans for EX
             prefix = f"[Deliverable #{d_idx}] " if d_idx is not None else ""
             rev_instructions.append(f"{prefix}{desc}")
 
-        # Chunk failing slots into batches of at most 2
-        batch_size = 2
+        # Repair one failing deliverable at a time for focused rewrites
+        batch_size = 1
         failing_chunks = [failing_slots[i:i + batch_size] for i in range(0, len(failing_slots), batch_size)]
 
         # Prepare summary of passing deliverables for anti-repetition memory

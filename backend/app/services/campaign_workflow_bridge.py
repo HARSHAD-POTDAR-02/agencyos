@@ -405,9 +405,9 @@ async def execute_content_architecture(
         existing_deliverables = [DeliverablePlan.model_validate(d) for d in prior_delivs]
 
     start_time = time.monotonic()
-    slots_count = len(strategy.deliverable_slots or []) if strategy else 0
-    batch_size = 3 if slots_count >= 6 else 2
-    agent = ContentArchitectAgent(batch_size=batch_size, max_concurrency=2)
+    # Generate sequentially one deliverable at a time so each piece gets full focus
+    # and sees all prior hooks/structures in cross-batch memory.
+    agent = ContentArchitectAgent(batch_size=1, max_concurrency=1)
     campaign_id = getattr(run, "campaign_id", None) or (task.input_payload or {}).get("campaign_id")
     if strategy:
         if existing_deliverables and failing_indices:
