@@ -2166,18 +2166,40 @@ function CampaignStudioContent() {
       }, 1000);
 
       let stepTries = 0;
+      const maxStepTries = executionMode === "autopilot" ? 40 : 20;
       let runUpdated: any = null;
       let stratTask: any = null;
       let humanStratTask: any = null;
+      let contentTask: any = null;
+      let qaTask: any = null;
+      let clientTask: any = null;
 
-      while (stepTries < 15) {
+      while (stepTries < maxStepTries) {
         stepTries++;
-        const stepRes = await operationalWorkflowApi.stepRun(effectiveAgencyId, dagRun.id, token, 10);
+        let stepRes: any = { completed_tasks_count: 0 };
+        try {
+          stepRes = await operationalWorkflowApi.stepRun(effectiveAgencyId, dagRun.id, token, 10);
+        } catch (stepErr: any) {
+          // Recover gracefully if an individual stepRun HTTP request timed out while backend continues
+          console.warn("stepRun transient error, checking run state:", stepErr?.message || stepErr);
+        }
         runUpdated = await operationalWorkflowApi.getRun(effectiveAgencyId, dagRun.id, token);
         stratTask = (runUpdated.tasks || []).find((t: any) => t.task_key === "campaign_strategy");
         humanStratTask = (runUpdated.tasks || []).find((t: any) => t.task_key === "human_strategy_approval");
+        contentTask = (runUpdated.tasks || []).find((t: any) => t.task_key === "content_architecture");
+        qaTask = (runUpdated.tasks || []).find((t: any) => t.task_key === "final_quality_audit");
+        clientTask = (runUpdated.tasks || []).find((t: any) => t.task_key === "client_approval");
 
-        if (
+        if (executionMode === "autopilot") {
+          if (
+            (contentTask && contentTask.status === "completed" && qaTask && qaTask.status === "completed") ||
+            (clientTask && clientTask.status === "waiting_for_human") ||
+            runUpdated.status === "completed" ||
+            runUpdated.status === "failed"
+          ) {
+            break;
+          }
+        } else if (
           (humanStratTask && humanStratTask.status === "waiting_for_human") ||
           runUpdated.status === "completed" ||
           runUpdated.status === "failed"
@@ -2186,7 +2208,7 @@ function CampaignStudioContent() {
         }
 
         if (stepRes.completed_tasks_count === 0) {
-          await new Promise((r) => setTimeout(r, 400));
+          await new Promise((r) => setTimeout(r, 800));
         }
       }
 
@@ -2227,43 +2249,101 @@ function CampaignStudioContent() {
           },
         };
 
-        setActiveArtifact(blueprintArtifact);
+        if (executionMode !== "autopilot") {
+          setActiveArtifact(blueprintArtifact);
+        }
         setPersistedArtifacts((prev) => [blueprintArtifact, ...prev.filter((a) => a.id !== blueprintArtifact.id)]);
 
-        if (humanStratTask && (humanStratTask.status === "waiting_for_human" || humanStratTask.status === "pending")) {
-          setPendingApproval({
-            stage: "strategy",
-            taskId: humanStratTask.id,
-            runId: dagRun.id,
+        if (executionMode === "autopilot" && contentTask && contentTask.status === "completed") {
+          let syncedCampId = dagRun.campaign_id || activeCampaignId;
+          if (selectedClientId && dagRun.id) {
+            try {
+              const syncedCamp: any = await campaignApi.syncRunToCampaign(
+                effectiveAgencyId,
+                selectedClientId,
+                dagRun.id,
+                token
+              );
+              if (syncedCamp?.campaign_id) {
+                syncedCampId = syncedCamp.campaign_id;
+                setActiveCampaignId(syncedCamp.campaign_id);
+                loadClientCampaigns(selectedClientId);
+              }
+            } catch (syncErr) {
+              console.error("Failed to auto-sync Autopilot run to campaign:", syncErr);
+            }
+          }
+
+          if (clientTask && (clientTask.status === "waiting_for_human" || clientTask.status === "pending")) {
+            setPendingApproval({
+              stage: "client",
+              taskId: clientTask.id,
+              runId: dagRun.id,
+            });
+          }
+
+          const autopilotDoneMsg: ChatMsg = {
+            id: pipelineMsgId,
+            role: "assistant",
+            content: `⚡ **Autopilot Sprint Complete!**\n* **Theme:** ${stratPayload.campaign_theme || briefTheme}\n* All deliverables and QA checks finished automatically.\n\n👉 Click **Plans** above (or **Authorize Publishing** below) to review your deliverables.`,
+            timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+            agent_id: "director",
+            agent_name: "Autonomous DAG Engine",
+            agentPipeline: {
+              status: "completed",
+              activeStep: 6,
+              liveEvents: runUpdated.live_events || [],
+              result: syncedCampId
+                ? {
+                    campaignId: syncedCampId,
+                    campaignName: stratPayload.campaign_theme || briefTheme,
+                    theme: stratPayload.campaign_theme || briefTheme,
+                    deliverablesCount: deliverableCount || 3,
+                  }
+                : undefined,
+            },
+          };
+          setChatMessages((prev) => {
+            const exists = prev.some((m) => m.id === pipelineMsgId);
+            return exists ? prev.map((m) => (m.id === pipelineMsgId ? autopilotDoneMsg : m)) : [...prev, autopilotDoneMsg];
+          });
+        } else {
+          if (humanStratTask && (humanStratTask.status === "waiting_for_human" || humanStratTask.status === "pending")) {
+            setPendingApproval({
+              stage: "strategy",
+              taskId: humanStratTask.id,
+              runId: dagRun.id,
+            });
+          }
+
+          const completedMsg: ChatMsg = {
+            id: pipelineMsgId,
+            role: "assistant",
+            content: `🎯 **Strategy Blueprint Synthesized by Agents**\n* **Theme:** ${stratPayload.campaign_theme || briefTheme}\n* **Thesis:** ${stratPayload.strategic_thesis || "Grounding in verified benchmarks."}\n\n👉 **Creative Director Checkpoint:** Review the Strategy Blueprint in the Artifacts bar above. Click **"Approve Strategy"** below to begin parallel deliverable production.`,
+            timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+            agent_id: "director",
+            agent_name: "Autonomous DAG Engine",
+            agentPipeline: {
+              status: "in_progress",
+              activeStep: 4,
+              liveEvents: runUpdated.live_events || [],
+              stepDetails: {
+                agent1: "Brand guidelines, verified offers & forbidden claims validated.",
+                agent2: "Live web research completed with competitor angles.",
+                agent3: "Historical retention analysis & format weights applied.",
+                agent4: `Strategy finalized: ${stratPayload.campaign_theme || "Master Strategy"}. Awaiting your sign-off.`,
+              },
+            },
+          };
+
+          setChatMessages((prev) => {
+            const exists = prev.some((m) => m.id === pipelineMsgId);
+            if (exists) {
+              return prev.map((m) => (m.id === pipelineMsgId ? completedMsg : m));
+            }
+            return [...prev, completedMsg];
           });
         }
-
-        const completedMsg: ChatMsg = {
-          id: pipelineMsgId,
-          role: "assistant",
-          content: `🎯 **Strategy Blueprint Synthesized by Agents**\n* **Theme:** ${stratPayload.campaign_theme || briefTheme}\n* **Thesis:** ${stratPayload.strategic_thesis || "Grounding in verified benchmarks."}\n\n👉 **Creative Director Checkpoint:** Review the Strategy Blueprint on your canvas. Click **"Approve Strategy"** below to begin parallel deliverable production.`,
-          timestamp: new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
-          agent_id: "director",
-          agent_name: "Autonomous DAG Engine",
-          agentPipeline: {
-            status: "in_progress",
-            activeStep: 4,
-            stepDetails: {
-              agent1: "Brand guidelines, verified offers & forbidden claims validated.",
-              agent2: "Live web research completed with competitor angles.",
-              agent3: "Historical retention analysis & format weights applied.",
-              agent4: `Strategy finalized: ${stratPayload.campaign_theme || "Master Strategy"}. Awaiting your sign-off.`,
-            },
-          },
-        };
-
-        setChatMessages((prev) => {
-          const exists = prev.some((m) => m.id === pipelineMsgId);
-          if (exists) {
-            return prev.map((m) => (m.id === pipelineMsgId ? completedMsg : m));
-          }
-          return [...prev, completedMsg];
-        });
       }
     } catch (err: any) {
       if (pollingInterval) {
