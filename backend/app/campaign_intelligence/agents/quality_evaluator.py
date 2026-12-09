@@ -594,7 +594,7 @@ class QualityEvaluatorAgent:
                 " ".join(f"{o.name} {o.description}" for o in brand_context.verified_offers) if brand_context else "",
                 " ".join(brand_context.approved_phrases) if brand_context else "",
             ]).lower()
-            if not verified_corpus.strip() and any(k in d_blob.lower() for k in ("100%", "guaranteed", "zero-click", "in real time", "under 30 seconds")):
+            if not verified_corpus.strip() and any(k in d_blob.lower() for k in ("100%", "guaranteed", "never fails", "instant results")):
                 findings.append(
                     QualityFinding(
                         category=FindingCategory.commercial_unverified_claim,
@@ -757,7 +757,7 @@ class QualityEvaluatorAgent:
             (brief.custom_brief or "") if brief else "",
         ]).lower()
         platforms_used = {d.platform.lower() for d in deliverables if d.platform}
-        if any(k in ind_blob for k in ("cloud", "devops", "kubernetes", "b2b", "saas", "enterprise", "software")) and platforms_used == {"instagram"}:
+        if any(k in ind_blob for k in ("b2b", "saas", "enterprise", "software", "infrastructure", "developer")) and platforms_used == {"instagram"}:
             soft_signals.append(
                 SoftSignal(
                     dimension="channel_suitability",

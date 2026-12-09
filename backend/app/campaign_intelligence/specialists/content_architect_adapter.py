@@ -971,7 +971,7 @@ CRITICAL PRODUCTION & GROUNDING REQUIREMENTS:
    - visual_layout (realistic Figma design description, e.g. matte charcoal background, clean 2-column topology diagram, diagnostic checklist table)
    - slide_type ('cover', 'content', 'takeaway', or 'cta')
 2. EMOJI & TONE POLICY: {emoji_rule}
-3. STRICT URL HYGIENE: Use only official client website or standard 'link in bio' CTA. NEVER invent deep URLs (e.g. vertexcloud.com/latency-insights)!
+3. STRICT URL HYGIENE: Use only official client website or standard 'link in bio' CTA. NEVER invent deep URLs (e.g. example.com/resource-page)!
 4. ZERO HALLUCINATED FEATURES: Only reference verified services. Do NOT invent 'predictive scaling', 'zero downtime', 'AI-driven routing', or 'free performance audit'.
 5. Return strictly matching CarouselGenerationOutput schema.
 """
@@ -1191,7 +1191,7 @@ CRITICAL REQUIREMENTS:
 8. GREETING & TONE DIRECTIVE:
    - Conversational intro MUST adopt the exact register of the client ({brand_voice}). If authoritative or technical, DO NOT use overly casual greetings like 'Hey there! Let's break down ... in a flash 🚀'. Introduce the deliverable directly and professionally.
 9. STRICT URL HYGIENE:
-   - NEVER invent external URLs or sub-paths (e.g. vertexcloud.com/latency-insights). Use only verified client domains or standard 'link in bio' CTA.
+   - NEVER invent external URLs or sub-paths (e.g. example.com/resource-page). Use only verified client domains or standard 'link in bio' CTA.
 """
         try:
             sb_res: StoryboardGenerationOutput = await invoke_structured_llm(

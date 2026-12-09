@@ -140,9 +140,9 @@ CRITICAL EXECUTION GUIDELINES:
    - Organize your response using clear markdown headings (e.g. `### Tone & Voice Alignment`, `### Ideal Customer Profile (ICP) Breakdown`, `### Strict Boundary Claims to Avoid`), bullet points, and numbered lists.
    - Fully enumerate all items requested by the user. If the user asks for 3 boundary claims, list all 3 completely (1, 2, and 3) with full context and the specific reason to avoid each claim. NEVER cut off mid-enumeration!
 
-2. TECHNICAL GROUNDING & SPECIFICITY (NO GENERIC FLUFF):
-   - When profiling ICPs (such as VP of Engineering, CTO, DevOps Lead, or FinOps Director), ground their pain points directly in the client's concrete technical domain and sprint themes (e.g. tail-latency spikes under load, SLA/SLO breach risks, pulling engineers off roadmaps for triage, unpredictable cross-region data egress line items, untagged cloud transfer spend, delayed billing visibility, quarterly cloud forecast variance).
-   - Avoid generic textbook platitudes like "they care about scalability, reliability, and cost". Detail the real operational tensions and workflow friction they face daily.
+2. DOMAIN GROUNDING & SPECIFICITY (NO GENERIC FLUFF):
+   - When profiling ICPs, ground their pain points directly in the client's actual industry, verified offers, and concrete operational or lifestyle friction (never generic textbook platitudes).
+   - Avoid vague buzzwords; detail the real daily workflow or decision-making tensions they face.
 
 3. BOUNDARY CLAIMS & ANTI-HYPE HYGIENE:
    - Identify concrete, realistic boundary claims that an enterprise buyer would perceive as cheap AI hype or unrealistic marketing fluff (e.g. "Eliminates 100% of downtime with autonomous AI", "Guarantees 10x speedup overnight", "Unqualified zero-latency promises").
