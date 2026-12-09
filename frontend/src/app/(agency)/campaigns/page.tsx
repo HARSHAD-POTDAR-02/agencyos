@@ -2227,11 +2227,28 @@ function CampaignStudioContent() {
         const stratOutputRes = await operationalWorkflowApi.getTaskOutput(effectiveAgencyId, stratTask.id, token);
         const stratPayload = stratOutputRes.output || {};
 
+        let creativeTerritoriesPayload: any = null;
+        let strategicQaPayload: any = null;
+        try {
+          const ideationTask = (runUpdated.tasks || []).find((t: any) => t.task_key === "strategy_ideation");
+          if (ideationTask && ideationTask.status === "completed") {
+            const idOut = await operationalWorkflowApi.getTaskOutput(effectiveAgencyId, ideationTask.id, token);
+            creativeTerritoriesPayload = idOut.output || null;
+          }
+          const sqaTask = (runUpdated.tasks || []).find((t: any) => t.task_key === "strategic_qa");
+          if (sqaTask && sqaTask.status === "completed") {
+            const sqaOut = await operationalWorkflowApi.getTaskOutput(effectiveAgencyId, sqaTask.id, token);
+            strategicQaPayload = sqaOut.output || null;
+          }
+        } catch (subFetchErr) {
+          console.warn("Could not fetch strategy_ideation / strategic_qa outputs:", subFetchErr);
+        }
+
         const blueprintArtifact: ActiveArtifactData = {
           id: `strat-${dagRun.id}`,
           type: "campaign_blueprint",
           title: stratPayload.campaign_theme || briefTheme || "Master Campaign Strategy",
-          version: 1,
+          version: stratPayload.blueprint_version || 1,
           status: "draft",
           campaign_id: dagRun.campaign_id || activeCampaignId || undefined,
           chat_id: activeChatId,
@@ -2244,7 +2261,9 @@ function CampaignStudioContent() {
               core_message: String(msg),
               deliverable_focus: (stratPayload.strategic_angles || []).map((a: any) => a.angle_name || String(a)),
             })),
-            format_mix_ratios: stratPayload.budget_allocation || { LinkedIn: 100 },
+            format_mix_ratios: stratPayload.budget_allocation || { Instagram: 100 },
+            creative_territories: creativeTerritoriesPayload,
+            strategic_qa_evaluation: strategicQaPayload,
             ...stratPayload,
           },
         };

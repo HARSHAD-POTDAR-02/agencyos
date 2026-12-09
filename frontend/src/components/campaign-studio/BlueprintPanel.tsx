@@ -8,10 +8,16 @@ import {
   Layers,
   Sparkles,
   PieChart,
+  Users,
+  Target,
+  ShieldCheck,
+  CheckCircle2,
+  XCircle,
+  Compass,
 } from "lucide-react";
 
 interface BlueprintPanelProps {
-  payload: CampaignBlueprintPayload;
+  payload: CampaignBlueprintPayload & Record<string, any>;
 }
 
 export function BlueprintPanel({ payload }: BlueprintPanelProps) {
@@ -20,27 +26,277 @@ export function BlueprintPanel({ payload }: BlueprintPanelProps) {
     : (payload.stages || []);
   const formatRatios = payload.format_mix_ratios || payload.target_format_mix || {};
   const slogan = payload.master_slogan || payload.slogan || "";
+  const positioning = payload.campaign_positioning || "";
+  const objective = payload.primary_objective || "";
+  const primaryAudience = payload.primary_audience || payload.target_audience_definition || "";
+  const secondaryAudiences: string[] = Array.isArray(payload.secondary_audiences) ? payload.secondary_audiences : [];
+  const pillars: any[] = Array.isArray(payload.messaging_pillars) ? payload.messaging_pillars : [];
+  const angles: any[] = Array.isArray(payload.strategic_angles) ? payload.strategic_angles : [];
+  const slots: any[] = Array.isArray(payload.deliverable_slots) ? payload.deliverable_slots : [];
+  const territories: any[] = Array.isArray(payload.creative_territories?.territories)
+    ? payload.creative_territories.territories
+    : [];
+  const selectedIds = new Set<string>(payload.selected_territory_ids || []);
+  const rejectedMap = new Map<string, string>(
+    (payload.rejected_territories || []).map((r: any) => [String(r.territory_id || ""), String(r.reason || "")])
+  );
+  const strategicQa = payload.strategic_qa_evaluation || null;
 
   return (
     <div className="space-y-6">
-      {/* ── Campaign Master Theme Header ── */}
-      <div className="p-5 rounded-2xl bg-[#17171E] border border-[#30303D] shadow-sm space-y-3">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#A78BFA]/10 text-[#A78BFA] border border-[#A78BFA]/20 flex items-center justify-center shrink-0">
-            <Cpu className="w-5 h-5" />
-          </div>
-          <div>
-            <h3 className="font-bold text-base text-[#F2F0F7]">
-              {payload.campaign_theme || "Strategic Campaign Blueprint"}
-            </h3>
-            {slogan && (
-              <p className="text-xs italic text-[#A78BFA] font-medium mt-0.5">
-                &ldquo;{slogan}&rdquo;
-              </p>
-            )}
+      {/* ── Campaign Master Theme, Objective & Positioning ── */}
+      <div className="p-5 rounded-2xl bg-[#17171E] border border-[#30303D] shadow-sm space-y-3.5">
+        <div className="flex items-start justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-xl bg-[#A78BFA]/10 text-[#A78BFA] border border-[#A78BFA]/20 flex items-center justify-center shrink-0">
+              <Cpu className="w-5 h-5" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2 flex-wrap">
+                <h3 className="font-bold text-base text-[#F2F0F7]">
+                  {payload.campaign_theme || "Strategic Campaign Blueprint"}
+                </h3>
+                {payload.blueprint_version && (
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#A78BFA]/15 text-[#A78BFA] border border-[#A78BFA]/30">
+                    Blueprint v{payload.blueprint_version}
+                  </span>
+                )}
+              </div>
+              {objective && (
+                <p className="text-[11px] text-[#45B88A] font-medium mt-0.5">
+                  Objective: {objective}
+                </p>
+              )}
+              {slogan && slogan !== positioning && (
+                <p className="text-xs italic text-[#A78BFA] font-medium mt-1">
+                  &ldquo;{slogan}&rdquo;
+                </p>
+              )}
+            </div>
           </div>
         </div>
+
+        {positioning && (
+          <div className="p-3.5 rounded-xl bg-[#101014] border border-white/[0.06] space-y-1">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-[#A3A0B0] block">
+              Strategic Positioning &amp; Moat
+            </span>
+            <p className="text-xs text-[#F2F0F7] leading-relaxed">{positioning}</p>
+          </div>
+        )}
+
+        {payload.direction_rationale && (
+          <div className="p-3 rounded-xl bg-[#101014]/70 border border-white/[0.06] space-y-1">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-[#A3A0B0] block">
+              Direction Rationale
+            </span>
+            <p className="text-xs text-[#C8C5D4] leading-relaxed">{payload.direction_rationale}</p>
+          </div>
+        )}
       </div>
+
+      {/* ── Target Audience ── */}
+      {(primaryAudience || secondaryAudiences.length > 0) && (
+        <div className="p-4 rounded-2xl bg-[#17171E] border border-[#30303D] space-y-2.5">
+          <h4 className="text-xs uppercase font-bold tracking-wider text-[#A3A0B0] flex items-center gap-1.5">
+            <Users className="w-4 h-4 text-[#A78BFA]" />
+            <span>Target Audience &amp; Buyer Triggers</span>
+          </h4>
+          {primaryAudience && (
+            <p className="text-xs text-[#F2F0F7] leading-relaxed bg-[#101014] p-3 rounded-xl border border-white/[0.06]">
+              {primaryAudience}
+            </p>
+          )}
+          {secondaryAudiences.length > 0 && (
+            <div className="flex flex-wrap gap-1.5 pt-1">
+              {secondaryAudiences.map((aud, i) => (
+                <span key={i} className="text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.05] text-[#C8C5D4] border border-white/[0.08]">
+                  {aud}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ── Creative Territories Evaluated ── */}
+      {territories.length > 0 && (
+        <div className="space-y-3">
+          <h4 className="text-xs uppercase font-bold tracking-wider text-[#A3A0B0] flex items-center gap-1.5 px-1">
+            <Compass className="w-4 h-4 text-[#A78BFA]" />
+            <span>Creative Territories Explored ({territories.length})</span>
+          </h4>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            {territories.map((t: any, idx: number) => {
+              const tid = String(t.territory_id || `T${idx + 1}`);
+              const isRejected = rejectedMap.has(tid);
+              const isSelected = selectedIds.has(tid);
+              return (
+                <div
+                  key={tid}
+                  className={`p-3.5 rounded-xl border space-y-2 text-xs ${
+                    isRejected
+                      ? "bg-[#17171E]/60 border-rose-500/25 opacity-80"
+                      : isSelected
+                      ? "bg-[#17171E] border-[#45B88A]/40"
+                      : "bg-[#17171E] border-[#30303D]"
+                  }`}
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/[0.06] text-[#A78BFA]">
+                      {tid}
+                    </span>
+                    {isSelected && (
+                      <span className="text-[10px] font-mono text-[#45B88A] flex items-center gap-1">
+                        <CheckCircle2 className="w-3 h-3" /> Selected
+                      </span>
+                    )}
+                    {isRejected && (
+                      <span className="text-[10px] font-mono text-rose-400 flex items-center gap-1">
+                        <XCircle className="w-3 h-3" /> Rejected
+                      </span>
+                    )}
+                  </div>
+                  <p className="font-bold text-[#F2F0F7]">{t.name}</p>
+                  {t.core_campaign_idea && (
+                    <p className="text-[11px] text-[#A3A0B0] leading-relaxed">{t.core_campaign_idea}</p>
+                  )}
+                  {isRejected && rejectedMap.get(tid) && (
+                    <p className="text-[10px] text-rose-300/90 bg-rose-500/10 p-2 rounded-lg border border-rose-500/20">
+                      {rejectedMap.get(tid)}
+                    </p>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* ── Messaging Pillars & Strategic Angles ── */}
+      {(pillars.length > 0 || angles.length > 0) && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {pillars.length > 0 && (
+            <div className="p-4 rounded-2xl bg-[#17171E] border border-[#30303D] space-y-3">
+              <h4 className="text-xs uppercase font-bold tracking-wider text-[#A3A0B0] flex items-center gap-1.5">
+                <Layers className="w-4 h-4 text-[#A78BFA]" />
+                <span>Messaging Pillars ({pillars.length})</span>
+              </h4>
+              <div className="space-y-2.5">
+                {pillars.map((p: any, i: number) => (
+                  <div key={i} className="p-3 rounded-xl bg-[#101014] border border-white/[0.06] space-y-1 text-xs">
+                    <div className="font-semibold text-[#F2F0F7]">{p.pillar_name}</div>
+                    <p className="text-[11px] text-[#A3A0B0]">{p.core_message}</p>
+                    {p.primary_call_to_action && (
+                      <div className="text-[10px] font-mono text-[#45B88A]">CTA: {p.primary_call_to_action}</div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {angles.length > 0 && (
+            <div className="p-4 rounded-2xl bg-[#17171E] border border-[#30303D] space-y-3">
+              <h4 className="text-xs uppercase font-bold tracking-wider text-[#A3A0B0] flex items-center gap-1.5">
+                <Target className="w-4 h-4 text-[#A78BFA]" />
+                <span>Strategic Angles ({angles.length})</span>
+              </h4>
+              <div className="space-y-2.5">
+                {angles.map((a: any, i: number) => (
+                  <div key={i} className="p-3 rounded-xl bg-[#101014] border border-white/[0.06] space-y-1 text-xs">
+                    <div className="font-semibold text-[#F2F0F7]">{a.angle_name}</div>
+                    {a.target_audience_segment && (
+                      <div className="text-[10px] font-mono text-[#A78BFA]">{a.target_audience_segment}</div>
+                    )}
+                    <p className="text-[11px] text-[#A3A0B0]">{a.rationale}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* ── Planned Deliverable Matrix (Slots) ── */}
+      {slots.length > 0 && (
+        <div className="space-y-3">
+          <h4 className="text-xs uppercase font-bold tracking-wider text-[#A3A0B0] flex items-center gap-1.5 px-1">
+            <Sparkles className="w-4 h-4 text-[#A78BFA]" />
+            <span>Planned Deliverable Matrix ({slots.length} Slots)</span>
+          </h4>
+          <div className="space-y-2.5">
+            {slots.map((s: any, i: number) => (
+              <div key={i} className="p-3.5 rounded-xl border border-[#30303D] bg-[#17171E] space-y-2 text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-[#A78BFA]/15 text-[#A78BFA] border border-[#A78BFA]/30">
+                      Day {s.planned_day || i + 1}
+                    </span>
+                    <span className="font-bold text-[#F2F0F7] uppercase text-[11px]">
+                      {s.deliverable_type} • {s.target_platform}
+                    </span>
+                    <span className="text-[11px] text-[#A78BFA] font-medium">
+                      — {s.strategic_angle_ref}
+                    </span>
+                  </div>
+                  <div className="flex items-center gap-1.5">
+                    {s.funnel_stage && (
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/[0.05] text-[#C8C5D4] border border-white/[0.08]">
+                        {String(s.funnel_stage).replace(/_/g, " ")}
+                      </span>
+                    )}
+                    {s.hook_category && (
+                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20">
+                        {String(s.hook_category).replace(/_/g, " ")}
+                      </span>
+                    )}
+                  </div>
+                </div>
+                {s.core_message && (
+                  <p className="text-[11px] text-[#C8C5D4] leading-relaxed">{s.core_message}</p>
+                )}
+                {s.target_persona && (
+                  <div className="text-[10px] font-mono text-[#A3A0B0]">
+                    Persona: {s.target_persona}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* ── Strategic QA Evaluation ── */}
+      {strategicQa && (
+        <div className="p-4 rounded-2xl bg-[#17171E] border border-[#30303D] space-y-2.5 text-xs">
+          <div className="flex items-center justify-between">
+            <h4 className="text-xs uppercase font-bold tracking-wider text-[#A3A0B0] flex items-center gap-1.5">
+              <ShieldCheck className="w-4 h-4 text-[#45B88A]" />
+              <span>Strategic QA Pre-Flight Check</span>
+            </h4>
+            <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-[#45B88A]/15 text-[#45B88A] border border-[#45B88A]/30">
+              {Math.round((strategicQa.compliance_score || 0) * 100)}% • {strategicQa.is_approved_for_human_review ? "Passed" : "Needs Review"}
+            </span>
+          </div>
+          {Array.isArray(strategicQa.hard_gates) && strategicQa.hard_gates.length > 0 && (
+            <div className="flex flex-wrap gap-1.5">
+              {strategicQa.hard_gates.map((g: any, i: number) => (
+                <span
+                  key={i}
+                  className={`text-[10px] font-mono px-2 py-0.5 rounded border ${
+                    g.passed
+                      ? "bg-[#45B88A]/10 text-[#45B88A] border-[#45B88A]/25"
+                      : "bg-rose-500/10 text-rose-300 border-rose-500/30"
+                  }`}
+                >
+                  {g.passed ? "✓" : "✗"} {g.gate_name}
+                </span>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
 
       {/* ── Multi-Stage Narrative Arc ── */}
       <div className="space-y-3.5">
