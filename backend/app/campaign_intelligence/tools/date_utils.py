@@ -342,6 +342,32 @@ def extract_platforms_from_text(text: str) -> list[str]:
     return platforms
 
 
+def resolve_final_platforms(
+    latest_user_text: str,
+    combined_user_text: str,
+    llm_platforms: list[str] | None = None,
+) -> list[str] | None:
+    """
+    Resolve final target platforms by preferring explicit platforms in the latest user turn,
+    then the Director LLM's multi-turn structured state, then combined history, while stripping
+    any platforms explicitly negated in the latest user message.
+    """
+    latest_platforms = extract_platforms_from_text(latest_user_text)
+    normalized_llm = [p.lower().strip() for p in (llm_platforms or []) if p and str(p).strip()]
+    lt = (latest_user_text or "").lower()
+    negated_in_latest: set[str] = set()
+    for name, pat in _PLATFORM_PATTERNS:
+        if re.search(
+            rf"\b(?:not|no|nothing(?:\s+(?:on|for))?|without|exclude|excluding|skip|drop|remove|never|dont|don't|except|instead\s+of)\s+(?:on\s+|for\s+|to\s+)?{pat}\b|\b{pat}\s+(?:is\s+)?(?:not\s+needed|excluded|removed|off)\b",
+            lt,
+        ):
+            negated_in_latest.add(name)
+
+    raw_final = latest_platforms or normalized_llm or extract_platforms_from_text(combined_user_text)
+    cleaned = [p for p in raw_final if p not in negated_in_latest]
+    return cleaned or None
+
+
 def extract_format_breakdown_from_text(text: str) -> dict[str, int]:
     """
     Extract explicit per-format deliverable counts from text.

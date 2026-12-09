@@ -3770,22 +3770,83 @@ function CampaignStudioContent() {
                     {durationDays ? `${durationDays} Days (${startDate || "Day 1"} → ${endDate || "Day " + durationDays})` : "Monthly Retainer Scope"}
                   </span>
                 </div>
-                {(suggestedPlatforms.length > 0 || deliverablePreferences.length > 0 || deliverableCount) && (
-                  <div className="grid grid-cols-2 gap-2 pt-1 border-t border-black/[0.06] dark:border-white/[0.06]">
-                    <div>
-                      <span className="text-[10px] uppercase font-bold text-[#6B6A65] dark:text-[#A3A0B0] block">Platforms</span>
-                      <span className="text-[#191919] dark:text-[#F2F0F7] capitalize">
-                        {suggestedPlatforms.length > 0 ? suggestedPlatforms.join(", ") : "Auto from chat"}
-                      </span>
-                    </div>
-                    <div>
-                      <span className="text-[10px] uppercase font-bold text-[#6B6A65] dark:text-[#A3A0B0] block">Formats &amp; Count</span>
-                      <span className="text-[#191919] dark:text-[#F2F0F7] capitalize">
-                        {deliverableCount ? `${deliverableCount} deliverables` : "Auto"}{deliverablePreferences.length > 0 ? ` (${deliverablePreferences.join(", ")})` : ""}
-                      </span>
+                <div className="space-y-2.5 pt-2 border-t border-black/[0.06] dark:border-white/[0.06]">
+                  <div>
+                    <span className="text-[10px] uppercase font-bold text-[#6B6A65] dark:text-[#A3A0B0] block mb-1.5">
+                      Platforms (click to toggle)
+                    </span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {(["instagram", "linkedin", "facebook", "youtube", "twitter"] as const).map((plat) => {
+                        const active = suggestedPlatforms.includes(plat);
+                        return (
+                          <button
+                            key={plat}
+                            type="button"
+                            onClick={() =>
+                              setSuggestedPlatforms((prev) =>
+                                prev.includes(plat) ? prev.filter((p) => p !== plat) : [...prev, plat]
+                              )
+                            }
+                            className={`px-2.5 py-1 rounded-lg text-[11px] font-mono capitalize border transition cursor-pointer ${
+                              active
+                                ? "bg-violet-600 text-white border-violet-600 dark:bg-[#A78BFA] dark:text-[#101014] dark:border-[#A78BFA] font-semibold"
+                                : "bg-white dark:bg-[#17171E] text-[#6B6A65] dark:text-[#A3A0B0] border-black/[0.1] dark:border-white/[0.1] hover:border-violet-400"
+                            }`}
+                          >
+                            {plat}
+                          </button>
+                        );
+                      })}
                     </div>
                   </div>
-                )}
+                  <div className="grid grid-cols-2 gap-2">
+                    <div>
+                      <span className="text-[10px] uppercase font-bold text-[#6B6A65] dark:text-[#A3A0B0] block mb-1">
+                        Formats
+                      </span>
+                      <div className="flex flex-wrap gap-1">
+                        {(["reel", "carousel", "static"] as const).map((fmt) => {
+                          const active = deliverablePreferences.includes(fmt);
+                          return (
+                            <button
+                              key={fmt}
+                              type="button"
+                              onClick={() =>
+                                setDeliverablePreferences((prev) =>
+                                  prev.includes(fmt) ? prev.filter((f) => f !== fmt) : [...prev, fmt]
+                                )
+                              }
+                              className={`px-2 py-0.5 rounded-md text-[10px] font-mono capitalize border transition cursor-pointer ${
+                                active
+                                  ? "bg-violet-600/90 text-white border-violet-600 dark:bg-[#A78BFA]/25 dark:text-[#A78BFA] dark:border-[#A78BFA]/50 font-semibold"
+                                  : "bg-white dark:bg-[#17171E] text-[#6B6A65] dark:text-[#A3A0B0] border-black/[0.1] dark:border-white/[0.1]"
+                              }`}
+                            >
+                              {fmt}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                    <div>
+                      <span className="text-[10px] uppercase font-bold text-[#6B6A65] dark:text-[#A3A0B0] block mb-1">
+                        Deliverables Count
+                      </span>
+                      <input
+                        type="number"
+                        min={1}
+                        max={30}
+                        value={deliverableCount ?? ""}
+                        onChange={(e) => {
+                          const val = parseInt(e.target.value, 10);
+                          setDeliverableCount(Number.isFinite(val) && val > 0 ? val : null);
+                        }}
+                        placeholder="Auto"
+                        className="w-24 px-2 py-1 rounded-md text-xs font-mono bg-white dark:bg-[#17171E] border border-black/[0.1] dark:border-white/[0.1] text-[#191919] dark:text-[#F2F0F7] focus:outline-none focus:border-violet-500"
+                      />
+                    </div>
+                  </div>
+                </div>
               </div>
             </div>
 

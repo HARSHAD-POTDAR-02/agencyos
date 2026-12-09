@@ -31,6 +31,7 @@ from app.campaign_intelligence.tools.date_utils import (
     extract_format_and_count_from_text,
     extract_format_breakdown_from_text,
     extract_platforms_from_text,
+    resolve_final_platforms,
     sanitize_date_year,
 )
 from app.campaign_intelligence.schemas.brand import (
@@ -1112,7 +1113,7 @@ async def execute_chat_turn(
         all_fmts, all_cnt = extract_format_and_count_from_text(combined_user_text)
         extracted_fmts = latest_fmts or all_fmts
         extracted_cnt = latest_cnt if latest_cnt is not None else all_cnt
-        extracted_platforms = extract_platforms_from_text(latest_user_text) or extract_platforms_from_text(combined_user_text)
+        extracted_platforms = resolve_final_platforms(latest_user_text, combined_user_text)
 
         candidate_entities = extract_candidate_entities(
             brand_profile=brand_profile,
@@ -1348,7 +1349,11 @@ CRITICAL SYSTEM RULES:
         all_fmts, all_cnt = extract_format_and_count_from_text(combined_user_text)
         extracted_fmts = latest_fmts or all_fmts
         extracted_cnt = latest_cnt if latest_cnt is not None else all_cnt
-        extracted_platforms = extract_platforms_from_text(latest_user_text) or extract_platforms_from_text(combined_user_text)
+        extracted_platforms = resolve_final_platforms(
+            latest_user_text,
+            combined_user_text,
+            llm_platforms=output.suggested_platforms,
+        )
 
         # Deterministic extraction takes precedence when user provided an explicit date range
         if extracted:
@@ -1436,7 +1441,7 @@ CRITICAL SYSTEM RULES:
         all_fmts, all_cnt = extract_format_and_count_from_text(combined_user_text)
         extracted_fmts = latest_fmts or all_fmts
         extracted_cnt = latest_cnt if latest_cnt is not None else all_cnt
-        extracted_platforms = extract_platforms_from_text(latest_user_text) or extract_platforms_from_text(combined_user_text)
+        extracted_platforms = resolve_final_platforms(latest_user_text, combined_user_text)
         if extracted:
             start_date_str = extracted.start_date.isoformat()
             end_date_str = extracted.end_date.isoformat()
