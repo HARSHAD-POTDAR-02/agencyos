@@ -2166,7 +2166,7 @@ function CampaignStudioContent() {
       }, 1000);
 
       let stepTries = 0;
-      const maxStepTries = executionMode === "autopilot" ? 40 : 20;
+      const maxStepTries = executionMode === "autopilot" ? 40 : 25;
       let runUpdated: any = null;
       let stratTask: any = null;
       let humanStratTask: any = null;
@@ -2178,7 +2178,7 @@ function CampaignStudioContent() {
         stepTries++;
         let stepRes: any = { completed_tasks_count: 0 };
         try {
-          stepRes = await operationalWorkflowApi.stepRun(effectiveAgencyId, dagRun.id, token, 10);
+          stepRes = await operationalWorkflowApi.stepRun(effectiveAgencyId, dagRun.id, token, 1);
         } catch (stepErr: any) {
           // Recover gracefully if an individual stepRun HTTP request timed out while backend continues
           console.warn("stepRun transient error, checking run state:", stepErr?.message || stepErr);
@@ -2437,7 +2437,7 @@ function CampaignStudioContent() {
       let tries = 0;
       while (tries < 20) {
         tries++;
-        const stepRes = await operationalWorkflowApi.stepRun(effectiveAgencyId, runId, token, 10);
+        const stepRes = await operationalWorkflowApi.stepRun(effectiveAgencyId, runId, token, 1);
         const runCheck = await operationalWorkflowApi.getRun(effectiveAgencyId, runId, token);
         const humanTask = (runCheck.tasks || []).find((t: any) => t.task_key === "human_strategy_approval");
         if (humanTask && humanTask.status === "waiting_for_human") {
@@ -2582,7 +2582,7 @@ function CampaignStudioContent() {
 
       while (stepApprTries < 25) {
         stepApprTries++;
-        const stepRes = await operationalWorkflowApi.stepRun(effectiveAgencyId, runId, token, 10);
+        const stepRes = await operationalWorkflowApi.stepRun(effectiveAgencyId, runId, token, 1);
         runUpdated = await operationalWorkflowApi.getRun(effectiveAgencyId, runId, token);
         contentTask = (runUpdated.tasks || []).find((t: any) => t.task_key === "content_architecture");
         qaTask = (runUpdated.tasks || []).find((t: any) => t.task_key === "final_quality_audit");

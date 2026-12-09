@@ -6,7 +6,7 @@ import uuid
 from datetime import datetime, timezone
 from typing import Any, Callable
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.campaign_intelligence.orchestration.state import CampaignState
@@ -49,6 +49,19 @@ class BrandSynthesisOutput(BaseModel):
     prohibited_concepts: list[str] = Field(default_factory=list, description="Semantic equivalents or prohibited concepts derived from rules")
     website_extracted_facts: list[str] = Field(default_factory=list, description="Facts extracted directly from crawled website text")
     website_extracted_offers: list[dict[str, str]] = Field(default_factory=list, description="Products/services discovered with 'name', 'description', and 'source_url'")
+
+    @field_validator("website_extracted_offers", mode="before")
+    @classmethod
+    def normalize_offers(cls, v: Any) -> list[dict[str, str]]:
+        if not isinstance(v, list):
+            return []
+        res: list[dict[str, str]] = []
+        for item in v:
+            if isinstance(item, dict):
+                res.append({str(k): str(val) for k, val in item.items() if val is not None})
+            elif isinstance(item, str) and item.strip():
+                res.append({"name": item.strip()[:80], "description": item.strip(), "source_url": ""})
+        return res
 
 
 class BrandIntelligenceAgent:
