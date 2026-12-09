@@ -312,22 +312,33 @@ def _normalize_format_token(tok: str) -> str:
     return s
 
 
+_PLATFORM_PATTERNS: tuple[tuple[str, str], ...] = (
+    ("instagram", r"(?:instagram|insta|ig)"),
+    ("linkedin", r"linkedin"),
+    ("facebook", r"(?:facebook|fb)"),
+    ("youtube", r"(?:youtube|shorts)"),
+    ("twitter", r"(?:twitter|x\.com)"),
+)
+
+
 def extract_platforms_from_text(text: str) -> list[str]:
-    """Extract explicit social platform names mentioned in text."""
+    """Extract explicit social platform names mentioned in text, respecting negations."""
     if not text:
         return []
     t = text.lower()
     platforms: list[str] = []
-    if re.search(r"\b(instagram|insta|ig)\b", t):
-        platforms.append("instagram")
-    if re.search(r"\blinkedin\b", t):
-        platforms.append("linkedin")
-    if re.search(r"\b(facebook|fb)\b", t):
-        platforms.append("facebook")
-    if re.search(r"\b(youtube|shorts)\b", t):
-        platforms.append("youtube")
-    if re.search(r"\b(twitter|x\.com)\b", t):
-        platforms.append("twitter")
+    for name, pat in _PLATFORM_PATTERNS:
+        negated = bool(
+            re.search(
+                rf"\b(?:not|no|nothing(?:\s+(?:on|for))?|without|exclude|excluding|skip|drop|remove|never|dont|don't|except|instead\s+of)\s+(?:on\s+|for\s+|to\s+)?{pat}\b",
+                t,
+            )
+            or re.search(rf"\b{pat}\s+(?:is\s+)?(?:not\s+needed|excluded|removed|off)\b", t)
+        )
+        if negated:
+            continue
+        if re.search(rf"\b{pat}\b", t):
+            platforms.append(name)
     return platforms
 
 
