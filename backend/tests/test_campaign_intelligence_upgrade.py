@@ -420,6 +420,7 @@ async def test_scenario_3_weak_creative_direction_rejected():
         strategy=weak_strategy,
         brief=brief,
         brand_context=brand,
+        creative_territories=_make_territories(include_weak=True),
     )
 
     assert qa_res.evaluation_mode == QAEvaluationMode.strategic

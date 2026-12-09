@@ -185,6 +185,7 @@ class QualityEvaluatorAgent:
         brand_context: BrandContext | None = None,
         market_research: Any | None = None,
         performance_playbook: Any | None = None,
+        creative_territories: Any | None = None,
         revision_count: int = 0,
         max_revisions: int = 2,
     ) -> QualityEvaluation:
@@ -1866,6 +1867,7 @@ async def strategic_qa_node(
             brand_context=state.get("brand_context"),
             market_research=state.get("market_research"),
             performance_playbook=state.get("performance_playbook"),
+            creative_territories=state.get("creative_territories"),
             revision_count=strat_retries,
             max_revisions=max_revisions,
         )
