@@ -360,20 +360,28 @@ export function BlueprintPanel({ payload }: BlueprintPanelProps) {
         </div>
       </div>
 
-      {/* ── Recommended Format Mix ── */}
-      {Object.keys(formatRatios).length > 0 && (() => {
-        const totalDeliverables = Object.values(formatRatios).reduce(
+      {/* ── Planned Deliverable Format Mix (Derived from Deliverable Slots) ── */}
+      {(() => {
+        const slotCounts: Record<string, number> = {};
+        for (const s of slots) {
+          const fmt = String(s.deliverable_type || "deliverable").toLowerCase();
+          slotCounts[fmt] = (slotCounts[fmt] || 0) + 1;
+        }
+        const effectiveRatios = slots.length > 0 ? slotCounts : formatRatios;
+        if (Object.keys(effectiveRatios).length === 0) return null;
+
+        const totalDeliverables = Object.values(effectiveRatios).reduce(
           (acc, v) => acc + (typeof v === "number" ? v : parseInt(String(v), 10) || 0),
           0
         );
-        const isCountBased = totalDeliverables > 0 && totalDeliverables <= 50;
+        const isCountBased = slots.length > 0 || (totalDeliverables > 0 && totalDeliverables <= 50);
 
         return (
           <div className="p-4 rounded-xl bg-[#17171E] border border-[#30303D] shadow-sm space-y-3">
             <div className="flex items-center justify-between">
               <h4 className="text-xs uppercase font-bold tracking-wider text-[#A3A0B0] flex items-center gap-1.5">
                 <PieChart className="w-3.5 h-3.5 text-[#A78BFA]" />
-                <span>Recommended Deliverable Distribution</span>
+                <span>Deliverable Format Breakdown</span>
               </h4>
               {isCountBased && (
                 <span className="text-[11px] font-mono text-[#A78BFA] bg-[#A78BFA]/10 px-2 py-0.5 rounded border border-[#A78BFA]/20 font-medium">
@@ -383,7 +391,7 @@ export function BlueprintPanel({ payload }: BlueprintPanelProps) {
             </div>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
-              {Object.entries(formatRatios).map(([fmt, val]) => {
+              {Object.entries(effectiveRatios).map(([fmt, val]) => {
                 const count = typeof val === "number" ? val : parseInt(String(val), 10) || 0;
                 const percentage = totalDeliverables > 0 ? Math.round((count / totalDeliverables) * 100) : 0;
 
@@ -393,7 +401,7 @@ export function BlueprintPanel({ payload }: BlueprintPanelProps) {
                     className="p-3 rounded-lg bg-[#20202A] border border-[#30303D] text-center space-y-1"
                   >
                     <span className="text-[10px] uppercase font-bold text-[#A3A0B0] block tracking-wider">
-                      {fmt}
+                      {fmt.replace(/_/g, " ")}
                     </span>
                     <div className="flex items-baseline justify-center gap-1.5">
                       <span className="text-lg font-bold text-[#F2F0F7] font-mono">
