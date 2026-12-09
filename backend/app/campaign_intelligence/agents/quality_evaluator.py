@@ -569,6 +569,85 @@ class QualityEvaluatorAgent:
             if "[CLIENT_INPUT_NEEDED" in d_blob:
                 placeholder_count += 1
 
+            # Claim verification & hook-vs-scene consistency check
+            hook_lower = (d.primary_hook or "").lower()
+            scene_text_lower = " ".join(
+                f"{sc.visual_action} {sc.on_screen_text} {sc.spoken_audio_or_voiceover}".lower()
+                for sc in (d.reel_scenes or [])
+            )
+            if ("without touching config" in hook_lower or "zero config" in hook_lower) and (
+                "review" in scene_text_lower and "config" in scene_text_lower
+            ):
+                findings.append(
+                    QualityFinding(
+                        category=FindingCategory.hook_length_cta,
+                        severity=FindingSeverity.critical,
+                        deliverable_index=idx,
+                        deliverable_title=d.title,
+                        issue_description="Hook contradicts Scene instructions (hook promises zero configuration while scenes instruct reviewing configuration).",
+                        remediation_instruction="Align the opening hook with the actual steps shown in the scenes.",
+                    )
+                )
+
+            verified_corpus = " ".join([
+                " ".join(brand_context.confirmed_facts) if brand_context else "",
+                " ".join(f"{o.name} {o.description}" for o in brand_context.verified_offers) if brand_context else "",
+                " ".join(brand_context.approved_phrases) if brand_context else "",
+            ]).lower()
+            risky_unverified_phrases = [
+                "without touching configuration",
+                "zero-click deployment",
+                "under 30 seconds",
+                "100% uptime",
+                "traffic-aware scaling",
+            ]
+            for phrase in risky_unverified_phrases:
+                if phrase in d_blob.lower() and phrase not in verified_corpus:
+                    findings.append(
+                        QualityFinding(
+                            category=FindingCategory.commercial_unverified_claim,
+                            severity=FindingSeverity.warning,
+                            deliverable_index=idx,
+                            deliverable_title=d.title,
+                            issue_description=f"Potential unverified capability claim: '{phrase}' is not present in verified brand offers or approved phrases.",
+                            remediation_instruction=f"Verify '{phrase}' against product documentation or replace with a demonstrable workflow.",
+                        )
+                    )
+
+        # Campaign-level diversity, CTA variety & publishing schedule conflict check
+        if len(deliverables) > 1:
+            day_counts: dict[int, list[int]] = {}
+            for idx, d in enumerate(deliverables):
+                day_counts.setdefault(d.planned_day, []).append(idx)
+            for p_day, d_idxs in day_counts.items():
+                if len(d_idxs) > 1:
+                    findings.append(
+                        QualityFinding(
+                            category=FindingCategory.platform_best_practice,
+                            severity=FindingSeverity.warning,
+                            deliverable_index=d_idxs[1],
+                            deliverable_title=deliverables[d_idxs[1]].title,
+                            issue_description=f"Publishing schedule conflict: {len(d_idxs)} deliverables scheduled on Day {p_day}.",
+                            remediation_instruction="Spread deliverables across distinct sprint days unless multi-post day is intentional.",
+                        )
+                    )
+
+        if len(deliverables) >= 3:
+            cta_intents = [
+                ("demo_booking" if any(k in (d.call_to_action or "").lower() for k in ("book", "demo", "schedule", "reserve")) else "engagement_other")
+                for d in deliverables
+            ]
+            if all(intent == "demo_booking" for intent in cta_intents):
+                findings.append(
+                    QualityFinding(
+                        category=FindingCategory.strategic_alignment,
+                        severity=FindingSeverity.warning,
+                        deliverable_index=None,
+                        issue_description="All deliverables use the same direct booking/demo CTA instead of funnel-stage variety (awareness, consideration, conversion).",
+                        remediation_instruction="Use save/comment/share CTAs on awareness assets and reserve direct demo/booking CTAs for conversion assets.",
+                    )
+                )
+
         total_checks = max(total_checks, 1)
         raw_score = checks_passed / total_checks
 
@@ -654,6 +733,22 @@ class QualityEvaluatorAgent:
             )
             for f in warning_findings
         ]
+
+        # Channel suitability advisory signal for B2B technical campaigns targeting Instagram-only
+        ind_blob = " ".join([
+            (brand_context.industry or "") if brand_context else "",
+            (brief.objective if brief else ""),
+            (brief.custom_brief or "") if brief else "",
+        ]).lower()
+        platforms_used = {d.platform.lower() for d in deliverables if d.platform}
+        if any(k in ind_blob for k in ("cloud", "devops", "kubernetes", "b2b", "saas", "enterprise", "software")) and platforms_used == {"instagram"}:
+            soft_signals.append(
+                SoftSignal(
+                    dimension="channel_suitability",
+                    score=0.65,
+                    suggestion="Technical B2B content is scheduled solely on Instagram; consider cross-posting or adding LinkedIn/YouTube for stronger buyer reach.",
+                )
+            )
 
         # Approval requires ZERO critical/blocking hard-gate failures (soft warnings alone never force regeneration)
         is_approved = len(critical_findings) == 0

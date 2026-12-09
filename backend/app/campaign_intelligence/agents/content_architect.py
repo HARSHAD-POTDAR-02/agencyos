@@ -333,15 +333,35 @@ class ContentArchitectAgent:
             buyer_lang = "Verbatim buyer voice: " + ", ".join(f'"{b}"' for b in s.buyer_language_refs) if s.buyer_language_refs else "Tone: Authentic voice of customer"
             constraints = f"Negative boundaries: {'; '.join(s.factual_boundary_constraints)}" if s.factual_boundary_constraints else "None"
 
+            # Funnel-aware CTA intent so all deliverables do NOT repeat "Book a Demo"
+            if s.funnel_stage == "top_of_funnel_awareness":
+                cta_directive = "AWARENESS CTA ONLY: Ask viewer to save, share, or comment on the problem/insight. Do NOT pitch 'Book a demo' or 'Reserve now'."
+            elif s.funnel_stage == "middle_of_funnel_consideration":
+                cta_directive = "CONSIDERATION CTA ONLY: Direct viewer to inspect the workflow, save the checklist, or DM for a walkthrough/guide — NOT a hard 'Book a demo' pitch."
+            else:
+                cta_directive = "CONVERSION CTA: Clear next-step booking/demo CTA tied to a concrete reason to act."
+
+            # Visual format differentiation for sibling Reels
+            reel_slots_before = [x for x in (strategy.deliverable_slots or []) if x.slot_index < s.slot_index and x.deliverable_type == "reel"]
+            if s.deliverable_type == "reel":
+                if len(reel_slots_before) == 0:
+                    format_directive = "CREATIVE FORMAT (Reel A — Problem/Sensory Hook): Open on a concrete operational/sensory moment. Avoid generic 'person staring at spreadsheet/monitor at a desk' B-roll."
+                else:
+                    format_directive = "CREATIVE FORMAT (Reel B — Distinct Screen-Recorded / Live Product Proof): MUST look completely different from Reel A (e.g. tight screen-recorded workflow, live teardown, or before/after demo — NO desk/monitor talking-head repeat, and hook MUST match the exact steps shown in Scene 3)."
+            else:
+                format_directive = "CREATIVE FORMAT (Carousel): Practical, saveable reference/checklist. Connect Slide 4 directly to a real product workflow rather than abstract philosophy."
+
             slot_blocks.append(
                 f"- TARGET SLOT {s.slot_index} (Sprint Day {s.planned_day}):\n"
                 f"  * Format: {s.deliverable_type.upper()} on {s.target_platform.upper()}\n"
                 f"  * Funnel Stage: {s.funnel_stage}\n"
+                f"  * CTA Directive: {cta_directive}\n"
+                f"  * Creative Format Rule: {format_directive}\n"
                 f"  * Target Persona: {s.target_persona}\n"
                 f"  * Hook Category: {s.hook_category}\n"
                 f"  * Strategic Angle: {s.strategic_angle_ref}\n"
                 f"  * Core Message: {s.core_message}\n"
-                f"  * Proof Grounding: {proof_guidance}\n"
+                f"  * Proof Grounding: {proof_guidance} Put missing-fact tags in production_notes rather than inside customer-facing slide/caption body copy when possible, and NEVER invent unverified capabilities (e.g. 'zero config', 'one-click', 'under X seconds', 'real-time') not explicitly in verified brand facts.\n"
                 f"  * Voice of Customer: {buyer_lang}\n"
                 f"  * Constraints: {constraints}\n"
                 f"  * Deliverable title, slot_index={s.slot_index}, planned_day={s.planned_day} MUST be explicitly populated."

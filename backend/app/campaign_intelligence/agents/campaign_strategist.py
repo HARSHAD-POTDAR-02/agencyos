@@ -470,6 +470,21 @@ def reconcile_and_pad_slots(
                 if pillars and len(pillars) > 1:
                     s.core_message = pillars[s_idx % len(pillars)].core_message
 
+    # Ensure unique sprint days across deliverables (prevent duplicate D1/D1 collisions)
+    if len(final_slots) > 1:
+        seen_days = [s.planned_day for s in final_slots]
+        if len(set(seen_days)) < len(seen_days):
+            for s_idx, s in enumerate(final_slots):
+                if s_idx < len(targets):
+                    s.planned_day = targets[s_idx]["planned_day"]
+
+    # Ensure funnel stage diversity across multi-deliverable sprints (avoid 3/3 identical CTA intent)
+    if len(final_slots) >= 3:
+        stages_used = {s.funnel_stage for s in final_slots}
+        if len(stages_used) == 1:
+            for s_idx, s in enumerate(final_slots):
+                s.funnel_stage = funnel_stages[s_idx % len(funnel_stages)]
+
     # Apply deterministic post-validators
     final_slots = enforce_consecutive_hook_diversity(final_slots)
     final_slots = ground_slot_proof_points(final_slots, brand_context)
