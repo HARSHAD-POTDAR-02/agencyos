@@ -816,7 +816,7 @@ Formulate a master Campaign Strategy strictly conforming to the JSON schema:
    - factual_boundary_constraints: Restrictions inheriting brand prohibited terms/claims/concepts
 14. STRICT ANTI-HALLUCINATION & LANGUAGE REQUIREMENT:
    - NEVER invent discounts, false statistics, or unverified claims.
-   - All strategy components MUST be written exclusively in English.
+   - Default to clear, natural English UNLESS the campaign brief or agreed chat instructions explicitly request another language (e.g., Hinglish, Hindi, Spanish, French), in which case write customer-facing angles, messaging, and slot directions in that requested language.
 """
         if revision_instructions:
             prompt += f"""

@@ -45,30 +45,30 @@ export function BlueprintPanel({ payload }: BlueprintPanelProps) {
   return (
     <div className="space-y-6">
       {/* ── Campaign Master Theme, Objective & Positioning ── */}
-      <div className="p-5 rounded-2xl bg-[#17171E] border border-[#30303D] shadow-sm space-y-3.5">
+      <div className="p-5 rounded-2xl bg-white dark:bg-[#17171E] border border-black/[0.08] dark:border-[#30303D] shadow-sm space-y-3.5">
         <div className="flex items-start justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#A78BFA]/10 text-[#A78BFA] border border-[#A78BFA]/20 flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-violet-100 text-violet-700 border border-violet-200 dark:bg-[#A78BFA]/10 dark:text-[#A78BFA] dark:border-[#A78BFA]/20 flex items-center justify-center shrink-0">
               <Cpu className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <h3 className="font-bold text-base text-[#F2F0F7]">
+                <h3 className="font-bold text-base text-[#191919] dark:text-[#F2F0F7]">
                   {payload.campaign_theme || "Strategic Campaign Blueprint"}
                 </h3>
                 {payload.blueprint_version && (
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#A78BFA]/15 text-[#A78BFA] border border-[#A78BFA]/30">
+                  <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-violet-100 text-violet-800 border border-violet-200 dark:bg-[#A78BFA]/15 dark:text-[#A78BFA] dark:border-[#A78BFA]/30">
                     Blueprint v{payload.blueprint_version}
                   </span>
                 )}
               </div>
               {objective && (
-                <p className="text-[11px] text-[#45B88A] font-medium mt-0.5">
+                <p className="text-[11px] text-emerald-700 dark:text-[#45B88A] font-medium mt-0.5">
                   Objective: {objective}
                 </p>
               )}
               {slogan && slogan !== positioning && (
-                <p className="text-xs italic text-[#A78BFA] font-medium mt-1">
+                <p className="text-xs italic text-violet-700 dark:text-[#A78BFA] font-medium mt-1">
                   &ldquo;{slogan}&rdquo;
                 </p>
               )}
@@ -77,40 +77,40 @@ export function BlueprintPanel({ payload }: BlueprintPanelProps) {
         </div>
 
         {positioning && (
-          <div className="p-3.5 rounded-xl bg-[#101014] border border-white/[0.06] space-y-1">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-[#A3A0B0] block">
+          <div className="p-3.5 rounded-xl bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.06] dark:border-white/[0.06] space-y-1">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-[#5A5852] dark:text-[#A3A0B0] block font-semibold">
               Strategic Positioning &amp; Moat
             </span>
-            <p className="text-xs text-[#F2F0F7] leading-relaxed">{positioning}</p>
+            <p className="text-xs text-[#191919] dark:text-[#F2F0F7] leading-relaxed">{positioning}</p>
           </div>
         )}
 
         {payload.direction_rationale && (
-          <div className="p-3 rounded-xl bg-[#101014]/70 border border-white/[0.06] space-y-1">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-[#A3A0B0] block">
+          <div className="p-3 rounded-xl bg-[#F7F6F3] dark:bg-[#101014]/70 border border-black/[0.06] dark:border-white/[0.06] space-y-1">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-[#5A5852] dark:text-[#A3A0B0] block font-semibold">
               Direction Rationale
             </span>
-            <p className="text-xs text-[#C8C5D4] leading-relaxed">{payload.direction_rationale}</p>
+            <p className="text-xs text-[#37352F] dark:text-[#C8C5D4] leading-relaxed">{payload.direction_rationale}</p>
           </div>
         )}
       </div>
 
       {/* ── Target Audience ── */}
       {(primaryAudience || secondaryAudiences.length > 0) && (
-        <div className="p-4 rounded-2xl bg-[#17171E] border border-[#30303D] space-y-2.5">
-          <h4 className="text-xs uppercase font-bold tracking-wider text-[#A3A0B0] flex items-center gap-1.5">
-            <Users className="w-4 h-4 text-[#A78BFA]" />
+        <div className="p-4 rounded-2xl bg-white dark:bg-[#17171E] border border-black/[0.08] dark:border-[#30303D] space-y-2.5">
+          <h4 className="text-xs uppercase font-bold tracking-wider text-[#5A5852] dark:text-[#A3A0B0] flex items-center gap-1.5">
+            <Users className="w-4 h-4 text-violet-600 dark:text-[#A78BFA]" />
             <span>Target Audience &amp; Buyer Triggers</span>
           </h4>
           {primaryAudience && (
-            <p className="text-xs text-[#F2F0F7] leading-relaxed bg-[#101014] p-3 rounded-xl border border-white/[0.06]">
+            <p className="text-xs text-[#191919] dark:text-[#F2F0F7] leading-relaxed bg-[#F7F6F3] dark:bg-[#101014] p-3 rounded-xl border border-black/[0.06] dark:border-white/[0.06]">
               {primaryAudience}
             </p>
           )}
           {secondaryAudiences.length > 0 && (
             <div className="flex flex-wrap gap-1.5 pt-1">
               {secondaryAudiences.map((aud, i) => (
-                <span key={i} className="text-[11px] px-2.5 py-0.5 rounded-full bg-white/[0.05] text-[#C8C5D4] border border-white/[0.08]">
+                <span key={i} className="text-[11px] px-2.5 py-0.5 rounded-full bg-[#EFEFED] text-[#37352F] border border-black/[0.08] dark:bg-white/[0.05] dark:text-[#C8C5D4] dark:border-white/[0.08]">
                   {aud}
                 </span>
               ))}
@@ -122,8 +122,8 @@ export function BlueprintPanel({ payload }: BlueprintPanelProps) {
       {/* ── Creative Territories Evaluated ── */}
       {territories.length > 0 && (
         <div className="space-y-3">
-          <h4 className="text-xs uppercase font-bold tracking-wider text-[#A3A0B0] flex items-center gap-1.5 px-1">
-            <Compass className="w-4 h-4 text-[#A78BFA]" />
+          <h4 className="text-xs uppercase font-bold tracking-wider text-[#5A5852] dark:text-[#A3A0B0] flex items-center gap-1.5 px-1">
+            <Compass className="w-4 h-4 text-violet-600 dark:text-[#A78BFA]" />
             <span>Creative Territories Explored ({territories.length})</span>
           </h4>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
@@ -136,33 +136,33 @@ export function BlueprintPanel({ payload }: BlueprintPanelProps) {
                   key={tid}
                   className={`p-3.5 rounded-xl border space-y-2 text-xs ${
                     isRejected
-                      ? "bg-[#17171E]/60 border-rose-500/25 opacity-80"
+                      ? "bg-[#F7F6F3] dark:bg-[#17171E]/60 border-rose-300 dark:border-rose-500/25 opacity-85"
                       : isSelected
-                      ? "bg-[#17171E] border-[#45B88A]/40"
-                      : "bg-[#17171E] border-[#30303D]"
+                      ? "bg-white dark:bg-[#17171E] border-emerald-400 dark:border-[#45B88A]/40"
+                      : "bg-white dark:bg-[#17171E] border-black/[0.08] dark:border-[#30303D]"
                   }`}
                 >
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/[0.06] text-[#A78BFA]">
+                    <span className="font-mono text-[10px] font-bold px-1.5 py-0.5 rounded bg-violet-100 text-violet-800 dark:bg-white/[0.06] dark:text-[#A78BFA]">
                       {tid}
                     </span>
                     {isSelected && (
-                      <span className="text-[10px] font-mono text-[#45B88A] flex items-center gap-1">
+                      <span className="text-[10px] font-mono text-emerald-700 dark:text-[#45B88A] flex items-center gap-1 font-semibold">
                         <CheckCircle2 className="w-3 h-3" /> Selected
                       </span>
                     )}
                     {isRejected && (
-                      <span className="text-[10px] font-mono text-rose-400 flex items-center gap-1">
+                      <span className="text-[10px] font-mono text-rose-700 dark:text-rose-400 flex items-center gap-1 font-semibold">
                         <XCircle className="w-3 h-3" /> Rejected
                       </span>
                     )}
                   </div>
-                  <p className="font-bold text-[#F2F0F7]">{t.name}</p>
+                  <p className="font-bold text-[#191919] dark:text-[#F2F0F7]">{t.name}</p>
                   {t.core_campaign_idea && (
-                    <p className="text-[11px] text-[#A3A0B0] leading-relaxed">{t.core_campaign_idea}</p>
+                    <p className="text-[11px] text-[#37352F] dark:text-[#A3A0B0] leading-relaxed">{t.core_campaign_idea}</p>
                   )}
                   {isRejected && rejectedMap.get(tid) && (
-                    <p className="text-[10px] text-rose-300/90 bg-rose-500/10 p-2 rounded-lg border border-rose-500/20">
+                    <p className="text-[10px] text-rose-800 bg-rose-50 border-rose-200 dark:text-rose-300/90 dark:bg-rose-500/10 p-2 rounded-lg border dark:border-rose-500/20">
                       {rejectedMap.get(tid)}
                     </p>
                   )}
@@ -177,18 +177,18 @@ export function BlueprintPanel({ payload }: BlueprintPanelProps) {
       {(pillars.length > 0 || angles.length > 0) && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {pillars.length > 0 && (
-            <div className="p-4 rounded-2xl bg-[#17171E] border border-[#30303D] space-y-3">
-              <h4 className="text-xs uppercase font-bold tracking-wider text-[#A3A0B0] flex items-center gap-1.5">
-                <Layers className="w-4 h-4 text-[#A78BFA]" />
+            <div className="p-4 rounded-2xl bg-white dark:bg-[#17171E] border border-black/[0.08] dark:border-[#30303D] space-y-3">
+              <h4 className="text-xs uppercase font-bold tracking-wider text-[#5A5852] dark:text-[#A3A0B0] flex items-center gap-1.5">
+                <Layers className="w-4 h-4 text-violet-600 dark:text-[#A78BFA]" />
                 <span>Messaging Pillars ({pillars.length})</span>
               </h4>
               <div className="space-y-2.5">
                 {pillars.map((p: any, i: number) => (
-                  <div key={i} className="p-3 rounded-xl bg-[#101014] border border-white/[0.06] space-y-1 text-xs">
-                    <div className="font-semibold text-[#F2F0F7]">{p.pillar_name}</div>
-                    <p className="text-[11px] text-[#A3A0B0]">{p.core_message}</p>
+                  <div key={i} className="p-3 rounded-xl bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.06] dark:border-white/[0.06] space-y-1 text-xs">
+                    <div className="font-semibold text-[#191919] dark:text-[#F2F0F7]">{p.pillar_name}</div>
+                    <p className="text-[11px] text-[#37352F] dark:text-[#A3A0B0]">{p.core_message}</p>
                     {p.primary_call_to_action && (
-                      <div className="text-[10px] font-mono text-[#45B88A]">CTA: {p.primary_call_to_action}</div>
+                      <div className="text-[10px] font-mono text-emerald-700 dark:text-[#45B88A] font-semibold">CTA: {p.primary_call_to_action}</div>
                     )}
                   </div>
                 ))}
@@ -197,19 +197,19 @@ export function BlueprintPanel({ payload }: BlueprintPanelProps) {
           )}
 
           {angles.length > 0 && (
-            <div className="p-4 rounded-2xl bg-[#17171E] border border-[#30303D] space-y-3">
-              <h4 className="text-xs uppercase font-bold tracking-wider text-[#A3A0B0] flex items-center gap-1.5">
-                <Target className="w-4 h-4 text-[#A78BFA]" />
+            <div className="p-4 rounded-2xl bg-white dark:bg-[#17171E] border border-black/[0.08] dark:border-[#30303D] space-y-3">
+              <h4 className="text-xs uppercase font-bold tracking-wider text-[#5A5852] dark:text-[#A3A0B0] flex items-center gap-1.5">
+                <Target className="w-4 h-4 text-violet-600 dark:text-[#A78BFA]" />
                 <span>Strategic Angles ({angles.length})</span>
               </h4>
               <div className="space-y-2.5">
                 {angles.map((a: any, i: number) => (
-                  <div key={i} className="p-3 rounded-xl bg-[#101014] border border-white/[0.06] space-y-1 text-xs">
-                    <div className="font-semibold text-[#F2F0F7]">{a.angle_name}</div>
+                  <div key={i} className="p-3 rounded-xl bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.06] dark:border-white/[0.06] space-y-1 text-xs">
+                    <div className="font-semibold text-[#191919] dark:text-[#F2F0F7]">{a.angle_name}</div>
                     {a.target_audience_segment && (
-                      <div className="text-[10px] font-mono text-[#A78BFA]">{a.target_audience_segment}</div>
+                      <div className="text-[10px] font-mono text-violet-700 dark:text-[#A78BFA] font-semibold">{a.target_audience_segment}</div>
                     )}
-                    <p className="text-[11px] text-[#A3A0B0]">{a.rationale}</p>
+                    <p className="text-[11px] text-[#37352F] dark:text-[#A3A0B0]">{a.rationale}</p>
                   </div>
                 ))}
               </div>
@@ -221,43 +221,43 @@ export function BlueprintPanel({ payload }: BlueprintPanelProps) {
       {/* ── Planned Deliverable Matrix (Slots) ── */}
       {slots.length > 0 && (
         <div className="space-y-3">
-          <h4 className="text-xs uppercase font-bold tracking-wider text-[#A3A0B0] flex items-center gap-1.5 px-1">
-            <Sparkles className="w-4 h-4 text-[#A78BFA]" />
+          <h4 className="text-xs uppercase font-bold tracking-wider text-[#5A5852] dark:text-[#A3A0B0] flex items-center gap-1.5 px-1">
+            <Sparkles className="w-4 h-4 text-violet-600 dark:text-[#A78BFA]" />
             <span>Planned Deliverable Matrix ({slots.length} Slots)</span>
           </h4>
           <div className="space-y-2.5">
             {slots.map((s: any, i: number) => (
-              <div key={i} className="p-3.5 rounded-xl border border-[#30303D] bg-[#17171E] space-y-2 text-xs">
+              <div key={i} className="p-3.5 rounded-xl border border-black/[0.08] dark:border-[#30303D] bg-white dark:bg-[#17171E] space-y-2 text-xs shadow-2xs">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
-                    <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-[#A78BFA]/15 text-[#A78BFA] border border-[#A78BFA]/30">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="font-mono text-[10px] font-bold px-2 py-0.5 rounded bg-violet-100 text-violet-800 border border-violet-200 dark:bg-[#A78BFA]/15 dark:text-[#A78BFA] dark:border-[#A78BFA]/30">
                       Day {s.planned_day || i + 1}
                     </span>
-                    <span className="font-bold text-[#F2F0F7] uppercase text-[11px]">
+                    <span className="font-bold text-[#191919] dark:text-[#F2F0F7] uppercase text-[11px]">
                       {s.deliverable_type} • {s.target_platform}
                     </span>
-                    <span className="text-[11px] text-[#A78BFA] font-medium">
+                    <span className="text-[11px] text-violet-700 dark:text-[#A78BFA] font-semibold">
                       — {s.strategic_angle_ref}
                     </span>
                   </div>
-                  <div className="flex items-center gap-1.5">
+                  <div className="flex items-center gap-1.5 flex-wrap">
                     {s.funnel_stage && (
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/[0.05] text-[#C8C5D4] border border-white/[0.08]">
+                      <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-[#EFEFED] text-[#37352F] border border-black/[0.1] dark:bg-white/[0.06] dark:text-[#E2DFF0] dark:border-white/[0.12]">
                         {String(s.funnel_stage).replace(/_/g, " ")}
                       </span>
                     )}
                     {s.hook_category && (
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20">
+                      <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30">
                         {String(s.hook_category).replace(/_/g, " ")}
                       </span>
                     )}
                   </div>
                 </div>
                 {s.core_message && (
-                  <p className="text-[11px] text-[#C8C5D4] leading-relaxed">{s.core_message}</p>
+                  <p className="text-[11px] text-[#191919] dark:text-[#E2DFF0] leading-relaxed">{s.core_message}</p>
                 )}
                 {s.target_persona && (
-                  <div className="text-[10px] font-mono text-[#A3A0B0]">
+                  <div className="text-[10px] font-mono text-[#5A5852] dark:text-[#A3A0B0]">
                     Persona: {s.target_persona}
                   </div>
                 )}
@@ -269,13 +269,13 @@ export function BlueprintPanel({ payload }: BlueprintPanelProps) {
 
       {/* ── Strategic QA Evaluation ── */}
       {strategicQa && (
-        <div className="p-4 rounded-2xl bg-[#17171E] border border-[#30303D] space-y-2.5 text-xs">
+        <div className="p-4 rounded-2xl bg-white dark:bg-[#17171E] border border-black/[0.08] dark:border-[#30303D] space-y-2.5 text-xs">
           <div className="flex items-center justify-between">
-            <h4 className="text-xs uppercase font-bold tracking-wider text-[#A3A0B0] flex items-center gap-1.5">
-              <ShieldCheck className="w-4 h-4 text-[#45B88A]" />
+            <h4 className="text-xs uppercase font-bold tracking-wider text-[#5A5852] dark:text-[#A3A0B0] flex items-center gap-1.5">
+              <ShieldCheck className="w-4 h-4 text-emerald-600 dark:text-[#45B88A]" />
               <span>Strategic QA Pre-Flight Check</span>
             </h4>
-            <span className="font-mono text-[11px] px-2 py-0.5 rounded bg-[#45B88A]/15 text-[#45B88A] border border-[#45B88A]/30">
+            <span className="font-mono text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-200 dark:bg-[#45B88A]/15 dark:text-[#45B88A] dark:border-[#45B88A]/30">
               {Math.round((strategicQa.compliance_score || 0) * 100)}% • {strategicQa.is_approved_for_human_review ? "Passed" : "Needs Review"}
             </span>
           </div>
@@ -284,10 +284,10 @@ export function BlueprintPanel({ payload }: BlueprintPanelProps) {
               {strategicQa.hard_gates.map((g: any, i: number) => (
                 <span
                   key={i}
-                  className={`text-[10px] font-mono px-2 py-0.5 rounded border ${
+                  className={`text-[10px] font-mono font-semibold px-2 py-0.5 rounded border ${
                     g.passed
-                      ? "bg-[#45B88A]/10 text-[#45B88A] border-[#45B88A]/25"
-                      : "bg-rose-500/10 text-rose-300 border-rose-500/30"
+                      ? "bg-emerald-50 text-emerald-800 border-emerald-200 dark:bg-[#45B88A]/10 dark:text-[#45B88A] dark:border-[#45B88A]/25"
+                      : "bg-rose-50 text-rose-800 border-rose-200 dark:bg-rose-500/10 dark:text-rose-300 dark:border-rose-500/30"
                   }`}
                 >
                   {g.passed ? "✓" : "✗"} {g.gate_name}
@@ -301,11 +301,11 @@ export function BlueprintPanel({ payload }: BlueprintPanelProps) {
       {/* ── Multi-Stage Narrative Arc ── */}
       <div className="space-y-3.5">
         <div className="flex items-center justify-between px-1">
-          <h4 className="text-xs uppercase font-bold tracking-wider text-[#A3A0B0] flex items-center gap-1.5">
-            <Calendar className="w-4 h-4 text-[#A78BFA]" />
-            <span>Sprint Narrative Pacing & Stages ({stages.length} Phases)</span>
+          <h4 className="text-xs uppercase font-bold tracking-wider text-[#5A5852] dark:text-[#A3A0B0] flex items-center gap-1.5">
+            <Calendar className="w-4 h-4 text-violet-600 dark:text-[#A78BFA]" />
+            <span>Sprint Narrative Pacing &amp; Stages ({stages.length} Phases)</span>
           </h4>
-          <span className="text-[11px] font-mono text-[#A3A0B0]">Pacing Breakdown</span>
+          <span className="text-[11px] font-mono text-[#5A5852] dark:text-[#A3A0B0]">Pacing Breakdown</span>
         </div>
 
         <div className="space-y-3">
@@ -317,37 +317,37 @@ export function BlueprintPanel({ payload }: BlueprintPanelProps) {
             return (
               <div
                 key={idx}
-                className="p-4 rounded-xl border border-[#30303D] bg-[#17171E] shadow-sm space-y-2.5"
+                className="p-4 rounded-xl border border-black/[0.08] dark:border-[#30303D] bg-white dark:bg-[#17171E] shadow-sm space-y-2.5"
               >
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
-                    <span className="w-6 h-6 rounded-full bg-[#A78BFA]/20 text-[#A78BFA] font-bold text-xs flex items-center justify-center border border-[#A78BFA]/30">
+                    <span className="w-6 h-6 rounded-full bg-violet-100 text-violet-800 border border-violet-200 dark:bg-[#A78BFA]/20 dark:text-[#A78BFA] font-bold text-xs flex items-center justify-center dark:border-[#A78BFA]/30">
                       {idx + 1}
                     </span>
-                    <span className="font-bold text-sm text-[#F2F0F7]">
+                    <span className="font-bold text-sm text-[#191919] dark:text-[#F2F0F7]">
                       {stage.stage_name}
                     </span>
                   </div>
-                  <span className="text-[11px] font-mono font-medium px-2 py-0.5 rounded bg-[#20202A] text-[#F2F0F7] border border-[#30303D]">
+                  <span className="text-[11px] font-mono font-medium px-2 py-0.5 rounded bg-[#F7F6F3] text-[#37352F] border border-black/[0.08] dark:bg-[#20202A] dark:text-[#F2F0F7] dark:border-[#30303D]">
                     {daysLabel}
                   </span>
                 </div>
 
                 {messageText && (
-                  <p className="text-xs text-[#A3A0B0] leading-relaxed bg-[#20202A] p-2.5 rounded-lg border border-[#30303D]/60">
+                  <p className="text-xs text-[#37352F] dark:text-[#C8C5D4] leading-relaxed bg-[#F7F6F3] dark:bg-[#20202A] p-2.5 rounded-lg border border-black/[0.06] dark:border-[#30303D]/60">
                     {messageText}
                   </p>
                 )}
 
                 {deliverables.length > 0 && (
                   <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                    <span className="text-[10px] uppercase font-bold text-[#A3A0B0] mr-1">
+                    <span className="text-[10px] uppercase font-bold text-[#5A5852] dark:text-[#A3A0B0] mr-1">
                       Deliverables:
                     </span>
                     {deliverables.map((focus, i) => (
                       <span
                         key={i}
-                        className="text-[10px] px-2 py-0.5 rounded-full bg-[#A78BFA]/10 text-[#A78BFA] border border-[#A78BFA]/20 font-medium"
+                        className="text-[10px] px-2 py-0.5 rounded-full bg-violet-100 text-violet-800 border border-violet-200 dark:bg-[#A78BFA]/10 dark:text-[#A78BFA] dark:border-[#A78BFA]/20 font-medium"
                       >
                         {focus}
                       </span>
@@ -377,14 +377,14 @@ export function BlueprintPanel({ payload }: BlueprintPanelProps) {
         const isCountBased = slots.length > 0 || (totalDeliverables > 0 && totalDeliverables <= 50);
 
         return (
-          <div className="p-4 rounded-xl bg-[#17171E] border border-[#30303D] shadow-sm space-y-3">
+          <div className="p-4 rounded-xl bg-white dark:bg-[#17171E] border border-black/[0.08] dark:border-[#30303D] shadow-sm space-y-3">
             <div className="flex items-center justify-between">
-              <h4 className="text-xs uppercase font-bold tracking-wider text-[#A3A0B0] flex items-center gap-1.5">
-                <PieChart className="w-3.5 h-3.5 text-[#A78BFA]" />
+              <h4 className="text-xs uppercase font-bold tracking-wider text-[#5A5852] dark:text-[#A3A0B0] flex items-center gap-1.5">
+                <PieChart className="w-3.5 h-3.5 text-violet-600 dark:text-[#A78BFA]" />
                 <span>Deliverable Format Breakdown</span>
               </h4>
               {isCountBased && (
-                <span className="text-[11px] font-mono text-[#A78BFA] bg-[#A78BFA]/10 px-2 py-0.5 rounded border border-[#A78BFA]/20 font-medium">
+                <span className="text-[11px] font-mono text-violet-800 bg-violet-100 border-violet-200 dark:text-[#A78BFA] dark:bg-[#A78BFA]/10 px-2 py-0.5 rounded border dark:border-[#A78BFA]/20 font-medium">
                   {totalDeliverables} Total Deliverables
                 </span>
               )}
@@ -398,23 +398,23 @@ export function BlueprintPanel({ payload }: BlueprintPanelProps) {
                 return (
                   <div
                     key={fmt}
-                    className="p-3 rounded-lg bg-[#20202A] border border-[#30303D] text-center space-y-1"
+                    className="p-3 rounded-lg bg-[#F7F6F3] dark:bg-[#20202A] border border-black/[0.06] dark:border-[#30303D] text-center space-y-1"
                   >
-                    <span className="text-[10px] uppercase font-bold text-[#A3A0B0] block tracking-wider">
+                    <span className="text-[10px] uppercase font-bold text-[#5A5852] dark:text-[#A3A0B0] block tracking-wider">
                       {fmt.replace(/_/g, " ")}
                     </span>
                     <div className="flex items-baseline justify-center gap-1.5">
-                      <span className="text-lg font-bold text-[#F2F0F7] font-mono">
+                      <span className="text-lg font-bold text-[#191919] dark:text-[#F2F0F7] font-mono">
                         {isCountBased ? count : `${count}%`}
                       </span>
                       {isCountBased && (
-                        <span className="text-xs text-[#A78BFA] font-medium font-mono">
+                        <span className="text-xs text-violet-700 dark:text-[#A78BFA] font-medium font-mono">
                           ({percentage}%)
                         </span>
                       )}
                     </div>
                     {isCountBased && (
-                      <span className="text-[10px] text-[#A3A0B0] block">
+                      <span className="text-[10px] text-[#5A5852] dark:text-[#A3A0B0] block">
                         {count === 1 ? "deliverable" : "deliverables"}
                       </span>
                     )}

@@ -554,7 +554,7 @@ function CampaignPlansContent() {
                     className={`px-2.5 py-0.5 text-[10px] font-mono font-bold uppercase rounded-md border ${
                       selectedCampaign.status === "in_production"
                         ? "bg-[#45B88A]/10 text-[#45B88A] border-[#45B88A]/30"
-                        : "bg-[#E5AA58]/10 text-[#E5AA58] border-[#E5AA58]/30"
+                        : "bg-amber-100 text-amber-900 border-amber-300 dark:bg-[#E5AA58]/10 dark:text-[#E5AA58] dark:border-[#E5AA58]/30"
                     }`}
                   >
                     {selectedCampaign.status === "in_production" ? "In Production" : "AI Draft • Pending Approval"}
@@ -848,7 +848,7 @@ function CampaignPlansContent() {
                       {/* Hero Entity Badge */}
                       {item.hero_entity && (
                         <div className="mt-2">
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/30 truncate max-w-full">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-900 border border-amber-300 dark:bg-amber-500/10 dark:text-amber-300 dark:border-amber-500/30 truncate max-w-full">
                             <span>⭐</span>
                             <span className="truncate">{item.hero_entity}</span>
                           </span>
@@ -923,7 +923,7 @@ function CampaignPlansContent() {
                                       </div>
                                       <p className="text-[#F2F0F7] line-clamp-2 mt-0.5">{s.visual_action}</p>
                                       {s.hero_focus && s.hero_focus.length > 0 && (
-                                        <span className="inline-block mt-1 px-1.5 py-0.5 rounded text-[9px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                                        <span className="inline-block mt-1 px-1.5 py-0.5 rounded text-[9px] font-semibold bg-amber-100 text-amber-900 border border-amber-300 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30">
                                           ⭐ {s.hero_focus.join(", ")}
                                         </span>
                                       )}
@@ -1093,13 +1093,13 @@ function CampaignPlansContent() {
                               </span>
                             ) : null}
                             {item.hero_entity && (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/30">
+                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-900 border border-amber-300 dark:bg-amber-500/10 dark:text-amber-300 dark:border-amber-500/30">
                                 <span>⭐ Hero:</span>
                                 <span>{item.hero_entity}</span>
                               </span>
                             )}
                             {(item as any).artifact_status === "stale" && (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/40">
+                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-amber-100 text-amber-900 border border-amber-300 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/40">
                                 Stale • Blueprint Updated
                               </span>
                             )}
@@ -1282,7 +1282,7 @@ function CampaignPlansContent() {
                               {scene.hero_focus && scene.hero_focus.length > 0 && (
                                 <div className="flex flex-wrap gap-1 pt-1 border-t border-white/[0.04]">
                                   {scene.hero_focus.map((hf, hfIdx) => (
-                                    <span key={hfIdx} className="px-1.5 py-0.5 rounded text-[9px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                                    <span key={hfIdx} className="px-1.5 py-0.5 rounded text-[9px] font-semibold bg-amber-100 text-amber-900 border border-amber-300 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30">
                                       ⭐ {hf}
                                     </span>
                                   ))}

@@ -450,8 +450,8 @@ Your task is to generate high-density, production-ready deliverable plans for EX
    - USE TANGIBLE BRIEF NOUNS, NOT ABSTRACT BUZZWORDS: Ground every script and slide in the exact products, ingredients, workflows, environments, or customer situations from the Client Brief & Verified Offers (avoid vague consultant filler like "visibility signals", "operating picture", or "value propositions").
    - CTA HYGIENE: Write natural, human CTAs matching the brand offer (e.g., "Book a walkthrough", "Reserve a tasting table", "Shop Batch 09"). NEVER write generic words like "Standard Services".
 
-6. STRICT ENGLISH REQUIREMENT:
-   - All text, voiceover scripts, captions, and slide copy MUST be written exclusively in English.
+6. LANGUAGE REQUIREMENT:
+   - Default to clear, natural English UNLESS the campaign brief or user instructions explicitly specify another target language (e.g., Hinglish, Hindi, Spanish, French), in which case write all customer-facing hooks, voiceovers, on-screen text, captions, CTAs, and slide copy in that requested language.
 """
 
         # Execute structured LLM call with retry failover
