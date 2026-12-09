@@ -414,8 +414,12 @@ Your task is to generate high-density, production-ready deliverable plans for EX
      * 3-second hook: 6–8 words
      * 8-second breakdown: 18–22 words
      * 12-second demonstration: 26–33 words
-   - Storyboards (`reel_scenes`): 4 to 6 timestamped scenes with STRICTLY sequential, non-overlapping timestamps:
-     (e.g., 0:00-0:03 Hook, 0:03-0:10 Mechanism, 0:10-0:22 Demo, 0:22-0:26 Proof, 0:26-0:30 CTA). Total reel duration MUST be between 20 and 45 seconds (never under 15 seconds)!
+   - Storyboards (`reel_scenes`): 4 to 5 timestamped scenes with STRICTLY sequential, non-overlapping timestamps:
+     (e.g., 0:00-0:03 Hook, 0:03-0:10 Setup/Lag, 0:10-0:22 Mechanism/Demo, 0:22-0:28 Proof/Result, 0:28-0:33 CTA). Aim for 25–35 seconds total duration (never under 15s or over 45s unless explicitly requested).
+   - Strict Chronological & Claim Discipline:
+     * NEVER show the resolution/expansion in Scene 1 before introducing the lag/problem in Scene 2.
+     * NEVER introduce a metric or dimension (e.g. cost/spend) in Scene 2 unless Scene 3 actually shows it on screen.
+     * NEVER use strawman claims (e.g. "dashboards only show symptoms after the incident", "team culture issues", or "one request, one bottleneck").
    - Mandatory Final CTA Scene: The LAST scene of EVERY reel MUST be a clear, steady CTA frame with both spoken and on-screen CTA matching a verified offer or booking path.
    - Visual Motifs & Feasibility (Constraint 3):
      * Recommended Motifs: {industry_visual_motifs}

@@ -614,6 +614,60 @@ class QualityEvaluatorAgent:
                         )
                     )
 
+            # Technical accuracy & strawman comparison check
+            strawman_phrases = [
+                ("team culture issues", "Avoid attributing infrastructure governance/provisioning issues to generic 'team culture issues'."),
+                ("one request. one attributable bottleneck", "Avoid overclaiming single-cause root attribution; requests can have multiple contributing bottlenecks."),
+                ("dashboard shows the symptom", "Avoid artificial distinctions between dashboards and tracing; modern APMs provide both."),
+                ("shows latency after the incident", "Avoid strawmanning standard engineering monitoring; focus on what this workflow adds."),
+            ]
+            for s_phrase, s_fix in strawman_phrases:
+                if s_phrase in d_blob.lower():
+                    findings.append(
+                        QualityFinding(
+                            category=FindingCategory.cliche_slop,
+                            severity=FindingSeverity.warning,
+                            deliverable_index=idx,
+                            deliverable_title=d.title,
+                            issue_description=f"Technical accuracy / strawman phrasing detected: '{s_phrase}'.",
+                            remediation_instruction=s_fix,
+                        )
+                    )
+
+        # Product capability verification & campaign-wide capability consistency check
+        unverified_capability_count = 0
+        has_verified_product_catalog = bool(
+            brand_context and (brand_context.verified_offers or brand_context.approved_phrases)
+        )
+        capability_clusters = {
+            "tracing_waterfall": ("waterfall", "trace", "span", "latency trace"),
+            "routing_autoscaling": ("surge routing", "auto-scal", "autoscal", "capacity expands"),
+            "workload_simulation": ("pressure-test", "pressure test", "replay", "simulation"),
+            "finops_cost": ("cost spike", "cloud spend", "over-provisioned", "finops"),
+        }
+        detected_clusters: set[str] = set()
+        for idx, d in enumerate(deliverables):
+            full_text = f"{d.title} {d.primary_hook} {d.caption} {d.visual_concept}".lower()
+            if d.reel_scenes:
+                full_text += " " + " ".join(f"{sc.visual_action} {sc.spoken_audio_or_voiceover}".lower() for sc in d.reel_scenes)
+            if d.carousel_slides:
+                full_text += " " + " ".join(f"{sl.headline} {sl.body_copy}".lower() for sl in d.carousel_slides)
+            for cname, kws in capability_clusters.items():
+                if any(kw in full_text for kw in kws):
+                    detected_clusters.add(cname)
+
+        if not has_verified_product_catalog and detected_clusters:
+            unverified_capability_count = len(detected_clusters)
+            findings.append(
+                QualityFinding(
+                    category=FindingCategory.commercial_unverified_claim,
+                    severity=FindingSeverity.warning,
+                    deliverable_index=None,
+                    issue_description=f"Product capability verification needed: {len(detected_clusters)} depicted workflow(s) ({', '.join(sorted(detected_clusters))}) are not backed by verified_offers or approved_phrases.",
+                    remediation_instruction="Confirm these capabilities exist in the live product and capture real screen recordings before publishing.",
+                )
+            )
+
         # Campaign-level diversity, CTA variety & publishing schedule conflict check
         if len(deliverables) > 1:
             day_counts: dict[int, list[int]] = {}
@@ -687,8 +741,10 @@ class QualityEvaluatorAgent:
         compliance_score = round(max(0.0, min(1.0, blended)), 2)
         if critical_findings:
             compliance_score = min(compliance_score, 0.74)
-        elif placeholder_count > 0:
+        elif placeholder_count > 0 or unverified_capability_count > 0:
             compliance_score = min(compliance_score, 0.85)
+        elif len(warning_findings) >= 2:
+            compliance_score = min(compliance_score, 0.88)
 
         failing_deliverable_indices: list[int] = sorted(
             list(set(
