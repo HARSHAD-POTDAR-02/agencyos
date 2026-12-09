@@ -159,7 +159,7 @@ def build_campaign_dag_definition(
             ),
             "task_kind": TaskKind.system_deterministic if is_autopilot else TaskKind.human_approval,
             "assignee_type": AssigneeType.system if is_autopilot else AssigneeType.human,
-            "agent_identifier": "autopilot_approval" if is_autopilot else None,
+            "agent_identifier": None,
             "human_assignee_id": None if is_autopilot else human_reviewer_id,
             "input_payload": {"execution_mode": execution_mode},
         },
@@ -737,6 +737,7 @@ def register_all_campaign_executors(worker: WorkflowWorkerDaemon) -> None:
     worker.register_executor("historical_performance", execute_historical_performance)
     worker.register_executor("campaign_strategy", execute_campaign_strategy)
     worker.register_executor("strategic_qa", execute_strategic_qa)
+    worker.register_executor("human_strategy_approval", execute_autopilot_approval)
     worker.register_executor("autopilot_approval", execute_autopilot_approval)
     worker.register_executor("content_architecture", execute_content_architecture)
     worker.register_executor("quality_evaluator", execute_quality_evaluation)

@@ -593,10 +593,12 @@ async def test_scenario_5_autopilot_mode_runs_end_to_end():
     assert final_state["human_approval_decision"] == "approved"
     assert len(final_state["deliverable_plans"]) == 3
 
-    # Also verify DAG builder sets autopilot approval task to system_deterministic
+    # Also verify DAG builder sets autopilot approval task to system_deterministic with agent_identifier=None (satisfies chk_task_assignee_integrity)
     dag_tasks, _ = build_campaign_dag_definition(brief, execution_mode="autopilot")
     human_task = next(t for t in dag_tasks if t["task_key"] == "human_strategy_approval")
-    assert human_task["agent_identifier"] == "autopilot_approval"
+    assert human_task["task_kind"].value == "system_deterministic"
+    assert human_task["assignee_type"].value == "system"
+    assert human_task["agent_identifier"] is None
 
 
 # ---------------------------------------------------------------------------
