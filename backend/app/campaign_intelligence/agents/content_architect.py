@@ -417,9 +417,9 @@ Your task is to generate high-density, production-ready deliverable plans for EX
    - Storyboards (`reel_scenes`): 4 to 5 timestamped scenes with STRICTLY sequential, non-overlapping timestamps:
      (e.g., 0:00-0:03 Hook, 0:03-0:10 Setup/Lag, 0:10-0:22 Mechanism/Demo, 0:22-0:28 Proof/Result, 0:28-0:33 CTA). Aim for 25–35 seconds total duration (never under 15s or over 45s unless explicitly requested).
    - Strict Chronological & Claim Discipline:
-     * NEVER show the resolution/expansion in Scene 1 before introducing the lag/problem in Scene 2.
-     * NEVER introduce a metric or dimension (e.g. cost/spend) in Scene 2 unless Scene 3 actually shows it on screen.
-     * NEVER use strawman claims (e.g. "dashboards only show symptoms after the incident", "team culture issues", or "one request, one bottleneck").
+     * NEVER show the resolution/payoff in Scene 1 before introducing the problem/setup in Scene 2.
+     * NEVER introduce a metric or dimension in Scene 2 unless Scene 3 actually demonstrates it on screen.
+     * NEVER invent strawman competitor flaws or overclaim a single absolute cause without verified proof.
    - Mandatory Final CTA Scene: The LAST scene of EVERY reel MUST be a clear, steady CTA frame with both spoken and on-screen CTA matching a verified offer or booking path.
    - Visual Motifs & Feasibility (Constraint 3):
      * Recommended Motifs: {industry_visual_motifs}
