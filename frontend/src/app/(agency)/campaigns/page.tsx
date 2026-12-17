@@ -538,7 +538,7 @@ function CampaignStudioContent() {
     async (cId: string) => {
       if (!token || !effectiveAgencyId || !cId) return;
       try {
-        const list = (await campaignApi.list(effectiveAgencyId, cId, token)) as any[];
+        const list = (await campaignApi.list(effectiveAgencyId, cId, token, true)) as any[];
         setClientCampaigns(list || []);
         if (list && list.length > 0) {
           const urlCampaignId = searchParams.get("campaignId");

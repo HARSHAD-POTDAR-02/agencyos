@@ -69,6 +69,8 @@ interface QualityEvaluationItem {
   brand_compliance_score?: number;
   completeness_score?: number;
   marketing_effectiveness_score?: number;
+  hard_gates?: string[];
+  soft_signals?: Array<Record<string, any> | string>;
   findings: QualityFindingItem[];
   revision_required: boolean;
 }
@@ -184,6 +186,7 @@ function CampaignPlansContent() {
   };
 
   const [converting, setConverting] = useState(false);
+  const [savingLearnings, setSavingLearnings] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [showPitchDeck, setShowPitchDeck] = useState(false);
@@ -594,6 +597,21 @@ function CampaignPlansContent() {
                           Impact {Math.round(quality.marketing_effectiveness_score * 100)}%
                         </span>
                       )}
+                      {Array.isArray(quality.hard_gates) && quality.hard_gates.length > 0 && (
+                        <span className="px-2 py-0.5 text-[10px] font-mono rounded-md bg-[#E16F7B]/10 text-[#E16F7B] border border-[#E16F7B]/30">
+                          {quality.hard_gates.length} Gate{quality.hard_gates.length === 1 ? "" : "s"}
+                        </span>
+                      )}
+                      {Array.isArray(quality.soft_signals) && quality.soft_signals.length > 0 && (
+                        <span
+                          title={quality.soft_signals
+                            .map((s) => (typeof s === "string" ? s : s.message || s.signal || JSON.stringify(s)))
+                            .join(" | ")}
+                          className="px-2 py-0.5 text-[10px] font-mono rounded-md bg-[#E5AA58]/10 text-[#E5AA58] border border-[#E5AA58]/30 cursor-help"
+                        >
+                          {quality.soft_signals.length} Advisory
+                        </span>
+                      )}
                     </div>
                   )}
                 </div>
@@ -626,6 +644,45 @@ function CampaignPlansContent() {
                 >
                   <Presentation className="w-3.5 h-3.5 text-[#A78BFA]" />
                   <span>Pitch Deck 🎬</span>
+                </button>
+
+                {/* Save Post-Campaign Learnings to Cortex */}
+                <button
+                  type="button"
+                  disabled={savingLearnings}
+                  onClick={async () => {
+                    if (!token || !selectedClientId || !selectedCampaign) return;
+                    setSavingLearnings(true);
+                    setNotification(null);
+                    try {
+                      await campaignApi.postCampaignLearnings(
+                        selectedClientId,
+                        selectedCampaign.id,
+                        {},
+                        token
+                      );
+                      setNotification({
+                        type: "success",
+                        text: "Saved post-campaign performance learnings to Cortex memory!",
+                      });
+                    } catch (err: any) {
+                      setNotification({
+                        type: "error",
+                        text: err.message || "Failed to extract post-campaign learnings.",
+                      });
+                    } finally {
+                      setSavingLearnings(false);
+                    }
+                  }}
+                  className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#20202A] hover:bg-[#282836] text-[#F2F0F7] border border-white/[0.08] text-xs font-semibold shadow-xs transition-colors disabled:opacity-50 cursor-pointer"
+                  title="Analyze published metrics and save validated learnings into Cortex memory"
+                >
+                  {savingLearnings ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin text-[#A78BFA]" />
+                  ) : (
+                    <Sparkles className="w-3.5 h-3.5 text-[#A78BFA]" />
+                  )}
+                  <span>{savingLearnings ? "Saving..." : "Save Learnings"}</span>
                 </button>
 
                 {pendingPushCount > 0 ? (

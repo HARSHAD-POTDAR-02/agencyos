@@ -8,7 +8,7 @@ from datetime import date, datetime, timedelta, timezone
 import asyncio
 import json
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Response, status
+from fastapi import APIRouter, Depends, Header, HTTPException, Query, Response, status
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import delete, select
@@ -129,17 +129,29 @@ async def create_campaign(
 async def list_campaigns(
     agency_id: uuid.UUID,
     client_id: uuid.UUID,
+    summary: bool = Query(False, description="When true, omit heavy ai_plan_draft JSON from list response"),
     _: Membership = Depends(require_agency_member),
     db: AsyncSession = Depends(get_db),
 ) -> list[CampaignOut]:
     """List all campaigns for a client."""
     await get_client_for_agency(client_id, agency_id, db)
-    result = await db.execute(
+    stmt = (
         select(Campaign)
         .where(Campaign.client_id == client_id)
         .order_by(Campaign.created_at.desc())
     )
+    if summary:
+        from sqlalchemy.orm import defer
+        stmt = stmt.options(defer(Campaign.ai_plan_draft))
+    result = await db.execute(stmt)
     campaigns = result.scalars().all()
+    if summary:
+        out: list[CampaignOut] = []
+        for c in campaigns:
+            item = CampaignOut.model_validate(c, from_attributes=True)
+            item.ai_plan_draft = None
+            out.append(item)
+        return out
     return [CampaignOut.model_validate(c) for c in campaigns]
 
 

@@ -248,6 +248,11 @@ async def upsert_brand_profile(
 
     await db.commit()
     await db.refresh(profile)
+    try:
+        from app.campaign_intelligence.agents.brand_intelligence import invalidate_brand_context_cache
+        invalidate_brand_context_cache(client_id)
+    except Exception:
+        pass
     return BrandProfileOut.model_validate(profile)
 
 

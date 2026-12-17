@@ -91,7 +91,7 @@ interface BrandProfile {
   prohibited_claims: string[] | string | null;
   target_audience: string[] | string | null;
   content_pillars: string[] | string | null;
-  goals: string[] | string | null;
+  goals: string[] | { offers?: string[]; products?: string[] } | string | null;
   is_confirmed: boolean;
 }
 
@@ -217,6 +217,7 @@ function ClientWorkspaceContent() {
   const [contentPillarsText, setContentPillarsText] = useState("");
   const [prohibitedClaimsText, setProhibitedClaimsText] = useState("");
   const [approvedPhrasesText, setApprovedPhrasesText] = useState("");
+  const [verifiedOffersText, setVerifiedOffersText] = useState("");
   const [isConfirmed, setIsConfirmed] = useState(false);
   const [autoPopulating, setAutoPopulating] = useState(false);
   const [crawlUrlInput, setCrawlUrlInput] = useState("");
@@ -269,6 +270,16 @@ function ClientWorkspaceContent() {
           setContentPillarsText(Array.isArray(bp.content_pillars) ? bp.content_pillars.join("\n") : (bp.content_pillars as string) || "");
           setProhibitedClaimsText(Array.isArray(bp.prohibited_claims) ? bp.prohibited_claims.join("\n") : (bp.prohibited_claims as string) || "");
           setApprovedPhrasesText(Array.isArray(bp.approved_phrases) ? bp.approved_phrases.join("\n") : (bp.approved_phrases as string) || "");
+          if (Array.isArray(bp.goals)) {
+            setVerifiedOffersText(bp.goals.map((g) => (typeof g === "string" ? g : JSON.stringify(g))).join("\n"));
+          } else if (bp.goals && typeof bp.goals === "object") {
+            const rawOffers = (bp.goals as any).offers || (bp.goals as any).products || [];
+            setVerifiedOffersText(Array.isArray(rawOffers) ? rawOffers.join("\n") : "");
+          } else if (typeof bp.goals === "string") {
+            setVerifiedOffersText(bp.goals);
+          } else {
+            setVerifiedOffersText("");
+          }
           setIsConfirmed(bp.is_confirmed || false);
         }
       } catch (e) {
@@ -285,7 +296,7 @@ function ClientWorkspaceContent() {
 
       // 4. Fetch Campaigns
       try {
-        const campList = (await campaignApi.list(effectiveAgencyId, clientId, token)) as Campaign[];
+        const campList = (await campaignApi.list(effectiveAgencyId, clientId, token, true)) as Campaign[];
         setCampaigns(campList || []);
       } catch (e) {
         // ignore
@@ -554,6 +565,7 @@ function ClientWorkspaceContent() {
       content_pillars: parseLines(contentPillarsText),
       prohibited_claims: parseLines(prohibitedClaimsText),
       approved_phrases: parseLines(approvedPhrasesText),
+      goals: parseLines(verifiedOffersText),
       is_confirmed: confirmProfile || isConfirmed,
     };
 
@@ -1176,6 +1188,24 @@ function ClientWorkspaceContent() {
                   className="w-full bg-[#FBFBFA] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#9B9A97] dark:placeholder-[#A3A0B0]/40 p-3 rounded-xl border border-[#45B88A]/30 focus:outline-none focus:border-[#45B88A] transition-colors"
                 />
               </div>
+            </div>
+
+            {/* Verified Offers / Menu / Product Catalog */}
+            <div className="bg-[rgba(167,139,250,0.05)] p-4.5 rounded-xl border border-[#A78BFA]/20 border-l-2 border-l-[#A78BFA]">
+              <div className="flex items-center gap-2 text-[#A78BFA] font-semibold text-xs mb-1">
+                <Sparkles className="w-4 h-4" />
+                <span>Verified Offers, Menu Items & Product Catalog (1 per line)</span>
+              </div>
+              <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] mb-2.5">
+                Approved dishes, products, services, or offers that AI Strategists &amp; Content Writers are allowed to feature without inventing claims.
+              </p>
+              <textarea
+                rows={3}
+                value={verifiedOffersText}
+                onChange={(e) => setVerifiedOffersText(e.target.value)}
+                placeholder={"Red and White Quinoa Salad\nChicken Keema Cornetto\nSpiced Mango Martini\nWeekend Chef Tasting Menu"}
+                className="w-full bg-[#FBFBFA] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#9B9A97] dark:placeholder-[#A3A0B0]/40 p-3 rounded-xl border border-[#A78BFA]/30 focus:outline-none focus:border-[#A78BFA] transition-colors"
+              />
             </div>
 
             {/* Save Action Buttons */}

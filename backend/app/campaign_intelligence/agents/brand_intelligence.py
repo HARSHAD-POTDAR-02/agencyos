@@ -37,6 +37,19 @@ from app.models.client import Client
 
 logger = logging.getLogger(__name__)
 
+_BRAND_CONTEXT_CACHE: dict[tuple[str, str], tuple[float, BrandContext]] = {}
+_BRAND_CONTEXT_TTL_SECONDS = 900.0
+
+
+def invalidate_brand_context_cache(client_id: Any = None) -> None:
+    """Clear cached BrandContext for a specific client (or all clients if None)."""
+    if client_id is None:
+        _BRAND_CONTEXT_CACHE.clear()
+        return
+    cid_str = str(client_id)
+    for key in [k for k in _BRAND_CONTEXT_CACHE if k[1] == cid_str]:
+        _BRAND_CONTEXT_CACHE.pop(key, None)
+
 
 class BrandSynthesisOutput(BaseModel):
     """Structured LLM output for tone interpretation, positioning, and semantic claim validation."""
@@ -91,6 +104,16 @@ class BrandIntelligenceAgent:
         """
         Execute the Brand Intelligence workflow against the database and Groq LLM.
         """
+        cache_key = (str(brief.agency_id), str(brief.client_id))
+        is_mock_db = "Mock" in type(db).__name__
+        if not is_mock_db and cache_key in _BRAND_CONTEXT_CACHE:
+            cached_ts, cached_ctx = _BRAND_CONTEXT_CACHE[cache_key]
+            if (time.monotonic() - cached_ts) < _BRAND_CONTEXT_TTL_SECONDS:
+                fresh_ctx = cached_ctx.model_copy(deep=True)
+                fresh_ctx.conflicts = detect_exact_prohibited_term_conflicts(brief, fresh_ctx.prohibited_terms)
+                logger.info(f"BrandIntelligenceAgent cache hit for client={brief.client_id}")
+                return fresh_ctx
+
         # 1. Deterministic database retrieval
         client, brand_profile = await get_client_and_brand_profile(brief.client_id, brief.agency_id, db)
         quotas = await get_client_contract_quotas(brief.client_id, brief.agency_id, db)
@@ -181,7 +204,9 @@ class BrandIntelligenceAgent:
                 if isinstance(raw_claims, list):
                     for item in raw_claims:
                         if isinstance(item, dict):
-                            claim_text = item.get("claim", str(item))
+                            claim_text = str(item.get("claim", str(item))).strip()
+                            if not claim_text:
+                                continue
                             prohibited_claims.append(
                                 ProhibitedClaim(
                                     claim=claim_text,
@@ -189,10 +214,15 @@ class BrandIntelligenceAgent:
                                     reason=item.get("reason"),
                                 )
                             )
+                            prohibited_terms.append(ProhibitedTerm(term=claim_text, is_exact_match=True))
                             prohibited_concepts.append(claim_text)
                         else:
-                            prohibited_claims.append(ProhibitedClaim(claim=str(item)))
-                            prohibited_concepts.append(str(item))
+                            claim_text = str(item).strip()
+                            if not claim_text:
+                                continue
+                            prohibited_claims.append(ProhibitedClaim(claim=claim_text))
+                            prohibited_terms.append(ProhibitedTerm(term=claim_text, is_exact_match=True))
+                            prohibited_concepts.append(claim_text)
                 elif isinstance(raw_claims, dict):
                     for k, v in raw_claims.items():
                         if k == "exact_terms" and isinstance(v, list):
@@ -345,7 +375,7 @@ class BrandIntelligenceAgent:
             knowledge_gaps.append("No verified client testimonials or case-study metrics")
 
         # 5. Build and return final validated BrandContext
-        return BrandContext(
+        result_ctx = BrandContext(
             client_id=client.id,
             agency_id=client.agency_id,
             business_name=client.business_name,
@@ -370,6 +400,9 @@ class BrandIntelligenceAgent:
             conflicts=conflicts,
             knowledge_gaps=knowledge_gaps,
         )
+        if not is_mock_db:
+            _BRAND_CONTEXT_CACHE[cache_key] = (time.monotonic(), result_ctx.model_copy(deep=True))
+        return result_ctx
 
     def _build_synthesis_prompt(
         self,

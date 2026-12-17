@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { CampaignBlueprintPayload } from "./types";
 import {
   Cpu,
@@ -14,13 +14,20 @@ import {
   CheckCircle2,
   XCircle,
   Compass,
+  Edit3,
+  Check,
+  X,
 } from "lucide-react";
 
 interface BlueprintPanelProps {
   payload: CampaignBlueprintPayload & Record<string, any>;
+  onReviseBlueprint?: (updatedPayload: Record<string, any>, summary: string) => Promise<void>;
 }
 
-export function BlueprintPanel({ payload }: BlueprintPanelProps) {
+export function BlueprintPanel({ payload, onReviseBlueprint }: BlueprintPanelProps) {
+  const [editingPositioning, setEditingPositioning] = useState(false);
+  const [positioningDraft, setPositioningDraft] = useState("");
+  const [saving, setSaving] = useState(false);
   const stages = (payload.narrative_stages && payload.narrative_stages.length > 0)
     ? payload.narrative_stages
     : (payload.stages || []);
@@ -78,10 +85,65 @@ export function BlueprintPanel({ payload }: BlueprintPanelProps) {
 
         {positioning && (
           <div className="p-3.5 rounded-xl bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.06] dark:border-white/[0.06] space-y-1">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-[#5A5852] dark:text-[#A3A0B0] block font-semibold">
-              Strategic Positioning &amp; Moat
-            </span>
-            <p className="text-xs text-[#191919] dark:text-[#F2F0F7] leading-relaxed">{positioning}</p>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#5A5852] dark:text-[#A3A0B0] font-semibold">
+                Strategic Positioning &amp; Moat
+              </span>
+              {onReviseBlueprint && !editingPositioning && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPositioningDraft(positioning);
+                    setEditingPositioning(true);
+                  }}
+                  className="text-[10px] font-mono text-violet-700 dark:text-[#A78BFA] hover:underline flex items-center gap-1 cursor-pointer"
+                >
+                  <Edit3 className="w-3 h-3" /> Edit
+                </button>
+              )}
+            </div>
+            {editingPositioning ? (
+              <div className="space-y-2 pt-1">
+                <textarea
+                  rows={3}
+                  value={positioningDraft}
+                  onChange={(e) => setPositioningDraft(e.target.value)}
+                  className="w-full text-xs text-[#191919] dark:text-[#F2F0F7] bg-white dark:bg-[#17171E] p-2.5 rounded-lg border border-violet-400 dark:border-[#A78BFA] focus:outline-none"
+                />
+                <div className="flex items-center gap-2 justify-end">
+                  <button
+                    type="button"
+                    disabled={saving}
+                    onClick={() => setEditingPositioning(false)}
+                    className="px-2.5 py-1 text-[11px] rounded-lg border border-black/[0.1] dark:border-white/[0.1] text-[#5A5852] dark:text-[#A3A0B0] flex items-center gap-1 cursor-pointer"
+                  >
+                    <X className="w-3 h-3" /> Cancel
+                  </button>
+                  <button
+                    type="button"
+                    disabled={saving || !positioningDraft.trim()}
+                    onClick={async () => {
+                      if (!onReviseBlueprint) return;
+                      setSaving(true);
+                      try {
+                        await onReviseBlueprint(
+                          { ...payload, campaign_positioning: positioningDraft.trim() },
+                          "Updated strategic positioning inline"
+                        );
+                        setEditingPositioning(false);
+                      } finally {
+                        setSaving(false);
+                      }
+                    }}
+                    className="px-2.5 py-1 text-[11px] font-semibold rounded-lg bg-violet-600 text-white flex items-center gap-1 cursor-pointer disabled:opacity-50"
+                  >
+                    <Check className="w-3 h-3" /> {saving ? "Saving..." : "Save"}
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <p className="text-xs text-[#191919] dark:text-[#F2F0F7] leading-relaxed">{positioning}</p>
+            )}
           </div>
         )}
 
@@ -155,6 +217,26 @@ export function BlueprintPanel({ payload }: BlueprintPanelProps) {
                       <span className="text-[10px] font-mono text-rose-700 dark:text-rose-400 flex items-center gap-1 font-semibold">
                         <XCircle className="w-3 h-3" /> Rejected
                       </span>
+                    )}
+                    {!isRejected && !isSelected && onReviseBlueprint && (
+                      <button
+                        type="button"
+                        disabled={saving}
+                        onClick={async () => {
+                          setSaving(true);
+                          try {
+                            await onReviseBlueprint(
+                              { ...payload, selected_territory_ids: [tid] },
+                              `Switched selected creative territory to ${tid}`
+                            );
+                          } finally {
+                            setSaving(false);
+                          }
+                        }}
+                        className="text-[10px] font-mono text-violet-700 dark:text-[#A78BFA] hover:underline cursor-pointer disabled:opacity-50"
+                      >
+                        Select
+                      </button>
                     )}
                   </div>
                   <p className="font-bold text-[#191919] dark:text-[#F2F0F7]">{t.name}</p>

@@ -4,7 +4,7 @@ import enum
 import uuid
 from datetime import datetime
 
-from sqlalchemy import DateTime, Enum, ForeignKey, Integer, String, func
+from sqlalchemy import DateTime, Enum, ForeignKey, Index, Integer, String, func
 from sqlalchemy.dialects.postgresql import JSON, UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -62,4 +62,9 @@ class Campaign(Base):
     approved_by: Mapped["User | None"] = relationship("User")  # noqa: F821
     deliverables: Mapped[list["Deliverable"]] = relationship(  # noqa: F821
         "Deliverable", back_populates="campaign", cascade="all, delete-orphan"
+    )
+
+    __table_args__ = (
+        Index("idx_campaigns_client_created", "client_id", "created_at"),
+        Index("idx_campaigns_status", "status"),
     )

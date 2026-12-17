@@ -4,7 +4,7 @@ import enum
 import uuid
 from datetime import date, datetime
 
-from sqlalchemy import Date, DateTime, Enum, ForeignKey, Integer, String, func
+from sqlalchemy import Date, DateTime, Enum, ForeignKey, Index, Integer, String, func
 from sqlalchemy.dialects.postgresql import UUID
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -93,6 +93,11 @@ class Deliverable(Base):
     )
     review_tokens: Mapped[list["ReviewToken"]] = relationship(  # noqa: F821
         "ReviewToken", back_populates="deliverable", cascade="all, delete-orphan"
+    )
+
+    __table_args__ = (
+        Index("idx_deliverables_status", "status"),
+        Index("idx_deliverables_campaign_status", "campaign_id", "status"),
     )
 
     @property

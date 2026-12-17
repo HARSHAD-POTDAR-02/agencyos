@@ -343,11 +343,47 @@ export const campaignApi = {
   create: (agencyId: string, clientId: string, data: Record<string, unknown>, token: string) =>
     apiFetch(`/agencies/${agencyId}/clients/${clientId}/campaigns`, { method: "POST", body: data, token }),
 
-  list: (agencyId: string, clientId: string, token: string) =>
-    apiFetch(`/agencies/${agencyId}/clients/${clientId}/campaigns`, { token }),
+  list: (agencyId: string, clientId: string, token: string, summary = false) =>
+    apiFetch(`/agencies/${agencyId}/clients/${clientId}/campaigns${summary ? "?summary=true" : ""}`, { token }),
 
   get: (agencyId: string, campaignId: string, token: string) =>
     apiFetch(`/agencies/${agencyId}/campaigns/${campaignId}`, { token }),
+
+  updateBlueprint: (
+    clientId: string,
+    campaignId: string,
+    data: {
+      campaign_theme?: string;
+      primary_objective?: string;
+      campaign_positioning?: string;
+      selected_territory_ids?: string[];
+      target_audience_segments?: string[];
+      core_strategic_angles?: string[];
+    },
+    token: string
+  ) =>
+    apiFetch<{
+      campaign_id: string;
+      blueprint_version: number;
+      stale_deliverables_count: number;
+      updated_fields: string[];
+    }>(`/clients/${clientId}/campaigns/${campaignId}/blueprint`, {
+      method: "PATCH",
+      body: data,
+      token,
+    }),
+
+  postCampaignLearnings: (
+    clientId: string,
+    campaignId: string,
+    data: { campaign_metrics?: Record<string, unknown>; notes?: string },
+    token: string
+  ) =>
+    apiFetch<any>(`/clients/${clientId}/campaigns/${campaignId}/post-campaign-learnings`, {
+      method: "POST",
+      body: data,
+      token,
+    }),
 
   listDiscussion: (agencyId: string, campaignId: string, token: string) =>
     apiFetch<Array<{

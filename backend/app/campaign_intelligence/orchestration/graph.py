@@ -246,10 +246,11 @@ def create_campaign_graph(
     workflow.add_node("content_architect", content_architect_node)
     workflow.add_node("quality_evaluator", quality_evaluator_node)
 
-    # Phase 1 sequential hypothesis-driven pipeline
+    # Phase 1: Parallel intelligence gathering (Brand Intelligence + Performance Analysis)
+    # before Strategy Initial Ideation
     workflow.add_edge(START, "brand_intelligence")
-    workflow.add_edge("brand_intelligence", "performance_analysis")
-    workflow.add_edge("performance_analysis", "strategy_ideation")
+    workflow.add_edge(START, "performance_analysis")
+    workflow.add_edge(["brand_intelligence", "performance_analysis"], "strategy_ideation")
     workflow.add_edge("strategy_ideation", "market_research")
     workflow.add_edge("market_research", "campaign_strategist")
     workflow.add_edge("campaign_strategist", "strategic_qa")

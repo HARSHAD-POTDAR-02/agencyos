@@ -536,7 +536,15 @@ export function ContextualCanvas({
         )}
 
         {artifact.type === "campaign_blueprint" && (
-          <BlueprintPanel payload={artifact.payload as any} />
+          <BlueprintPanel
+            payload={artifact.payload as any}
+            onReviseBlueprint={
+              onReviseArtifact
+                ? (updatedPayload, summary) =>
+                    onReviseArtifact(artifact.id, updatedPayload, summary)
+                : undefined
+            }
+          />
         )}
 
         {artifact.type === "brand_positioning" && (
