@@ -250,6 +250,39 @@ class CampaignStrategy(BaseModel):
     campaign_positioning: str = Field(default="")
     execution_mode: Literal["copilot", "autopilot"] = "copilot"
 
+    @field_validator("blueprint_version", "context_version", mode="before")
+    @classmethod
+    def normalize_min_version(cls, v: Any) -> int:
+        try:
+            iv = int(v)
+            return iv if iv >= 1 else 1
+        except (TypeError, ValueError):
+            return 1
+
+    @field_validator("rejected_territories", mode="before")
+    @classmethod
+    def normalize_rejected_territories(cls, v: Any) -> list[dict[str, str]]:
+        if not isinstance(v, list):
+            return []
+        out: list[dict[str, str]] = []
+        for item in v:
+            if isinstance(item, dict):
+                out.append({str(k): str(val) for k, val in item.items() if val is not None})
+            elif isinstance(item, str) and item.strip():
+                text = item.strip()
+                m = re.match(r"^(T\d+)\b[\s:\-]*(.*)$", text, flags=re.IGNORECASE)
+                if m:
+                    out.append({"territory_id": m.group(1).upper(), "reason": m.group(2).strip() or text})
+                else:
+                    out.append({"territory_id": "rejected", "reason": text})
+        return out
+
+    @field_validator("execution_mode", mode="before")
+    @classmethod
+    def normalize_execution_mode(cls, v: Any) -> str:
+        s = str(v or "").strip().lower()
+        return s if s in ("copilot", "autopilot") else "copilot"
+
     @model_validator(mode="before")
     @classmethod
     def populate_cadence(cls, data: Any) -> Any:
