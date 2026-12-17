@@ -59,20 +59,20 @@ class Client(Base):
     agency: Mapped["Agency"] = relationship("Agency")  # noqa: F821
     account_manager: Mapped["User | None"] = relationship("User")  # noqa: F821
     brand_profiles: Mapped[list["BrandProfile"]] = relationship(  # noqa: F821
-        "BrandProfile", back_populates="client", lazy="selectin"
+        "BrandProfile", back_populates="client"
     )
     contracts: Mapped[list["Contract"]] = relationship(  # noqa: F821
-        "Contract", back_populates="client", lazy="selectin"
+        "Contract", back_populates="client"
     )
     campaigns: Mapped[list["Campaign"]] = relationship(  # noqa: F821
-        "Campaign", back_populates="client", lazy="selectin"
+        "Campaign", back_populates="client"
     )
     reviewers: Mapped[list["ClientReviewer"]] = relationship(  # noqa: F821
-        "ClientReviewer", back_populates="client", lazy="selectin", cascade="all, delete-orphan"
+        "ClientReviewer", back_populates="client", cascade="all, delete-orphan"
     )
     social_accounts: Mapped[list["ClientSocialAccount"]] = relationship(  # noqa: F821
-        "ClientSocialAccount", back_populates="client", lazy="selectin", cascade="all, delete-orphan"
+        "ClientSocialAccount", back_populates="client", cascade="all, delete-orphan"
     )
     historical_posts: Mapped[list["ClientHistoricalPost"]] = relationship(  # noqa: F821
-        "ClientHistoricalPost", back_populates="client", lazy="selectin", cascade="all, delete-orphan"
+        "ClientHistoricalPost", back_populates="client", cascade="all, delete-orphan"
     )

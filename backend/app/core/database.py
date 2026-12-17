@@ -70,8 +70,9 @@ def _normalize_database_urls(
     async_connect_args: dict = {}
     if needs_ssl:
         async_connect_args["ssl"] = "require"
-    if is_neon or "-pooler" in (parsed_async.netloc or "").lower():
-        # Crucial for PgBouncer / Neon transaction poolers:
+    netloc_lower = (parsed_async.netloc or "").lower()
+    if is_neon or "-pooler" in netloc_lower or ".pooler." in netloc_lower or "pooler.supabase.com" in netloc_lower:
+        # Crucial for PgBouncer / Supabase / Neon transaction poolers:
         async_connect_args["statement_cache_size"] = 0
 
     async_kwargs = {

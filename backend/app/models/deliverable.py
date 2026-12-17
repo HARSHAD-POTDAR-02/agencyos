@@ -80,19 +80,19 @@ class Deliverable(Base):
     )  # noqa: F821
     scope_item: Mapped["ScopeItem | None"] = relationship("ScopeItem")  # noqa: F821
     tasks: Mapped[list["Task"]] = relationship(  # noqa: F821
-        "Task", back_populates="deliverable", lazy="selectin", cascade="all, delete-orphan"
+        "Task", back_populates="deliverable", cascade="all, delete-orphan"
     )
     content_versions: Mapped[list["ContentVersion"]] = relationship(  # noqa: F821
         "ContentVersion", back_populates="deliverable", lazy="selectin", cascade="all, delete-orphan"
     )
     comments: Mapped[list["DeliverableComment"]] = relationship(  # noqa: F821
-        "DeliverableComment", back_populates="deliverable", lazy="selectin", cascade="all, delete-orphan"
+        "DeliverableComment", back_populates="deliverable", cascade="all, delete-orphan"
     )
     publication_jobs: Mapped[list["PublicationJob"]] = relationship(  # noqa: F821
-        "PublicationJob", back_populates="deliverable", lazy="selectin", cascade="all, delete-orphan"
+        "PublicationJob", back_populates="deliverable", cascade="all, delete-orphan"
     )
     review_tokens: Mapped[list["ReviewToken"]] = relationship(  # noqa: F821
-        "ReviewToken", back_populates="deliverable", lazy="selectin", cascade="all, delete-orphan"
+        "ReviewToken", back_populates="deliverable", cascade="all, delete-orphan"
     )
 
     @property
