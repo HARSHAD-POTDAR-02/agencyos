@@ -1,8 +1,12 @@
+import uuid
+from unittest.mock import patch
+
 from app.services.google_drive_importer import (
     _extract_confirm_params,
     _parse_filename_from_cd,
     extract_google_drive_file_id,
 )
+from app.services.google_drive_service import build_google_oauth_url
 
 
 def test_extract_google_drive_file_id_variants():
@@ -23,3 +27,15 @@ def test_extract_confirm_params_from_virus_scan_html():
     params = _extract_confirm_params(html, "file123")
     assert params == {"id": "file123", "export": "download", "confirm": "t", "uuid": "u-123"}
     assert _extract_confirm_params("<html>Sign in</html>", "file123") is None
+
+
+def test_build_google_oauth_url_includes_agency_state_and_offline_access():
+    aid = uuid.uuid4()
+    with patch("app.services.google_drive_service.settings.GOOGLE_CLIENT_ID", "test-client-id"), patch(
+        "app.services.google_drive_service.settings.GOOGLE_CLIENT_SECRET", "test-secret"
+    ):
+        url = build_google_oauth_url(aid, "https://app.breiva.in/settings")
+    assert "client_id=test-client-id" in url
+    assert "access_type=offline" in url
+    assert f"state=gdrive%3A{aid}" in url
+    assert "drive.readonly" in url

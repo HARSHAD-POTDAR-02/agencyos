@@ -64,7 +64,15 @@ from app.services.tenant_service import (
     get_client_for_agency,
 )
 from app.services.storage_service import save_file
-from app.services.google_drive_importer import GoogleDriveImportError, import_google_drive_file
+from app.services.google_drive_importer import (
+    GoogleDriveImportError,
+    extract_google_drive_file_id,
+    import_google_drive_file,
+)
+from app.services.google_drive_service import (
+    download_authenticated_drive_file,
+    get_agency_google_drive_token,
+)
 from app.services.tunnel_service import get_effective_media_url, get_effective_public_base_url
 
 router = APIRouter(prefix="/agencies/{agency_id}", tags=["publishing"])
@@ -185,19 +193,53 @@ async def upload_reel_cover(
     deliverable_id: uuid.UUID,
     file: UploadFile | None = File(None),
     drive_url: str | None = Form(None),
+    drive_file_id: str | None = Form(None),
     membership: Membership = Depends(require_agency_member),
     db: AsyncSession = Depends(get_db),
 ) -> ReelCoverUploadResponse:
-    """Upload a custom cover image for an Instagram Reel (via file or Google Drive link) to storage."""
+    """Upload a custom cover image for an Instagram Reel (via file, Drive picker ID, or Drive link) to storage."""
     deliverable = await assert_deliverable_belongs_to_agency(deliverable_id, agency_id, db)
 
-    if drive_url and drive_url.strip():
+    if drive_file_id and drive_file_id.strip():
+        drive_token = await get_agency_google_drive_token(agency_id, db)
+        if not drive_token:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Google Drive is not connected. Connect it in Settings -> Integrations.",
+            )
         try:
-            imported = await import_google_drive_file(
-                drive_url.strip(),
+            imported = await download_authenticated_drive_file(
+                drive_token,
+                drive_file_id.strip(),
                 deliverable.id,
                 allowed_image_only=True,
             )
+        except GoogleDriveImportError as e:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+        final_key = ensure_instagram_compatible_image(imported.storage_key) or imported.storage_key
+        return ReelCoverUploadResponse(
+            cover_url=get_effective_media_url(final_key),
+            storage_key=final_key,
+            file_name=imported.file_name or "reel_cover.jpg",
+        )
+
+    if drive_url and drive_url.strip():
+        drive_token = await get_agency_google_drive_token(agency_id, db)
+        fid = extract_google_drive_file_id(drive_url.strip())
+        try:
+            if drive_token and fid:
+                try:
+                    imported = await download_authenticated_drive_file(
+                        drive_token, fid, deliverable.id, allowed_image_only=True
+                    )
+                except GoogleDriveImportError:
+                    imported = await import_google_drive_file(
+                        drive_url.strip(), deliverable.id, allowed_image_only=True
+                    )
+            else:
+                imported = await import_google_drive_file(
+                    drive_url.strip(), deliverable.id, allowed_image_only=True
+                )
         except GoogleDriveImportError as e:
             raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
         final_key = ensure_instagram_compatible_image(imported.storage_key) or imported.storage_key

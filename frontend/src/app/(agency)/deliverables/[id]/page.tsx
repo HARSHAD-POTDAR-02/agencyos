@@ -9,6 +9,7 @@ import { agencyApi, deliverableApi, approvalApi, publishingApi, reviewApi, API_B
 import { useAgencyWebSocket } from "@/lib/websocket-context";
 import PublishModal from "@/components/publishing/PublishModal";
 import { ShareReviewModal } from "@/components/ShareReviewModal";
+import { GoogleDrivePickerModal, DrivePickedFile } from "@/components/integrations/GoogleDrivePickerModal";
 import {
   ArrowLeft,
   Upload,
@@ -180,6 +181,8 @@ function DeliverableDetailContent() {
   const [uploadTaskId, setUploadTaskId] = useState<string>(taskIdParam || "none");
   const [uploadFiles, setUploadFiles] = useState<File[]>([]);
   const [uploadDriveLinks, setUploadDriveLinks] = useState("");
+  const [uploadDrivePickedFiles, setUploadDrivePickedFiles] = useState<DrivePickedFile[]>([]);
+  const [showDrivePicker, setShowDrivePicker] = useState(false);
   const [uploadCaption, setUploadCaption] = useState("");
   const [uploadNotes, setUploadNotes] = useState("");
   const [uploading, setUploading] = useState(false);
@@ -365,7 +368,13 @@ function DeliverableDetailContent() {
 
   const handleUploadVersion = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!effectiveAgencyId || !token || !id || (uploadFiles.length === 0 && !uploadDriveLinks.trim())) return;
+    if (
+      !effectiveAgencyId ||
+      !token ||
+      !id ||
+      (uploadFiles.length === 0 && !uploadDriveLinks.trim() && uploadDrivePickedFiles.length === 0)
+    )
+      return;
 
     try {
       setUploading(true);
@@ -379,6 +388,7 @@ function DeliverableDetailContent() {
       if (uploadDriveLinks.trim()) {
         formData.append("drive_url", uploadDriveLinks.trim());
       }
+      uploadDrivePickedFiles.forEach((df) => formData.append("drive_file_ids", df.id));
       if (uploadCaption.trim()) formData.append("caption", uploadCaption.trim());
       if (uploadNotes.trim()) formData.append("notes", uploadNotes.trim());
       if (uploadTaskId && uploadTaskId !== "none") {
@@ -396,6 +406,7 @@ function DeliverableDetailContent() {
       setShowUploadModal(false);
       setUploadFiles([]);
       setUploadDriveLinks("");
+      setUploadDrivePickedFiles([]);
       setUploadCaption("");
       setUploadNotes("");
 
@@ -1921,19 +1932,49 @@ function DeliverableDetailContent() {
               </div>
 
               {/* Or Import from Google Drive */}
-              <div>
-                <label className="text-xs font-mono font-medium text-[#191919] dark:text-[#F2F0F7] block mb-1.5">
-                  Or Import from Google Drive Link(s) (1 per line, optional)
-                </label>
+              <div className="space-y-2">
+                <div className="flex items-center justify-between gap-2">
+                  <label className="text-xs font-mono font-medium text-[#191919] dark:text-[#F2F0F7]">
+                    Or Import from Google Drive
+                  </label>
+                  <button
+                    type="button"
+                    onClick={() => setShowDrivePicker(true)}
+                    className="px-2.5 py-1 rounded-lg bg-[#20202A] hover:bg-[#282836] border border-white/[0.1] text-[11px] font-semibold text-[#A78BFA] cursor-pointer"
+                  >
+                    Pick from Connected Drive
+                  </button>
+                </div>
+                {uploadDrivePickedFiles.length > 0 && (
+                  <div className="space-y-1">
+                    {uploadDrivePickedFiles.map((df) => (
+                      <div
+                        key={df.id}
+                        className="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-[#A78BFA]/10 border border-[#A78BFA]/30 text-xs"
+                      >
+                        <span className="truncate font-medium text-[#191919] dark:text-[#F2F0F7]">{df.name}</span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setUploadDrivePickedFiles((prev) => prev.filter((x) => x.id !== df.id))
+                          }
+                          className="text-[11px] text-rose-400 hover:underline ml-2 shrink-0 cursor-pointer"
+                        >
+                          Remove
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
                 <textarea
                   rows={2}
                   value={uploadDriveLinks}
                   onChange={(e) => setUploadDriveLinks(e.target.value)}
-                  placeholder="https://drive.google.com/file/d/.../view (Anyone with the link can view)"
+                  placeholder="Or paste shared Google Drive link(s), 1 per line..."
                   className="w-full text-xs text-[#191919] dark:text-[#F2F0F7] bg-[#F7F6F3] dark:bg-[#0D0D11] border border-black/[0.08] dark:border-white/[0.08] rounded-xl p-2.5 focus:outline-none focus:border-[#2383E2] dark:focus:border-[#A78BFA] font-mono placeholder-[#6B6A65]/60 dark:placeholder-[#A3A0B0]/60"
                 />
-                <p className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] mt-1">
-                  Files are streamed directly into Backblaze B2 storage. Multiple links create a carousel.
+                <p className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0]">
+                  Files are streamed directly into Backblaze B2 storage. Multiple items create a carousel.
                 </p>
               </div>
 
@@ -1975,7 +2016,12 @@ function DeliverableDetailContent() {
                 </button>
                 <button
                   type="submit"
-                  disabled={uploading || (uploadFiles.length === 0 && !uploadDriveLinks.trim())}
+                  disabled={
+                    uploading ||
+                    (uploadFiles.length === 0 &&
+                      !uploadDriveLinks.trim() &&
+                      uploadDrivePickedFiles.length === 0)
+                  }
                   className="inline-flex items-center gap-2 px-5 py-2 text-xs font-semibold text-[#101014] bg-[#A78BFA] hover:bg-[#B69BFF] rounded-xl shadow-[0_0_12px_rgba(167,139,250,0.25)] disabled:opacity-50 transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
                 >
                   {uploading ? (
@@ -2245,6 +2291,23 @@ function DeliverableDetailContent() {
           suggestedName={shareModalState.suggestedName}
           onEmailSent={async () => {
             await fetchDeliverable();
+          }}
+        />
+      )}
+
+      {effectiveAgencyId && token && (
+        <GoogleDrivePickerModal
+          isOpen={showDrivePicker}
+          onClose={() => setShowDrivePicker(false)}
+          agencyId={effectiveAgencyId}
+          token={token}
+          maxSelect={10}
+          onSelect={(picked) => {
+            setUploadDrivePickedFiles((prev) => {
+              const map = new Map(prev.map((x) => [x.id, x]));
+              picked.forEach((p) => map.set(p.id, p));
+              return Array.from(map.values()).slice(0, 10);
+            });
           }}
         />
       )}

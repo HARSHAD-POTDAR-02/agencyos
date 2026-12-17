@@ -38,7 +38,15 @@ from app.schemas.deliverable import ContentVersionOut, DeliverableDetailOut
 from app.schemas.campaign import DeliverableOut, DeliverableUpdate
 from app.services.credit_service import IMAGE_GENERATION_CREDIT_COST, precheck_agency_credits
 from app.services.storage_service import delete_file, save_file
-from app.services.google_drive_importer import GoogleDriveImportError, import_google_drive_file
+from app.services.google_drive_importer import (
+    GoogleDriveImportError,
+    extract_google_drive_file_id,
+    import_google_drive_file,
+)
+from app.services.google_drive_service import (
+    download_authenticated_drive_file,
+    get_agency_google_drive_token,
+)
 from app.services.tenant_service import assert_deliverable_belongs_to_agency
 from app.services.visual_generation_service import (
     VisualPreset,
@@ -247,6 +255,7 @@ async def upload_version(
     files: list[UploadFile] | None = File(None),
     drive_url: str | None = Form(None),
     drive_urls: list[str] | None = Form(None),
+    drive_file_ids: list[str] | None = Form(None),
     caption: str | None = Form(None),
     notes: str | None = Form(None),
     task_id: uuid.UUID | None = Form(None),
@@ -275,7 +284,8 @@ async def upload_version(
             if cleaned:
                 drive_link_list.append(cleaned)
 
-    total_assets = len(upload_list) + len(drive_link_list)
+    drive_file_id_list = [fid.strip() for fid in (drive_file_ids or []) if fid and fid.strip()]
+    total_assets = len(upload_list) + len(drive_link_list) + len(drive_file_id_list)
     if total_assets == 0:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
@@ -333,9 +343,40 @@ async def upload_version(
             "file_size_bytes": f_size,
         })
 
+    drive_token: str | None = None
+    if drive_link_list or drive_file_id_list:
+        drive_token = await get_agency_google_drive_token(agency_id, db)
+
+    for idx, fid in enumerate(drive_file_id_list):
+        if not drive_token:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="Google Drive is not connected. Connect it in Settings -> Integrations.",
+            )
+        try:
+            imported = await download_authenticated_drive_file(drive_token, fid, deliverable_id)
+        except GoogleDriveImportError as e:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+        if not primary_checksum:
+            primary_checksum = imported.checksum_sha256
+        total_size += imported.file_size_bytes or 0
+        saved_items.append({
+            "storage_key": imported.storage_key,
+            "file_name": imported.file_name or f"drive_file_{idx + 1}",
+            "file_type": imported.content_type,
+            "file_size_bytes": imported.file_size_bytes,
+        })
+
     for idx, d_url in enumerate(drive_link_list):
         try:
-            imported = await import_google_drive_file(d_url, deliverable_id)
+            fid = extract_google_drive_file_id(d_url)
+            if drive_token and fid:
+                try:
+                    imported = await download_authenticated_drive_file(drive_token, fid, deliverable_id)
+                except GoogleDriveImportError:
+                    imported = await import_google_drive_file(d_url, deliverable_id)
+            else:
+                imported = await import_google_drive_file(d_url, deliverable_id)
         except GoogleDriveImportError as e:
             raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
         if not primary_checksum:

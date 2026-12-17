@@ -3,6 +3,7 @@
 # and Alembic autogenerate can detect all tables.
 
 from app.models.agency import Agency  # noqa: F401
+from app.models.agency_integration import AgencyIntegration  # noqa: F401
 from app.models.user import Membership, RoleEnum, User  # noqa: F401
 from app.models.client import Client, ClientStatus  # noqa: F401
 from app.models.brand_profile import BrandProfile  # noqa: F401

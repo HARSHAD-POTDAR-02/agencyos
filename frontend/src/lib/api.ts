@@ -1376,14 +1376,16 @@ export const publishingApi = {
   uploadReelCover: (
     agencyId: string,
     deliverableId: string,
-    fileOrDriveUrl: File | string,
+    source: File | string | { driveFileId: string },
     token: string
   ) => {
     const formData = new FormData();
-    if (typeof fileOrDriveUrl === "string") {
-      formData.append("drive_url", fileOrDriveUrl);
+    if (typeof source === "string") {
+      formData.append("drive_url", source);
+    } else if (source && typeof source === "object" && "driveFileId" in source) {
+      formData.append("drive_file_id", source.driveFileId);
     } else {
-      formData.append("file", fileOrDriveUrl);
+      formData.append("file", source);
     }
     return apiFetch<{ cover_url: string; storage_key: string; file_name: string }>(
       `/agencies/${agencyId}/deliverables/${deliverableId}/reel-cover`,
@@ -2220,5 +2222,68 @@ export const wsApi = {
       body: { agency_id: agencyId },
       token,
     }),
+};
+
+export const integrationsApi = {
+  googleDriveStatus: (agencyId: string, token: string) =>
+    apiFetch<{
+      connected: boolean;
+      configured: boolean;
+      account_email?: string | null;
+      account_name?: string | null;
+      updated_at?: string | null;
+    }>(`/agencies/${agencyId}/integrations/google-drive/status`, { token }),
+
+  googleDriveAuthUrl: (agencyId: string, redirectUri: string, token: string) =>
+    apiFetch<{ auth_url: string }>(
+      `/agencies/${agencyId}/integrations/google-drive/auth-url?redirect_uri=${encodeURIComponent(redirectUri)}`,
+      { token }
+    ),
+
+  googleDriveCallback: (
+    agencyId: string,
+    data: { code: string; redirect_uri: string },
+    token: string
+  ) =>
+    apiFetch<{
+      connected: boolean;
+      configured: boolean;
+      account_email?: string | null;
+      account_name?: string | null;
+      updated_at?: string | null;
+    }>(`/agencies/${agencyId}/integrations/google-drive/callback`, {
+      method: "POST",
+      body: data,
+      token,
+    }),
+
+  disconnectGoogleDrive: (agencyId: string, token: string) =>
+    apiFetch<{ connected: boolean; configured: boolean }>(
+      `/agencies/${agencyId}/integrations/google-drive`,
+      { method: "DELETE", token }
+    ),
+
+  listGoogleDriveFiles: (
+    agencyId: string,
+    token: string,
+    opts?: { folderId?: string; q?: string; pageToken?: string }
+  ) => {
+    const params = new URLSearchParams();
+    if (opts?.folderId) params.set("folder_id", opts.folderId);
+    if (opts?.q) params.set("q", opts.q);
+    if (opts?.pageToken) params.set("page_token", opts.pageToken);
+    const qs = params.toString() ? `?${params.toString()}` : "";
+    return apiFetch<{
+      files: Array<{
+        id: string;
+        name: string;
+        mimeType: string;
+        size?: string;
+        modifiedTime?: string;
+        thumbnailLink?: string;
+      }>;
+      next_page_token?: string | null;
+    }>(`/agencies/${agencyId}/integrations/google-drive/files${qs}`, { token });
+  },
 };
 

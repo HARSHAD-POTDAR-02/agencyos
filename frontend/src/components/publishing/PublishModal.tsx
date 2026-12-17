@@ -17,6 +17,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 import { socialApi, publishingApi, SocialAccount, PublishResult, ScheduleResponse } from "@/lib/api";
+import { GoogleDrivePickerModal } from "@/components/integrations/GoogleDrivePickerModal";
 
 function InstagramIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
@@ -111,6 +112,7 @@ export default function PublishModal({
   const [coverFileName, setCoverFileName] = useState<string>("");
   const [coverPreviewUrl, setCoverPreviewUrl] = useState<string>("");
   const [coverDriveLink, setCoverDriveLink] = useState<string>("");
+  const [showCoverDrivePicker, setShowCoverDrivePicker] = useState<boolean>(false);
   const [uploadingCover, setUploadingCover] = useState<boolean>(false);
   const [mediaUrlOverride, setMediaUrlOverride] = useState<string>("");
   const [manualUrl, setManualUrl] = useState<string>("");
@@ -925,26 +927,36 @@ export default function PublishModal({
                         </div>
                       )}
                       <div className="flex-1 space-y-2 min-w-0">
-                        <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#30303D] bg-[#17171E] hover:bg-[#20202A] text-xs font-medium text-[#F2F0F7] cursor-pointer transition-colors">
-                          {uploadingCover ? (
-                            <>
-                              <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#A78BFA]" />
-                              <span>Uploading cover...</span>
-                            </>
-                          ) : (
-                            <>
-                              <Upload className="w-3.5 h-3.5 text-[#A78BFA]" />
-                              <span>{coverFileName ? `Uploaded: ${coverFileName}` : "Upload Cover Image"}</span>
-                            </>
-                          )}
-                          <input
-                            type="file"
-                            accept="image/jpeg,image/png,image/webp"
-                            onChange={handleCoverUpload}
+                        <div className="flex flex-wrap items-center gap-2">
+                          <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#30303D] bg-[#17171E] hover:bg-[#20202A] text-xs font-medium text-[#F2F0F7] cursor-pointer transition-colors">
+                            {uploadingCover ? (
+                              <>
+                                <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#A78BFA]" />
+                                <span>Uploading cover...</span>
+                              </>
+                            ) : (
+                              <>
+                                <Upload className="w-3.5 h-3.5 text-[#A78BFA]" />
+                                <span>{coverFileName ? `Uploaded: ${coverFileName}` : "Upload Cover Image"}</span>
+                              </>
+                            )}
+                            <input
+                              type="file"
+                              accept="image/jpeg,image/png,image/webp"
+                              onChange={handleCoverUpload}
+                              disabled={uploadingCover}
+                              className="hidden"
+                            />
+                          </label>
+                          <button
+                            type="button"
                             disabled={uploadingCover}
-                            className="hidden"
-                          />
-                        </label>
+                            onClick={() => setShowCoverDrivePicker(true)}
+                            className="px-2.5 py-1.5 rounded-lg border border-[#30303D] bg-[#17171E] hover:bg-[#20202A] text-xs font-medium text-[#A78BFA] cursor-pointer disabled:opacity-50"
+                          >
+                            Pick from Drive
+                          </button>
+                        </div>
                         {!coverStorageKey && (
                           <div className="flex items-center gap-1.5">
                             <input
@@ -1122,6 +1134,39 @@ export default function PublishModal({
           </div>
         </form>
       </div>
+
+      {effectiveAgencyId && token && (
+        <GoogleDrivePickerModal
+          isOpen={showCoverDrivePicker}
+          onClose={() => setShowCoverDrivePicker(false)}
+          agencyId={effectiveAgencyId}
+          token={token}
+          maxSelect={1}
+          imagesOnly={true}
+          onSelect={async (picked) => {
+            const first = picked[0];
+            if (!first) return;
+            setError(null);
+            setUploadingCover(true);
+            try {
+              const res = await publishingApi.uploadReelCover(
+                effectiveAgencyId,
+                deliverableId,
+                { driveFileId: first.id },
+                token
+              );
+              setCoverUrl(res.cover_url);
+              setCoverStorageKey(res.storage_key);
+              setCoverFileName(res.file_name || first.name);
+              setCoverPreviewUrl(res.cover_url);
+            } catch (err: any) {
+              setError(err.message || "Failed to import Reel cover from Google Drive");
+            } finally {
+              setUploadingCover(false);
+            }
+          }}
+        />
+      )}
     </div>
   );
 }

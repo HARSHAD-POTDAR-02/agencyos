@@ -17,9 +17,10 @@ import {
   AlertCircle,
   Key,
   Trash2,
+  HardDrive,
 } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
-import { agencyApi, authApi } from "@/lib/api";
+import { agencyApi, authApi, integrationsApi } from "@/lib/api";
 
 export default function SettingsPage() {
   const router = useRouter();
@@ -43,6 +44,14 @@ export default function SettingsPage() {
   const [deletePassword, setDeletePassword] = useState("");
   const [deletingAccount, setDeletingAccount] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [driveStatus, setDriveStatus] = useState<{
+    connected: boolean;
+    configured: boolean;
+    account_email?: string | null;
+    account_name?: string | null;
+  } | null>(null);
+  const [driveBusy, setDriveBusy] = useState(false);
+  const [driveError, setDriveError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!token || !effectiveAgencyId) return;
@@ -59,6 +68,31 @@ export default function SettingsPage() {
       .getStorage(effectiveAgencyId, token)
       .then((s) => setStorageInfo(s))
       .catch(() => {});
+    integrationsApi
+      .googleDriveStatus(effectiveAgencyId, token)
+      .then((st) => setDriveStatus(st))
+      .catch(() => {});
+
+    // Handle Google Drive OAuth redirect callback
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("code");
+    const state = params.get("state") || "";
+    if (code && state.startsWith("gdrive:")) {
+      const redirectUri = `${window.location.origin}/settings`;
+      setDriveBusy(true);
+      setDriveError(null);
+      integrationsApi
+        .googleDriveCallback(effectiveAgencyId, { code, redirect_uri: redirectUri }, token)
+        .then((st) => {
+          setDriveStatus(st);
+          window.history.replaceState({}, "", window.location.pathname);
+        })
+        .catch((err: any) => {
+          setDriveError(err.message || "Failed to connect Google Drive");
+          window.history.replaceState({}, "", window.location.pathname);
+        })
+        .finally(() => setDriveBusy(false));
+    }
   }, [token, effectiveAgencyId]);
 
   // RBAC guard
@@ -384,6 +418,96 @@ export default function SettingsPage() {
                 }`}
               />
             </button>
+          </div>
+        </div>
+      </div>
+
+      {/* ── Section 3.5: Connected Integrations (Google Drive) ── */}
+      <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-6 shadow-xs bg-white dark:bg-[#17171E] space-y-4">
+        <div className="border-b border-black/[0.06] dark:border-white/[0.06] pb-3 flex items-center gap-2">
+          <HardDrive className="w-4 h-4 text-purple-600 dark:text-[#A78BFA]" />
+          <h3 className="font-heading font-bold text-sm text-[#191919] dark:text-[#F2F0F7]">
+            Connected Integrations
+          </h3>
+        </div>
+
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[#FBFBFA] dark:bg-[#101014]">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2">
+              <span className="text-xs font-bold text-[#191919] dark:text-[#F2F0F7]">Google Drive</span>
+              {driveStatus?.connected ? (
+                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-[#45B88A] border border-emerald-500/30">
+                  Connected
+                </span>
+              ) : (
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-black/[0.05] dark:bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0]">
+                  Not connected
+                </span>
+              )}
+            </div>
+            <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0]">
+              {driveStatus?.connected
+                ? `Connected as ${driveStatus.account_email || driveStatus.account_name || "Google Account"}. Browse folders & import Reels, carousels, and covers directly into Backblaze B2.`
+                : "Connect your agency Google Drive to browse folders and import private files directly into deliverables & Reel covers."}
+            </p>
+            {driveStatus && !driveStatus.configured && (
+              <p className="text-[11px] text-amber-600 dark:text-[#E5AA58]">
+                Server env missing <code>GOOGLE_CLIENT_ID</code> / <code>GOOGLE_CLIENT_SECRET</code>.
+              </p>
+            )}
+            {driveError && (
+              <p className="text-[11px] text-rose-500">{driveError}</p>
+            )}
+          </div>
+
+          <div className="shrink-0">
+            {driveStatus?.connected ? (
+              <button
+                type="button"
+                disabled={driveBusy}
+                onClick={async () => {
+                  if (!token || !effectiveAgencyId) return;
+                  setDriveBusy(true);
+                  setDriveError(null);
+                  try {
+                    const st = await integrationsApi.disconnectGoogleDrive(effectiveAgencyId, token);
+                    setDriveStatus(st);
+                  } catch (err: any) {
+                    setDriveError(err.message || "Failed to disconnect Google Drive");
+                  } finally {
+                    setDriveBusy(false);
+                  }
+                }}
+                className="px-4 py-2 rounded-xl border border-rose-500/30 bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 text-xs font-semibold cursor-pointer disabled:opacity-50"
+              >
+                {driveBusy ? "Disconnecting..." : "Disconnect"}
+              </button>
+            ) : (
+              <button
+                type="button"
+                disabled={driveBusy}
+                onClick={async () => {
+                  if (!token || !effectiveAgencyId) return;
+                  setDriveBusy(true);
+                  setDriveError(null);
+                  try {
+                    const redirectUri = `${window.location.origin}/settings`;
+                    const { auth_url } = await integrationsApi.googleDriveAuthUrl(
+                      effectiveAgencyId,
+                      redirectUri,
+                      token
+                    );
+                    window.location.href = auth_url;
+                  } catch (err: any) {
+                    setDriveError(err.message || "Could not start Google Drive OAuth");
+                    setDriveBusy(false);
+                  }
+                }}
+                className="px-4 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-semibold cursor-pointer disabled:opacity-50"
+              >
+                {driveBusy ? "Connecting..." : "Connect Google Drive"}
+              </button>
+            )}
           </div>
         </div>
       </div>

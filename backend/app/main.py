@@ -27,6 +27,7 @@ from app.routers import (
     clients,
     deliverables,
     engagement,
+    integrations,
     operational_workflows,
     portal,
     publishing,
@@ -157,6 +158,7 @@ app.include_router(campaigns.router)
 app.include_router(tasks.router)
 app.include_router(approvals.router)
 app.include_router(deliverables.router)
+app.include_router(integrations.router)
 app.include_router(portal.router)
 app.include_router(social.router)
 app.include_router(publishing.router)

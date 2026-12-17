@@ -107,6 +107,10 @@ class Settings(BaseSettings):
     META_WEBHOOK_VERIFY_TOKEN: str = "agencyos_meta_webhook_secret_2026"
     METRICS_SYNC_INTERVAL_MINUTES: int = 15
 
+    # Google Drive OAuth Integration
+    GOOGLE_CLIENT_ID: str = ""
+    GOOGLE_CLIENT_SECRET: str = ""
+
     # Outbound Email Automation (SMTP or Resend)
     SMTP_HOST: str = ""
     SMTP_PORT: int = 587
