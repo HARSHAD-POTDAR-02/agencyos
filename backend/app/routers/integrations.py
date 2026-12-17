@@ -88,6 +88,13 @@ async def google_drive_callback(
     except GoogleDriveOAuthError as e:
         raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
 
+    granted_scopes = str(token_info.get("scopes") or "")
+    if "drive" not in granted_scopes:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Google Drive permission was not granted. Please click 'Connect Google Drive' again and check the 'See and download all your Google Drive files' checkbox.",
+        )
+
     res = await db.execute(
         select(AgencyIntegration).where(
             AgencyIntegration.agency_id == agency_id,

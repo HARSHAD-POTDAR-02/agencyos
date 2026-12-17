@@ -213,6 +213,10 @@ async def list_drive_files(
         )
         if resp.status_code == 401:
             raise GoogleDriveOAuthError("Google Drive authorization expired. Please reconnect in Settings.")
+        if resp.status_code == 403 and "ACCESS_TOKEN_SCOPE_INSUFFICIENT" in resp.text:
+            raise GoogleDriveOAuthError(
+                "Google Drive permission was not granted during sign-in. Go to Settings -> Disconnect Google Drive, then Connect again and check the 'See and download all your Google Drive files' box."
+            )
         if resp.status_code >= 400:
             raise GoogleDriveOAuthError(f"Google Drive API error ({resp.status_code}): {resp.text}")
         return resp.json()
