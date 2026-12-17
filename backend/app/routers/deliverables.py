@@ -23,6 +23,7 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Upload
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
+from sqlalchemy.orm import selectinload
 
 from app.core.database import get_db
 from app.dependencies import get_current_user, require_agency_member
@@ -205,6 +206,16 @@ async def get_deliverable(
 ) -> DeliverableDetailOut:
     """Return a deliverable and its full content version history."""
     deliverable = await _get_deliverable_or_404(deliverable_id, agency_id, db)
+    res = await db.execute(
+        select(Deliverable)
+        .options(
+            selectinload(Deliverable.tasks),
+            selectinload(Deliverable.comments),
+            selectinload(Deliverable.content_versions),
+        )
+        .where(Deliverable.id == deliverable.id)
+    )
+    deliverable = res.scalar_one()
     return DeliverableDetailOut.model_validate(deliverable)
 
 
