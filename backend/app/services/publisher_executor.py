@@ -181,6 +181,21 @@ async def execute_publication_job(
     # When remote object storage (Backblaze B2) is active and we have a storage_key,
     # prefer a fresh B2 presigned URL so Meta pulls directly from B2 instead of Render RAM/disk.
     media_url = job.media_url_snapshot or ""
+    cover_url: str | None = None
+    if media_url.strip().startswith("{"):
+        try:
+            import json as _json
+            parsed_snap = _json.loads(media_url)
+            if isinstance(parsed_snap, dict):
+                media_url = str(parsed_snap.get("video_url") or "")
+                cover_skey = parsed_snap.get("cover_storage_key")
+                if cover_skey and str(cover_skey).strip():
+                    cover_url = get_effective_media_url(str(cover_skey).strip())
+                elif parsed_snap.get("cover_url"):
+                    cover_url = str(parsed_snap.get("cover_url")).strip()
+        except Exception:
+            pass
+
     if (
         version
         and version.storage_key
@@ -245,7 +260,7 @@ async def execute_publication_job(
                 )
             else:
                 is_video = bool(
-                    (job.media_url_snapshot or "").lower().endswith((".mp4", ".mov", ".m4v"))
+                    media_url.lower().endswith((".mp4", ".mov", ".m4v"))
                     or (file_type and "video" in file_type)
                 )
 
@@ -265,6 +280,7 @@ async def execute_publication_job(
                             share_to_feed=job.share_to_feed,
                             local_file_path=local_file_path,
                             file_type=file_type,
+                            cover_url=cover_url,
                         )
                 else:
                     # Ensure photo is converted to Instagram-compliant JPEG in sRGB
@@ -294,7 +310,7 @@ async def execute_publication_job(
                 )
             else:
                 is_video = bool(
-                    (job.media_url_snapshot or "").lower().endswith((".mp4", ".mov", ".m4v"))
+                    media_url.lower().endswith((".mp4", ".mov", ".m4v"))
                     or (file_type and "video" in file_type)
                 )
                 if is_video:

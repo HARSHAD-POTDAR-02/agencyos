@@ -10,7 +10,10 @@ import {
   Link2,
   Clock,
   Calendar,
-  Check
+  Check,
+  Image as ImageIcon,
+  Upload,
+  X
 } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 import { socialApi, publishingApi, SocialAccount, PublishResult, ScheduleResponse } from "@/lib/api";
@@ -103,6 +106,11 @@ export default function PublishModal({
   const [loadingAccounts, setLoadingAccounts] = useState<boolean>(false);
   const [captionText, setCaptionText] = useState<string>(caption || "");
   const [shareToFeed, setShareToFeed] = useState<boolean>(true);
+  const [coverUrl, setCoverUrl] = useState<string>("");
+  const [coverStorageKey, setCoverStorageKey] = useState<string>("");
+  const [coverFileName, setCoverFileName] = useState<string>("");
+  const [coverPreviewUrl, setCoverPreviewUrl] = useState<string>("");
+  const [uploadingCover, setUploadingCover] = useState<boolean>(false);
   const [mediaUrlOverride, setMediaUrlOverride] = useState<string>("");
   const [manualUrl, setManualUrl] = useState<string>("");
   const [publishing, setPublishing] = useState<boolean>(false);
@@ -238,6 +246,37 @@ export default function PublishModal({
     }
   }
 
+  const handleCoverUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file || !token || !effectiveAgencyId) return;
+    setError(null);
+    setUploadingCover(true);
+    const localPreview = URL.createObjectURL(file);
+    setCoverPreviewUrl(localPreview);
+    try {
+      const res = await publishingApi.uploadReelCover(effectiveAgencyId, deliverableId, file, token);
+      setCoverUrl(res.cover_url);
+      setCoverStorageKey(res.storage_key);
+      setCoverFileName(res.file_name || file.name);
+    } catch (err: any) {
+      setCoverPreviewUrl("");
+      setCoverUrl("");
+      setCoverStorageKey("");
+      setCoverFileName("");
+      setError(err.message || "Failed to upload Reel cover image");
+    } finally {
+      setUploadingCover(false);
+      e.target.value = "";
+    }
+  };
+
+  const clearCover = () => {
+    setCoverUrl("");
+    setCoverStorageKey("");
+    setCoverFileName("");
+    setCoverPreviewUrl("");
+  };
+
   const handleAction = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!token || !effectiveAgencyId) return;
@@ -263,6 +302,8 @@ export default function PublishModal({
             scheduled_at: scheduledIso,
             share_to_feed: shareToFeed,
             caption_override: captionText.trim() || undefined,
+            cover_url: !coverStorageKey && coverUrl.trim() ? coverUrl.trim() : undefined,
+            cover_storage_key: coverStorageKey || undefined,
           },
           token
         )) as ScheduleResponse;
@@ -284,6 +325,8 @@ export default function PublishModal({
             share_to_feed: shareToFeed,
             media_url_override: mediaUrlOverride.trim() || undefined,
             caption_override: captionText.trim() || undefined,
+            cover_url: !coverStorageKey && coverUrl.trim() ? coverUrl.trim() : undefined,
+            cover_storage_key: coverStorageKey || undefined,
           },
           token
         )) as PublishResult;
@@ -321,6 +364,7 @@ export default function PublishModal({
 
   const isSubmitDisabled =
     publishing ||
+    uploadingCover ||
     (actionIntent === "schedule" && (isPastTime || !currentAccount)) ||
     (actionIntent === "publish" && mode === "automated" && !currentAccount) ||
     (actionIntent === "publish" && mode === "manual" && !manualUrl.trim());
@@ -812,17 +856,86 @@ export default function PublishModal({
 
               {/* Instagram specific options */}
               {(selectedPlatform === "instagram" || selectedPlatform === "both") && isVideoOrReel && (
-                <div className="flex items-center gap-2">
-                  <input
-                    type="checkbox"
-                    id="share_to_feed"
-                    checked={shareToFeed}
-                    onChange={(e) => setShareToFeed(e.target.checked)}
-                    className="w-4 h-4 rounded text-[#A78BFA] bg-[#101014] border-[#30303D] focus:ring-0 cursor-pointer"
-                  />
-                  <label htmlFor="share_to_feed" className="text-xs font-medium text-[#A3A0B0] cursor-pointer">
-                    Share Reel to main Profile Grid (recommended)
-                  </label>
+                <div className="space-y-3">
+                  <div className="flex items-center gap-2">
+                    <input
+                      type="checkbox"
+                      id="share_to_feed"
+                      checked={shareToFeed}
+                      onChange={(e) => setShareToFeed(e.target.checked)}
+                      className="w-4 h-4 rounded text-[#A78BFA] bg-[#101014] border-[#30303D] focus:ring-0 cursor-pointer"
+                    />
+                    <label htmlFor="share_to_feed" className="text-xs font-medium text-[#A3A0B0] cursor-pointer">
+                      Share Reel to main Profile Grid (recommended)
+                    </label>
+                  </div>
+
+                  {/* Custom Reel Cover Image */}
+                  <div className="p-3 rounded-xl border border-[#30303D] bg-[#101014] space-y-2.5">
+                    <div className="flex items-center justify-between">
+                      <label className="text-[11px] font-semibold text-[#A3A0B0] flex items-center gap-1.5">
+                        <ImageIcon className="w-3.5 h-3.5 text-[#A78BFA]" />
+                        <span>Custom Reel Cover Image (Optional)</span>
+                      </label>
+                      {(coverStorageKey || coverUrl.trim()) && (
+                        <button
+                          type="button"
+                          onClick={clearCover}
+                          className="text-[10px] text-[#71717A] hover:text-[#F2F0F7] flex items-center gap-1 cursor-pointer"
+                        >
+                          <X className="w-3 h-3" />
+                          <span>Remove</span>
+                        </button>
+                      )}
+                    </div>
+
+                    <div className="flex items-center gap-3">
+                      {(coverPreviewUrl || coverUrl.trim()) && (
+                        <div className="w-12 h-16 rounded-lg overflow-hidden border border-[#30303D] bg-[#17171E] shrink-0">
+                          <img
+                            src={coverPreviewUrl || coverUrl.trim()}
+                            alt="Reel cover preview"
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                      )}
+                      <div className="flex-1 space-y-2 min-w-0">
+                        <label className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#30303D] bg-[#17171E] hover:bg-[#20202A] text-xs font-medium text-[#F2F0F7] cursor-pointer transition-colors">
+                          {uploadingCover ? (
+                            <>
+                              <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#A78BFA]" />
+                              <span>Uploading cover...</span>
+                            </>
+                          ) : (
+                            <>
+                              <Upload className="w-3.5 h-3.5 text-[#A78BFA]" />
+                              <span>{coverFileName ? `Uploaded: ${coverFileName}` : "Upload Cover Image"}</span>
+                            </>
+                          )}
+                          <input
+                            type="file"
+                            accept="image/jpeg,image/png,image/webp"
+                            onChange={handleCoverUpload}
+                            disabled={uploadingCover}
+                            className="hidden"
+                          />
+                        </label>
+                        <input
+                          type="url"
+                          value={coverStorageKey ? "" : coverUrl}
+                          onChange={(e) => {
+                            setCoverStorageKey("");
+                            setCoverFileName("");
+                            setCoverPreviewUrl("");
+                            setCoverUrl(e.target.value);
+                          }}
+                          disabled={Boolean(coverStorageKey) || uploadingCover}
+                          placeholder={coverStorageKey ? "Using uploaded B2 cover image" : "Or paste public HTTPS cover image URL..."}
+                          className="w-full text-[11px] text-[#F2F0F7] px-2.5 py-1.5 rounded-lg border border-[#30303D] bg-[#17171E] focus:outline-none focus:border-[#A78BFA] font-mono disabled:opacity-60"
+                        />
+                      </div>
+                    </div>
+                  </div>
                 </div>
               )}
 

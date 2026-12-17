@@ -8,7 +8,7 @@ from datetime import datetime, timezone, timedelta
 
 logger = logging.getLogger(__name__)
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile, status
 from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -36,6 +36,7 @@ from app.schemas.publishing import (
     MonthlyReportOut,
     PublishDeliverableRequest,
     PublishDeliverableResponse,
+    ReelCoverUploadResponse,
     TopDeliverableItem,
     ScheduleDeliverableRequest,
     RescheduleDeliverableRequest,
@@ -62,6 +63,7 @@ from app.services.tenant_service import (
     assert_deliverable_belongs_to_agency,
     get_client_for_agency,
 )
+from app.services.storage_service import save_file
 from app.services.tunnel_service import get_effective_media_url, get_effective_public_base_url
 
 router = APIRouter(prefix="/agencies/{agency_id}", tags=["publishing"])
@@ -138,18 +140,71 @@ def _resolve_carousel_items(
     return items
 
 
+def _resolve_reel_cover_url(payload: Any) -> str | None:
+    """Resolve optional custom Reel cover URL from uploaded storage_key or explicit URL."""
+    cover_skey = getattr(payload, "cover_storage_key", None)
+    if cover_skey and str(cover_skey).strip():
+        return get_effective_media_url(str(cover_skey).strip())
+    cover_url = getattr(payload, "cover_url", None)
+    if cover_url and str(cover_url).strip():
+        return str(cover_url).strip()
+    return None
+
+
 def build_media_url_snapshot(
     deliverable: Deliverable,
     version: ContentVersion,
     payload: Any = None,
     fallback_url: str | None = None,
 ) -> str:
-    """Return JSON carousel slide array when 2+ slides exist, else single media URL."""
+    """Return JSON carousel slide array when 2+ slides exist, JSON reel+cover dict when cover is set, else single media URL."""
     import json as _json
     items = _resolve_carousel_items(payload, deliverable, version)
     if len(items) >= 2:
         return _json.dumps(items)
-    return fallback_url or get_effective_media_url(version.storage_key)
+    primary_url = fallback_url or get_effective_media_url(version.storage_key)
+    cover_skey = getattr(payload, "cover_storage_key", None)
+    cover_url = getattr(payload, "cover_url", None)
+    if (cover_skey and str(cover_skey).strip()) or (cover_url and str(cover_url).strip()):
+        snap: dict[str, str] = {"video_url": primary_url}
+        if cover_skey and str(cover_skey).strip():
+            snap["cover_storage_key"] = str(cover_skey).strip()
+        elif cover_url and str(cover_url).strip():
+            snap["cover_url"] = str(cover_url).strip()
+        return _json.dumps(snap)
+    return primary_url
+
+
+@router.post(
+    "/deliverables/{deliverable_id}/reel-cover",
+    response_model=ReelCoverUploadResponse,
+)
+async def upload_reel_cover(
+    agency_id: uuid.UUID,
+    deliverable_id: uuid.UUID,
+    file: UploadFile = File(...),
+    membership: Membership = Depends(require_agency_member),
+    db: AsyncSession = Depends(get_db),
+) -> ReelCoverUploadResponse:
+    """Upload a custom cover image for an Instagram Reel to storage and return its public URL."""
+    deliverable = await assert_deliverable_belongs_to_agency(deliverable_id, agency_id, db)
+
+    fname = (file.filename or "").lower()
+    ctype = (file.content_type or "").lower()
+    allowed_exts = (".jpg", ".jpeg", ".png", ".webp")
+    if not (ctype.startswith("image/") or fname.endswith(allowed_exts)):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Reel cover must be an image file (JPG, PNG, or WEBP).",
+        )
+
+    storage_key, _, _ = await save_file(file, deliverable.id)
+    final_key = ensure_instagram_compatible_image(storage_key) or storage_key
+    return ReelCoverUploadResponse(
+        cover_url=get_effective_media_url(final_key),
+        storage_key=final_key,
+        file_name=file.filename or "reel_cover.jpg",
+    )
 
 
 @router.post(
@@ -295,6 +350,7 @@ async def publish_deliverable(
                                 share_to_feed=payload.share_to_feed,
                                 local_file_path=local_file_str,
                                 file_type=latest_version.file_type,
+                                cover_url=_resolve_reel_cover_url(payload),
                             )
                         else:
                             # Ensure photo is converted to Instagram-compliant JPEG in sRGB
@@ -443,6 +499,7 @@ async def publish_deliverable(
                                 share_to_feed=payload.share_to_feed,
                                 local_file_path=local_file_str,
                                 file_type=latest_version.file_type,
+                                cover_url=_resolve_reel_cover_url(payload),
                             )
                         else:
                             ig_local_path, ig_storage_key = ensure_instagram_compatible_image(
@@ -1729,16 +1786,4 @@ async def list_scheduled_deliverables(
 
     return items
 
-
-def build_media_url_snapshot(
-    deliverable: Deliverable,
-    version: ContentVersion,
-    payload: Any = None,
-    fallback_url: str | None = None,
-) -> str:
-    """Return JSON carousel slide array when 2+ slides exist, else single media URL."""
-    items = _resolve_carousel_items(payload, deliverable, version)
-    if len(items) >= 2:
-        return json.dumps(items)
-    return fallback_url or get_effective_media_url(version.storage_key)
 

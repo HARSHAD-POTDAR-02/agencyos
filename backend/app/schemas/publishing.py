@@ -16,6 +16,8 @@ class PublishDeliverableRequest(BaseModel):
     content_version_ids: list[uuid.UUID] | None = None
     media_urls_override: list[str] | None = None
     share_to_feed: bool = True
+    cover_url: str | None = None
+    cover_storage_key: str | None = None
 
 
 class PublishDeliverableResponse(BaseModel):
@@ -59,6 +61,14 @@ class ScheduleDeliverableRequest(BaseModel):
     content_version_ids: list[uuid.UUID] | None = None
     media_urls_override: list[str] | None = None
     share_to_feed: bool = True
+    cover_url: str | None = None
+    cover_storage_key: str | None = None
+
+
+class ReelCoverUploadResponse(BaseModel):
+    cover_url: str
+    storage_key: str
+    file_name: str
 
 
 class RescheduleDeliverableRequest(BaseModel):

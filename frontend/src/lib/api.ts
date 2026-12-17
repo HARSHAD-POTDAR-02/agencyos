@@ -1254,6 +1254,8 @@ export const publishingApi = {
       content_version_ids?: string[];
       media_urls_override?: string[];
       share_to_feed?: boolean;
+      cover_url?: string;
+      cover_storage_key?: string;
     },
     token: string
   ) =>
@@ -1324,6 +1326,8 @@ export const publishingApi = {
       caption_override?: string;
       content_version_ids?: string[];
       share_to_feed?: boolean;
+      cover_url?: string;
+      cover_storage_key?: string;
     },
     token: string
   ) =>
@@ -1332,6 +1336,24 @@ export const publishingApi = {
       body: data,
       token,
     }),
+
+  uploadReelCover: (
+    agencyId: string,
+    deliverableId: string,
+    file: File,
+    token: string
+  ) => {
+    const formData = new FormData();
+    formData.append("file", file);
+    return apiFetch<{ cover_url: string; storage_key: string; file_name: string }>(
+      `/agencies/${agencyId}/deliverables/${deliverableId}/reel-cover`,
+      {
+        method: "POST",
+        body: formData,
+        token,
+      }
+    );
+  },
 
   reschedule: (
     agencyId: string,
