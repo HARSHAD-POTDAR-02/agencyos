@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";
 import { taskApi, agencyApi, reviewApi, deliverableApi, API_BASE, ScriptBlock, TaskChecklistItem, cortexApi } from "@/lib/api";
+import { GoogleDrivePickerModal, DrivePickedFile } from "@/components/integrations/GoogleDrivePickerModal";
 import { useAgencyWebSocket } from "@/lib/websocket-context";
 import {
   Brain,
@@ -323,6 +324,9 @@ function TaskWorkspaceContent() {
   const [caption, setCaption] = useState("");
   const [notes, setNotes] = useState("");
   const [selectedFiles, setSelectedFiles] = useState<File[]>([]);
+  const [driveLinks, setDriveLinks] = useState("");
+  const [drivePickedFiles, setDrivePickedFiles] = useState<DrivePickedFile[]>([]);
+  const [showDrivePicker, setShowDrivePicker] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState<string | null>(null);
 
@@ -1091,6 +1095,10 @@ function TaskWorkspaceContent() {
         } else if (selectedFiles.length === 1) {
           formData.append("file", selectedFiles[0]);
         }
+        if (driveLinks.trim()) {
+          formData.append("drive_url", driveLinks.trim());
+        }
+        drivePickedFiles.forEach((df) => formData.append("drive_file_ids", df.id));
         if (caption) formData.append("caption", caption);
         if (notes) formData.append("notes", notes);
       }
@@ -1106,6 +1114,8 @@ function TaskWorkspaceContent() {
       setHook("");
       setScriptBody("");
       setSelectedFiles([]);
+      setDriveLinks("");
+      setDrivePickedFiles([]);
 
       // Refresh task details
       await loadTask();
@@ -2580,6 +2590,51 @@ function TaskWorkspaceContent() {
                     </div>
 
                     <div>
+                      <div className="flex items-center justify-between gap-2 mb-1.5">
+                        <label className="block text-xs font-semibold text-[#A3A0B0]">
+                          Or Import from Google Drive
+                        </label>
+                        <button
+                          type="button"
+                          disabled={task.is_locked}
+                          onClick={() => setShowDrivePicker(true)}
+                          className="px-3 py-1 rounded-lg bg-[#A78BFA]/15 hover:bg-[#A78BFA]/25 border border-[#A78BFA]/40 text-xs font-semibold text-[#A78BFA] cursor-pointer disabled:opacity-50"
+                        >
+                          Pick from Connected Drive
+                        </button>
+                      </div>
+                      {drivePickedFiles.length > 0 && (
+                        <div className="mb-2 space-y-1">
+                          {drivePickedFiles.map((df) => (
+                            <div
+                              key={df.id}
+                              className="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-[#A78BFA]/10 border border-[#A78BFA]/30 text-xs text-[#F2F0F7]"
+                            >
+                              <span className="truncate">{df.name}</span>
+                              <button
+                                type="button"
+                                onClick={() =>
+                                  setDrivePickedFiles((prev) => prev.filter((x) => x.id !== df.id))
+                                }
+                                className="text-[11px] text-rose-400 hover:underline ml-2 cursor-pointer"
+                              >
+                                Remove
+                              </button>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+                      <textarea
+                        rows={2}
+                        disabled={task.is_locked}
+                        value={driveLinks}
+                        onChange={(e) => setDriveLinks(e.target.value)}
+                        placeholder="Or paste shared Google Drive link(s), 1 per line..."
+                        className="w-full bg-[#101014] text-xs text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 px-3.5 py-2 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-mono disabled:opacity-50"
+                      />
+                    </div>
+
+                    <div>
                       <label className="block text-xs font-semibold text-[#A3A0B0] mb-1">
                         Production Notes
                       </label>
@@ -3423,6 +3478,23 @@ function TaskWorkspaceContent() {
             initialReviewUrl={shareModalState.reviewUrl}
             suggestedEmail={shareModalState.suggestedEmail}
             suggestedName={shareModalState.suggestedName}
+          />
+        )}
+
+        {effectiveAgencyId && token && (
+          <GoogleDrivePickerModal
+            isOpen={showDrivePicker}
+            onClose={() => setShowDrivePicker(false)}
+            agencyId={effectiveAgencyId}
+            token={token}
+            maxSelect={10}
+            onSelect={(picked) => {
+              setDrivePickedFiles((prev) => {
+                const map = new Map(prev.map((x) => [x.id, x]));
+                picked.forEach((p) => map.set(p.id, p));
+                return Array.from(map.values()).slice(0, 10);
+              });
+            }}
           />
         )}
       </main>

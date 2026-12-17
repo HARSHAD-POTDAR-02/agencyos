@@ -39,6 +39,15 @@ from app.schemas.task import (
     TaskUpdate,
 )
 from app.services.storage_service import save_file, save_text_content
+from app.services.google_drive_importer import (
+    GoogleDriveImportError,
+    extract_google_drive_file_id,
+    import_google_drive_file,
+)
+from app.services.google_drive_service import (
+    download_authenticated_drive_file,
+    get_agency_google_drive_token,
+)
 from app.services.tenant_service import assert_deliverable_belongs_to_agency
 
 router = APIRouter(tags=["tasks"])
@@ -997,6 +1006,9 @@ async def submit_task_work(
     notes: str | None = Form(None),
     file: UploadFile | None = File(None),
     files: list[UploadFile] | None = File(None),
+    drive_url: str | None = Form(None),
+    drive_urls: list[str] | None = Form(None),
+    drive_file_ids: list[str] | None = Form(None),
     current_user: User = Depends(get_current_user),
     _: Membership = Depends(require_agency_member),
     db: AsyncSession = Depends(get_db),
@@ -1064,20 +1076,29 @@ async def submit_task_work(
     if file and file.filename:
         upload_list.append(file)
 
+    drive_link_list: list[str] = []
+    for raw_entry in ([drive_url] if drive_url else []) + (drive_urls or []):
+        for line in str(raw_entry).splitlines():
+            cleaned = line.strip()
+            if cleaned:
+                drive_link_list.append(cleaned)
+    drive_file_id_list = [fid.strip() for fid in (drive_file_ids or []) if fid and fid.strip()]
+
+    total_media = len(upload_list) + len(drive_link_list) + len(drive_file_id_list)
     carousel_items_payload: list[dict] | None = None
-    if len(upload_list) > 10:
+    if total_media > 10:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
             detail="Instagram/Facebook carousels support up to 10 slides per upload.",
         )
 
-    if len(upload_list) >= 2:
+    if total_media >= 1:
         saved_slides: list[dict] = []
         for idx, up_file in enumerate(upload_list):
             s_key, s_chk, s_size = await save_file(up_file, deliv_or_task_id)
             saved_slides.append(
                 {
-                    "index": idx,
+                    "index": len(saved_slides),
                     "storage_key": s_key,
                     "file_name": up_file.filename or f"slide_{idx + 1}",
                     "file_type": up_file.content_type or "application/octet-stream",
@@ -1085,17 +1106,69 @@ async def submit_task_work(
                     "checksum_sha256": s_chk,
                 }
             )
-        storage_key = saved_slides[0]["storage_key"]
-        checksum = saved_slides[0]["checksum_sha256"]
-        size = sum(s["file_size_bytes"] for s in saved_slides)
-        file_name = f"Carousel ({len(saved_slides)} slides)"
-        file_type = "carousel/mixed"
-        carousel_items_payload = saved_slides
-    elif len(upload_list) == 1:
-        single_file = upload_list[0]
-        storage_key, checksum, size = await save_file(single_file, deliv_or_task_id)
-        file_name = single_file.filename or "upload"
-        file_type = single_file.content_type or "application/octet-stream"
+
+        drive_token: str | None = None
+        if drive_link_list or drive_file_id_list:
+            drive_token = await get_agency_google_drive_token(agency_id, db)
+
+        for idx, fid in enumerate(drive_file_id_list):
+            if not drive_token:
+                raise HTTPException(
+                    status_code=status.HTTP_400_BAD_REQUEST,
+                    detail="Google Drive is not connected. Connect it in Settings -> Integrations.",
+                )
+            try:
+                imported = await download_authenticated_drive_file(drive_token, fid, deliv_or_task_id)
+            except GoogleDriveImportError as e:
+                raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+            saved_slides.append(
+                {
+                    "index": len(saved_slides),
+                    "storage_key": imported.storage_key,
+                    "file_name": imported.file_name or f"drive_slide_{idx + 1}",
+                    "file_type": imported.content_type or "application/octet-stream",
+                    "file_size_bytes": imported.file_size_bytes,
+                    "checksum_sha256": imported.checksum_sha256,
+                }
+            )
+
+        for idx, d_url in enumerate(drive_link_list):
+            try:
+                fid = extract_google_drive_file_id(d_url)
+                if drive_token and fid:
+                    try:
+                        imported = await download_authenticated_drive_file(drive_token, fid, deliv_or_task_id)
+                    except GoogleDriveImportError:
+                        imported = await import_google_drive_file(d_url, deliv_or_task_id)
+                else:
+                    imported = await import_google_drive_file(d_url, deliv_or_task_id)
+            except GoogleDriveImportError as e:
+                raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+            saved_slides.append(
+                {
+                    "index": len(saved_slides),
+                    "storage_key": imported.storage_key,
+                    "file_name": imported.file_name or f"drive_link_{idx + 1}",
+                    "file_type": imported.content_type or "application/octet-stream",
+                    "file_size_bytes": imported.file_size_bytes,
+                    "checksum_sha256": imported.checksum_sha256,
+                }
+            )
+
+        if len(saved_slides) >= 2:
+            storage_key = saved_slides[0]["storage_key"]
+            checksum = saved_slides[0]["checksum_sha256"]
+            size = sum(s["file_size_bytes"] for s in saved_slides)
+            file_name = f"Carousel ({len(saved_slides)} slides)"
+            file_type = "carousel/mixed"
+            carousel_items_payload = saved_slides
+        else:
+            only = saved_slides[0]
+            storage_key = only["storage_key"]
+            checksum = only["checksum_sha256"]
+            size = only["file_size_bytes"]
+            file_name = only["file_name"]
+            file_type = only["file_type"]
     else:
         # Script / Text submission
         lines = []
