@@ -123,16 +123,18 @@ async def list_agency_deliverables(
         query = query.where(func.lower(Deliverable.platform) == platform.lower())
     if deliverable_status:
         query = query.where(Deliverable.status == deliverable_status)
+    effective_cal_date = func.coalesce(Deliverable.scheduled_at, Deliverable.planned_date)
     if start_date:
-        query = query.where(Deliverable.planned_date >= start_date)
+        query = query.where(effective_cal_date >= start_date)
     if end_date:
-        query = query.where(Deliverable.planned_date <= end_date)
+        query = query.where(effective_cal_date <= end_date)
     if month and year:
         query = query.where(
-            func.extract("month", Deliverable.planned_date) == month,
-            func.extract("year", Deliverable.planned_date) == year,
+            func.extract("month", effective_cal_date) == month,
+            func.extract("year", effective_cal_date) == year,
         )
     elif year:
+        query = query.where(func.extract("year", effective_cal_date) == year)
         query = query.where(func.extract("year", Deliverable.planned_date) == year)
 
     query = query.order_by(Deliverable.planned_date.asc().nullslast(), Deliverable.created_at.desc())

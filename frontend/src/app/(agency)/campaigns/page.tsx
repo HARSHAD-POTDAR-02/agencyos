@@ -1800,7 +1800,7 @@ function CampaignStudioContent() {
   // Approve a specific version of a studio artifact
   const handleApproveVersion = async (artifactId: string, versionNumber: number) => {
     if (!token || !effectiveAgencyId) return;
-    if (!activeCampaignId) {
+    if (!activeCampaignId || artifactId.startsWith("strat-")) {
       setActiveArtifact((prev) =>
         prev && prev.id === artifactId ? { ...prev, status: "approved" } : prev
       );
@@ -1840,7 +1840,24 @@ function CampaignStudioContent() {
     changeSummary?: string
   ) => {
     if (!token || !effectiveAgencyId) return;
-    if (!activeCampaignId) {
+    if (!activeCampaignId || artifactId.startsWith("strat-")) {
+      if (artifactId.startsWith("strat-") && selectedClientId && activeCampaignId) {
+        try {
+          await campaignApi.updateBlueprint(
+            selectedClientId,
+            activeCampaignId,
+            {
+              campaign_positioning: revisedPayload.campaign_positioning,
+              selected_territory_ids: revisedPayload.selected_territory_ids,
+            },
+            token
+          );
+        } catch (err: any) {
+          console.error("Failed to update blueprint:", err);
+          alert(`Failed to update blueprint: ${err.message || err}`);
+          return;
+        }
+      }
       setActiveArtifact((prev) =>
         prev && prev.id === artifactId
           ? {

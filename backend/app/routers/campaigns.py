@@ -2849,6 +2849,30 @@ async def delete_campaign_discussion_message(
     return {"deleted": True}
 
 
+async def _assert_campaign_for_client(
+    campaign_id: uuid.UUID,
+    client_id: uuid.UUID,
+    current_user: User,
+    db: AsyncSession,
+) -> Campaign:
+    """Verify campaign belongs to client and current_user is a member of the client's agency."""
+    client = await db.get(Client, client_id)
+    if not client:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Client not found.")
+    mem_res = await db.execute(
+        select(Membership).where(
+            Membership.user_id == current_user.id,
+            Membership.agency_id == client.agency_id,
+        )
+    )
+    if not mem_res.scalars().first():
+        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Access denied.")
+    campaign = await db.get(Campaign, campaign_id)
+    if not campaign or campaign.client_id != client_id:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Campaign not found for this client.")
+    return campaign
+
+
 class BlueprintUpdateRequest(BaseModel):
     campaign_theme: str | None = None
     primary_objective: str | None = None
@@ -2875,7 +2899,7 @@ async def update_campaign_blueprint(
     increment blueprint_version, and mark downstream deliverables as 'stale'
     without discarding existing work.
     """
-    campaign = await assert_campaign_belongs_to_client(campaign_id, client_id, db)
+    campaign = await _assert_campaign_for_client(campaign_id, client_id, current_user, db)
     draft = dict(campaign.ai_plan_draft or {})
     prev_ver = int(draft.get("blueprint_version") or 1)
     new_ver = prev_ver + 1
@@ -2944,7 +2968,7 @@ async def generate_post_campaign_learnings(
     outcomes (with correlation-vs-causation & sample size guards) and stores
     validated learnings in Cortex memory.
     """
-    campaign = await assert_campaign_belongs_to_client(campaign_id, client_id, db)
+    campaign = await _assert_campaign_for_client(campaign_id, client_id, current_user, db)
     client = await db.get(Client, client_id)
     if not client:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Client not found.")
