@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useAuth } from "@/lib/auth-context";
 import { useAgencyWebSocket } from "@/lib/websocket-context";
 import { taskApi, clientApi, agencyApi, deliverableApi } from "@/lib/api";
+import { GoogleDrivePickerModal, DrivePickedFile } from "@/components/integrations/GoogleDrivePickerModal";
 import {
   Kanban,
   List,
@@ -32,6 +33,7 @@ import {
   Trash2,
   Palette,
   GripVertical,
+  Upload,
 } from "lucide-react";
 
 interface AgencyMember {
@@ -202,6 +204,55 @@ function TasksContent() {
 
   // Deliverables & Manual Task Creation State
   const [deliverables, setDeliverables] = useState<DeliverableOption[]>([]);
+  const [quickUploadTask, setQuickUploadTask] = useState<{ id: string; title: string; deliverable_id: string } | null>(null);
+  const [quickFiles, setQuickFiles] = useState<File[]>([]);
+  const [quickDriveLinks, setQuickDriveLinks] = useState("");
+  const [quickDrivePicked, setQuickDrivePicked] = useState<DrivePickedFile[]>([]);
+  const [showQuickDrivePicker, setShowQuickDrivePicker] = useState(false);
+  const [quickUploading, setQuickUploading] = useState(false);
+  const [quickUploadError, setQuickUploadError] = useState<string | null>(null);
+
+  const openQuickUpload = (task: { id: string; title: string; deliverable_id: string }) => {
+    setQuickUploadTask(task);
+    setQuickFiles([]);
+    setQuickDriveLinks("");
+    setQuickDrivePicked([]);
+    setQuickUploadError(null);
+  };
+
+  const handleQuickUploadSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!quickUploadTask || !effectiveAgencyId || !token) return;
+    if (quickFiles.length === 0 && !quickDriveLinks.trim() && quickDrivePicked.length === 0) return;
+    setQuickUploading(true);
+    setQuickUploadError(null);
+    try {
+      const formData = new FormData();
+      if (quickFiles.length >= 2) {
+        quickFiles.slice(0, 10).forEach((f) => formData.append("files", f));
+      } else if (quickFiles.length === 1) {
+        formData.append("file", quickFiles[0]);
+      }
+      if (quickDriveLinks.trim()) {
+        formData.append("drive_url", quickDriveLinks.trim());
+      }
+      quickDrivePicked.forEach((df) => formData.append("drive_file_ids", df.id));
+      formData.append("task_id", quickUploadTask.id);
+      await deliverableApi.uploadVersion(
+        effectiveAgencyId,
+        quickUploadTask.deliverable_id,
+        formData,
+        token
+      );
+      setQuickUploadTask(null);
+      await loadData();
+    } catch (err: any) {
+      setQuickUploadError(err.message || "Failed to upload asset");
+    } finally {
+      setQuickUploading(false);
+    }
+  };
+
   const [showNewModal, setShowNewModal] = useState(false);
   const [creatingTask, setCreatingTask] = useState(false);
   const [newTitle, setNewTitle] = useState("");
@@ -1202,6 +1253,25 @@ function TasksContent() {
 
                             <div className="flex items-center gap-2">
                               {t.deliverable_id && (
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.preventDefault();
+                                    e.stopPropagation();
+                                    openQuickUpload({
+                                      id: t.id,
+                                      title: t.title,
+                                      deliverable_id: t.deliverable_id!,
+                                    });
+                                  }}
+                                  className="text-[#A78BFA] hover:text-[#B69BFF] flex items-center gap-0.5 font-medium transition-colors cursor-pointer"
+                                  title="Upload file or import from Google Drive"
+                                >
+                                  <Upload className="w-2.5 h-2.5" />
+                                  <span>Upload / Drive</span>
+                                </button>
+                              )}
+                              {t.deliverable_id && (
                                 <Link
                                   href={`/deliverables/${t.deliverable_id}?task_id=${t.id}&from=tasks`}
                                   className="text-[#71717A] hover:text-[#F2F0F7] flex items-center gap-0.5 transition-colors"
@@ -1688,6 +1758,124 @@ function TasksContent() {
             </div>
           </div>
         </div>
+      )}
+
+      {/* Quick Upload / Google Drive Import Modal */}
+      {quickUploadTask && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4">
+          <div className="bg-[#17171E] border border-[#30303D] rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl text-[#F2F0F7]">
+            <div className="px-5 py-3.5 border-b border-[#30303D] bg-[#101014] flex items-center justify-between">
+              <div className="min-w-0">
+                <h3 className="text-sm font-bold truncate">Upload Asset / Import from Drive</h3>
+                <p className="text-[11px] text-[#A3A0B0] truncate">{quickUploadTask.title}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setQuickUploadTask(null)}
+                className="p-1 text-[#71717A] hover:text-[#F2F0F7] cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <form onSubmit={handleQuickUploadSubmit} className="p-5 space-y-4">
+              {quickUploadError && (
+                <div className="p-2.5 rounded-lg bg-[#E16F7B]/10 border border-[#E16F7B]/30 text-xs text-[#E16F7B]">
+                  {quickUploadError}
+                </div>
+              )}
+
+              <div className="space-y-2">
+                <label className="text-xs font-semibold text-[#A3A0B0] block">1. Upload from Computer</label>
+                <input
+                  type="file"
+                  multiple
+                  onChange={(e) => setQuickFiles(Array.from(e.target.files || []).slice(0, 10))}
+                  className="w-full text-xs text-[#A3A0B0] file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border file:border-[#30303D] file:text-xs file:font-semibold file:bg-[#20202A] file:text-[#F2F0F7] hover:file:bg-[#282836] cursor-pointer"
+                />
+              </div>
+
+              <div className="space-y-2 pt-2 border-t border-[#30303D]">
+                <div className="flex items-center justify-between">
+                  <label className="text-xs font-semibold text-[#A3A0B0]">2. Import from Google Drive</label>
+                  <button
+                    type="button"
+                    onClick={() => setShowQuickDrivePicker(true)}
+                    className="px-3 py-1.5 rounded-lg bg-[#A78BFA]/15 hover:bg-[#A78BFA]/25 border border-[#A78BFA]/40 text-xs font-semibold text-[#A78BFA] cursor-pointer"
+                  >
+                    Pick from Connected Drive
+                  </button>
+                </div>
+                {quickDrivePicked.length > 0 && (
+                  <div className="space-y-1">
+                    {quickDrivePicked.map((df) => (
+                      <div
+                        key={df.id}
+                        className="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-[#A78BFA]/10 border border-[#A78BFA]/30 text-xs"
+                      >
+                        <span className="truncate">{df.name}</span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setQuickDrivePicked((prev) => prev.filter((x) => x.id !== df.id))
+                          }
+                          className="text-[11px] text-rose-400 hover:underline ml-2 cursor-pointer"
+                        >
+                          Remove
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                )}
+                <textarea
+                  rows={2}
+                  value={quickDriveLinks}
+                  onChange={(e) => setQuickDriveLinks(e.target.value)}
+                  placeholder="Or paste shared Google Drive link(s), 1 per line..."
+                  className="w-full text-xs text-[#F2F0F7] bg-[#101014] border border-[#30303D] rounded-xl p-2.5 focus:outline-none focus:border-[#A78BFA] font-mono"
+                />
+              </div>
+
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#30303D]">
+                <button
+                  type="button"
+                  onClick={() => setQuickUploadTask(null)}
+                  className="px-3 py-1.5 text-xs text-[#A3A0B0] hover:text-[#F2F0F7] cursor-pointer"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  disabled={
+                    quickUploading ||
+                    (quickFiles.length === 0 &&
+                      !quickDriveLinks.trim() &&
+                      quickDrivePicked.length === 0)
+                  }
+                  className="px-4 py-2 rounded-xl bg-[#A78BFA] text-[#101014] text-xs font-bold disabled:opacity-50 cursor-pointer"
+                >
+                  {quickUploading ? "Uploading..." : "Upload & Save Version"}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
+
+      {effectiveAgencyId && token && (
+        <GoogleDrivePickerModal
+          isOpen={showQuickDrivePicker}
+          onClose={() => setShowQuickDrivePicker(false)}
+          agencyId={effectiveAgencyId}
+          token={token}
+          maxSelect={10}
+          onSelect={(picked) => {
+            setQuickDrivePicked((prev) => {
+              const map = new Map(prev.map((x) => [x.id, x]));
+              picked.forEach((p) => map.set(p.id, p));
+              return Array.from(map.values()).slice(0, 10);
+            });
+          }}
+        />
       )}
     </main>
   );
