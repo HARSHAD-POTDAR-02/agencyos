@@ -1376,11 +1376,15 @@ export const publishingApi = {
   uploadReelCover: (
     agencyId: string,
     deliverableId: string,
-    file: File,
+    fileOrDriveUrl: File | string,
     token: string
   ) => {
     const formData = new FormData();
-    formData.append("file", file);
+    if (typeof fileOrDriveUrl === "string") {
+      formData.append("drive_url", fileOrDriveUrl);
+    } else {
+      formData.append("file", fileOrDriveUrl);
+    }
     return apiFetch<{ cover_url: string; storage_key: string; file_name: string }>(
       `/agencies/${agencyId}/deliverables/${deliverableId}/reel-cover`,
       {

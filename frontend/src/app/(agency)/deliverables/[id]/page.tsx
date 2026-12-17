@@ -179,6 +179,7 @@ function DeliverableDetailContent() {
   const [showUploadModal, setShowUploadModal] = useState(false);
   const [uploadTaskId, setUploadTaskId] = useState<string>(taskIdParam || "none");
   const [uploadFiles, setUploadFiles] = useState<File[]>([]);
+  const [uploadDriveLinks, setUploadDriveLinks] = useState("");
   const [uploadCaption, setUploadCaption] = useState("");
   const [uploadNotes, setUploadNotes] = useState("");
   const [uploading, setUploading] = useState(false);
@@ -364,7 +365,7 @@ function DeliverableDetailContent() {
 
   const handleUploadVersion = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!effectiveAgencyId || !token || !id || uploadFiles.length === 0) return;
+    if (!effectiveAgencyId || !token || !id || (uploadFiles.length === 0 && !uploadDriveLinks.trim())) return;
 
     try {
       setUploading(true);
@@ -372,8 +373,11 @@ function DeliverableDetailContent() {
       const formData = new FormData();
       if (uploadFiles.length >= 2) {
         uploadFiles.slice(0, 10).forEach((f) => formData.append("files", f));
-      } else {
+      } else if (uploadFiles.length === 1) {
         formData.append("file", uploadFiles[0]);
+      }
+      if (uploadDriveLinks.trim()) {
+        formData.append("drive_url", uploadDriveLinks.trim());
       }
       if (uploadCaption.trim()) formData.append("caption", uploadCaption.trim());
       if (uploadNotes.trim()) formData.append("notes", uploadNotes.trim());
@@ -391,6 +395,7 @@ function DeliverableDetailContent() {
       // Close modal & reset fields
       setShowUploadModal(false);
       setUploadFiles([]);
+      setUploadDriveLinks("");
       setUploadCaption("");
       setUploadNotes("");
 
@@ -1915,6 +1920,23 @@ function DeliverableDetailContent() {
                 </div>
               </div>
 
+              {/* Or Import from Google Drive */}
+              <div>
+                <label className="text-xs font-mono font-medium text-[#191919] dark:text-[#F2F0F7] block mb-1.5">
+                  Or Import from Google Drive Link(s) (1 per line, optional)
+                </label>
+                <textarea
+                  rows={2}
+                  value={uploadDriveLinks}
+                  onChange={(e) => setUploadDriveLinks(e.target.value)}
+                  placeholder="https://drive.google.com/file/d/.../view (Anyone with the link can view)"
+                  className="w-full text-xs text-[#191919] dark:text-[#F2F0F7] bg-[#F7F6F3] dark:bg-[#0D0D11] border border-black/[0.08] dark:border-white/[0.08] rounded-xl p-2.5 focus:outline-none focus:border-[#2383E2] dark:focus:border-[#A78BFA] font-mono placeholder-[#6B6A65]/60 dark:placeholder-[#A3A0B0]/60"
+                />
+                <p className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] mt-1">
+                  Files are streamed directly into Backblaze B2 storage. Multiple links create a carousel.
+                </p>
+              </div>
+
               {/* Caption */}
               <div>
                 <label className="text-xs font-mono font-medium text-[#191919] dark:text-[#F2F0F7] block mb-1.5">
@@ -1953,7 +1975,7 @@ function DeliverableDetailContent() {
                 </button>
                 <button
                   type="submit"
-                  disabled={uploading || uploadFiles.length === 0}
+                  disabled={uploading || (uploadFiles.length === 0 && !uploadDriveLinks.trim())}
                   className="inline-flex items-center gap-2 px-5 py-2 text-xs font-semibold text-[#101014] bg-[#A78BFA] hover:bg-[#B69BFF] rounded-xl shadow-[0_0_12px_rgba(167,139,250,0.25)] disabled:opacity-50 transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
                 >
                   {uploading ? (

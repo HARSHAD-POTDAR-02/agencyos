@@ -84,15 +84,47 @@ def _upload_root() -> Path:
     return path
 
 
-async def save_file(file: UploadFile, deliverable_id: uuid.UUID) -> tuple[str, str, int]:
-    """
-    Persist an uploaded file to Backblaze B2 (if configured) and mirror to local cache.
-    Streams in 1 MB chunks to keep RAM flat on 512 MB containers.
+async def _upload_path_to_remote(
+    dest_path: Path,
+    storage_key: str,
+    content_type: str,
+    file_size: int,
+) -> None:
+    """Upload a locally staged file to Backblaze B2 / S3 using streaming upload_file."""
+    s3 = _get_boto3_client()
+    if not s3:
+        return
+    bucket = _get_bucket_name()
 
-    Returns:
-        (storage_key, checksum_sha256, file_size_bytes)
+    def _sync_upload():
+        s3.upload_file(
+            str(dest_path),
+            bucket,
+            storage_key,
+            ExtraArgs={"ContentType": content_type or "application/octet-stream"},
+        )
+
+    try:
+        await asyncio.to_thread(_sync_upload)
+        logger.info(f"Successfully uploaded {storage_key} ({file_size} bytes) to Backblaze B2 [{bucket}].")
+    except Exception as e:
+        logger.error(f"Error uploading to Backblaze B2: {e}")
+        if (settings.APP_ENV or "").lower() == "production":
+            raise RuntimeError(f"Failed to persist media to Backblaze B2: {e}") from e
+
+
+async def save_async_stream(
+    chunk_iter: Any,
+    filename: str,
+    content_type: str,
+    deliverable_id: uuid.UUID,
+    max_bytes: int = 500 * 1024 * 1024,
+) -> tuple[str, str, int]:
     """
-    suffix = Path(file.filename or "file").suffix
+    Persist an async byte-chunk stream to local cache + Backblaze B2.
+    Returns (storage_key, checksum_sha256, file_size_bytes).
+    """
+    suffix = Path(filename or "file").suffix
     unique_name = f"{uuid.uuid4().hex}{suffix}"
     storage_key = f"{deliverable_id}/{unique_name}"
 
@@ -103,42 +135,49 @@ async def save_file(file: UploadFile, deliverable_id: uuid.UUID) -> tuple[str, s
 
     hasher = hashlib.sha256()
     file_size = 0
+
+    try:
+        async with aiofiles.open(dest_path, "wb") as f:
+            async for chunk in chunk_iter:
+                if not chunk:
+                    continue
+                file_size += len(chunk)
+                if file_size > max_bytes:
+                    raise ValueError(f"Imported file exceeds maximum allowed size ({max_bytes // (1024 * 1024)} MB).")
+                await f.write(chunk)
+                hasher.update(chunk)
+    except Exception:
+        dest_path.unlink(missing_ok=True)
+        raise
+
+    checksum = hasher.hexdigest()
+    await _upload_path_to_remote(dest_path, storage_key, content_type, file_size)
+    return storage_key, checksum, file_size
+
+
+async def save_file(file: UploadFile, deliverable_id: uuid.UUID) -> tuple[str, str, int]:
+    """
+    Persist an uploaded file to Backblaze B2 (if configured) and mirror to local cache.
+    Streams in 1 MB chunks to keep RAM flat on 512 MB containers.
+
+    Returns:
+        (storage_key, checksum_sha256, file_size_bytes)
+    """
     chunk_size = 1024 * 1024
 
-    async with aiofiles.open(dest_path, "wb") as f:
+    async def _file_chunks():
         while True:
             chunk = await file.read(chunk_size)
             if not chunk:
                 break
-            await f.write(chunk)
-            hasher.update(chunk)
-            file_size += len(chunk)
+            yield chunk
 
-    checksum = hasher.hexdigest()
-
-    # Upload to Backblaze B2 / S3 using streaming upload_file (avoids loading file into RAM)
-    s3 = _get_boto3_client()
-    if s3:
-        bucket = _get_bucket_name()
-        content_type = file.content_type or "application/octet-stream"
-
-        def _sync_upload():
-            s3.upload_file(
-                str(dest_path),
-                bucket,
-                storage_key,
-                ExtraArgs={"ContentType": content_type},
-            )
-
-        try:
-            await asyncio.to_thread(_sync_upload)
-            logger.info(f"Successfully uploaded {storage_key} ({file_size} bytes) to Backblaze B2 [{bucket}].")
-        except Exception as e:
-            logger.error(f"Error uploading to Backblaze B2: {e}")
-            if (settings.APP_ENV or "").lower() == "production":
-                raise RuntimeError(f"Failed to persist media to Backblaze B2: {e}") from e
-
-    return storage_key, checksum, file_size
+    return await save_async_stream(
+        _file_chunks(),
+        filename=file.filename or "file",
+        content_type=file.content_type or "application/octet-stream",
+        deliverable_id=deliverable_id,
+    )
 
 
 def save_text_content(deliverable_id: uuid.UUID, file_name: str, text: str) -> tuple[str, str, int]:

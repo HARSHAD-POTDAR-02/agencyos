@@ -38,6 +38,7 @@ from app.schemas.deliverable import ContentVersionOut, DeliverableDetailOut
 from app.schemas.campaign import DeliverableOut, DeliverableUpdate
 from app.services.credit_service import IMAGE_GENERATION_CREDIT_COST, precheck_agency_credits
 from app.services.storage_service import delete_file, save_file
+from app.services.google_drive_importer import GoogleDriveImportError, import_google_drive_file
 from app.services.tenant_service import assert_deliverable_belongs_to_agency
 from app.services.visual_generation_service import (
     VisualPreset,
@@ -244,6 +245,8 @@ async def upload_version(
     deliverable_id: uuid.UUID,
     file: UploadFile | None = File(None),
     files: list[UploadFile] | None = File(None),
+    drive_url: str | None = Form(None),
+    drive_urls: list[str] | None = Form(None),
     caption: str | None = Form(None),
     notes: str | None = Form(None),
     task_id: uuid.UUID | None = Form(None),
@@ -253,7 +256,7 @@ async def upload_version(
 ) -> ContentVersionOut:
     """
     Upload a new content version for a deliverable.
-    Supports a single file (`file`) or a 2-10 slide mixed image/video carousel (`files`).
+    Supports a single file (`file`), 2-10 slide carousel (`files`), or shared Google Drive links (`drive_url`/`drive_urls`).
     Automatically increments version_number.
     Also bumps deliverable status → in_production if still not_started.
     """
@@ -264,15 +267,24 @@ async def upload_version(
         upload_list.extend([f for f in files if f and f.filename])
     if file and file.filename:
         upload_list.append(file)
-    if not upload_list:
+
+    drive_link_list: list[str] = []
+    for raw_entry in ([drive_url] if drive_url else []) + (drive_urls or []):
+        for line in str(raw_entry).splitlines():
+            cleaned = line.strip()
+            if cleaned:
+                drive_link_list.append(cleaned)
+
+    total_assets = len(upload_list) + len(drive_link_list)
+    if total_assets == 0:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Please attach at least one image, video, or document file.",
+            detail="Please attach at least one file or paste a Google Drive link.",
         )
-    if len(upload_list) > 10:
+    if total_assets > 10:
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="A carousel version supports up to 10 files.",
+            detail="A carousel version supports up to 10 items.",
         )
 
     for uf in upload_list:
@@ -311,7 +323,7 @@ async def upload_version(
     total_size = 0
     for idx, uf in enumerate(upload_list):
         s_key, c_sum, f_size = await save_file(uf, deliverable_id)
-        if idx == 0:
+        if not primary_checksum:
             primary_checksum = c_sum
         total_size += f_size or 0
         saved_items.append({
@@ -319,6 +331,21 @@ async def upload_version(
             "file_name": uf.filename or f"upload_{idx + 1}",
             "file_type": uf.content_type,
             "file_size_bytes": f_size,
+        })
+
+    for idx, d_url in enumerate(drive_link_list):
+        try:
+            imported = await import_google_drive_file(d_url, deliverable_id)
+        except GoogleDriveImportError as e:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+        if not primary_checksum:
+            primary_checksum = imported.checksum_sha256
+        total_size += imported.file_size_bytes or 0
+        saved_items.append({
+            "storage_key": imported.storage_key,
+            "file_name": imported.file_name or f"drive_asset_{idx + 1}",
+            "file_type": imported.content_type,
+            "file_size_bytes": imported.file_size_bytes,
         })
 
     first_item = saved_items[0]

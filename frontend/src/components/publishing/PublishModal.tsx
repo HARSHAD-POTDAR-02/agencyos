@@ -110,6 +110,7 @@ export default function PublishModal({
   const [coverStorageKey, setCoverStorageKey] = useState<string>("");
   const [coverFileName, setCoverFileName] = useState<string>("");
   const [coverPreviewUrl, setCoverPreviewUrl] = useState<string>("");
+  const [coverDriveLink, setCoverDriveLink] = useState<string>("");
   const [uploadingCover, setUploadingCover] = useState<boolean>(false);
   const [mediaUrlOverride, setMediaUrlOverride] = useState<string>("");
   const [manualUrl, setManualUrl] = useState<string>("");
@@ -275,6 +276,30 @@ export default function PublishModal({
     setCoverStorageKey("");
     setCoverFileName("");
     setCoverPreviewUrl("");
+    setCoverDriveLink("");
+  };
+
+  const handleCoverDriveImport = async () => {
+    if (!coverDriveLink.trim() || !token || !effectiveAgencyId) return;
+    setError(null);
+    setUploadingCover(true);
+    try {
+      const res = await publishingApi.uploadReelCover(
+        effectiveAgencyId,
+        deliverableId,
+        coverDriveLink.trim(),
+        token
+      );
+      setCoverUrl(res.cover_url);
+      setCoverStorageKey(res.storage_key);
+      setCoverFileName(res.file_name || "Drive Cover");
+      setCoverPreviewUrl(res.cover_url);
+      setCoverDriveLink("");
+    } catch (err: any) {
+      setError(err.message || "Failed to import Reel cover from Google Drive");
+    } finally {
+      setUploadingCover(false);
+    }
   };
 
   const handleAction = async (e: React.FormEvent) => {
@@ -920,6 +945,26 @@ export default function PublishModal({
                             className="hidden"
                           />
                         </label>
+                        {!coverStorageKey && (
+                          <div className="flex items-center gap-1.5">
+                            <input
+                              type="url"
+                              value={coverDriveLink}
+                              onChange={(e) => setCoverDriveLink(e.target.value)}
+                              disabled={uploadingCover}
+                              placeholder="Or paste Google Drive file link..."
+                              className="flex-1 text-[11px] text-[#F2F0F7] px-2.5 py-1.5 rounded-lg border border-[#30303D] bg-[#17171E] focus:outline-none focus:border-[#A78BFA] font-mono disabled:opacity-60"
+                            />
+                            <button
+                              type="button"
+                              disabled={uploadingCover || !coverDriveLink.trim()}
+                              onClick={handleCoverDriveImport}
+                              className="px-2.5 py-1.5 rounded-lg bg-[#20202A] hover:bg-[#282836] border border-[#30303D] text-[11px] font-semibold text-[#A78BFA] cursor-pointer disabled:opacity-50 shrink-0"
+                            >
+                              Import
+                            </button>
+                          </div>
+                        )}
                         <input
                           type="url"
                           value={coverStorageKey ? "" : coverUrl}

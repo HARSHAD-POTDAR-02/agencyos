@@ -8,7 +8,7 @@ from datetime import datetime, timezone, timedelta
 
 logger = logging.getLogger(__name__)
 
-from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile, status
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile, status
 from sqlalchemy import func, select, update
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -64,6 +64,7 @@ from app.services.tenant_service import (
     get_client_for_agency,
 )
 from app.services.storage_service import save_file
+from app.services.google_drive_importer import GoogleDriveImportError, import_google_drive_file
 from app.services.tunnel_service import get_effective_media_url, get_effective_public_base_url
 
 router = APIRouter(prefix="/agencies/{agency_id}", tags=["publishing"])
@@ -182,12 +183,35 @@ def build_media_url_snapshot(
 async def upload_reel_cover(
     agency_id: uuid.UUID,
     deliverable_id: uuid.UUID,
-    file: UploadFile = File(...),
+    file: UploadFile | None = File(None),
+    drive_url: str | None = Form(None),
     membership: Membership = Depends(require_agency_member),
     db: AsyncSession = Depends(get_db),
 ) -> ReelCoverUploadResponse:
-    """Upload a custom cover image for an Instagram Reel to storage and return its public URL."""
+    """Upload a custom cover image for an Instagram Reel (via file or Google Drive link) to storage."""
     deliverable = await assert_deliverable_belongs_to_agency(deliverable_id, agency_id, db)
+
+    if drive_url and drive_url.strip():
+        try:
+            imported = await import_google_drive_file(
+                drive_url.strip(),
+                deliverable.id,
+                allowed_image_only=True,
+            )
+        except GoogleDriveImportError as e:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(e))
+        final_key = ensure_instagram_compatible_image(imported.storage_key) or imported.storage_key
+        return ReelCoverUploadResponse(
+            cover_url=get_effective_media_url(final_key),
+            storage_key=final_key,
+            file_name=imported.file_name or "reel_cover.jpg",
+        )
+
+    if not file or not file.filename:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Provide either an image file or a Google Drive link.",
+        )
 
     fname = (file.filename or "").lower()
     ctype = (file.content_type or "").lower()
