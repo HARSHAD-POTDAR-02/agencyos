@@ -2685,13 +2685,26 @@ async def sync_campaign_from_run(
             "evaluated_at": now.isoformat(),
         }
 
+    bp_res = await db.execute(
+        select(BrandProfile)
+        .where(BrandProfile.client_id == client_id)
+        .order_by(BrandProfile.version.desc())
+        .limit(1)
+    )
+    latest_bp = bp_res.scalars().first()
+    resolved_brand_voice = (
+        getattr(client, "brand_voice", None)
+        or (latest_bp.brand_voice if latest_bp and latest_bp.brand_voice else None)
+        or "Authentic & Professional"
+    )
+
     plan_draft = {
         "campaign_name": campaign.name,
         "start_date": raw_delivs[0].get("scheduled_date") if raw_delivs else None,
         "end_date": raw_delivs[-1].get("scheduled_date") if raw_delivs else None,
         "duration_days": calc_duration,
         "objective": strat_out.get("primary_objective") or campaign.objective,
-        "brand_voice": getattr(client, "brand_voice", None) or (client.brand_profiles[0].brand_voice if getattr(client, "brand_profiles", None) and client.brand_profiles and getattr(client.brand_profiles[0], "brand_voice", None) else "Authentic & Professional"),
+        "brand_voice": resolved_brand_voice,
         "content_pillars": [a.get("angle_name") if isinstance(a, dict) else str(a) for a in strat_out.get("strategic_angles", [])],
         "total_deliverables_planned": len(formatted_delivs),
         "generator": "AgencyOS Multi-Agent DAG Engine",
@@ -2990,8 +3003,7 @@ async def generate_post_campaign_learnings(
         brief=brief,
         db=db,
         mode="post_campaign",
-        campaign_metrics=payload.campaign_metrics,
-        campaign_id=campaign_id,
+        post_metrics=payload.campaign_metrics,
     )
 
     draft = dict(campaign.ai_plan_draft or {})

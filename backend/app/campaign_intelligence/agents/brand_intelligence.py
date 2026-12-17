@@ -245,14 +245,21 @@ class BrandIntelligenceAgent:
                 channel="all",
             )
             for g in cortex_rules.get("guardrails", []):
-                db_confirmed_facts.append(f"[CORTEX GUARDRAIL] {g.statement}")
-                tone_examples.append(g.statement)
+                g_stmt = g.get("statement", "") if isinstance(g, dict) else getattr(g, "statement", "")
+                if g_stmt:
+                    db_confirmed_facts.append(f"[CORTEX GUARDRAIL] {g_stmt}")
+                    tone_examples.append(g_stmt)
             for t in cortex_rules.get("taboos", []):
-                prohibited_terms.append(ProhibitedTerm(term=t.statement, is_exact_match=False))
-                prohibited_claims.append(ProhibitedClaim(claim=t.statement, reason=t.rationale or "Cortex Active Taboo"))
-                prohibited_concepts.append(t.statement)
+                t_stmt = t.get("statement", "") if isinstance(t, dict) else getattr(t, "statement", "")
+                t_rat = t.get("rationale") if isinstance(t, dict) else getattr(t, "rationale", None)
+                if t_stmt:
+                    prohibited_terms.append(ProhibitedTerm(term=t_stmt, is_exact_match=False))
+                    prohibited_claims.append(ProhibitedClaim(claim=t_stmt, reason=t_rat or "Cortex Active Taboo"))
+                    prohibited_concepts.append(t_stmt)
             for p in cortex_rules.get("personas", []):
-                target_audience.append(f"[CORTEX AUDIENCE PERSONA] {p.statement}")
+                p_stmt = p.get("statement", "") if isinstance(p, dict) else getattr(p, "statement", "")
+                if p_stmt:
+                    target_audience.append(f"[CORTEX AUDIENCE PERSONA] {p_stmt}")
             logger.info(
                 f"Grounding BrandIntelligence with Cortex Memory: {len(cortex_rules.get('guardrails', []))} guardrails, "
                 f"{len(cortex_rules.get('taboos', []))} taboos, {len(cortex_rules.get('personas', []))} personas."
