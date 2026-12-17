@@ -146,12 +146,23 @@ async def list_campaigns(
     result = await db.execute(stmt)
     campaigns = result.scalars().all()
     if summary:
-        out: list[CampaignOut] = []
-        for c in campaigns:
-            item = CampaignOut.model_validate(c, from_attributes=True)
-            item.ai_plan_draft = None
-            out.append(item)
-        return out
+        return [
+            CampaignOut(
+                id=c.id,
+                client_id=c.client_id,
+                name=c.name,
+                period_month=c.period_month,
+                period_year=c.period_year,
+                objective=c.objective,
+                status=c.status,
+                ai_plan_draft=None,
+                approved_by_id=c.approved_by_id,
+                approved_at=c.approved_at,
+                created_at=c.created_at,
+                updated_at=c.updated_at,
+            )
+            for c in campaigns
+        ]
     return [CampaignOut.model_validate(c) for c in campaigns]
 
 
