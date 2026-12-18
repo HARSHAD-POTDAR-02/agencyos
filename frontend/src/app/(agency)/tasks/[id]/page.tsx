@@ -1569,27 +1569,25 @@ function TaskWorkspaceContent() {
             {/* ── TRACK 4: VIRAL TELEPROMPTER & SCRIPT PRECISION STUDIO ── */}
             <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-5 space-y-5 shadow-xs bg-white dark:bg-[#13131A]">
               {/* Studio Header & Actions */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-black/[0.06] dark:border-white/[0.06] pb-4">
-                <div className="space-y-1">
-                  <div className="flex items-center gap-2">
-                    <div className="w-7 h-7 rounded-lg bg-[#2383E2]/10 dark:bg-[#A78BFA]/10 border border-[#2383E2]/30 dark:border-[#A78BFA]/30 flex items-center justify-center shrink-0">
-                      <Mic className="w-3.5 h-3.5 text-[#2383E2] dark:text-[#A78BFA]" />
-                    </div>
-                    <div>
-                      <h3 className="text-sm font-heading font-bold text-[#191919] dark:text-[#F2F0F7] flex items-center gap-2">
-                        <span>Viral Teleprompter & Script Studio</span>
-                        <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#2383E2]/10 text-[#2383E2] border border-[#2383E2]/30 dark:bg-[#A78BFA]/10 dark:text-[#A78BFA] dark:border-[#A78BFA]/30 uppercase">
-                          Precision Pacing
-                        </span>
-                      </h3>
-                      <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0]">
-                        Structured scene beats, speaking duration pacing & bi-directional Campaign Studio synchronization.
-                      </p>
-                    </div>
+              <div className="flex flex-col gap-3.5 border-b border-black/[0.06] dark:border-white/[0.06] pb-4">
+                <div className="flex items-start gap-2.5">
+                  <div className="w-7 h-7 rounded-lg bg-[#2383E2]/10 dark:bg-[#A78BFA]/10 border border-[#2383E2]/30 dark:border-[#A78BFA]/30 flex items-center justify-center shrink-0 mt-0.5">
+                    <Mic className="w-3.5 h-3.5 text-[#2383E2] dark:text-[#A78BFA]" />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-heading font-bold text-[#191919] dark:text-[#F2F0F7] flex flex-wrap items-center gap-2">
+                      <span>Viral Teleprompter &amp; Script Studio</span>
+                      <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold whitespace-nowrap bg-[#2383E2]/10 text-[#2383E2] border border-[#2383E2]/30 dark:bg-[#A78BFA]/10 dark:text-[#A78BFA] dark:border-[#A78BFA]/30 uppercase">
+                        Precision Pacing
+                      </span>
+                    </h3>
+                    <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] mt-0.5">
+                      Structured scene beats, speaking duration pacing &amp; bi-directional Campaign Studio synchronization.
+                    </p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 flex-wrap">
+                <div className="flex items-center justify-between gap-2 flex-wrap">
                   {/* Target Duration Selector */}
                   <div className="flex items-center gap-1.5 bg-[#FBFBFA] dark:bg-[#20202A] px-2.5 py-1.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] text-xs font-mono text-[#191919] dark:text-[#F2F0F7]">
                     <Timer className="w-3.5 h-3.5 text-[#6B6A65] dark:text-[#A3A0B0]" />
