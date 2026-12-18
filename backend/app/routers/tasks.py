@@ -91,56 +91,30 @@ def _populate_starter_script_blocks(
     campaign: Campaign,
     storyboard_text: str | None,
 ) -> list[dict[str, Any]]:
-    matching_d = None
-    if campaign.ai_plan_draft and isinstance(campaign.ai_plan_draft, dict):
-        for d in campaign.ai_plan_draft.get("deliverables") or []:
-            if str(d.get("deliverable_id")) == str(deliverable.id) or d.get("title") == deliverable.title:
-                matching_d = d
-                break
+    from app.services.script_mapper import (
+        build_script_blocks_from_plan_item,
+        find_matching_plan_deliverable,
+    )
 
-    hook_text = (matching_d.get("hook") if matching_d else None) or "Stop scrolling: here is what nobody tells you about this."
-    concept_text = (matching_d.get("visual_concept") if matching_d else None) or "Dynamic cinematic camera motion."
-    cta_text = (matching_d.get("cta") if matching_d else None) or "Save this reel and follow for more insights!"
-    audio_text = (matching_d.get("audio_vibe") if matching_d else None) or "Trending upbeat electronic soundtrack."
+    matching_d = find_matching_plan_deliverable(deliverable, campaign)
+    if matching_d:
+        blocks = build_script_blocks_from_plan_item(matching_d)
+        if blocks:
+            return blocks
 
-    return [
-        {
-            "id": "scene-1",
-            "scene_number": 1,
-            "title": "Scene 1: The Hook (0s–5s)",
-            "spoken_words": hook_text,
-            "visual_cue": concept_text,
-            "audio_notes": audio_text,
-            "duration_seconds": 5,
-        },
-        {
-            "id": "scene-2",
-            "scene_number": 2,
-            "title": "Scene 2: Friction & Agitation (5s–12s)",
-            "spoken_words": "Most brands struggle because they spend hours guessing without a structured system.",
-            "visual_cue": "Fast cuts highlighting the problem, split screen or text callout overlay.",
-            "audio_notes": "Tension build-up, subtle bass riser.",
-            "duration_seconds": 7,
-        },
-        {
-            "id": "scene-3",
-            "scene_number": 3,
-            "title": "Scene 3: Proof & Solution (12s–22s)",
-            "spoken_words": "Instead, automate your strategic calendar, lock production stages, and approve in one click.",
-            "visual_cue": "Clean product workflow demo showcasing smooth UI execution.",
-            "audio_notes": "Rhythmic beat drop, bright uplifting tempo.",
-            "duration_seconds": 10,
-        },
-        {
-            "id": "scene-4",
-            "scene_number": 4,
-            "title": "Scene 4: Call to Action (22s–30s)",
-            "spoken_words": cta_text,
-            "visual_cue": "High-contrast text on screen pointing to comment icon or link in bio.",
-            "audio_notes": "Memorable audio logo chime to close.",
-            "duration_seconds": 8,
-        },
-    ]
+    if storyboard_text and storyboard_text.strip():
+        return [
+            {
+                "id": "scene-1",
+                "scene_number": 1,
+                "title": f"Scene 1: {deliverable.title[:60]}",
+                "spoken_words": storyboard_text.strip(),
+                "visual_cue": "",
+                "audio_notes": "",
+                "duration_seconds": 30,
+            }
+        ]
+    return []
 
 
 def _sync_submitted_script_to_blocks(
@@ -529,8 +503,17 @@ async def _build_task_detail(agency_id: uuid.UUID, task_id: uuid.UUID, db: Async
         elif hasattr(client, "meta") and isinstance(client.meta, dict):
             brand_voice = client.meta.get("brand_voice")
 
-    # Storyboard text from Task notes or StudioExport
+    # Storyboard text from Task notes, Campaign Plan deliverable, or StudioExport
     storyboard_text = task.notes or ""
+    if deliverable and campaign and not storyboard_text.strip():
+        from app.services.script_mapper import (
+            build_storyboard_summary_from_plan_item,
+            find_matching_plan_deliverable,
+        )
+        matched_item = find_matching_plan_deliverable(deliverable, campaign)
+        if matched_item:
+            storyboard_text = build_storyboard_summary_from_plan_item(matched_item)
+
     if deliverable and campaign and (not storyboard_text or len(storyboard_text) < 50):
         exp_stmt = select(StudioExport).where(StudioExport.campaign_id == campaign.id)
         exp_res = await db.execute(exp_stmt)
@@ -576,7 +559,7 @@ async def _build_task_detail(agency_id: uuid.UUID, task_id: uuid.UUID, db: Async
         else:
             checklists = [dict(c) for c in DEFAULT_SCRIPTING_CHECKLISTS]
 
-    target_dur = task.target_duration_seconds or 30
+    target_dur = task.target_duration_seconds or (sum(int(b.get("duration_seconds") or 5) for b in script_blocks) if script_blocks else 30)
     total_words, speaking_sec, hook_words, hook_warning = _compute_script_metrics(script_blocks, target_dur)
 
     return TaskDetailOut(

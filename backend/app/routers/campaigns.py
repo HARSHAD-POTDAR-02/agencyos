@@ -2347,6 +2347,15 @@ async def convert_campaign_to_tasks(
         await db.flush()
         existing_titles.add(final_title.lower().strip())
         deliverables_created += 1
+        item["deliverable_id"] = str(deliv.id)
+
+        from app.services.script_mapper import (
+            build_script_blocks_from_plan_item,
+            build_storyboard_summary_from_plan_item,
+        )
+        planned_blocks = build_script_blocks_from_plan_item(item)
+        planned_brief = build_storyboard_summary_from_plan_item(item) or item.get("visual_concept")
+        planned_duration = sum(int(b.get("duration_seconds") or 5) for b in planned_blocks) or 30
 
         today = date.today()
         # Create polymorphic production workflow tasks for this deliverable
@@ -2403,6 +2412,9 @@ async def convert_campaign_to_tasks(
                 priority=stage_priority,
                 due_date=stage_due_date,
                 assignee_id=stage_assignee,
+                notes=planned_brief,
+                script_blocks=planned_blocks,
+                target_duration_seconds=planned_duration,
             )
             db.add(t)
             tasks_created += 1
