@@ -101,7 +101,7 @@ export default function RootLayout({
                   document.documentElement.style.colorScheme = 'light';
                 } else {
                   document.documentElement.removeAttribute('data-marketing');
-                  var theme = localStorage.getItem('agencyos-theme') || 'dark';
+                  var theme = localStorage.getItem('agencyos-theme') || 'light';
                   if (theme === 'dark') {
                     document.documentElement.classList.add('dark');
                     document.documentElement.classList.remove('light');

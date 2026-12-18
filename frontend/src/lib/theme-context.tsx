@@ -16,9 +16,11 @@ const ThemeContext = createContext<ThemeContextType | undefined>(undefined);
 
 function MarketingRouteSync({
   theme,
+  mounted,
   applyAppTheme,
 }: {
   theme: Theme;
+  mounted: boolean;
   applyAppTheme: (t: Theme) => void;
 }) {
   const pathname = usePathname();
@@ -27,14 +29,16 @@ function MarketingRouteSync({
   useEffect(() => {
     if (isMarketing) {
       const root = document.documentElement;
-      root.setAttribute("data-marketing", "true");
-      root.classList.remove("dark");
-      root.classList.add("light");
-      root.style.colorScheme = "light";
-    } else {
+      if (root.getAttribute("data-marketing") !== "true") {
+        root.setAttribute("data-marketing", "true");
+        root.classList.remove("dark");
+        root.classList.add("light");
+        root.style.colorScheme = "light";
+      }
+    } else if (mounted) {
       applyAppTheme(theme);
     }
-  }, [isMarketing, theme, applyAppTheme]);
+  }, [isMarketing, theme, mounted, applyAppTheme]);
 
   return null;
 }
@@ -92,7 +96,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
   return (
     <ThemeContext.Provider value={{ theme, mounted, toggleTheme, setTheme }}>
       <Suspense fallback={null}>
-        <MarketingRouteSync theme={theme} applyAppTheme={applyAppTheme} />
+        <MarketingRouteSync theme={theme} mounted={mounted} applyAppTheme={applyAppTheme} />
       </Suspense>
       {children}
     </ThemeContext.Provider>
