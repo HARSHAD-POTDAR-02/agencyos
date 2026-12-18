@@ -195,6 +195,7 @@ function TasksContent() {
   const [selectedClientId, setSelectedClientId] = useState<string>("all");
   const [selectedStage, setSelectedStage] = useState<string>("all");
   const [selectedPriority, setSelectedPriority] = useState<string>("all");
+  const [selectedCampaignId, setSelectedCampaignId] = useState<string>("all");
   const [selectedAssigneeId, setSelectedAssigneeId] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [viewMode, setViewMode] = useState<"kanban" | "list">("kanban");
@@ -627,10 +628,25 @@ function TasksContent() {
   };
 
   // Filter tasks
+  const campaignOptions = Array.from(
+    tasks.reduce((acc, t) => {
+      if (t.campaign_id && t.campaign_title && !acc.has(t.campaign_id)) {
+        acc.set(t.campaign_id, t.campaign_title);
+      }
+      return acc;
+    }, new Map<string, string>())
+  ).map(([id, name]) => ({ id, name }));
+
   const filteredTasks = tasks.filter((t) => {
     // Stage filter
     if (selectedStage !== "all") {
       if ((t.task_type || "").toLowerCase() !== selectedStage.toLowerCase()) {
+        return false;
+      }
+    }
+    // Campaign Plan filter
+    if (selectedCampaignId !== "all") {
+      if (t.campaign_id !== selectedCampaignId) {
         return false;
       }
     }
@@ -655,7 +671,8 @@ function TasksContent() {
       const matchType = (t.task_type || "").toLowerCase().includes(q);
       const matchClient = (t.client_name || "").toLowerCase().includes(q);
       const matchDeliverable = (t.deliverable_title || "").toLowerCase().includes(q);
-      if (!matchTitle && !matchType && !matchClient && !matchDeliverable) return false;
+      const matchCampaign = (t.campaign_title || "").toLowerCase().includes(q);
+      if (!matchTitle && !matchType && !matchClient && !matchDeliverable && !matchCampaign) return false;
     }
     return true;
   });
@@ -1003,13 +1020,32 @@ function TasksContent() {
           {clients.length > 0 && (
             <select
               value={selectedClientId}
-              onChange={(e) => setSelectedClientId(e.target.value)}
+              onChange={(e) => {
+                setSelectedClientId(e.target.value);
+                setSelectedCampaignId("all");
+              }}
               className="bg-[#101014] text-xs font-medium text-[#F2F0F7] px-2.5 py-1.5 rounded-lg border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 cursor-pointer"
             >
               <option value="all">All Clients ({clients.length})</option>
               {clients.map((c) => (
                 <option key={c.id} value={c.id}>
                   {c.business_name}
+                </option>
+              ))}
+            </select>
+          )}
+
+          {/* Campaign Plan Filter */}
+          {campaignOptions.length > 0 && (
+            <select
+              value={selectedCampaignId}
+              onChange={(e) => setSelectedCampaignId(e.target.value)}
+              className="bg-[#101014] text-xs font-medium text-[#F2F0F7] px-2.5 py-1.5 rounded-lg border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 max-w-[220px] truncate cursor-pointer"
+            >
+              <option value="all">All Campaigns ({campaignOptions.length})</option>
+              {campaignOptions.map((camp) => (
+                <option key={camp.id} value={camp.id}>
+                  {camp.name}
                 </option>
               ))}
             </select>
@@ -1216,11 +1252,26 @@ function TasksContent() {
                             {getPriorityBadge(t.priority)}
                           </div>
 
-                          {/* Client Tag */}
-                          {t.client_name && (
-                            <div className="flex items-center gap-1 text-[10px] font-mono text-[#A3A0B0] truncate">
-                              <Building2 className="w-2.5 h-2.5 text-[#71717A] shrink-0" />
-                              <span className="truncate">{t.client_name}</span>
+                          {/* Client & Campaign Plan Tag */}
+                          {(t.client_name || t.campaign_title) && (
+                            <div className="space-y-1">
+                              {t.client_name && (
+                                <div className="flex items-center gap-1 text-[10px] font-mono text-[#A3A0B0] truncate">
+                                  <Building2 className="w-2.5 h-2.5 text-[#71717A] shrink-0" />
+                                  <span className="truncate">{t.client_name}</span>
+                                </div>
+                              )}
+                              {t.campaign_title && (
+                                <Link
+                                  href={`/campaign-plans?campaignId=${t.campaign_id}`}
+                                  onClick={(e) => e.stopPropagation()}
+                                  title={`Campaign Plan: ${t.campaign_title}`}
+                                  className="inline-flex items-center gap-1 max-w-full px-1.5 py-0.5 rounded bg-[#A78BFA]/10 border border-[#A78BFA]/25 text-[10px] font-mono text-[#C4B5FD] hover:bg-[#A78BFA]/20 transition-colors"
+                                >
+                                  <Layers className="w-2.5 h-2.5 shrink-0 text-[#A78BFA]" />
+                                  <span className="truncate">{t.campaign_title}</span>
+                                </Link>
+                              )}
                             </div>
                           )}
 
@@ -1404,13 +1455,38 @@ function TasksContent() {
                           {t.title}
                         </Link>
                       </div>
-                      <div className="flex items-center gap-2 mt-0.5 text-[10px] text-[#71717A]">
+                      <div className="flex flex-wrap items-center gap-2 mt-1 text-[10px] text-[#71717A]">
+                        {t.campaign_title && (
+                          <Link
+                            href={`/campaign-plans?campaignId=${t.campaign_id}`}
+                            className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-[#A78BFA]/10 border border-[#A78BFA]/25 text-[#C4B5FD] hover:bg-[#A78BFA]/20 font-mono max-w-[200px] truncate transition-colors"
+                            title={`Campaign Plan: ${t.campaign_title}`}
+                          >
+                            <Layers className="w-2.5 h-2.5 shrink-0 text-[#A78BFA]" />
+                            <span className="truncate">{t.campaign_title}</span>
+                          </Link>
+                        )}
                         <Link
                           href={`/tasks/${t.id}`}
                           className="text-[#A78BFA] hover:text-[#B69BFF] inline-flex items-center gap-0.5 font-medium transition-colors"
                         >
                           Workbench &rarr;
                         </Link>
+                        {t.deliverable_id && (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              openQuickUpload({
+                                id: t.id,
+                                title: t.title,
+                                deliverable_id: t.deliverable_id!,
+                              })
+                            }
+                            className="text-[#A78BFA] hover:text-[#B69BFF] inline-flex items-center gap-1 font-medium cursor-pointer transition-colors"
+                          >
+                            <Upload className="w-2.5 h-2.5" /> Upload / Drive
+                          </button>
+                        )}
                         {t.deliverable_id && (
                           <Link
                             href={`/deliverables/${t.deliverable_id}?task_id=${t.id}&from=tasks`}
