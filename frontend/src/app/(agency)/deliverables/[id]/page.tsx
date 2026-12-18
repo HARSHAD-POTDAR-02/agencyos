@@ -1239,13 +1239,37 @@ function DeliverableDetailContent() {
             {currentPreviewVersion && mediaUrl ? (
               <div className="relative rounded-2xl overflow-hidden bg-[#F7F6F3] dark:bg-[#0D0D11] border border-black/[0.08] dark:border-white/[0.08] flex items-center justify-center min-h-[380px] max-h-[560px]">
                 {isVideo ? (
+                  <>
                   <video
                     key={currentPreviewVersion.id}
                     src={mediaUrl}
                     controls
                     playsInline
+                    onError={(e) => {
+                      (e.currentTarget as HTMLVideoElement).style.display = "none";
+                      const fallback = e.currentTarget.nextElementSibling as HTMLElement | null;
+                      if (fallback) fallback.style.display = "flex";
+                    }}
                     className="w-full max-h-[500px] object-contain rounded-xl"
                   />
+                  <div
+                    style={{ display: "none" }}
+                    className="w-full py-12 px-6 flex-col items-center justify-center gap-2 text-center bg-[#101014] rounded-xl border border-white/[0.08]"
+                  >
+                    <FileVideo className="w-8 h-8 text-[#A78BFA]" />
+                    <p className="text-xs font-semibold text-[#F2F0F7]">
+                      Browser could not stream this video inline
+                    </p>
+                    <a
+                      href={mediaUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-xs text-[#A78BFA] hover:underline font-mono"
+                    >
+                      Open / Download Video &rarr;
+                    </a>
+                  </div>
+                  </>
                 ) : isPdf ? (
                   <div className="w-full h-[520px] bg-[#F7F6F3] dark:bg-[#0D0D11] rounded-xl overflow-hidden flex flex-col">
                     <div className="bg-[#EFEFED] dark:bg-[#17171E] px-4 py-2 flex items-center justify-between text-xs text-[#191919] dark:text-[#F2F0F7] border-b border-black/[0.08] dark:border-white/[0.08]">

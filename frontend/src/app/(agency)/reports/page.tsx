@@ -276,10 +276,11 @@ function EngagementTrendChart({ posts }: { posts: LiveMetaPostItem[] }) {
 // CHART 2: Interaction Composition Donut Chart
 // ─────────────────────────────────────────────────────────────────────────────
 function EngagementDonutChart({ likes, comments, shares }: { likes: number; comments: number; shares: number }) {
-  const total = Math.max(likes + comments + shares, 1);
-  const likesPct = Math.round((likes / total) * 100);
-  const commentsPct = Math.round((comments / total) * 100);
-  const sharesPct = Math.max(0, 100 - likesPct - commentsPct);
+  const rawTotal = likes + comments + shares;
+  const total = Math.max(rawTotal, 1);
+  const likesPct = rawTotal === 0 ? 0 : Math.round((likes / total) * 100);
+  const commentsPct = rawTotal === 0 ? 0 : Math.round((comments / total) * 100);
+  const sharesPct = rawTotal === 0 ? 0 : Math.max(0, 100 - likesPct - commentsPct);
 
   const r = 38;
   const circ = 2 * Math.PI * r;
@@ -380,9 +381,15 @@ function DayOfWeekEngagementChart({ posts }: { posts: LiveMetaPostItem[] }) {
       if (isNaN(d.getTime())) return;
       counts[d.getDay()] += (p.likes_count || 0) + (p.comments_count || 0);
     });
-    const maxVal = Math.max(...counts, 1);
-    const peakIdx = counts.indexOf(maxVal);
-    return { counts, maxVal, peakDay: days[peakIdx], peakCount: maxVal };
+    const rawMax = Math.max(...counts);
+    const maxVal = Math.max(rawMax, 1);
+    const peakIdx = rawMax > 0 ? counts.indexOf(rawMax) : -1;
+    return {
+      counts,
+      maxVal,
+      peakDay: peakIdx >= 0 ? days[peakIdx] : null,
+      peakCount: rawMax,
+    };
   }, [posts]);
 
   return (
@@ -393,7 +400,9 @@ function DayOfWeekEngagementChart({ posts }: { posts: LiveMetaPostItem[] }) {
           Best Day to Publish
         </span>
         <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#E5AA58]/10 text-[#E5AA58] border border-[#E5AA58]/30 font-bold">
-          ⭐ Peak: {dayStats.peakDay} ({dayStats.peakCount} interactions)
+          {dayStats.peakDay
+            ? `⭐ Peak: ${dayStats.peakDay} (${dayStats.peakCount} interactions)`
+            : "No interactions yet"}
         </span>
       </div>
 

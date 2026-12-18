@@ -822,13 +822,20 @@ function EngagementContent() {
                       <img
                         src={activeComment.media_thumbnail_url}
                         alt="Post media"
+                        onError={(e) => {
+                          (e.currentTarget as HTMLImageElement).style.display = "none";
+                          const fallback = e.currentTarget.nextElementSibling as HTMLElement | null;
+                          if (fallback) fallback.style.display = "flex";
+                        }}
                         className="w-12 h-12 rounded-lg object-cover border border-black/[0.08] dark:border-[#2E2E3E]"
                       />
-                    ) : (
-                      <div className="w-12 h-12 rounded-lg bg-[#EFEFED] dark:bg-[#20202B] flex items-center justify-center text-[#2383E2] dark:text-purple-400">
-                        <PlatformIcon platform={activeComment.platform} className="w-6 h-6" />
-                      </div>
-                    )}
+                    ) : null}
+                    <div
+                      style={{ display: activeComment.media_thumbnail_url ? "none" : "flex" }}
+                      className="w-12 h-12 rounded-lg bg-[#EFEFED] dark:bg-[#20202B] items-center justify-center text-[#2383E2] dark:text-purple-400"
+                    >
+                      <PlatformIcon platform={activeComment.platform} className="w-6 h-6" />
+                    </div>
 
                     <div>
                       <p className="text-xs font-semibold text-[#191919] dark:text-white line-clamp-1">
