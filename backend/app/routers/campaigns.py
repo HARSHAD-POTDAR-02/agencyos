@@ -2986,8 +2986,77 @@ async def generate_post_campaign_learnings(
     if not client:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Client not found.")
 
+    from sqlalchemy.orm.attributes import flag_modified
     from app.campaign_intelligence.agents.historical_performance import HistoricalPerformanceAgent
     from app.campaign_intelligence.schemas.campaign import CampaignBrief
+    from app.models.cortex import BrandFact
+
+    metrics_payload = dict(payload.campaign_metrics or {})
+    metrics_payload.setdefault("campaign_id", str(campaign_id))
+    metrics_payload.setdefault("campaign_name", campaign.name)
+
+    if not payload.campaign_metrics:
+        deliv_res = await db.execute(
+            select(Deliverable).where(
+                Deliverable.campaign_id == campaign_id,
+                Deliverable.status == DeliverableStatus.published,
+            )
+        )
+        pub_delivs = list(deliv_res.scalars().all())
+        if not pub_delivs:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail=(
+                    "No published deliverables found for this campaign yet. "
+                    "Push deliverables to production, publish at least one post, and sync metrics before saving learnings."
+                ),
+            )
+
+        total_views = sum(int(d.views_count or 0) for d in pub_delivs)
+        total_likes = sum(int(d.likes_count or 0) for d in pub_delivs)
+        total_comments = sum(int(d.comments_count or 0) for d in pub_delivs)
+        total_shares = sum(int(d.shares_count or 0) for d in pub_delivs)
+        total_engagement = total_likes + total_comments + total_shares
+
+        by_format: dict[str, dict[str, Any]] = {}
+        scored_delivs: list[tuple[float, Deliverable]] = []
+        for d in pub_delivs:
+            v = int(d.views_count or 0)
+            eng = int(d.likes_count or 0) + int(d.comments_count or 0) + int(d.shares_count or 0)
+            fmt = (d.deliverable_type or "reel").lower()
+            entry = by_format.setdefault(fmt, {"count": 0, "views": 0, "engagement": 0})
+            entry["count"] += 1
+            entry["views"] += v
+            entry["engagement"] += eng
+            rate = (eng / v * 100.0) if v > 0 else float(eng)
+            scored_delivs.append((rate, d))
+
+        scored_delivs.sort(key=lambda pair: pair[0], reverse=True)
+        top_angles = [
+            f"{d.title} ({d.deliverable_type}, {d.views_count or 0} views, {int(d.likes_count or 0) + int(d.comments_count or 0) + int(d.shares_count or 0)} engagements)"
+            for _, d in scored_delivs[:2]
+        ]
+        underperforming_angles = (
+            [f"{scored_delivs[-1][1].title} ({scored_delivs[-1][1].deliverable_type})"]
+            if len(scored_delivs) >= 2
+            else []
+        )
+
+        primary_fmt = max(by_format.items(), key=lambda kv: kv[1]["count"])[0]
+        primary_plat = pub_delivs[0].publishing_platform or pub_delivs[0].platform or "instagram"
+
+        metrics_payload.update({
+            "impressions": total_views,
+            "reach": total_views,
+            "engagement": total_engagement,
+            "shares": total_shares,
+            "posts_count": len(pub_delivs),
+            "platform": primary_plat,
+            "format": primary_fmt,
+            "format_breakdown": by_format,
+            "top_angles": top_angles,
+            "underperforming_angles": underperforming_angles,
+        })
 
     brief = CampaignBrief(
         client_id=client_id,
@@ -3003,13 +3072,22 @@ async def generate_post_campaign_learnings(
         brief=brief,
         db=db,
         mode="post_campaign",
-        post_metrics=payload.campaign_metrics,
+        post_metrics=metrics_payload,
     )
 
     draft = dict(campaign.ai_plan_draft or {})
     draft["post_campaign_learnings"] = playbook.model_dump(mode="json")
     campaign.ai_plan_draft = draft
+    flag_modified(campaign, "ai_plan_draft")
     await db.commit()
+
+    facts_count_res = await db.execute(
+        select(func.count()).select_from(BrandFact).where(
+            BrandFact.client_id == client_id,
+            BrandFact.campaign_id == campaign_id,
+        )
+    )
+    saved_facts_count = int(facts_count_res.scalar() or 0)
 
     return {
         "campaign_id": str(campaign_id),
@@ -3017,4 +3095,5 @@ async def generate_post_campaign_learnings(
         "data_sufficiency": playbook.data_sufficiency,
         "post_campaign_learnings": playbook.post_campaign_learnings,
         "measurement_limitations": playbook.measurement_limitations,
+        "saved_facts_count": saved_facts_count,
     }

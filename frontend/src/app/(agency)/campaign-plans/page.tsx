@@ -649,21 +649,22 @@ function CampaignPlansContent() {
                 {/* Save Post-Campaign Learnings to Cortex */}
                 <button
                   type="button"
-                  disabled={savingLearnings}
+                  disabled={savingLearnings || (inProductionCount === 0 && selectedCampaign.status === "planning")}
                   onClick={async () => {
                     if (!token || !selectedClientId || !selectedCampaign) return;
                     setSavingLearnings(true);
                     setNotification(null);
                     try {
-                      await campaignApi.postCampaignLearnings(
+                      const res = await campaignApi.postCampaignLearnings(
                         selectedClientId,
                         selectedCampaign.id,
                         {},
                         token
                       );
+                      const count = res?.saved_facts_count ?? res?.post_campaign_learnings?.length ?? 1;
                       setNotification({
                         type: "success",
-                        text: "Saved post-campaign performance learnings to Cortex memory!",
+                        text: `Extracted ${count} post-campaign learning(s) into Mind Memory (/cortex) review queue!`,
                       });
                     } catch (err: any) {
                       setNotification({
@@ -674,8 +675,12 @@ function CampaignPlansContent() {
                       setSavingLearnings(false);
                     }
                   }}
-                  className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#20202A] hover:bg-[#282836] text-[#F2F0F7] border border-white/[0.08] text-xs font-semibold shadow-xs transition-colors disabled:opacity-50 cursor-pointer"
-                  title="Analyze published metrics and save validated learnings into Cortex memory"
+                  className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#20202A] hover:bg-[#282836] text-[#F2F0F7] border border-white/[0.08] text-xs font-semibold shadow-xs transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  title={
+                    inProductionCount === 0 && selectedCampaign.status === "planning"
+                      ? "Push deliverables to production and publish at least one post before saving learnings"
+                      : "Analyze published metrics and save validated learnings into Cortex memory"
+                  }
                 >
                   {savingLearnings ? (
                     <Loader2 className="w-3.5 h-3.5 animate-spin text-[#A78BFA]" />

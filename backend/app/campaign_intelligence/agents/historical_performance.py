@@ -224,25 +224,96 @@ class HistoricalPerformanceAgent:
         learnings: list[str] = [
             f"Observed {platform} {fmt} performance: {int(impressions)} impressions, {int(reach)} reach, {eng_rate}% engagement, {save_share_rate}% save+share rate, {int(clicks)} clicks, {int(conversions)} conversions (correlation only; subject to sample and distribution limits).",
         ]
+        format_breakdown = post_metrics.get("format_breakdown")
+        if isinstance(format_breakdown, dict) and len(format_breakdown) >= 2:
+            parts = []
+            for f_name, f_stats in format_breakdown.items():
+                if isinstance(f_stats, dict):
+                    f_cnt = int(f_stats.get("count") or 0)
+                    f_views = int(f_stats.get("views") or 0)
+                    f_eng = int(f_stats.get("engagement") or 0)
+                    f_rate = round((f_eng / f_views) * 100.0, 2) if f_views > 0 else 0.0
+                    parts.append(f"{f_name}: {f_cnt} post(s), {f_views} views, {f_rate}% eng")
+            if parts:
+                learnings.append("Format comparison: " + "; ".join(parts) + ".")
         if saves + shares > 0:
             learnings.append(f"High-intent signal: {int(saves)} saves and {int(shares)} shares recorded on {fmt}.")
 
-        # Persist validated post-campaign learnings into Cortex (non-blocking if DB lacks Cortex rows)
+        # Persist validated post-campaign learnings into Cortex (non-blocking if DB lacks Cortex tables/mocks)
         try:
-            from app.cortex.service import cortex_service
-            from app.cortex.schemas import CortexFactCreate
-            for learning in learnings:
-                await cortex_service.create_fact(
+            import uuid as _uuid
+            from app.models.cortex import (
+                BrandFact,
+                FactStatusEnum,
+                FactTypeEnum,
+                MemoryScopeEnum,
+                MemorySource,
+                SourceTypeEnum,
+            )
+            from app.services.cortex_service import cortex_service
+
+            campaign_name = str(post_metrics.get("campaign_name") or brief.objective or "Campaign")
+            raw_cid = post_metrics.get("campaign_id")
+            parsed_cid = None
+            if raw_cid:
+                try:
+                    parsed_cid = _uuid.UUID(str(raw_cid))
+                except Exception:
+                    parsed_cid = None
+
+            raw_summary = "\n".join(learnings + (["Limitations: " + "; ".join(limitations)] if limitations else []))
+            source_id = None
+            try:
+                mem_source = await cortex_service.ingest_source_and_create_chunks(
                     db=db,
-                    agency_id=brief.agency_id,
                     client_id=brief.client_id,
-                    fact_in=CortexFactCreate(
-                        category="post_campaign_learning",
-                        fact_text=learning,
-                        source_type="post_campaign_analytics",
-                        confidence=0.75 if sample_size >= 5 else 0.55,
-                    ),
+                    source_type=SourceTypeEnum.performance_metric.value,
+                    title=f"Post-Campaign Performance: {campaign_name[:180]}",
+                    raw_content=raw_summary,
+                    metadata={"campaign_id": str(parsed_cid) if parsed_cid else None, "posts_analyzed": sample_size},
+                    channels=[platform],
                 )
+                source_id = mem_source.id
+            except Exception:
+                mem_source = MemorySource(
+                    id=_uuid.uuid4(),
+                    client_id=brief.client_id,
+                    source_type=SourceTypeEnum.performance_metric.value,
+                    title=f"Post-Campaign Performance: {campaign_name[:180]}",
+                    raw_content=raw_summary,
+                    metadata_json={"campaign_id": str(parsed_cid) if parsed_cid else None, "posts_analyzed": sample_size},
+                )
+                db.add(mem_source)
+                await db.flush()
+                source_id = mem_source.id
+
+            existing_stmt = select(BrandFact.statement).where(
+                BrandFact.client_id == brief.client_id,
+                BrandFact.fact_type == FactTypeEnum.winning_pattern.value,
+            )
+            existing_statements = set((await db.execute(existing_stmt)).scalars().all())
+
+            conf_score = 0.75 if (sample_size >= 5 and impressions >= 1000) else 0.55
+            for learning in learnings:
+                if learning in existing_statements:
+                    continue
+                fact = BrandFact(
+                    id=_uuid.uuid4(),
+                    client_id=brief.client_id,
+                    scope=MemoryScopeEnum.campaign.value if parsed_cid else MemoryScopeEnum.client.value,
+                    campaign_id=parsed_cid,
+                    fact_type=FactTypeEnum.winning_pattern.value,
+                    status=FactStatusEnum.proposed.value,
+                    statement=learning,
+                    rationale=f"Extracted from {sample_size} published deliverable(s) for '{campaign_name}'.",
+                    channels=[platform],
+                    confidence_score=conf_score,
+                    source_id=source_id,
+                    provenance_quote=learning,
+                    provenance_location=f"Campaign: {campaign_name[:110]}",
+                )
+                db.add(fact)
+            await db.commit()
         except Exception as cortex_exc:
             logger.debug(f"Post-campaign Cortex storage skipped or deferred: {cortex_exc}")
 
