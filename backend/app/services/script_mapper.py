@@ -95,7 +95,13 @@ def build_script_blocks_from_plan_item(item: dict[str, Any] | None) -> list[dict
                 continue
             snum = sc.get("scene_number") or idx
             ts = str(sc.get("timestamp_range") or "").strip()
-            vo = str(sc.get("voiceover_dialogue") or "").strip()
+            vo = str(
+                sc.get("spoken_audio_or_voiceover")
+                or sc.get("voiceover_dialogue")
+                or sc.get("voiceover")
+                or sc.get("audio")
+                or ""
+            ).strip()
             overlay = str(sc.get("on_screen_text") or "").strip()
             visual = str(sc.get("visual_action") or "").strip()
             title = f"Scene {snum} ({ts})" if ts else f"Scene {snum}"

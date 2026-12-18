@@ -39,14 +39,14 @@ def test_build_script_blocks_maps_reel_scenes_verbatim():
                 "timestamp_range": "0:00 - 0:03",
                 "visual_action": "Cocktail pour close-up",
                 "on_screen_text": "Hear the crack.",
-                "voiceover_dialogue": "Hear the crack. See the colour.",
+                "spoken_audio_or_voiceover": "Hear the crack. See the colour.",
             },
             {
                 "scene_number": 2,
                 "timestamp_range": "0:03 - 0:11",
                 "visual_action": "Quinoa salad side light",
                 "on_screen_text": "Fresh details",
-                "voiceover_dialogue": "Your table starts here.",
+                "spoken_audio_or_voiceover": "Your table starts here.",
             },
         ],
     }
