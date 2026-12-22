@@ -630,7 +630,7 @@ async def invoke_structured_llm(
                 transient_cascade = _get_next_cascade_model(current_model)
                 if is_nvidia and transient_cascade:
                     logger.warning(
-                        f"Transient error on NVIDIA NIM '{current_model}' ({e}). Cascading to '{transient_cascade}'."
+                        f"Transient error on NVIDIA NIM '{current_model}' ({type(e).__name__}: {e}). Cascading to '{transient_cascade}'."
                     )
                     current_model = transient_cascade
                     current_key = await key_pool.get_active_key()
