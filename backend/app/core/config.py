@@ -31,10 +31,10 @@ class Settings(BaseSettings):
     GROQ_MODEL: str = "openai/gpt-oss-120b"
     FALLBACK_MODEL: str = "openai/gpt-oss-120b"
     EXPERIMENTAL_MODEL: str = "openai/gpt-oss-20b"
-    CAMPAIGN_STRATEGY_MODEL: str = "nvidia/nemotron-3.5-super-vl-120b-a12b"
-    CAMPAIGN_CONTENT_MODEL: str = "nvidia/nemotron-3.5-super-vl-120b-a12b"
-    CAMPAIGN_EVALUATION_MODEL: str = "openai/gpt-oss-120b"
-    CAMPAIGN_QUALITY_MODEL: str = "openai/gpt-oss-120b"
+    CAMPAIGN_STRATEGY_MODEL: str = "nvidia/nemotron-3-ultra-550b-a55b"
+    CAMPAIGN_CONTENT_MODEL: str = "nvidia/nemotron-3-ultra-550b-a55b"
+    CAMPAIGN_EVALUATION_MODEL: str = "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    CAMPAIGN_QUALITY_MODEL: str = "nvidia/nemotron-3.5-super-vl-120b-a12b"
     LLM_TEMPERATURE: float = 0.2
     LLM_MAX_TOKENS: int = 2500
     LLM_TIMEOUT_SECONDS: int = 120

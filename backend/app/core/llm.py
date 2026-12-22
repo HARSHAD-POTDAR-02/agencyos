@@ -233,6 +233,7 @@ def _is_transient_error(exc: Exception) -> bool:
 
 
 MODEL_CASCADE = [
+    "nvidia/nemotron-3-ultra-550b-a55b",
     "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "openai/gpt-oss-120b",
     "nvidia/nemotron-3.5-bolt-e4b",
@@ -240,17 +241,17 @@ MODEL_CASCADE = [
 
 CAMPAIGN_MODELS: dict[str, dict[str, Any]] = {
     "strategy": {
-        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
         "temperature": 0.55,
         "max_tokens": 5000,
     },
     "content_creation": {
-        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
+        "model": "nvidia/nemotron-3-ultra-550b-a55b",
         "temperature": 0.70,
         "max_tokens": 7000,
     },
     "creative_evaluation": {
-        "model": "openai/gpt-oss-120b",
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
         "temperature": 0.15,
         "max_tokens": 3000,
     },
@@ -299,6 +300,19 @@ def get_llm(
         nvidia_key = api_key if (api_key and api_key.startswith("nvapi-")) else settings.NVIDIA_API_KEY
         token_limit = max(effective_max_tokens, 4096)
         
+        # Nemotron 3 Ultra 550B: Use ChatOpenAI directly with thinking off (verified on OCI:
+        # 0.77s ping, 20.73s full 5-scene reel JSON, sharper creative specificity).
+        if chosen_model == "nvidia/nemotron-3-ultra-550b-a55b":
+            return ChatOpenAI(
+                base_url=settings.NVIDIA_BASE_URL,
+                api_key=nvidia_key,
+                model=chosen_model,
+                temperature=effective_temp,
+                max_tokens=token_limit,
+                timeout=max(effective_timeout, 120),
+                extra_body={"chat_template_kwargs": {"enable_thinking": False}},
+            )
+
         # Nemotron 3.5 Super VL: Use ChatOpenAI directly with bounded reasoning_budget=512
         # (verified on OCI: 23.67s full JSON with thinking, avoids ChatNVIDIA unknown-model warning
         # and avoids ignored reasoning_effort='low' which burns max_tokens on thinking).
@@ -539,7 +553,7 @@ async def invoke_structured_llm(
         try:
             if is_nvidia:
                 # NVIDIA NIM: invoke directly with bounded reasoning budget for fast structured generation
-                if ChatNVIDIA is not None and not current_model.startswith("minimaxai/") and current_model != "nvidia/nemotron-3.5-super-vl-120b-a12b":
+                if ChatNVIDIA is not None and not current_model.startswith("minimaxai/") and current_model not in ("nvidia/nemotron-3.5-super-vl-120b-a12b", "nvidia/nemotron-3-ultra-550b-a55b"):
                     fast_client = ChatNVIDIA(
                         model=current_model,
                         api_key=active_key,
