@@ -31,8 +31,8 @@ class Settings(BaseSettings):
     GROQ_MODEL: str = "openai/gpt-oss-120b"
     FALLBACK_MODEL: str = "openai/gpt-oss-120b"
     EXPERIMENTAL_MODEL: str = "openai/gpt-oss-20b"
-    CAMPAIGN_STRATEGY_MODEL: str = "minimaxai/minimax-m3.1-flash"
-    CAMPAIGN_CONTENT_MODEL: str = "minimaxai/minimax-m3.1-flash"
+    CAMPAIGN_STRATEGY_MODEL: str = "nvidia/nemotron-3.5-super-vl-120b-a12b"
+    CAMPAIGN_CONTENT_MODEL: str = "nvidia/nemotron-3.5-super-vl-120b-a12b"
     CAMPAIGN_EVALUATION_MODEL: str = "openai/gpt-oss-120b"
     CAMPAIGN_QUALITY_MODEL: str = "openai/gpt-oss-120b"
     LLM_TEMPERATURE: float = 0.2

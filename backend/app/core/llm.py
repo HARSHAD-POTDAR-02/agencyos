@@ -233,19 +233,19 @@ def _is_transient_error(exc: Exception) -> bool:
 
 
 MODEL_CASCADE = [
-    "minimaxai/minimax-m3.1-flash",
+    "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "openai/gpt-oss-120b",
     "nvidia/nemotron-3.5-bolt-e4b",
 ]
 
 CAMPAIGN_MODELS: dict[str, dict[str, Any]] = {
     "strategy": {
-        "model": "minimaxai/minimax-m3.1-flash",
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
         "temperature": 0.55,
         "max_tokens": 5000,
     },
     "content_creation": {
-        "model": "minimaxai/minimax-m3.1-flash",
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
         "temperature": 0.70,
         "max_tokens": 7000,
     },
@@ -299,6 +299,20 @@ def get_llm(
         nvidia_key = api_key if (api_key and api_key.startswith("nvapi-")) else settings.NVIDIA_API_KEY
         token_limit = max(effective_max_tokens, 4096)
         
+        # Nemotron 3.5 Super VL: Use ChatOpenAI directly with bounded reasoning_budget=512
+        # (verified on OCI: 23.67s full JSON with thinking, avoids ChatNVIDIA unknown-model warning
+        # and avoids ignored reasoning_effort='low' which burns max_tokens on thinking).
+        if chosen_model == "nvidia/nemotron-3.5-super-vl-120b-a12b":
+            return ChatOpenAI(
+                base_url=settings.NVIDIA_BASE_URL,
+                api_key=nvidia_key,
+                model=chosen_model,
+                temperature=effective_temp,
+                max_tokens=token_limit,
+                timeout=max(effective_timeout, 120),
+                extra_body={"chat_template_kwargs": {"enable_thinking": True, "reasoning_budget": 512}},
+            )
+
         # MiniMax models: Use ChatOpenAI directly with reasoning_effort="low" for clean low-latency streaming
         if chosen_model.startswith("minimaxai/"):
             return ChatOpenAI(
@@ -525,7 +539,7 @@ async def invoke_structured_llm(
         try:
             if is_nvidia:
                 # NVIDIA NIM: invoke directly with bounded reasoning budget for fast structured generation
-                if ChatNVIDIA is not None and not current_model.startswith("minimaxai/"):
+                if ChatNVIDIA is not None and not current_model.startswith("minimaxai/") and current_model != "nvidia/nemotron-3.5-super-vl-120b-a12b":
                     fast_client = ChatNVIDIA(
                         model=current_model,
                         api_key=active_key,
