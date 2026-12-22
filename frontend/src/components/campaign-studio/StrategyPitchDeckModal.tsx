@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import { createPortal } from "react-dom";
+import { campaignApi } from "@/lib/api";
 import {
   Presentation,
   Sparkles,
@@ -59,15 +60,21 @@ interface DeliverableItem {
 
 interface CampaignStrategy {
   campaign_theme?: string;
+  positioning?: string;
+  executive_summary?: string;
   primary_objective?: string;
   target_audience_definition?: string;
+  target_audience?: string;
   strategic_angles?: StrategicAngle[];
   messaging_pillars?: MessagingPillar[];
+  content_pillars?: Array<string | MessagingPillar>;
   platform_distribution_strategy?: Record<string, string>;
+  channel_strategy?: Record<string, string>;
   pacing_and_cadence?: string;
   budget_allocation?: Record<string, number>;
   success_benchmarks?: Record<string, string>;
   assumptions_and_risks?: string[];
+  deliverable_slots?: Array<Record<string, any>>;
 }
 
 interface QualityEvaluation {
@@ -116,6 +123,8 @@ interface StrategyPitchDeckModalProps {
   onClose: () => void;
   campaign: CampaignData | null;
   client: ClientData | null;
+  agencyId?: string | null;
+  token?: string | null;
 }
 
 export function StrategyPitchDeckModal({
@@ -123,26 +132,74 @@ export function StrategyPitchDeckModal({
   onClose,
   campaign,
   client,
+  agencyId,
+  token,
 }: StrategyPitchDeckModalProps) {
   const [mounted, setMounted] = useState(false);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [showPrintHint, setShowPrintHint] = useState(false);
+  const [loadedCampaign, setLoadedCampaign] = useState<CampaignData | null>(null);
+  const [loadingFull, setLoadingFull] = useState(false);
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  const draft = campaign?.ai_plan_draft;
+  useEffect(() => {
+    if (!isOpen || !campaign?.id) {
+      setLoadedCampaign(null);
+      return;
+    }
+    if (campaign.ai_plan_draft && Object.keys(campaign.ai_plan_draft).length > 0) {
+      setLoadedCampaign(campaign);
+      return;
+    }
+    if (!agencyId || !token) {
+      setLoadedCampaign(campaign);
+      return;
+    }
+    let cancelled = false;
+    setLoadingFull(true);
+    campaignApi
+      .get(agencyId, campaign.id, token)
+      .then((full: any) => {
+        if (!cancelled && full) {
+          setLoadedCampaign(full as CampaignData);
+        }
+      })
+      .catch(() => {
+        if (!cancelled) setLoadedCampaign(campaign);
+      })
+      .finally(() => {
+        if (!cancelled) setLoadingFull(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen, campaign, agencyId, token]);
+
+  const activeCampaign = loadedCampaign || campaign;
+  const draft = activeCampaign?.ai_plan_draft;
   const strategy = draft?.strategy;
-  const deliverables = draft?.deliverables || [];
-  const complianceScore = draft?.quality_evaluation
-    ? Math.round(
-        draft.quality_evaluation.compliance_score <= 1
-          ? draft.quality_evaluation.compliance_score * 100
-          : draft.quality_evaluation.compliance_score
-      )
-    : 92;
+  const rawDeliverables: DeliverableItem[] =
+    draft?.deliverables && draft.deliverables.length > 0
+      ? draft.deliverables
+      : (strategy?.deliverable_slots || []).map((s: any, idx: number) => ({
+          day_number: s.planned_day || idx + 1,
+          planned_day: s.planned_day || idx + 1,
+          title: s.title || s.strategic_angle_ref || `Deliverable ${idx + 1}`,
+          deliverable_type: s.deliverable_type || "reel",
+          platform: s.target_platform || s.platform || "instagram",
+          hero_entity: s.hero_entity || null,
+          primary_hook: s.core_message || "",
+        }));
+  const deliverables = rawDeliverables;
+  const rawScore = draft?.quality_evaluation?.compliance_score;
+  const complianceScore =
+    typeof rawScore === "number"
+      ? Math.round(rawScore <= 1 ? rawScore * 100 : rawScore)
+      : null;
 
   // Derive unique hero entities from deliverables
   const heroEntities = Array.from(
@@ -164,11 +221,25 @@ export function StrategyPitchDeckModal({
 
   // Calculate format counts
   const reelCount = deliverables.filter((d) =>
-    d.deliverable_type.toLowerCase().includes("reel")
+    (d.deliverable_type || "").toLowerCase().includes("reel")
   ).length;
   const carouselCount = deliverables.filter((d) =>
-    d.deliverable_type.toLowerCase().includes("carousel")
+    (d.deliverable_type || "").toLowerCase().includes("carousel")
   ).length;
+  const staticCount = deliverables.filter((d) =>
+    (d.deliverable_type || "").toLowerCase().includes("static")
+  ).length;
+  const storyCount = deliverables.filter((d) =>
+    (d.deliverable_type || "").toLowerCase().includes("stor")
+  ).length;
+  const formatSummary = [
+    reelCount > 0 ? `${reelCount} ${reelCount === 1 ? "Reel" : "Reels"}` : null,
+    carouselCount > 0 ? `${carouselCount} ${carouselCount === 1 ? "Carousel" : "Carousels"}` : null,
+    staticCount > 0 ? `${staticCount} Static` : null,
+    storyCount > 0 ? `${storyCount} ${storyCount === 1 ? "Story" : "Stories"}` : null,
+  ]
+    .filter(Boolean)
+    .join(" • ") || "None planned";
 
   // Slide list definition
   const slideTitles = [
@@ -244,7 +315,7 @@ export function StrategyPitchDeckModal({
           </span>
           <span className="px-3 py-1 rounded-full text-[10.5px] font-mono font-bold uppercase tracking-wider bg-[#45B88A]/15 text-[#45B88A] border border-[#45B88A]/30 flex items-center gap-1.5">
             <ShieldCheck className="w-3.5 h-3.5 text-[#45B88A]" />
-            <span>{complianceScore}% Brand Compliant</span>
+            <span>{complianceScore !== null ? `${complianceScore}% Brand Compliant` : loadingFull ? "Loading data..." : "QA Pending"}</span>
           </span>
         </div>
         <div className="text-right text-xs font-mono text-[#A3A0B0]">
@@ -277,8 +348,9 @@ export function StrategyPitchDeckModal({
         <div className="p-4 rounded-2xl bg-[#17171E] border border-white/[0.1] text-xs md:text-sm text-[#A3A0B0] leading-relaxed max-w-3xl">
           <span className="text-[#F2F0F7] font-semibold">Primary Strategic Directive: </span>
           {strategy?.primary_objective ||
+            strategy?.executive_summary ||
             draft?.objective ||
-            campaign.objective ||
+            activeCampaign?.objective ||
             "Accelerate customer acquisition and brand authority through data-grounded social content."}
         </div>
       </div>
@@ -306,7 +378,7 @@ export function StrategyPitchDeckModal({
             Media Formats
           </span>
           <span className="text-sm md:text-base font-bold text-[#191919] dark:text-[#F2F0F7] font-heading">
-            {reelCount} Reels • {carouselCount} Carousels
+            {formatSummary}
           </span>
         </div>
         <div className="p-2.5 rounded-xl bg-[#F7F6F3] dark:bg-[#17171E] border border-black/[0.08] dark:border-white/[0.06]">
@@ -342,6 +414,7 @@ export function StrategyPitchDeckModal({
           </div>
           <p className="text-xs md:text-sm text-[#F2F0F7] leading-relaxed">
             {strategy?.target_audience_definition ||
+              strategy?.target_audience ||
               "Modern, discerning consumers and professional buyers prioritizing verifiable performance, transparency, and high craft over generic promises."}
           </p>
           <div className="pt-2 border-t border-white/[0.06] text-xs text-[#A3A0B0]">
@@ -1152,7 +1225,7 @@ export function StrategyPitchDeckModal({
                   Slide {slideIdx + 1} of 8: {slideTitles[slideIdx]}
                 </span>
                 <span className="text-[#45B88A] font-bold text-[10.5px]">
-                  🛡️ {complianceScore}% Brand Compliant
+                  🛡️ {complianceScore !== null ? `${complianceScore}% Brand Compliant` : "QA Pending"}
                 </span>
               </div>
             </div>

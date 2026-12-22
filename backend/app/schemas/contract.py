@@ -98,6 +98,17 @@ class ContractCreate(BaseModel):
     scope_items: list[ScopeItemCreate] = []
 
 
+class ContractUpdate(BaseModel):
+    name: str | None = None
+    start_date: date | None = None
+    end_date: date | None = None
+    monthly_fee_inr: float | None = None
+    revision_allowance: int | None = None
+    notes: str | None = None
+    status: ContractStatus | None = None
+    scope_items: list[ScopeItemCreate] | None = None
+
+
 class ContractOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 

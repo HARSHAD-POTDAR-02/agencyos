@@ -812,7 +812,7 @@ function ReportsContent() {
     if (!token || !effectiveAgencyId || !selectedClientId || backfilling) return;
     try {
       setBackfilling(true);
-      setBackfillMessage("Connecting to Meta Graph API & classifying posts with Nemotron AI...");
+      setBackfillMessage("Connecting to Meta Graph API & classifying posts with Breiva AI...");
       const res = await analyticsApi.backfill(effectiveAgencyId, selectedClientId, { limit: 100, days: 180 }, token);
       setBackfillMessage(res.message);
       await fetchBenchmarks();
@@ -1699,7 +1699,7 @@ function ReportsContent() {
                     ? "Ranked by live impressions, audience likes, and comments on Meta"
                     : activeTab === "live_feed"
                     ? "Real-time published feed streamed directly from Instagram and Facebook Graph API nodes"
-                    : "Ingested account history, top 10% winning outlier patterns, and Nemotron AI hook classification"}
+                    : "Ingested account history, top 10% winning outlier patterns, and AI hook classification"}
                 </p>
               </div>
 
@@ -1712,7 +1712,7 @@ function ReportsContent() {
                     className="flex items-center gap-1.5 bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] text-xs font-bold px-3 py-1.5 rounded-lg transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer disabled:opacity-50 shadow-xs"
                   >
                     <RefreshCw className={`w-3.5 h-3.5 ${backfilling ? "animate-spin" : ""}`} />
-                    <span>{backfilling ? "Classifying with Nemotron..." : "Run Social Backfill"}</span>
+                    <span>{backfilling ? "Classifying posts..." : "Run Social Backfill"}</span>
                   </button>
                 )}
 
@@ -2101,7 +2101,7 @@ function ReportsContent() {
                         <span>Top 10% Winning Outlier Posts</span>
                       </h4>
                       <p className="text-[11px] text-[#A3A0B0]">
-                        Posts driving 2x–5x baseline interaction. Hook framework &amp; psychological archetype classified with Nemotron AI.
+                        Posts driving 2x–5x baseline interaction. Hook framework &amp; psychological archetype classified automatically by Breiva AI.
                       </p>
                     </div>
                     <span className="text-xs font-mono text-[#A78BFA] bg-[#A78BFA]/10 border border-[#A78BFA]/30 px-2.5 py-1 rounded-lg self-start sm:self-auto font-bold">
@@ -2111,7 +2111,7 @@ function ReportsContent() {
 
                   {(!benchmarks?.top_winning_outliers || benchmarks.top_winning_outliers.length === 0) ? (
                     <div className="p-8 text-center text-xs text-[#A3A0B0] bg-[#101014] rounded-xl border border-white/[0.08]">
-                      No outlier posts computed yet. Click &quot;Run Social Backfill&quot; to ingest and classify posts with Nemotron.
+                      No outlier posts computed yet. Click &quot;Run Social Backfill&quot; to ingest and classify posts automatically.
                     </div>
                   ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">

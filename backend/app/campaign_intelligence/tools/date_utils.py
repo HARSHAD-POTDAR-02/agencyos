@@ -302,13 +302,20 @@ def sanitize_date_year(date_str: str | None, target_year: int, allow_past_year: 
 
 
 def _normalize_format_token(tok: str) -> str:
-    s = tok.strip().lower().rstrip("s")
+    s = tok.strip().lower()
+    if s in ("stories", "story", "ig story", "insta story"):
+        return "story"
+    if s in ("static_post", "static post", "static posts", "static", "single post", "single image", "image post", "photo post", "image", "photo", "infographic"):
+        return "static_post"
+    if s in ("graphic", "graphics"):
+        return "graphic"
+    s = s.rstrip("s")
     if s in ("video", "short", "reel"):
         return "reel"
     if s in ("carousel", "slide", "deck"):
         return "carousel"
     if s in ("static", "image", "photo", "infographic"):
-        return "static"
+        return "static_post"
     return s
 
 
@@ -381,7 +388,7 @@ def extract_format_breakdown_from_text(text: str) -> dict[str, int]:
     pattern = re.compile(
         r"\b(\d{1,2})\s+(?!days?\b|weeks?\b|months?\b|secs?\b|seconds?\b|mins?\b|minutes?\b|slides?\b|scenes?\b)"
         r"(?:(?:instagram|insta|ig|linkedin|facebook|fb|youtube|twitter|short[- ]?form|multi[- ]?slide|single[- ]?image|[a-z]+)\s+){0,2}"
-        r"(reels?|carousels?|static(?:\s+posts?)?|short[- ]?form\s+videos?|videos?)\b",
+        r"(reels?|carousels?|static(?:\s+posts?)?|single[- ]?(?:image|post)s?|(?:image|photo)\s+posts?|stories|story|graphics?|infographics?|short[- ]?form\s+videos?|videos?)\b",
         re.IGNORECASE,
     )
     breakdown: dict[str, int] = {}
@@ -395,10 +402,14 @@ def extract_format_breakdown_from_text(text: str) -> dict[str, int]:
         raw_fmt = m.group(2).lower()
         if "carousel" in raw_fmt:
             fmt = "carousel"
+        elif "stor" in raw_fmt:
+            fmt = "story"
         elif "reel" in raw_fmt or "video" in raw_fmt:
             fmt = "reel"
-        elif "static" in raw_fmt:
-            fmt = "static"
+        elif "static" in raw_fmt or "single" in raw_fmt or "image" in raw_fmt or "photo" in raw_fmt or "infographic" in raw_fmt:
+            fmt = "static_post"
+        elif "graphic" in raw_fmt:
+            fmt = "graphic"
         else:
             fmt = _normalize_format_token(raw_fmt)
         breakdown[fmt] = breakdown.get(fmt, 0) + cnt
@@ -425,7 +436,7 @@ def extract_format_and_count_from_text(text: str) -> tuple[list[str] | None, int
     extracted_count: int | None = sum(breakdown.values()) if breakdown else None
     if extracted_count is None:
         count_match = re.search(
-            r"\b(?:give me|generate|create|plan|need|want|show me|for)?\s*(\d{1,2})\s+(?:[a-z]+\s+)?(reel|carousel|static|video|post|deliverable)s?\b",
+            r"\b(?:give me|generate|create|plan|need|want|show me|for)?\s*(\d{1,2})\s+(?:[a-z]+\s+)?(reel|carousel|static(?:\s+post)?|story|stories|graphic|video|post|deliverable)s?\b",
             t,
             re.IGNORECASE,
         )
@@ -440,15 +451,21 @@ def extract_format_and_count_from_text(text: str) -> tuple[list[str] | None, int
     # 2. Check for explicit format mentions (preserving breakdown order when present)
     wants_reels = bool(re.search(r"\b(reel|reels|reel\s+s|short[- ]?form video|short[- ]?form videos)\b", t))
     wants_carousels = bool(re.search(r"\b(carousel|carousels|multi[- ]?slide|slide deck)\b", t))
-    wants_static = bool(re.search(r"\b(static|single[- ]?image|photo post|infographic)\b", t))
+    wants_static = bool(re.search(r"\b(static(?:\s+posts?)?|single[- ]?(?:image|post)s?|photo posts?|image posts?|infographics?)\b", t))
+    wants_story = bool(re.search(r"\b(story|stories)\b", t))
+    wants_graphic = bool(re.search(r"\b(graphic|graphics)\b", t))
 
     formats: list[str] = list(breakdown.keys())
     if wants_carousels and "carousel" not in formats:
         formats.append("carousel")
     if wants_reels and "reel" not in formats:
         formats.append("reel")
-    if wants_static and "static" not in formats:
-        formats.append("static")
+    if wants_static and "static_post" not in formats:
+        formats.append("static_post")
+    if wants_story and "story" not in formats:
+        formats.append("story")
+    if wants_graphic and "graphic" not in formats:
+        formats.append("graphic")
 
     return (formats if formats else None, extracted_count)
 

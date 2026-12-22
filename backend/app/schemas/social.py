@@ -49,8 +49,8 @@ class VerifyAccountResponse(BaseModel):
 
 
 class ExchangeTokenRequest(BaseModel):
-    app_id: str
-    app_secret: str
+    app_id: str | None = None
+    app_secret: str | None = None
     short_lived_token: str
 
 

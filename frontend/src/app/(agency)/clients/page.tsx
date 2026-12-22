@@ -680,13 +680,29 @@ export default function ClientsPage() {
                   <label className="block text-[10.5px] font-mono font-semibold text-[#A3A0B0] uppercase tracking-wider mb-1.5">
                     Industry
                   </label>
-                  <input
-                    type="text"
+                  <select
                     value={industry}
                     onChange={(e) => setIndustry(e.target.value)}
-                    placeholder="e.g. Industry or domain"
-                    className="w-full px-3 py-2 bg-[#101014] border border-white/[0.08] rounded-xl text-xs text-[#F2F0F7] placeholder-[#A3A0B0]/50 focus:outline-none focus:border-[#A78BFA] shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)] transition-colors"
-                  />
+                    className="w-full px-3 py-2 bg-[#101014] border border-white/[0.08] rounded-xl text-xs text-[#F2F0F7] focus:outline-none focus:border-[#A78BFA] shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)] transition-colors cursor-pointer"
+                  >
+                    <option value="">Select industry...</option>
+                    <option value="Restaurant & Hospitality">Restaurant &amp; Hospitality</option>
+                    <option value="SaaS / Cloud & Technology">SaaS / Cloud &amp; Technology</option>
+                    <option value="E-Commerce & D2C">E-Commerce &amp; D2C</option>
+                    <option value="Real Estate">Real Estate</option>
+                    <option value="Healthcare & Wellness">Healthcare &amp; Wellness</option>
+                    <option value="Fitness & Gym">Fitness &amp; Gym</option>
+                    <option value="Fashion & Apparel">Fashion &amp; Apparel</option>
+                    <option value="Beauty & Cosmetics">Beauty &amp; Cosmetics</option>
+                    <option value="Education & EdTech">Education &amp; EdTech</option>
+                    <option value="Finance & FinTech">Finance &amp; FinTech</option>
+                    <option value="Travel & Tourism">Travel &amp; Tourism</option>
+                    <option value="Agency & Marketing">Agency &amp; Marketing</option>
+                    <option value="Local Services">Local Services</option>
+                    <option value="Automotive">Automotive</option>
+                    <option value="Food & Beverage (FMCG)">Food &amp; Beverage (FMCG)</option>
+                    <option value="Other">Other</option>
+                  </select>
                 </div>
                 <div>
                   <label className="block text-[10.5px] font-mono font-semibold text-[#A3A0B0] uppercase tracking-wider mb-1.5">

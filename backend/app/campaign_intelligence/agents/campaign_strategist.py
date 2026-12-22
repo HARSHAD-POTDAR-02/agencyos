@@ -164,13 +164,17 @@ def derive_slot_allocation_targets(
             )
             target_count = total_remaining
 
-        # Build candidate pool from quotas
+        # Build candidate pool from quotas (and per-format remaining caps)
+        remaining_by_type: dict[str, int] = {}
         for q in brand_context.contract_quotas:
             qty = q.remaining if q.remaining is not None and q.remaining > 0 else (q.contracted or q.monthly_quantity or 1)
+            q_type = (q.deliverable_type or "").lower().strip()
+            if q_type:
+                remaining_by_type[q_type] = remaining_by_type.get(q_type, 0) + qty
             p = q.platform or (platforms[0] if platforms else "instagram")
             for _ in range(qty):
                 quota_pool.append({
-                    "deliverable_type": q.deliverable_type,
+                    "deliverable_type": q_type or q.deliverable_type,
                     "target_platform": p,
                 })
 
@@ -199,12 +203,30 @@ def derive_slot_allocation_targets(
     if explicit_breakdown:
         expanded_slots: list[dict[str, str]] = []
         slot_idx = 0
+        # Enforce per-type contract quota limits if active quotas exist
+        per_type_caps: dict[str, int] = {}
+        if brand_context and brand_context.contract_quotas:
+            for q in brand_context.contract_quotas:
+                qty = q.remaining if q.remaining is not None and q.remaining >= 0 else (q.contracted or q.monthly_quantity or 0)
+                qt = (q.deliverable_type or "").lower().strip()
+                if qt:
+                    per_type_caps[qt] = per_type_caps.get(qt, 0) + qty
+
         for fmt, cnt in explicit_breakdown.items():
-            if isinstance(cnt, int) and cnt > 0:
-                for _ in range(cnt):
+            norm_fmt = "static_post" if fmt == "static" else fmt.lower().strip()
+            allowed_cnt = cnt
+            if per_type_caps and norm_fmt in per_type_caps:
+                cap = per_type_caps[norm_fmt]
+                if cnt > cap:
+                    logger.warning(
+                        f"Requested {cnt}x {norm_fmt} exceeds remaining contract quota ({cap}). Capping to {cap}."
+                    )
+                    allowed_cnt = cap
+            if isinstance(allowed_cnt, int) and allowed_cnt > 0:
+                for _ in range(allowed_cnt):
                     expanded_slots.append({
-                        "deliverable_type": fmt,
-                        "target_platform": _pick_platform(fmt, slot_idx),
+                        "deliverable_type": norm_fmt,
+                        "target_platform": _pick_platform(norm_fmt, slot_idx),
                     })
                     slot_idx += 1
         # Respect quota ceiling or explicit target_count when capped
@@ -427,9 +449,11 @@ def reconcile_and_pad_slots(
             slot.slot_index = idx
             if not slot.planned_day:
                 slot.planned_day = target["planned_day"]
-            if not slot.deliverable_type:
+            # Always enforce planned deliverable_type so LLM cannot collapse mixed requests into all Reels
+            if target.get("deliverable_type"):
                 slot.deliverable_type = target["deliverable_type"]
-            if not slot.target_platform:
+            # Enforce target platform when explicitly determined by targets
+            if target.get("target_platform"):
                 slot.target_platform = target["target_platform"]
         else:
             # Deterministically synthesize slot from target, angles, and pillars
@@ -484,6 +508,25 @@ def reconcile_and_pad_slots(
         if len(stages_used) == 1:
             for s_idx, s in enumerate(final_slots):
                 s.funnel_stage = funnel_stages[s_idx % len(funnel_stages)]
+
+    # Deduplicate strategic_angle_ref / slot titles so Strategy approval never shows repeated Reel names
+    if len(final_slots) > 1:
+        seen_slot_keys: dict[str, int] = {}
+        for s_idx, s in enumerate(final_slots):
+            raw_ref = (s.strategic_angle_ref or "").strip()
+            if not raw_ref:
+                continue
+            key = f"{s.deliverable_type.lower()}::{raw_ref.lower()}"
+            count = seen_slot_keys.get(key, 0) + 1
+            seen_slot_keys[key] = count
+            if count > 1:
+                distinct_angle = angles[s_idx % len(angles)].angle_name if angles else ""
+                if distinct_angle and f"{s.deliverable_type.lower()}::{distinct_angle.lower()}" not in seen_slot_keys:
+                    s.strategic_angle_ref = distinct_angle
+                    seen_slot_keys[f"{s.deliverable_type.lower()}::{distinct_angle.lower()}"] = 1
+                else:
+                    label = s.funnel_stage.replace("_", " ").title() if s.funnel_stage else f"Part {count}"
+                    s.strategic_angle_ref = f"{raw_ref} — {label} (Day {s.planned_day})"
 
     # Apply deterministic post-validators
     final_slots = enforce_consecutive_hook_diversity(final_slots)

@@ -336,6 +336,19 @@ export const contractApi = {
 
   create: (agencyId: string, clientId: string, data: Record<string, unknown>, token: string) =>
     apiFetch(`/agencies/${agencyId}/clients/${clientId}/contracts`, { method: "POST", body: data, token }),
+
+  update: (
+    agencyId: string,
+    clientId: string,
+    contractId: string,
+    data: Record<string, unknown>,
+    token: string
+  ) =>
+    apiFetch(`/agencies/${agencyId}/clients/${clientId}/contracts/${contractId}`, {
+      method: "PATCH",
+      body: data,
+      token,
+    }),
 };
 
 /* ── Campaign endpoints ── */
@@ -1038,7 +1051,7 @@ export const socialApi = {
       { method: "POST", body: data, token }
     ),
 
-  exchangeToken: (agencyId: string, clientId: string, data: { app_id: string; app_secret: string; short_lived_token: string }, token: string) =>
+  exchangeToken: (agencyId: string, clientId: string, data: { app_id?: string; app_secret?: string; short_lived_token: string }, token: string) =>
     apiFetch<{ access_token: string; token_type: string; expires_in?: number }>(
       `/agencies/${agencyId}/clients/${clientId}/social-accounts/exchange-token`,
       { method: "POST", body: data, token }

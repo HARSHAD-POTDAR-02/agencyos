@@ -265,9 +265,16 @@ async def exchange_token_for_long_lived(
 ) -> ExchangeTokenResponse:
     """Exchange a short-lived user token for a 60-day Long-Lived User Token."""
     await get_client_for_agency(client_id, agency_id, db)
+    app_id = (payload.app_id or settings.META_APP_ID or "").strip()
+    app_secret = (payload.app_secret or settings.META_APP_SECRET or "").strip()
+    if not app_id or not app_secret:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Meta App credentials are not configured on the server.",
+        )
     try:
         data = await exchange_long_lived_token(
-            payload.app_id, payload.app_secret, payload.short_lived_token
+            app_id, app_secret, payload.short_lived_token
         )
         return ExchangeTokenResponse(
             access_token=data["access_token"],

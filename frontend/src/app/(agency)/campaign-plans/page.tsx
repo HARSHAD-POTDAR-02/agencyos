@@ -1411,6 +1411,8 @@ function CampaignPlansContent() {
         onClose={() => setShowPitchDeck(false)}
         campaign={selectedCampaign as any}
         client={clients.find((c) => c.id === (selectedClientId || selectedCampaign?.client_id)) || null}
+        agencyId={effectiveAgencyId}
+        token={token}
       />
     </div>
   );

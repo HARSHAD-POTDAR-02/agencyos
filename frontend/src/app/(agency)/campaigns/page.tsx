@@ -485,7 +485,14 @@ function CampaignStudioContent() {
   }, [isPipelineRunning]);
 
   const chatEndRef = useRef<HTMLDivElement>(null);
-  const chatInputRef = useRef<HTMLInputElement>(null);
+  const chatInputRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    const el = chatInputRef.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${Math.min(el.scrollHeight, 220)}px`;
+  }, [chatInput]);
 
   // Auto-scroll chat to bottom
   useEffect(() => {
@@ -3776,20 +3783,28 @@ function CampaignStudioContent() {
                 }}
                 className="relative flex items-center max-w-4xl mx-auto w-full"
               >
-                <input
+                <textarea
                   ref={chatInputRef}
-                  type="text"
+                  rows={1}
                   value={chatInput}
                   onChange={(e) => setChatInput(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" && !e.shiftKey) {
+                      e.preventDefault();
+                      if (chatInput.trim() && !isChatLoading && !isPipelineRunning) {
+                        handleSendMessage();
+                      }
+                    }
+                  }}
                   disabled={isPipelineRunning}
                   placeholder={
                     isPipelineRunning
                       ? "Engine is running..."
                       : isChatLoading
                       ? `${currentAgent.name} is thinking...`
-                      : `Message ${currentAgent.shortName}...`
+                      : `Message ${currentAgent.shortName}... (Shift+Enter for new line)`
                   }
-                  className="w-full bg-white dark:bg-[#101014] border border-black/[0.1] dark:border-white/[0.08] focus:border-[#2383E2] dark:focus:border-[#A78BFA]/50 focus:ring-1 focus:ring-[#2383E2]/20 dark:focus:ring-[#A78BFA]/20 rounded-xl px-3.5 py-2.5 pr-20 text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#9B9A97] dark:placeholder:text-[#A3A0B0]/60 focus:outline-none disabled:opacity-50 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-2xs"
+                  className="w-full bg-white dark:bg-[#101014] border border-black/[0.1] dark:border-white/[0.08] focus:border-[#2383E2] dark:focus:border-[#A78BFA]/50 focus:ring-1 focus:ring-[#2383E2]/20 dark:focus:ring-[#A78BFA]/20 rounded-xl px-3.5 py-2.5 pr-20 text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#9B9A97] dark:placeholder:text-[#A3A0B0]/60 focus:outline-none disabled:opacity-50 transition-[background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-2xs resize-none leading-relaxed max-h-[220px] overflow-y-auto"
                   autoFocus
                 />
 
@@ -3835,6 +3850,8 @@ function CampaignStudioContent() {
         onClose={() => setIsPitchDeckModalOpen(false)}
         campaign={clientCampaigns.find((c) => c.id === activeCampaignId) || null}
         client={selectedClient}
+        agencyId={effectiveAgencyId}
+        token={token}
       />
 
       {activeCampaignId && effectiveAgencyId && token && (

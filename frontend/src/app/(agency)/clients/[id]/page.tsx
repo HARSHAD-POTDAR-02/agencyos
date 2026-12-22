@@ -181,8 +181,13 @@ function ClientWorkspaceContent() {
       const redirectUri = window.location.origin + "/social/callback";
       const res = await socialApi.getOAuthUrl(effectiveAgencyId, clientId, redirectUri, token);
       if (res.oauth_url) {
-        window.location.href = res.oauth_url;
+        window.open(res.oauth_url, "_blank", "noopener,noreferrer");
+        setNotification({
+          type: "success",
+          text: "Meta sign-in opened in a new tab. Complete authorization there, then return here and refresh.",
+        });
       }
+      setConnectingViaMeta(false);
     } catch (err: any) {
       setNotification({ type: "error", text: err.message || "Failed to initialize Meta OAuth login." });
       setConnectingViaMeta(false);
@@ -191,8 +196,6 @@ function ClientWorkspaceContent() {
 
   // Token exchange helper state
   const [showTokenHelper, setShowTokenHelper] = useState(false);
-  const [appId, setAppId] = useState("");
-  const [appSecret, setAppSecret] = useState("");
   const [shortToken, setShortToken] = useState("");
   const [exchangingToken, setExchangingToken] = useState(false);
 
@@ -219,6 +222,7 @@ function ClientWorkspaceContent() {
   const [approvedPhrasesText, setApprovedPhrasesText] = useState("");
   const [verifiedOffersText, setVerifiedOffersText] = useState("");
   const [isConfirmed, setIsConfirmed] = useState(false);
+  const [brandJustSaved, setBrandJustSaved] = useState<"draft" | "confirmed" | null>(null);
   const [autoPopulating, setAutoPopulating] = useState(false);
   const [crawlUrlInput, setCrawlUrlInput] = useState("");
   const [lastCrawlInfo, setLastCrawlInfo] = useState<{ pages: number; source: string; urls: string[] } | null>(null);
@@ -226,12 +230,25 @@ function ClientWorkspaceContent() {
   // Contracts State
   const [contracts, setContracts] = useState<Contract[]>([]);
   const [showContractModal, setShowContractModal] = useState(false);
-  const [contractName, setContractName] = useState("Social Media Retainer");
+  const [editingContractId, setEditingContractId] = useState<string | null>(null);
+  const [contractName, setContractName] = useState("Social Media Plan");
   const [monthlyFee, setMonthlyFee] = useState("65000");
   const [startDate, setStartDate] = useState(new Date().toISOString().split("T")[0]);
-  const [scopeType, setScopeType] = useState("reel");
-  const [scopePlatform, setScopePlatform] = useState("instagram");
-  const [scopeQuantity, setScopeQuantity] = useState("30");
+  const [durationPreset, setDurationPreset] = useState<"30" | "60" | "90" | "custom">("30");
+  const [endDate, setEndDate] = useState(() => {
+    const d = new Date();
+    d.setDate(d.getDate() + 30);
+    return d.toISOString().split("T")[0];
+  });
+  const [selectedPlatforms, setSelectedPlatforms] = useState<string[]>(["instagram"]);
+  const [selectedDeliverables, setSelectedDeliverables] = useState<Record<string, { enabled: boolean; quantity: string }>>({
+    reel: { enabled: true, quantity: "12" },
+    carousel: { enabled: true, quantity: "6" },
+    static_post: { enabled: false, quantity: "6" },
+    story: { enabled: false, quantity: "15" },
+    video: { enabled: false, quantity: "4" },
+    graphic: { enabled: false, quantity: "4" },
+  });
   const [creatingContract, setCreatingContract] = useState(false);
 
   // Campaigns State
@@ -436,15 +453,13 @@ function ClientWorkspaceContent() {
   };
 
   const handleExchangeToken = async () => {
-    if (!token || !effectiveAgencyId || !appId || !appSecret || !shortToken) {
-      setNotification({ type: "error", text: "Please enter App ID, App Secret, and Short-lived Token." });
+    if (!token || !effectiveAgencyId || !shortToken.trim()) {
+      setNotification({ type: "error", text: "Please paste a Short-Lived User Token first." });
       return;
     }
     setExchangingToken(true);
     try {
       const res = await socialApi.exchangeToken(effectiveAgencyId, clientId, {
-        app_id: appId.trim(),
-        app_secret: appSecret.trim(),
         short_lived_token: shortToken.trim(),
       }, token);
       setSocialAccessToken(res.access_token);
@@ -571,7 +586,10 @@ function ClientWorkspaceContent() {
 
     try {
       await brandProfileApi.upsert(effectiveAgencyId, clientId, payload, token);
-      setIsConfirmed(confirmProfile || isConfirmed);
+      const nowConfirmed = confirmProfile || isConfirmed;
+      setIsConfirmed(nowConfirmed);
+      setBrandJustSaved(confirmProfile ? "confirmed" : "draft");
+      setTimeout(() => setBrandJustSaved(null), 5000);
       setNotification({
         type: "success",
         text: confirmProfile
@@ -627,35 +645,118 @@ function ClientWorkspaceContent() {
     }
   };
 
-  const handleCreateContract = async (e: React.FormEvent) => {
+  const computeEndDate = (start: string, days: number) => {
+    const d = new Date(start + "T00:00:00");
+    if (Number.isNaN(d.getTime())) return start;
+    d.setDate(d.getDate() + days);
+    return d.toISOString().split("T")[0];
+  };
+
+  const openCreateContractModal = () => {
+    const today = new Date().toISOString().split("T")[0];
+    setEditingContractId(null);
+    setContractName("Social Media Plan");
+    setMonthlyFee("65000");
+    setStartDate(today);
+    setDurationPreset("30");
+    setEndDate(computeEndDate(today, 30));
+    setSelectedPlatforms(["instagram"]);
+    setSelectedDeliverables({
+      reel: { enabled: true, quantity: "12" },
+      carousel: { enabled: true, quantity: "6" },
+      static_post: { enabled: false, quantity: "6" },
+      story: { enabled: false, quantity: "15" },
+      video: { enabled: false, quantity: "4" },
+      graphic: { enabled: false, quantity: "4" },
+    });
+    setShowContractModal(true);
+  };
+
+  const openEditContractModal = (ct: Contract) => {
+    setEditingContractId(ct.id);
+    setContractName(ct.name || "Social Media Plan");
+    setMonthlyFee(String(ct.monthly_fee_inr ?? 0));
+    setStartDate(ct.start_date || new Date().toISOString().split("T")[0]);
+    if (ct.end_date) {
+      setEndDate(ct.end_date);
+      const diff = Math.round(
+        (new Date(ct.end_date + "T00:00:00").getTime() - new Date(ct.start_date + "T00:00:00").getTime()) /
+          (1000 * 60 * 60 * 24)
+      );
+      if (diff === 30 || diff === 60 || diff === 90) {
+        setDurationPreset(String(diff) as "30" | "60" | "90");
+      } else {
+        setDurationPreset("custom");
+      }
+    } else {
+      setDurationPreset("30");
+      setEndDate(computeEndDate(ct.start_date || new Date().toISOString().split("T")[0], 30));
+    }
+
+    const platforms = new Set<string>();
+    const nextDeliverables: Record<string, { enabled: boolean; quantity: string }> = {
+      reel: { enabled: false, quantity: "12" },
+      carousel: { enabled: false, quantity: "6" },
+      static_post: { enabled: false, quantity: "6" },
+      story: { enabled: false, quantity: "15" },
+      video: { enabled: false, quantity: "4" },
+      graphic: { enabled: false, quantity: "4" },
+    };
+
+    for (const item of ct.scope_items || []) {
+      const p = (item.platform || "instagram").toLowerCase();
+      platforms.add(p);
+      const t = (item.deliverable_type || "reel").toLowerCase();
+      nextDeliverables[t] = { enabled: true, quantity: String(item.monthly_quantity || 1) };
+    }
+    setSelectedPlatforms(platforms.size > 0 ? Array.from(platforms) : ["instagram"]);
+    setSelectedDeliverables(nextDeliverables);
+    setShowContractModal(true);
+  };
+
+  const handleSaveContract = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!token || !effectiveAgencyId) return;
+
+    const platforms = selectedPlatforms.length > 0 ? selectedPlatforms : ["instagram"];
+    const enabledTypes = Object.entries(selectedDeliverables).filter(([, cfg]) => cfg.enabled);
+    if (enabledTypes.length === 0) {
+      setNotification({ type: "error", text: "Select at least one deliverable type (e.g., Reels, Carousels, Static Posts, Stories)." });
+      return;
+    }
+
+    const scope_items = platforms.flatMap((platform) =>
+      enabledTypes.map(([deliverable_type, cfg]) => ({
+        deliverable_type,
+        platform,
+        monthly_quantity: Math.max(1, parseInt(cfg.quantity, 10) || 1),
+      }))
+    );
+
+    const payload = {
+      name: contractName.trim() || "Social Media Plan",
+      monthly_fee_inr: parseFloat(monthlyFee) || 0,
+      start_date: startDate,
+      end_date: endDate || null,
+      scope_items,
+    };
+
     setCreatingContract(true);
     setNotification(null);
 
     try {
-      await contractApi.create(
-        effectiveAgencyId,
-        clientId,
-        {
-          name: contractName,
-          monthly_fee_inr: parseFloat(monthlyFee) || 0,
-          start_date: startDate,
-          scope_items: [
-            {
-              deliverable_type: scopeType,
-              platform: scopePlatform,
-              monthly_quantity: parseInt(scopeQuantity, 10) || 30,
-            },
-          ],
-        },
-        token
-      );
+      if (editingContractId) {
+        await contractApi.update(effectiveAgencyId, clientId, editingContractId, payload, token);
+        setNotification({ type: "success", text: "Contract updated successfully!" });
+      } else {
+        await contractApi.create(effectiveAgencyId, clientId, payload, token);
+        setNotification({ type: "success", text: "Contract created with deliverable limits!" });
+      }
       setShowContractModal(false);
-      setNotification({ type: "success", text: "Retainer contract and scope quotas activated!" });
+      setEditingContractId(null);
       loadData();
     } catch (err: any) {
-      setNotification({ type: "error", text: err.message || "Failed to create contract." });
+      setNotification({ type: "error", text: err.message || "Failed to save contract." });
     } finally {
       setCreatingContract(false);
     }
@@ -907,7 +1008,7 @@ function ClientWorkspaceContent() {
             }`}
           >
             <Layers className="w-3.5 h-3.5 text-[#69A9D8]" />
-            <span>Retainer Quotas</span>
+            <span>Contracts &amp; Limits</span>
             <span className="px-1.5 py-0.2 rounded font-mono text-[9.5px] bg-white/[0.06] text-[#A3A0B0]">
               {contracts.length}
             </span>
@@ -1223,7 +1324,19 @@ function ClientWorkspaceContent() {
                 </label>
               </div>
 
-              <div className="flex items-center gap-2.5">
+              <div className="flex flex-wrap items-center gap-2.5">
+                {brandJustSaved === "confirmed" && (
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-500/15 text-emerald-700 dark:text-[#45B88A] border border-emerald-500/30">
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    Confirmed &amp; Locked
+                  </span>
+                )}
+                {brandJustSaved === "draft" && (
+                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-500/15 text-blue-700 dark:text-[#69A9D8] border border-blue-500/30">
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    Draft Saved
+                  </span>
+                )}
                 <button
                   type="button"
                   disabled={savingBrand}
@@ -1238,8 +1351,22 @@ function ClientWorkspaceContent() {
                   onClick={() => handleSaveBrandProfile(true)}
                   className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#191919] hover:bg-[#2e2e2e] dark:text-[#101014] dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 shadow-xs cursor-pointer"
                 >
-                  <Save className="w-3.5 h-3.5" />
-                  <span>{savingBrand ? "Saving..." : "Lock & Confirm Guidelines"}</span>
+                  {isConfirmed && !savingBrand ? <CheckCircle2 className="w-3.5 h-3.5" /> : <Save className="w-3.5 h-3.5" />}
+                  <span>
+                    {savingBrand
+                      ? "Saving..."
+                      : isConfirmed
+                      ? "Locked & Confirmed"
+                      : "Lock & Confirm Guidelines"}
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("contracts")}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] bg-black/[0.04] hover:bg-black/[0.08] dark:bg-white/[0.06] dark:hover:bg-white/[0.12] border border-black/[0.08] dark:border-white/[0.1] rounded-xl cursor-pointer"
+                >
+                  <span>Next Step: Contracts</span>
+                  <ArrowLeft className="w-3.5 h-3.5 rotate-180" />
                 </button>
               </div>
             </div>
@@ -1259,11 +1386,11 @@ function ClientWorkspaceContent() {
                     </h3>
                     <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#A78BFA]/10 text-[#A78BFA] border border-[#A78BFA]/30">
                       <Sparkles className="w-3 h-3 text-[#A78BFA]" />
-                      NVIDIA Nemotron Active
+                      Breiva AI Memory Active
                     </span>
                   </div>
                   <p className="text-xs text-[#A3A0B0] mt-0.5 max-w-2xl">
-                    Every manager rejection and client change request is analyzed by NVIDIA Nemotron to parse durable creative rules (dos, don&apos;ts, pacing, and styling nuances). These rules are automatically compiled into future Campaign Studio generations.
+                    Every manager rejection and client change request is analyzed automatically to capture durable creative rules (dos, don&apos;ts, pacing, and styling nuances). These rules are automatically compiled into future Campaign Studio generations.
                   </p>
                 </div>
               </div>
@@ -1369,18 +1496,18 @@ function ClientWorkspaceContent() {
           <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
             <div>
               <h3 className="font-heading text-sm font-semibold text-[#F2F0F7]">
-                Retainer Contracts & Monthly Scope Quotas
+                Client Contracts &amp; Deliverable Limits
               </h3>
               <p className="text-xs text-[#A3A0B0] mt-0.5">
-                Breiva enforces hard caps on deliverables so your agency never executes out-of-scope work without billing.
+                Set the exact deliverables included in each client plan so Breiva never creates out-of-scope work.
               </p>
             </div>
             <button
-              onClick={() => setShowContractModal(true)}
+              onClick={openCreateContractModal}
               className="inline-flex items-center gap-1.5 bg-[#191919] hover:bg-[#2e2e2e] text-white dark:bg-[#A78BFA]/10 dark:hover:bg-[#A78BFA]/20 dark:text-[#A78BFA] dark:border dark:border-[#A78BFA]/30 text-xs font-semibold px-4 py-2 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 shadow-xs cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5 text-white dark:text-[#A78BFA]" />
-              <span>New Retainer Contract</span>
+              <span>Create Contract</span>
             </button>
           </div>
 
@@ -1389,10 +1516,10 @@ function ClientWorkspaceContent() {
               <Layers className="w-8 h-8 text-[#9B9A97] dark:text-[#A3A0B0]/50 mx-auto mb-3" />
               <h4 className="font-heading text-sm font-semibold text-[#191919] dark:text-[#F2F0F7]">No active contracts</h4>
               <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0] max-w-sm mx-auto mt-1 mb-5">
-                Create a retainer contract defining the monthly retainer fee and contracted deliverables (e.g. 30 Reels / month).
+                Create a contract specifying the duration, platforms, and exact deliverable counts (e.g. 12 Reels, 6 Carousels, 15 Stories).
               </p>
               <button
-                onClick={() => setShowContractModal(true)}
+                onClick={openCreateContractModal}
                 className="inline-flex items-center gap-1.5 bg-[#191919] hover:bg-[#2e2e2e] text-white dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] dark:text-[#101014] text-xs font-semibold px-4 py-2 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 shadow-xs cursor-pointer"
               >
                 <Plus className="w-3.5 h-3.5 text-white dark:text-[#101014]" />
@@ -1412,15 +1539,25 @@ function ClientWorkspaceContent() {
                         </span>
                       </div>
                       <p className="text-xs text-[#A3A0B0] mt-1">
-                        Effective from {ct.start_date} &bull; {ct.revision_allowance} Revisions Included
+                        {ct.start_date}
+                        {ct.end_date ? ` → ${ct.end_date}` : ""} &bull; {ct.revision_allowance} Revisions Included
                       </p>
                     </div>
 
-                    <div className="text-right">
-                      <div className="text-[11px] font-mono uppercase text-[#A3A0B0]">Monthly Retainer Fee</div>
-                      <div className="text-xl font-bold text-[#F2F0F7] tabular-nums font-mono mt-0.5">
-                        ₹{(ct.monthly_fee_inr || 0).toLocaleString("en-IN")}
-                        <span className="text-xs font-normal text-[#A3A0B0]"> / mo</span>
+                    <div className="flex items-center gap-4">
+                      <button
+                        type="button"
+                        onClick={() => openEditContractModal(ct)}
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] bg-black/[0.04] hover:bg-black/[0.08] dark:bg-white/[0.06] dark:hover:bg-white/[0.12] border border-black/[0.08] dark:border-white/[0.1] cursor-pointer"
+                      >
+                        Edit
+                      </button>
+                      <div className="text-right">
+                        <div className="text-[11px] font-mono uppercase text-[#A3A0B0]">Monthly Fee</div>
+                        <div className="text-xl font-bold text-[#F2F0F7] tabular-nums font-mono mt-0.5">
+                          ₹{(ct.monthly_fee_inr || 0).toLocaleString("en-IN")}
+                          <span className="text-xs font-normal text-[#A3A0B0]"> / mo</span>
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -1455,6 +1592,16 @@ function ClientWorkspaceContent() {
               ))}
             </div>
           )}
+          <div className="flex justify-end pt-2">
+            <button
+              type="button"
+              onClick={() => setActiveTab("social")}
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] bg-black/[0.04] hover:bg-black/[0.08] dark:bg-white/[0.06] dark:hover:bg-white/[0.12] border border-black/[0.08] dark:border-white/[0.1] rounded-xl cursor-pointer"
+            >
+              <span>Next Step: Social &amp; Publishing</span>
+              <ArrowLeft className="w-3.5 h-3.5 rotate-180" />
+            </button>
+          </div>
         </div>
       )}
 
@@ -1486,7 +1633,7 @@ function ClientWorkspaceContent() {
               <Calendar className="w-8 h-8 text-[#A3A0B0]/50 mx-auto mb-3" />
               <h4 className="font-heading text-sm font-semibold text-[#F2F0F7]">No campaigns created yet</h4>
               <p className="text-xs text-[#A3A0B0] max-w-sm mx-auto mt-1 mb-5">
-                Generate your first 30-day content calendar using Groq AI. All deliverables are automatically mapped to the brand tone.
+                Generate your first 30-day content calendar with Breiva AI. All deliverables are automatically mapped to the brand tone.
               </p>
               <Link
                 href={`/campaigns?clientId=${client.id}`}
@@ -1601,6 +1748,15 @@ function ClientWorkspaceContent() {
               </div>
             </div>
           )}
+          <div className="flex justify-end pt-2">
+            <Link
+              href={`/campaigns?clientId=${client.id}`}
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#191919] hover:bg-[#2e2e2e] dark:text-[#101014] dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] rounded-xl cursor-pointer"
+            >
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Ready: Generate Campaign</span>
+            </Link>
+          </div>
         </div>
       )}
 
@@ -1839,6 +1995,16 @@ function ClientWorkspaceContent() {
               })}
             </div>
           )}
+          <div className="flex justify-end pt-2">
+            <button
+              type="button"
+              onClick={() => setActiveTab("reviewers")}
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] bg-black/[0.04] hover:bg-black/[0.08] dark:bg-white/[0.06] dark:hover:bg-white/[0.12] border border-black/[0.08] dark:border-white/[0.1] rounded-xl cursor-pointer"
+            >
+              <span>Next Step: Client Reviewers</span>
+              <ArrowLeft className="w-3.5 h-3.5 rotate-180" />
+            </button>
+          </div>
         </div>
       )}
 
@@ -2105,22 +2271,9 @@ function ClientWorkspaceContent() {
                     <Key className="w-3.5 h-3.5 text-[#2383E2] dark:text-[#A78BFA]" />
                     <span>60-Day Long-Lived Token Exchange</span>
                   </div>
-                  <div className="grid grid-cols-2 gap-2">
-                    <input
-                      type="text"
-                      placeholder="Meta App ID"
-                      value={appId}
-                      onChange={(e) => setAppId(e.target.value)}
-                      className="text-xs p-2 rounded-lg bg-white dark:bg-[#101014] text-[#191919] dark:text-[#F2F0F7] border border-black/[0.08] dark:border-white/[0.08]"
-                    />
-                    <input
-                      type="password"
-                      placeholder="Meta App Secret"
-                      value={appSecret}
-                      onChange={(e) => setAppSecret(e.target.value)}
-                      className="text-xs p-2 rounded-lg bg-white dark:bg-[#101014] text-[#191919] dark:text-[#F2F0F7] border border-black/[0.08] dark:border-white/[0.08]"
-                    />
-                  </div>
+                  <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0]">
+                    Meta App ID &amp; Secret are handled automatically by the server. Just paste a short-lived user token.
+                  </p>
                   <input
                     type="text"
                     placeholder="Short-Lived User Token (from Graph API Explorer)"
@@ -2252,33 +2405,34 @@ function ClientWorkspaceContent() {
         </div>
       )}
 
-      {/* CREATE CONTRACT MODAL */}
+      {/* CREATE / EDIT CONTRACT MODAL */}
       {showContractModal && (
-        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-150">
-          <div className="bg-[#17171E] rounded-2xl border border-white/[0.1] shadow-[0_24px_60px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.08)] max-w-lg w-full p-6 scale-in-95 duration-150">
+        <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-150 overflow-y-auto">
+          <div className="bg-[#17171E] rounded-2xl border border-white/[0.1] shadow-[0_24px_60px_rgba(0,0,0,0.8),inset_0_1px_0_rgba(255,255,255,0.08)] max-w-xl w-full p-6 my-8 scale-in-95 duration-150">
             <div className="flex items-center justify-between pb-3 border-b border-white/[0.08] mb-5">
               <div>
-                <h3 className="font-heading text-sm font-semibold text-[#F2F0F7]">New Retainer Contract</h3>
-                <p className="text-xs text-[#A3A0B0]">Define the monthly retainer fee and deliverable quota cap.</p>
+                <h3 className="font-heading text-sm font-semibold text-[#F2F0F7]">
+                  {editingContractId ? "Edit Contract" : "Create Contract"}
+                </h3>
+                <p className="text-xs text-[#A3A0B0]">Set the duration, platforms, and exact deliverable quantities included.</p>
               </div>
               <button onClick={() => setShowContractModal(false)} className="text-[#A3A0B0] hover:text-[#F2F0F7] p-1.5 rounded-lg hover:bg-white/[0.06] transition-colors cursor-pointer">
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <form onSubmit={handleCreateContract} className="space-y-4">
-              <div>
-                <label className="block text-[10.5px] font-mono font-semibold text-[#A3A0B0] uppercase tracking-wider mb-1.5">Contract Name</label>
-                <input
-                  type="text"
-                  required
-                  value={contractName}
-                  onChange={(e) => setContractName(e.target.value)}
-                  className="w-full bg-[#101014] text-xs text-[#F2F0F7] p-2.5 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA] shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)]"
-                />
-              </div>
-
-              <div className="grid grid-cols-2 gap-4">
+            <form onSubmit={handleSaveContract} className="space-y-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-[10.5px] font-mono font-semibold text-[#A3A0B0] uppercase tracking-wider mb-1.5">Contract Name</label>
+                  <input
+                    type="text"
+                    required
+                    value={contractName}
+                    onChange={(e) => setContractName(e.target.value)}
+                    className="w-full bg-[#101014] text-xs text-[#F2F0F7] p-2.5 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA] shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)]"
+                  />
+                </div>
                 <div>
                   <label className="block text-[10.5px] font-mono font-semibold text-[#A3A0B0] uppercase tracking-wider mb-1.5">Monthly Fee (₹ INR)</label>
                   <input
@@ -2289,61 +2443,160 @@ function ClientWorkspaceContent() {
                     className="w-full bg-[#101014] text-xs text-[#F2F0F7] p-2.5 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA] shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)]"
                   />
                 </div>
+              </div>
 
-                <div>
-                  <label className="block text-[10.5px] font-mono font-semibold text-[#A3A0B0] uppercase tracking-wider mb-1.5">Start Date</label>
-                  <input
-                    type="date"
-                    required
-                    value={startDate}
-                    onChange={(e) => setStartDate(e.target.value)}
-                    className="w-full bg-[#101014] text-xs text-[#F2F0F7] p-2.5 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA] shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)]"
-                  />
+              {/* Duration Presets + Dates */}
+              <div className="space-y-2">
+                <label className="block text-[10.5px] font-mono font-semibold text-[#A3A0B0] uppercase tracking-wider">Contract Duration</label>
+                <div className="flex flex-wrap gap-2">
+                  {(["30", "60", "90", "custom"] as const).map((preset) => (
+                    <button
+                      key={preset}
+                      type="button"
+                      onClick={() => {
+                        setDurationPreset(preset);
+                        if (preset !== "custom") {
+                          setEndDate(computeEndDate(startDate, parseInt(preset, 10)));
+                        }
+                      }}
+                      className={`px-3 py-1.5 rounded-lg text-xs font-semibold border cursor-pointer transition-colors ${
+                        durationPreset === preset
+                          ? "bg-[#A78BFA]/20 text-[#A78BFA] border-[#A78BFA]/50"
+                          : "bg-[#101014] text-[#A3A0B0] border-white/[0.08] hover:text-[#F2F0F7]"
+                      }`}
+                    >
+                      {preset === "custom" ? "Custom Dates" : `${preset} Days`}
+                    </button>
+                  ))}
+                </div>
+                <div className="grid grid-cols-2 gap-3 pt-1">
+                  <div>
+                    <label className="block text-[10px] font-medium text-[#A3A0B0] mb-1">From Date</label>
+                    <input
+                      type="date"
+                      required
+                      value={startDate}
+                      onChange={(e) => {
+                        const next = e.target.value;
+                        setStartDate(next);
+                        if (durationPreset !== "custom") {
+                          setEndDate(computeEndDate(next, parseInt(durationPreset, 10)));
+                        }
+                      }}
+                      className="w-full bg-[#101014] text-xs text-[#F2F0F7] p-2.5 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] font-medium text-[#A3A0B0] mb-1">To Date</label>
+                    <input
+                      type="date"
+                      required
+                      value={endDate}
+                      onChange={(e) => {
+                        setDurationPreset("custom");
+                        setEndDate(e.target.value);
+                      }}
+                      className="w-full bg-[#101014] text-xs text-[#F2F0F7] p-2.5 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]"
+                    />
+                  </div>
                 </div>
               </div>
 
-              {/* Scope Quota Inputs */}
+              {/* Platforms Multi-Select Checkboxes */}
+              <div className="bg-[#101014] p-3.5 rounded-xl border border-white/[0.06] space-y-2 shadow-inner">
+                <span className="text-[10px] font-mono font-semibold text-[#A3A0B0] uppercase tracking-wider block">Platforms (Select all that apply)</span>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                  {[
+                    { id: "instagram", label: "Instagram" },
+                    { id: "facebook", label: "Facebook" },
+                    { id: "youtube_shorts", label: "YouTube" },
+                    { id: "linkedin", label: "LinkedIn" },
+                  ].map((plat) => {
+                    const checked = selectedPlatforms.includes(plat.id);
+                    return (
+                      <label
+                        key={plat.id}
+                        className={`flex items-center gap-2 px-2.5 py-2 rounded-lg border text-xs cursor-pointer transition-colors ${
+                          checked
+                            ? "bg-[#A78BFA]/15 border-[#A78BFA]/40 text-[#F2F0F7]"
+                            : "bg-[#17171E] border-white/[0.08] text-[#A3A0B0]"
+                        }`}
+                      >
+                        <input
+                          type="checkbox"
+                          checked={checked}
+                          onChange={(e) => {
+                            if (e.target.checked) {
+                              setSelectedPlatforms((prev) => Array.from(new Set([...prev, plat.id])));
+                            } else {
+                              setSelectedPlatforms((prev) => prev.filter((p) => p !== plat.id));
+                            }
+                          }}
+                          className="accent-[#A78BFA] cursor-pointer"
+                        />
+                        <span>{plat.label}</span>
+                      </label>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* Deliverable Types Multi-Select Checkboxes + Per-Type Quantity */}
               <div className="bg-[#101014] p-3.5 rounded-xl border border-white/[0.06] space-y-2.5 shadow-inner">
-                <span className="text-[10px] font-mono font-semibold text-[#A3A0B0] uppercase tracking-wider block">Deliverable Scope Quota</span>
-                <div className="grid grid-cols-3 gap-2">
-                  <div>
-                    <label className="block text-[10px] font-medium text-[#A3A0B0] mb-1">Type</label>
-                    <select
-                      value={scopeType}
-                      onChange={(e) => setScopeType(e.target.value)}
-                      className="w-full bg-[#17171E] text-xs text-[#F2F0F7] p-2 rounded-lg border border-white/[0.08]"
-                    >
-                      <option value="reel">Reel / Video</option>
-                      <option value="carousel">Carousel</option>
-                      <option value="static_post">Static Post</option>
-                      <option value="story">Story</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="block text-[10px] font-medium text-[#A3A0B0] mb-1">Platform</label>
-                    <select
-                      value={scopePlatform}
-                      onChange={(e) => setScopePlatform(e.target.value)}
-                      className="w-full bg-[#17171E] text-xs text-[#F2F0F7] p-2 rounded-lg border border-white/[0.08]"
-                    >
-                      <option value="instagram">Instagram</option>
-                      <option value="youtube_shorts">YouTube Shorts</option>
-                      <option value="linkedin">LinkedIn</option>
-                      <option value="facebook">Facebook</option>
-                    </select>
-                  </div>
-
-                  <div>
-                    <label className="block text-[10px] font-medium text-[#A3A0B0] mb-1">Qty / Month</label>
-                    <input
-                      type="number"
-                      min="1"
-                      value={scopeQuantity}
-                      onChange={(e) => setScopeQuantity(e.target.value)}
-                      className="w-full bg-[#17171E] text-xs text-[#F2F0F7] p-2 rounded-lg border border-white/[0.08]"
-                    />
-                  </div>
+                <span className="text-[10px] font-mono font-semibold text-[#A3A0B0] uppercase tracking-wider block">Deliverables &amp; Monthly Quantities</span>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {[
+                    { id: "reel", label: "Reels" },
+                    { id: "carousel", label: "Carousels" },
+                    { id: "static_post", label: "Static Posts" },
+                    { id: "story", label: "Stories" },
+                    { id: "video", label: "Long-Form Videos" },
+                    { id: "graphic", label: "Graphics" },
+                  ].map((dt) => {
+                    const cfg = selectedDeliverables[dt.id] || { enabled: false, quantity: "4" };
+                    return (
+                      <div
+                        key={dt.id}
+                        className={`flex items-center justify-between gap-2 px-3 py-2 rounded-lg border transition-colors ${
+                          cfg.enabled
+                            ? "bg-[#A78BFA]/10 border-[#A78BFA]/40 text-[#F2F0F7]"
+                            : "bg-[#17171E] border-white/[0.08] text-[#A3A0B0]"
+                        }`}
+                      >
+                        <label className="flex items-center gap-2 text-xs cursor-pointer flex-1">
+                          <input
+                            type="checkbox"
+                            checked={cfg.enabled}
+                            onChange={(e) =>
+                              setSelectedDeliverables((prev) => ({
+                                ...prev,
+                                [dt.id]: { ...cfg, enabled: e.target.checked },
+                              }))
+                            }
+                            className="accent-[#A78BFA] cursor-pointer"
+                          />
+                          <span>{dt.label}</span>
+                        </label>
+                        {cfg.enabled && (
+                          <div className="flex items-center gap-1">
+                            <input
+                              type="number"
+                              min="1"
+                              value={cfg.quantity}
+                              onChange={(e) =>
+                                setSelectedDeliverables((prev) => ({
+                                  ...prev,
+                                  [dt.id]: { ...cfg, quantity: e.target.value },
+                                }))
+                              }
+                              className="w-16 bg-[#101014] text-xs text-[#F2F0F7] px-2 py-1 rounded-md border border-white/[0.12] text-right font-mono"
+                            />
+                            <span className="text-[10px] text-[#A3A0B0]">/mo</span>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
 
@@ -2360,7 +2613,13 @@ function ClientWorkspaceContent() {
                   disabled={creatingContract}
                   className="px-4 py-1.5 text-xs font-semibold text-[#101014] bg-[#A78BFA] hover:bg-[#B69BFF] rounded-xl shadow-xs cursor-pointer"
                 >
-                  {creatingContract ? "Activating..." : "Activate Retainer"}
+                  {creatingContract
+                    ? editingContractId
+                      ? "Saving..."
+                      : "Creating..."
+                    : editingContractId
+                    ? "Save Changes"
+                    : "Create Contract"}
                 </button>
               </div>
             </form>

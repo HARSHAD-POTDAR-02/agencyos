@@ -33,6 +33,7 @@ from app.schemas.contract import (
     BrandProfileUpdate,
     ContractCreate,
     ContractOut,
+    ContractUpdate,
 )
 from app.services.quota_service import get_monthly_quota_summary, get_clients_scope_progress
 from app.services.tenant_service import get_client_for_agency
@@ -479,6 +480,53 @@ async def create_contract(
             monthly_quantity=item.monthly_quantity,
         )
         db.add(scope)
+
+    await db.commit()
+    await db.refresh(contract)
+    return ContractOut.model_validate(contract)
+
+
+@router.patch("/{client_id}/contracts/{contract_id}", response_model=ContractOut)
+async def update_contract(
+    agency_id: uuid.UUID,
+    client_id: uuid.UUID,
+    contract_id: uuid.UUID,
+    payload: ContractUpdate,
+    _: Membership = Depends(
+        require_role(
+            RoleEnum.owner,
+            RoleEnum.manager,
+            RoleEnum.account_manager,
+            RoleEnum.strategist,
+        )
+    ),
+    db: AsyncSession = Depends(get_db),
+) -> ContractOut:
+    """Update an existing client contract and optionally replace its scope items."""
+    await get_client_for_agency(client_id, agency_id, db)
+    res = await db.execute(
+        select(Contract).where(Contract.id == contract_id, Contract.client_id == client_id)
+    )
+    contract = res.scalars().first()
+    if not contract:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Contract not found.")
+
+    update_data = payload.model_dump(exclude_unset=True, exclude={"scope_items"})
+    for field, value in update_data.items():
+        setattr(contract, field, value)
+
+    if payload.scope_items is not None:
+        await db.execute(delete(ScopeItem).where(ScopeItem.contract_id == contract.id))
+        for item in payload.scope_items:
+            db.add(
+                ScopeItem(
+                    id=uuid.uuid4(),
+                    contract_id=contract.id,
+                    deliverable_type=item.deliverable_type,
+                    platform=item.platform,
+                    monthly_quantity=item.monthly_quantity,
+                )
+            )
 
     await db.commit()
     await db.refresh(contract)
