@@ -287,3 +287,23 @@ async def send_verification_email(*, to_email: str, full_name: str, verify_url: 
         f'</div>'
     )
     return await _deliver_email(to_email=to_email, subject=subject, text_body=text_body, html_body=html_body)
+
+
+async def send_magic_login_email(*, to_email: str, full_name: str, login_url: str) -> EmailSendResult:
+    safe_name = html.escape(full_name or "there")
+    safe_url = html.escape(login_url, quote=True)
+    subject = "Your Breiva sign-in link"
+    text_body = (
+        f"Hi {full_name or 'there'},\n\n"
+        f"Click the link below to sign in to your Breiva workspace (no password needed). "
+        f"This link expires in 15 minutes:\n{login_url}\n\n"
+        f"If you did not request this, you can safely ignore this email.\n"
+    )
+    html_body = (
+        f'<div style="font-family:sans-serif;max-width:520px;margin:0 auto;padding:24px;background:#FAF9F6;color:#111114;">'
+        f'<h2 style="margin:0 0 12px;">Sign in to Breiva</h2>'
+        f'<p style="font-size:14px;line-height:1.6;">Hi {safe_name}, click the button below to sign in to your workspace. No password required — this link expires in 15 minutes.</p>'
+        f'<p style="margin:24px 0;"><a href="{safe_url}" style="display:inline-block;padding:12px 24px;background:#111114;color:#FFFFFF;text-decoration:none;border-radius:999px;font-weight:600;font-size:14px;">Sign in to Breiva</a></p>'
+        f'<p style="font-size:12px;color:#6B6A65;">If you did not request this, you can ignore this email.</p></div>'
+    )
+    return await _deliver_email(to_email=to_email, subject=subject, text_body=text_body, html_body=html_body)

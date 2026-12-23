@@ -28,6 +28,7 @@ from app.schemas.auth import (
 from app.services.auth_service import authenticate_user, register_user
 from app.services.email_service import (
     is_email_configured,
+    send_magic_login_email,
     send_password_reset_email,
     send_verification_email,
 )
@@ -85,6 +86,68 @@ async def login(payload: LoginRequest, db: AsyncSession = Depends(get_db)) -> To
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid email or password.",
             headers={"WWW-Authenticate": "Bearer"},
+        )
+    token = create_access_token(data={"sub": str(user.id)})
+    return TokenResponse(access_token=token)
+
+
+@router.post(
+    "/magic-link/request",
+    response_model=MessageResponse,
+    dependencies=[Depends(rate_limit(max_requests=6, window_seconds=60, scope="auth_magic_req"))],
+)
+async def request_magic_login_link(
+    payload: ForgotPasswordRequest,
+    background_tasks: BackgroundTasks,
+    db: AsyncSession = Depends(get_db),
+) -> MessageResponse:
+    """Send a 15-minute passwordless sign-in link to the user's email."""
+    res = await db.execute(select(User).where(User.email == payload.email.lower().strip()))
+    user = res.scalar_one_or_none()
+    if user and user.is_active and is_email_configured():
+        magic_token = create_access_token(
+            data={"sub": str(user.id), "purpose": "magic_login"},
+            expires_delta=timedelta(minutes=15),
+        )
+        login_url = f"{_frontend_base_url()}/login?magic_token={magic_token}"
+        background_tasks.add_task(
+            send_magic_login_email,
+            to_email=user.email,
+            full_name=user.full_name or user.email,
+            login_url=login_url,
+        )
+    return MessageResponse(
+        message="If an account with that email exists, a sign-in link has been sent to your inbox."
+    )
+
+
+@router.post(
+    "/magic-link/verify",
+    response_model=TokenResponse,
+    dependencies=[Depends(rate_limit(max_requests=10, window_seconds=60, scope="auth_magic_verify"))],
+)
+async def verify_magic_login_link(
+    payload: VerifyEmailRequest,
+    db: AsyncSession = Depends(get_db),
+) -> TokenResponse:
+    """Exchange a valid 15-minute magic login token for a normal session JWT."""
+    try:
+        claims = decode_token(payload.token)
+    except JWTError:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="This sign-in link is invalid or has expired. Please request a new one.",
+        )
+    if claims.get("purpose") != "magic_login" or not claims.get("sub"):
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid sign-in link.",
+        )
+    user = await db.get(User, uuid.UUID(str(claims["sub"])))
+    if not user or not user.is_active:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Account not found or inactive.",
         )
     token = create_access_token(data={"sub": str(user.id)})
     return TokenResponse(access_token=token)

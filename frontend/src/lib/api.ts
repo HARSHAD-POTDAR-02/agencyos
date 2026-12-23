@@ -63,6 +63,18 @@ export const authApi = {
       body: data,
     }),
 
+  requestMagicLink: (email: string) =>
+    apiFetch<{ message: string }>("/auth/magic-link/request", {
+      method: "POST",
+      body: { email },
+    }),
+
+  verifyMagicLink: (token: string) =>
+    apiFetch<{ access_token: string; token_type: string }>("/auth/magic-link/verify", {
+      method: "POST",
+      body: { token },
+    }),
+
   me: (token: string) =>
     apiFetch("/auth/me", { token }),
 
