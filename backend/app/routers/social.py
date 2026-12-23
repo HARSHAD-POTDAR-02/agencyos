@@ -311,8 +311,8 @@ async def get_meta_oauth_url(
         "pages_manage_engagement",
         "instagram_basic",
         "instagram_content_publish",
-        "instagram_manage_comments",
-        "instagram_manage_messages",
+        # "instagram_manage_comments",  # Re-enable after Meta App Review approval
+        # "instagram_manage_messages",  # Re-enable after Meta App Review approval
         "instagram_manage_insights",
         "instagram_manage_engagement",
         "business_management",
