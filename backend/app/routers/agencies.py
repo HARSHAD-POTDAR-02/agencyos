@@ -3,8 +3,8 @@ from __future__ import annotations
 import uuid
 from datetime import date, datetime
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
-from sqlalchemy import func, or_, select
+from fastapi import APIRouter, Depends, HTTPException, Query, Response, status
+from sqlalchemy import delete, func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
@@ -482,6 +482,37 @@ async def remove_member(
     mem.is_active = False
     await db.commit()
     return {"ok": True}
+
+
+@router.delete(
+    "/{agency_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+    response_class=Response,
+)
+async def delete_agency_workspace(
+    agency_id: uuid.UUID,
+    current_mem: Membership = Depends(require_role(RoleEnum.owner)),
+    db: AsyncSession = Depends(get_db),
+) -> Response:
+    """Permanently delete an agency workspace and all associated data (owner only)."""
+    from app.models.agency import Agency
+    from app.routers.clients import delete_client as cascade_delete_client
+
+    agency = await db.get(Agency, agency_id)
+    if not agency:
+        raise HTTPException(status_code=404, detail="Agency workspace not found.")
+
+    # Cascade delete all clients (campaigns, deliverables, tasks, contracts, scope items)
+    c_res = await db.execute(select(Client.id).where(Client.agency_id == agency_id))
+    for cid in list(c_res.scalars().all()):
+        await cascade_delete_client(agency_id=agency_id, client_id=cid, _=current_mem, db=db)
+
+    # Clean up any standalone agency tasks & memberships
+    await db.execute(delete(Task).where(Task.agency_id == agency_id))
+    await db.execute(delete(Membership).where(Membership.agency_id == agency_id))
+    await db.delete(agency)
+    await db.commit()
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
 @router.get("/{agency_id}/members", response_model=list[MembershipOut])

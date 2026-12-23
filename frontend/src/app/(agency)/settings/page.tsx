@@ -44,6 +44,10 @@ export default function SettingsPage() {
   const [deletePassword, setDeletePassword] = useState("");
   const [deletingAccount, setDeletingAccount] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
+  const [showDeleteAgencyModal, setShowDeleteAgencyModal] = useState(false);
+  const [confirmAgencyName, setConfirmAgencyName] = useState("");
+  const [deletingAgency, setDeletingAgency] = useState(false);
+  const [deleteAgencyError, setDeleteAgencyError] = useState<string | null>(null);
   const [driveStatus, setDriveStatus] = useState<{
     connected: boolean;
     configured: boolean;
@@ -541,7 +545,91 @@ export default function SettingsPage() {
             Delete Account
           </button>
         </div>
+
+        {currentRole === "owner" && currentAgency && (
+          <div className="pt-4 border-t border-rose-500/20 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <p className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7]">
+                Delete Agency Workspace
+              </p>
+              <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] mt-0.5">
+                Permanently delete <strong>{currentAgency.agency_name}</strong> and all clients, contracts, campaigns, and tasks inside it. This cannot be undone.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setConfirmAgencyName("");
+                setDeleteAgencyError(null);
+                setShowDeleteAgencyModal(true);
+              }}
+              className="px-4 py-2 rounded-xl border border-rose-500/40 bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold btn-press cursor-pointer shrink-0"
+            >
+              Delete Workspace
+            </button>
+          </div>
+        )}
       </div>
+
+      {showDeleteAgencyModal && currentAgency && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">
+          <div className="max-w-md w-full rounded-2xl border border-rose-500/30 bg-white dark:bg-[#17171E] p-6 space-y-4 shadow-2xl">
+            <div className="space-y-1">
+              <h4 className="font-heading font-bold text-sm text-rose-600 dark:text-rose-400">
+                Delete Agency Workspace
+              </h4>
+              <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0]">
+                Type <strong className="text-[#191919] dark:text-[#F2F0F7]">{currentAgency.agency_name}</strong> below to permanently delete this workspace and all its data.
+              </p>
+            </div>
+            {deleteAgencyError && (
+              <div className="p-2.5 rounded-lg bg-rose-500/10 border border-rose-500/30 text-xs text-rose-600 dark:text-rose-400">
+                {deleteAgencyError}
+              </div>
+            )}
+            <input
+              type="text"
+              value={confirmAgencyName}
+              onChange={(e) => setConfirmAgencyName(e.target.value)}
+              placeholder={currentAgency.agency_name}
+              className="w-full px-3 py-2 rounded-xl text-xs bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.1] dark:border-white/[0.1] text-[#191919] dark:text-[#F2F0F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-500/40"
+            />
+            <div className="flex items-center justify-end gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => setShowDeleteAgencyModal(false)}
+                disabled={deletingAgency}
+                className="px-3.5 py-2 rounded-xl text-xs font-medium text-[#6B6A65] dark:text-[#A3A0B0] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                disabled={deletingAgency || confirmAgencyName.trim() !== currentAgency.agency_name.trim()}
+                onClick={async () => {
+                  if (!token || !effectiveAgencyId) return;
+                  setDeletingAgency(true);
+                  setDeleteAgencyError(null);
+                  try {
+                    await agencyApi.delete(effectiveAgencyId, token);
+                    localStorage.removeItem("agencyos_active_agency");
+                    await refreshAgencies();
+                    setShowDeleteAgencyModal(false);
+                    router.push("/dashboard");
+                  } catch (err: unknown) {
+                    setDeleteAgencyError(err instanceof Error ? err.message : "Failed to delete workspace.");
+                  } finally {
+                    setDeletingAgency(false);
+                  }
+                }}
+                className="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold btn-press disabled:opacity-50 cursor-pointer"
+              >
+                {deletingAgency ? "Deleting..." : "Permanently Delete Workspace"}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
 
       {showDeleteModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">

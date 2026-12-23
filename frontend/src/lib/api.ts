@@ -177,6 +177,9 @@ export const agencyApi = {
   ) =>
     apiFetch<AgencyDetail>(`/agencies/${agencyId}`, { method: "PATCH", body: data, token }),
 
+  delete: (agencyId: string, token: string) =>
+    apiFetch(`/agencies/${agencyId}`, { method: "DELETE", token }),
+
   getStorage: (agencyId: string, token: string) =>
     apiFetch<{ used_bytes: number; quota_bytes: number; file_count: number; used_percent: number }>(
       `/agencies/${agencyId}/storage`,
