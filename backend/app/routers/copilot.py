@@ -189,15 +189,30 @@ def _sanitize_copilot_reply(reply: str, has_pending_actions: bool) -> str:
     # Strip trailing raw "Link: /tasks" style artifacts (rendered as chips separately)
     text = re.sub(r"\s*Link:\s*/[a-zA-Z0-9_/\-{}]+", "", text).strip()
     if has_pending_actions:
-        past_tense = re.match(
-            r"^(Created|Rescheduled|Deleted|Assigned|Updated|Moved|Generated|Undid)\b",
+        past_tense = re.search(
+            r"^(Created|Rescheduled|Deleted|Assigned|Updated|Moved|Generated|Undid|Approved|Removed|Onboarded|Submitted)\b"
+            r"|\b(has been (updated|deleted|removed|onboarded|created|approved|rescheduled))\b",
             text,
             flags=re.IGNORECASE,
         )
         if past_tense:
             text = (
-                "I've prepared this action for your approval — click **Confirm** below to apply it:\n\n"
+                "Ready for your review — check the form below and click **Submit & Confirm** (or **Confirm Delete** for removals):\n\n"
                 f"- {text}"
+            )
+    else:
+        false_done = re.search(
+            r"\b(has been (updated|deleted|removed|onboarded|created|approved|rescheduled)|"
+            r"role has been updated|campaign .* has been deleted|task rescheduled to|undid the approval|"
+            r"approved the task step)\b",
+            text,
+            flags=re.IGNORECASE,
+        )
+        if false_done:
+            text = (
+                f"{text}\n\n"
+                "> **Heads up:** No change was actually executed yet because no confirmation card was generated. "
+                "Please ask again naming the exact item (e.g. task, client, or member) and I'll pop up a confirmation card."
             )
     return text
 
@@ -324,10 +339,72 @@ class CopilotChatResponse(BaseModel):
     pending_actions: list[CopilotPendingAction] = Field(default_factory=list)
 
 
+class CopilotLLMPendingAction(BaseModel):
+    """Lightweight LLM-facing action schema without `fields` (server attaches exact inline forms)."""
+    tier: Literal["tier1", "tier2"] = "tier1"
+    title: str
+    summary: str
+    action_type: Literal[
+        "create_client",
+        "update_client",
+        "delete_client",
+        "update_brand_profile",
+        "lock_brand_guidelines",
+        "create_contract",
+        "edit_contract",
+        "delete_contract",
+        "invite_client_reviewer",
+        "add_team_member",
+        "change_member_role",
+        "remove_team_member",
+        "create_campaign_sprint",
+        "edit_campaign",
+        "push_campaign_to_production",
+        "delete_campaign",
+        "create_task",
+        "edit_task",
+        "assign_task",
+        "bulk_assign_tasks",
+        "reschedule_task",
+        "update_task_status",
+        "approve_task_step",
+        "request_task_revision",
+        "undo_task_approval",
+        "delete_task",
+        "generate_task_metadata",
+        "schedule_deliverable",
+        "update_deliverable_status",
+        "send_review_email",
+        "add_deliverable_comment",
+        "mark_comment_status",
+        "update_agency_settings",
+    ]
+    payload: dict[str, Any] = Field(default_factory=dict)
+
+    @field_validator("payload", mode="before")
+    @classmethod
+    def _coerce_json_payload(cls, v: Any) -> dict[str, Any]:
+        if v is None:
+            return {}
+        if isinstance(v, dict):
+            return v
+        if isinstance(v, str):
+            raw = v.strip()
+            if not raw:
+                return {}
+            try:
+                parsed = json.loads(raw)
+                if isinstance(parsed, dict):
+                    return parsed
+            except Exception:
+                return {}
+        return {}
+
+
 class CopilotLLMOutput(BaseModel):
     reply: str = Field(description="Concise, helpful, plain-English answer (max 6 short lines).")
     links: list[CopilotLink] = Field(default_factory=list, description="0-3 helpful internal navigation links.")
-    pending_actions: list[CopilotPendingAction] = Field(
+    pending_actions: list[CopilotLLMPendingAction] = Field(
         default_factory=list,
         description="Structured mutation cards awaiting explicit human confirmation. Never pretend they already ran.",
     )
@@ -1120,14 +1197,21 @@ async def copilot_chat(
             detail="Breiva Copilot is temporarily unavailable. Please try again in a moment.",
         )
 
-    # Filter out any action types disallowed for caller role
+    # Filter out any action types disallowed for caller role and attach server-built form fields
     safe_actions: list[CopilotPendingAction] = []
-    for act in output.pending_actions or []:
-        if act.action_type not in ALLOWED_ACTION_TYPES:
+    for raw_act in output.pending_actions or []:
+        if raw_act.action_type not in ALLOWED_ACTION_TYPES:
             continue
-        if not is_mgr and act.action_type in MANAGER_ONLY_ACTIONS:
+        if not is_mgr and raw_act.action_type in MANAGER_ONLY_ACTIONS:
             continue
-        act.tier = "tier2" if act.action_type in HIGH_RISK_ACTIONS else "tier1"
+        act = CopilotPendingAction(
+            tier="tier2" if raw_act.action_type in HIGH_RISK_ACTIONS else "tier1",
+            title=raw_act.title,
+            summary=raw_act.summary,
+            action_type=raw_act.action_type,
+            payload=dict(raw_act.payload or {}),
+            fields=[],
+        )
         safe_actions.append(_enrich_action_fields(act))
 
     clean_reply = _sanitize_copilot_reply(output.reply, has_pending_actions=bool(safe_actions))
