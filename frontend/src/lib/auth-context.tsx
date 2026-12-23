@@ -120,6 +120,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     setUser(null);
     setAgencies([]);
     setActiveAgencyId(null);
+    if (typeof window !== "undefined") {
+      window.location.replace("/login");
+    }
   };
 
   const handleSetActiveAgency = (id: string) => {
