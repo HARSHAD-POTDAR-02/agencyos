@@ -468,6 +468,8 @@ export function Sidebar() {
                   <div key={item.name} className="relative group">
                     <Link
                       href={item.href}
+                      title={isCollapsed ? (item.badge ? `${item.name} (${item.badge})` : item.name) : undefined}
+                      aria-label={item.name}
                       className={cn(
                         "flex items-center rounded-lg text-xs font-medium transition-[background-color,color,transform,box-shadow] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.98] relative cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA] min-h-[44px] md:min-h-0",
                         isCollapsed 
