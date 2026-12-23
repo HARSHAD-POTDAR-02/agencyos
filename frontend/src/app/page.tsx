@@ -293,10 +293,10 @@ export default function LandingPage() {
                       Pillar 02 · Campaign Intelligence
                     </p>
                     <p className="font-heading font-semibold text-xs text-white mt-0.5">
-                      Research, strategy, content and QA agents working from your client&apos;s brand rules.
+                      Multi-Agent Campaign Engine
                     </p>
                     <p className="text-[11px] text-white/65 mt-0.5 leading-snug">
-                      Research, strategy, content &amp; QA evaluation
+                      Research, strategy, content &amp; QA grounded in brand rules
                     </p>
                   </div>
                 </a>
@@ -331,11 +331,13 @@ export default function LandingPage() {
                         }`}
                       >
                         <div className="flex items-center gap-3 min-w-0">
-                          <div className="w-10 h-10 rounded-lg overflow-hidden border border-[#EAE7DF] shrink-0">
-                            <img
+                          <div className="relative w-10 h-10 rounded-lg overflow-hidden border border-[#EAE7DF] shrink-0">
+                            <Image
                               src={row.image}
                               alt={row.campaign}
-                              className="w-full h-full object-cover landing-photo-zoom"
+                              fill
+                              sizes="40px"
+                              className="object-cover landing-photo-zoom"
                             />
                           </div>
                           <div className="min-w-0">

@@ -1159,6 +1159,19 @@ html:not(.dark):not([data-marketing="true"]) .pitch-deck-screen-view footer kbd 
   .landing-photo-zoom:hover {
     transform: none;
   }
+
+  .animate-spin,
+  .animate-pulse,
+  .animate-bounce {
+    animation: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 

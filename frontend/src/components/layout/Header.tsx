@@ -89,9 +89,16 @@ export function Header() {
     if (path.startsWith("/campaigns")) return "Campaign Studio";
     if (path.startsWith("/campaign-plans")) return "Campaign Plans";
     if (path.startsWith("/tasks")) return "Tasks";
+    if (path.startsWith("/deliverables")) return "Deliverables";
     if (path.startsWith("/approvals")) return "Approvals";
+    if (path.startsWith("/calendar")) return "Calendar";
+    if (path.startsWith("/engagement")) return "Engagement";
+    if (path.startsWith("/discussion")) return "Discussions";
+    if (path.startsWith("/cortex")) return "Mind Memory";
     if (path.startsWith("/team")) return "Team";
     if (path.startsWith("/reports")) return "Analytics";
+    if (path.startsWith("/billing")) return "Billing";
+    if (path.startsWith("/settings")) return "Settings";
     if (path.startsWith("/workspace")) return "Workspace";
     return "Operations";
   };

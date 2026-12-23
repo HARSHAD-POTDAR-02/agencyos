@@ -43,7 +43,7 @@ export default function AgencyLayout({
           <div className="flex-1 min-w-0 overflow-y-auto overflow-x-hidden relative print:overflow-visible bg-[#F7F6F3] dark:bg-[#101014]">
             {(!isLoading && user?.is_client) && (
               <div className="absolute inset-0 z-50 bg-[#F7F6F3] dark:bg-[#101014] flex items-center justify-center">
-                <div className="w-8 h-8 border-[3px] border-[#A78BFA] border-t-transparent rounded-full animate-spin" />
+                <div className="w-8 h-8 border-[3px] border-[#2383E2] dark:border-[#A78BFA] border-t-transparent rounded-full animate-spin motion-reduce:animate-none" />
               </div>
             )}
             {children}
