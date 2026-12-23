@@ -236,12 +236,12 @@ async def _build_workspace_snapshot(
 
     # Deliverables awaiting client approval
     pending_approvals: list[dict[str, Any]] = []
-    if is_mgr:
+    if is_mgr and client_ids:
         deliv_res = await db.execute(
             select(Deliverable, Campaign.client_id)
             .join(Campaign, Deliverable.campaign_id == Campaign.id)
             .where(
-                Campaign.agency_id == agency_id,
+                Campaign.client_id.in_(client_ids),
                 Deliverable.status.in_([DeliverableStatus.client_review, DeliverableStatus.changes_requested]),
             )
             .limit(20)
