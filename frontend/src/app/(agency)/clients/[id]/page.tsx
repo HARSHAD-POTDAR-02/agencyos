@@ -1548,13 +1548,31 @@ function ClientWorkspaceContent() {
                       </p>
                     </div>
 
-                    <div className="flex items-center gap-4">
+                    <div className="flex items-center gap-3">
                       <button
                         type="button"
                         onClick={() => openEditContractModal(ct)}
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] bg-black/[0.04] hover:bg-black/[0.08] dark:bg-white/[0.06] dark:hover:bg-white/[0.12] border border-black/[0.08] dark:border-white/[0.1] cursor-pointer"
                       >
                         Edit
+                      </button>
+                      <button
+                        type="button"
+                        onClick={async () => {
+                          if (!token || !activeAgencyId) return;
+                          if (!window.confirm(`Delete contract "${ct.name}" permanently?`)) return;
+                          try {
+                            await contractApi.delete(activeAgencyId, clientId, ct.id, token);
+                            setContracts((prev) => prev.filter((item) => item.id !== ct.id));
+                          } catch (err: any) {
+                            alert(err?.message || "Failed to delete contract.");
+                          }
+                        }}
+                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-semibold text-rose-600 dark:text-rose-400 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 cursor-pointer"
+                        title="Delete contract"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                        <span>Delete</span>
                       </button>
                       <div className="text-right">
                         <div className="text-[11px] font-mono uppercase text-[#6B6A65] dark:text-[#A3A0B0]">Monthly Fee</div>

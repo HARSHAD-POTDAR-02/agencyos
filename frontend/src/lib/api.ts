@@ -349,6 +349,12 @@ export const contractApi = {
       body: data,
       token,
     }),
+
+  delete: (agencyId: string, clientId: string, contractId: string, token: string) =>
+    apiFetch(`/agencies/${agencyId}/clients/${clientId}/contracts/${contractId}`, {
+      method: "DELETE",
+      token,
+    }),
 };
 
 /* ── Campaign endpoints ── */

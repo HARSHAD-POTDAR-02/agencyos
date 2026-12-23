@@ -533,6 +533,32 @@ async def update_contract(
     return ContractOut.model_validate(contract)
 
 
+@router.delete("/{client_id}/contracts/{contract_id}", status_code=status.HTTP_204_NO_CONTENT)
+async def delete_contract(
+    agency_id: uuid.UUID,
+    client_id: uuid.UUID,
+    contract_id: uuid.UUID,
+    membership: Membership = Depends(require_agency_member),
+    db: AsyncSession = Depends(get_db),
+) -> None:
+    """Permanently delete a client contract and its scope quotas."""
+    allowed_roles = {RoleEnum.owner, RoleEnum.manager, RoleEnum.account_manager}
+    if membership.role not in allowed_roles:
+        raise HTTPException(
+            status_code=status.HTTP_403_FORBIDDEN,
+            detail="Only agency owners, managers, and account managers can delete contracts.",
+        )
+    await get_client_for_agency(client_id, agency_id, db)
+    res = await db.execute(
+        select(Contract).where(Contract.id == contract_id, Contract.client_id == client_id)
+    )
+    contract = res.scalars().first()
+    if not contract:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Contract not found.")
+    await db.delete(contract)
+    await db.commit()
+
+
 # ---------------------------------------------------------------------------
 # Client Reviewers
 # ---------------------------------------------------------------------------
