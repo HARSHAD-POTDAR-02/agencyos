@@ -1198,18 +1198,49 @@ async def copilot_chat(
         )
 
     # Filter out any action types disallowed for caller role and attach server-built form fields
+    ZERO_UUID = "00000000-0000-0000-0000-000000000000"
     safe_actions: list[CopilotPendingAction] = []
     for raw_act in output.pending_actions or []:
         if raw_act.action_type not in ALLOWED_ACTION_TYPES:
             continue
         if not is_mgr and raw_act.action_type in MANAGER_ONLY_ACTIONS:
             continue
+        p = dict(raw_act.payload or {})
+        # Recover missing/placeholder UUIDs from active_subject or unique snapshot match
+        if raw_act.action_type in ("update_client", "delete_client", "update_brand_profile", "lock_brand_guidelines", "create_contract", "invite_client_reviewer", "create_campaign_sprint"):
+            if not p.get("client_id") or str(p.get("client_id")) == ZERO_UUID:
+                if active_subject and active_subject.entity_type == "client":
+                    p["client_id"] = active_subject.entity_id
+                elif snapshot.get("clients"):
+                    low = latest_user_text.lower()
+                    for cl in snapshot["clients"]:
+                        if cl["name"].lower() in low:
+                            p["client_id"] = cl["id"]
+                            break
+        if raw_act.action_type in ("edit_campaign", "delete_campaign", "push_campaign_to_production"):
+            if not p.get("campaign_id") or str(p.get("campaign_id")) == ZERO_UUID:
+                if active_subject and active_subject.entity_type == "campaign":
+                    p["campaign_id"] = active_subject.entity_id
+                elif snapshot.get("campaigns"):
+                    low = latest_user_text.lower()
+                    for cp in snapshot["campaigns"]:
+                        if cp["name"].lower() in low:
+                            p["campaign_id"] = cp["id"]
+                            break
+        if raw_act.action_type in ("remove_team_member", "change_member_role"):
+            if not p.get("user_id") or str(p.get("user_id")) == ZERO_UUID:
+                if snapshot.get("team_members"):
+                    low = latest_user_text.lower()
+                    for tm in snapshot["team_members"]:
+                        if tm["name"].lower() in low:
+                            p["user_id"] = tm["user_id"]
+                            break
         act = CopilotPendingAction(
             tier="tier2" if raw_act.action_type in HIGH_RISK_ACTIONS else "tier1",
             title=raw_act.title,
             summary=raw_act.summary,
             action_type=raw_act.action_type,
-            payload=dict(raw_act.payload or {}),
+            payload=p,
             fields=[],
         )
         safe_actions.append(_enrich_action_fields(act))
@@ -1596,8 +1627,8 @@ async def copilot_execute(
         if not client or client.agency_id != agency_id:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Client not found")
         cname = client.business_name
-        await db.delete(client)
-        await db.commit()
+        from app.routers.clients import delete_client as cascade_delete_client
+        await cascade_delete_client(agency_id=agency_id, client_id=client.id, _=membership, db=db)
         return CopilotExecuteResponse(
             success=True,
             message=f"Deleted client workspace '{cname}'.",
