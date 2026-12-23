@@ -324,16 +324,23 @@ export function CopilotDrawer() {
         </div>
 
         {/* Active Context Pill */}
-        {activeSubject && (
-          <div className="px-4 py-1.5 border-b border-black/[0.06] dark:border-white/[0.06] bg-[#F7F6F3] dark:bg-[#101014]/60 flex items-center gap-1.5 text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] shrink-0">
-            <span className="uppercase tracking-wider text-[10px] font-semibold text-[#2383E2] dark:text-[#A78BFA]">
-              Focus ({activeSubject.entity_type}):
-            </span>
-            <span className="truncate font-medium text-[#191919] dark:text-[#F2F0F7]">
-              {activeSubject.label}
-            </span>
-          </div>
-        )}
+        {(() => {
+          const isTaskPage = /^\/tasks\/[0-9a-f-]{36}/i.test(pathname);
+          const isClientPage = /^\/clients\/[0-9a-f-]{36}/i.test(pathname);
+          const pillType = activeSubject?.entity_type || (isTaskPage ? "task" : isClientPage ? "client" : null);
+          const pillLabel = activeSubject?.label || (isTaskPage ? "Current task on screen" : isClientPage ? "Current client on screen" : null);
+          if (!pillType || !pillLabel) return null;
+          return (
+            <div className="px-4 py-1.5 border-b border-black/[0.06] dark:border-white/[0.06] bg-[#F7F6F3] dark:bg-[#101014]/60 flex items-center gap-1.5 text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] shrink-0">
+              <span className="uppercase tracking-wider text-[10px] font-semibold text-[#2383E2] dark:text-[#A78BFA]">
+                Focus ({pillType}):
+              </span>
+              <span className="truncate font-medium text-[#191919] dark:text-[#F2F0F7]">
+                {pillLabel}
+              </span>
+            </div>
+          );
+        })()}
 
         {/* Messages */}
         <div className="flex-1 overflow-y-auto p-4 space-y-4">

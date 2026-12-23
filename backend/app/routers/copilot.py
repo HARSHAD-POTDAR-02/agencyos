@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import logging
 import re
 import uuid
@@ -8,7 +9,7 @@ from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, status
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -199,6 +200,25 @@ class CopilotPendingAction(BaseModel):
     ]
     payload: dict[str, Any] = Field(default_factory=dict)
 
+    @field_validator("payload", mode="before")
+    @classmethod
+    def _coerce_json_payload(cls, v: Any) -> dict[str, Any]:
+        if v is None:
+            return {}
+        if isinstance(v, dict):
+            return v
+        if isinstance(v, str):
+            raw = v.strip()
+            if not raw:
+                return {}
+            try:
+                parsed = json.loads(raw)
+                if isinstance(parsed, dict):
+                    return parsed
+            except Exception:
+                return {}
+        return {}
+
 
 class CopilotActiveSubject(BaseModel):
     entity_type: Literal["client", "task", "campaign", "deliverable"]
@@ -251,10 +271,44 @@ class CopilotLLMOutput(BaseModel):
         description="The specific client, task, campaign, or deliverable this turn is focused on (for follow-up memory).",
     )
 
+    @field_validator("active_subject", mode="before")
+    @classmethod
+    def _coerce_active_subject(cls, v: Any) -> Any:
+        if v is None or not isinstance(v, dict):
+            return None
+        etype = str(v.get("entity_type") or "").strip().lower()
+        eid = str(v.get("entity_id") or "").strip()
+        if etype not in ("client", "task", "campaign", "deliverable") or not eid:
+            return None
+        return {
+            "entity_type": etype,
+            "entity_id": eid,
+            "label": str(v.get("label") or eid)[:255],
+        }
+
 
 class CopilotExecuteRequest(BaseModel):
     action_type: str
     payload: dict[str, Any] = Field(default_factory=dict)
+
+    @field_validator("payload", mode="before")
+    @classmethod
+    def _coerce_json_payload(cls, v: Any) -> dict[str, Any]:
+        if v is None:
+            return {}
+        if isinstance(v, dict):
+            return v
+        if isinstance(v, str):
+            raw = v.strip()
+            if not raw:
+                return {}
+            try:
+                parsed = json.loads(raw)
+                if isinstance(parsed, dict):
+                    return parsed
+            except Exception:
+                return {}
+        return {}
 
 
 class CopilotExecuteResponse(BaseModel):
@@ -673,7 +727,7 @@ async def get_copilot_thread(
     msg_res = await db.execute(
         select(CopilotThreadMessage)
         .where(CopilotThreadMessage.thread_id == thread.id)
-        .order_by(CopilotThreadMessage.created_at.desc())
+        .order_by(CopilotThreadMessage.created_at.desc(), CopilotThreadMessage.role.asc())
         .limit(40)
     )
     msgs = list(reversed(msg_res.scalars().all()))
@@ -818,7 +872,8 @@ async def copilot_chat(
         "   - If the caller is a specialist (non-manager), politely refuse manager-only actions.\n"
         "7. NON-AUTOMATED FLOWS: For flows without a tool (Meta OAuth, editing a contract, uploading from Google Drive, exporting Pitch Deck PDF), "
         "give clear numbered steps tailored to the CURRENT PAGE GUIDE below and include the right link.\n"
-        "8. Provide 0-3 accurate internal `links` (valid routes: /dashboard, /clients, /clients/{id}, /campaigns, /campaign-plans, /tasks, /tasks/{id}, /approvals, /calendar, /reports, /team, /settings).\n"
+        "8. Provide 0-3 accurate internal `links` (valid routes: /dashboard, /clients, /clients/{id}, /campaigns, /campaign-plans, /tasks, /tasks/{id}, /approvals, /calendar, /engagement, /reports, /team, /settings). "
+        "Always link Community Inbox / comments questions to `/engagement` (NOT `/approvals`).\n"
         "9. Use exact UUIDs from the snapshot inside `payload`.\n\n"
         f"CURRENT PAGE GUIDE:\n{page_guide}{focus_context}\n\n"
         f"ALLOWED ACTIONS FOR CALLER ROLE ({snapshot['caller_role']}):\n{allowed_actions_doc}\n"
@@ -894,8 +949,16 @@ async def copilot_chat(
     if not thread.title and latest_user_text:
         thread.title = latest_user_text[:120]
 
+    now_utc = datetime.now(timezone.utc)
     if latest_user_text:
-        db.add(CopilotThreadMessage(thread_id=thread.id, role="user", content=latest_user_text))
+        db.add(
+            CopilotThreadMessage(
+                thread_id=thread.id,
+                role="user",
+                content=latest_user_text,
+                created_at=now_utc,
+            )
+        )
     db.add(
         CopilotThreadMessage(
             thread_id=thread.id,
@@ -903,6 +966,7 @@ async def copilot_chat(
             content=clean_reply,
             links_json=[lnk.model_dump() for lnk in clean_links],
             pending_actions_json=[act.model_dump() for act in final_actions],
+            created_at=now_utc + timedelta(milliseconds=1),
         )
     )
     await db.commit()
