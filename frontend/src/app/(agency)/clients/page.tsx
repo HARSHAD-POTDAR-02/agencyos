@@ -272,7 +272,7 @@ export default function ClientsPage() {
         >
           <Plus className="w-3.5 h-3.5 text-white dark:text-[#101014]" />
           <span>Onboard Client</span>
-          <span className="kbd-pill text-[11px] bg-white/20 text-white dark:bg-[#101014]/20 dark:text-[#101014] border-white/20 dark:border-black/20 hidden sm:inline-flex">C</span>
+          <span className="kbd-pill text-[11px] bg-[#EFEFED] text-[#191919] dark:bg-[#101014] dark:text-[#F2F0F7] border border-black/15 dark:border-white/20 hidden sm:inline-flex">C</span>
         </button>
       </div>
 

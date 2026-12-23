@@ -778,9 +778,9 @@ html:not(.dark):not([data-marketing="true"]) span.kbd-pill {
 }
 
 html:not(.dark):not([data-marketing="true"]) kbd {
-  color: #37352F;
-  background-color: #EFEFED;
-  border: 1px solid rgba(55, 53, 47, 0.14);
+  color: #191919 !important;
+  background-color: #EFEFED !important;
+  border: 1px solid rgba(55, 53, 47, 0.16) !important;
 }
 
 html:not(.dark):not([data-marketing="true"]) span.bg-\[\#1a1a22\],
