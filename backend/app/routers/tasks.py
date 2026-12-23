@@ -1711,10 +1711,13 @@ async def delete_task(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Task not found.")
 
     deliverable = task.deliverable
-    if deliverable.campaign.client.agency_id != agency_id:
+    deliverable_id = None
+    if deliverable is not None:
+        if deliverable.campaign.client.agency_id != agency_id:
+            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Access denied.")
+        deliverable_id = deliverable.id
+    elif task.agency_id != agency_id:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Access denied.")
-
-    deliverable_id = deliverable.id
 
     # Clean up associated ContentVersion task_id references or records
     cv_stmt = select(ContentVersion).where(ContentVersion.task_id == task_id)
@@ -1728,9 +1731,10 @@ async def delete_task(
     await db.delete(task)
     await db.commit()
 
-    # Resynchronize parent deliverable status
-    await _sync_deliverable_status(deliverable_id, db)
-    await db.commit()
+    # Resynchronize parent deliverable status when attached to a deliverable
+    if deliverable_id is not None:
+        await _sync_deliverable_status(deliverable_id, db)
+        await db.commit()
 
     try:
         from app.core.websockets import ws_manager, AgencyWSEvent

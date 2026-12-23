@@ -1,11 +1,13 @@
 from __future__ import annotations
 
 import logging
+import re
 import uuid
-from datetime import date
+from datetime import date, timedelta
 from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, status
+from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -97,6 +99,43 @@ def _describe_current_page(path: str | None) -> str:
 def _is_manager(membership: Membership) -> bool:
     role_val = membership.role.value if hasattr(membership.role, "value") else str(membership.role)
     return role_val.lower() in MANAGER_ROLES
+
+
+def _build_date_reference(today: date) -> dict[str, str]:
+    """Provide exact weekday and upcoming ISO dates so the LLM never miscalculates relative dates."""
+    weekday_names = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
+    ref: dict[str, str] = {
+        "today": today.isoformat(),
+        "today_weekday": weekday_names[today.weekday()].capitalize(),
+        "tomorrow": (today + timedelta(days=1)).isoformat(),
+    }
+    for idx, name in enumerate(weekday_names):
+        delta = (idx - today.weekday()) % 7
+        if delta == 0:
+            delta = 7
+        ref[f"next_{name}"] = (today + timedelta(days=delta)).isoformat()
+    return ref
+
+
+def _sanitize_copilot_reply(reply: str, has_pending_actions: bool) -> str:
+    """Clean raw inline route leaks and prevent premature past-tense mutation claims."""
+    text = (reply or "").strip()
+    if not text:
+        return text
+    # Strip trailing raw "Link: /tasks" style artifacts (rendered as chips separately)
+    text = re.sub(r"\s*Link:\s*/[a-zA-Z0-9_/\-{}]+", "", text).strip()
+    if has_pending_actions:
+        past_tense = re.match(
+            r"^(Created|Rescheduled|Deleted|Assigned|Updated|Moved|Generated|Undid)\b",
+            text,
+            flags=re.IGNORECASE,
+        )
+        if past_tense:
+            text = (
+                "I've prepared this action for your approval — click **Confirm** below to apply it:\n\n"
+                f"- {text}"
+            )
+    return text
 
 
 class CopilotMessage(BaseModel):
@@ -272,6 +311,7 @@ async def _build_workspace_snapshot(
 
     return {
         "today": today.isoformat(),
+        "date_reference": _build_date_reference(today),
         "caller_role": role_val,
         "is_manager_or_owner": is_mgr,
         "clients": client_summaries,
@@ -309,36 +349,61 @@ async def copilot_chat(
         "- generate_task_metadata: payload {task_id} (own tasks only)\n"
     )
 
-    convo = "\n".join(f"{m.role.upper()}: {m.content}" for m in payload.messages[-8:])
     page_guide = _describe_current_page(payload.current_path)
     focus_context = f"\nCURRENTLY VIEWED CLIENT ID: {payload.client_id}" if payload.client_id else ""
+    date_ref = snapshot["date_reference"]
+    latest_user_text = ""
+    for msg in reversed(payload.messages):
+        if msg.role == "user":
+            latest_user_text = msg.content.strip()
+            break
+
     system_prompt = (
         "You are Breiva Copilot, a concise, practical AI operations assistant for a marketing agency.\n"
         "RULES:\n"
-        "1. Answer questions directly using ONLY the live workspace snapshot JSON below. Never invent clients, tasks, or counts.\n"
-        "2. FORMAT CLEANLY using short Markdown:\n"
-        "   - Use a brief bold heading (e.g. **Pending Client Approvals (1)**)\n"
-        "   - Put each item on its own bullet (`- `), never a single dense paragraph\n"
-        "   - Add a blank line between sections and keep each bullet crisp (1 line max).\n"
-        "3. For any mutation (create/assign/reschedule/status change/undo/delete/AI metadata), DO NOT say it is already done. "
-        "Instead emit a `pending_actions` card so the human can click Confirm.\n"
-        "4. If the user asks how to do something that does NOT have an automated tool (e.g. connect Meta OAuth, edit a contract, upload from Google Drive, export Pitch Deck PDF), "
-        "give clear numbered step-by-step clicks tailored to their CURRENT PAGE GUIDE below and include the right link.\n"
-        "5. Mark `delete_task` as `tier: 'tier2'`. All other actions are `tier: 'tier1'`.\n"
-        "6. Respect the caller's role strictly. If a specialist requests a manager-only action (like creating a client or deleting a task), refuse politely.\n"
+        "1. Answer ONLY the LATEST user message directly using ONLY the live workspace snapshot JSON below. "
+        "Earlier messages are context only — NEVER repeat an answer to a previous question.\n"
+        "2. Never invent clients, tasks, counts, or analytics metrics (e.g., Instagram views, reach, engagement). "
+        "If asked for unavailable metrics or publishing, state clearly that Copilot cannot read/run that yet and link to `/reports` or `/approvals`.\n"
+        "3. DATES: Always copy exact YYYY-MM-DD dates from `date_reference` in the snapshot "
+        f"(today={date_ref['today']} [{date_ref['today_weekday']}], tomorrow={date_ref['tomorrow']}, "
+        f"next_monday={date_ref['next_monday']}, next_friday={date_ref['next_friday']}). Never guess weekday math.\n"
+        "4. FORMAT CLEANLY using real Markdown:\n"
+        "   - Use a brief bold heading (e.g. `**Pending Approvals (2)**`)\n"
+        "   - Put each item on its own line starting with `- ` (never merge bullets into one paragraph)\n"
+        "   - For step-by-step instructions, put each step on its own line (`1. ...`, `2. ...`)\n"
+        "   - Add a blank line between sections\n"
+        "   - Do NOT write raw `Link: /tasks` inside `reply`; put routes inside the `links` array instead.\n"
+        "5. MUTATIONS & PERMISSIONS:\n"
+        "   - For ANY requested mutation (create_client, create_task, assign_task, reschedule_task, update_task_status, undo_task_approval, delete_task, generate_task_metadata), "
+        "ALWAYS emit a `pending_actions` card so the human can click **Confirm** or **Cancel**.\n"
+        "   - NEVER say the action already ran (do NOT start with 'Created', 'Rescheduled', 'Deleted', 'Updated', 'Assigned', 'Generated'). "
+        "Instead write: 'Ready to <action> — review and click **Confirm** below.'\n"
+        "   - Owners and Managers ARE fully authorized to emit ALL 8 allowed actions — NEVER refuse `create_client`, `delete_task`, or `generate_task_metadata` for an Owner or Manager.\n"
+        "   - Mark `delete_task` as `tier: 'tier2'`. All other actions are `tier: 'tier1'`.\n"
+        "   - If the caller is a specialist (non-manager), politely refuse manager-only actions.\n"
+        "6. NON-AUTOMATED FLOWS: For flows without a tool (Meta OAuth, editing a contract, uploading from Google Drive, exporting Pitch Deck PDF), "
+        "give clear numbered steps tailored to the CURRENT PAGE GUIDE below and include the right link.\n"
         "7. Provide 0-3 accurate internal `links` (valid routes: /dashboard, /clients, /clients/{id}, /campaigns, /campaign-plans, /tasks, /tasks/{id}, /approvals, /calendar, /reports, /team, /settings).\n"
         "8. Use exact UUIDs from the snapshot inside `payload`.\n\n"
         f"CURRENT PAGE GUIDE:\n{page_guide}{focus_context}\n\n"
         f"ALLOWED ACTIONS FOR CALLER ROLE ({snapshot['caller_role']}):\n{allowed_actions_doc}\n"
         f"LIVE WORKSPACE SNAPSHOT:\n{snapshot}\n\n"
-        f"CONVERSATION:\n{convo}"
+        f"LATEST USER REQUEST (respond to THIS message):\n{latest_user_text}"
     )
+
+    llm_messages: list[Any] = [SystemMessage(content=system_prompt)]
+    for m in payload.messages[-6:]:
+        if m.role == "user":
+            llm_messages.append(HumanMessage(content=m.content))
+        else:
+            llm_messages.append(AIMessage(content=m.content))
 
     try:
         output = await invoke_structured_llm(
-            prompt=system_prompt,
+            prompt=llm_messages,
             schema_class=CopilotLLMOutput,
-            temperature=0.2,
+            temperature=0.1,
             model=settings.COPILOT_MODEL,
         )
     except Exception as exc:
@@ -359,7 +424,7 @@ async def copilot_chat(
         safe_actions.append(act)
 
     return CopilotChatResponse(
-        reply=(output.reply or "").strip(),
+        reply=_sanitize_copilot_reply(output.reply, has_pending_actions=bool(safe_actions)),
         links=(output.links or [])[:3],
         pending_actions=safe_actions[:4],
     )

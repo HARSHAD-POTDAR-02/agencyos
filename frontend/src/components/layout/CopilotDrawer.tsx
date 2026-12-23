@@ -299,7 +299,7 @@ export function CopilotDrawer() {
                   }
                 >
                   {m.role === "assistant" ? (
-                    <MarkdownRenderer content={m.content} />
+                    <MarkdownRenderer content={m.content} preserveMarkdown />
                   ) : (
                     m.content
                   )}

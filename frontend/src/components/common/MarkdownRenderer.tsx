@@ -7,6 +7,7 @@ interface MarkdownRendererProps {
   content: string;
   className?: string;
   isUser?: boolean;
+  preserveMarkdown?: boolean;
 }
 
 export function cleanExecutiveContent(raw: string): string {
@@ -62,12 +63,21 @@ export function cleanExecutiveContent(raw: string): string {
   return text.trim();
 }
 
-export function MarkdownRenderer({ content, className = "", isUser = false }: MarkdownRendererProps) {
+export function MarkdownRenderer({
+  content,
+  className = "",
+  isUser = false,
+  preserveMarkdown = false,
+}: MarkdownRendererProps) {
   if (!content) return null;
 
   const processedContent = useMemo(() => {
-    return isUser ? content : cleanExecutiveContent(content);
-  }, [content, isUser]);
+    if (isUser) return content;
+    if (preserveMarkdown) {
+      return content.replace(/\r\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+    }
+    return cleanExecutiveContent(content);
+  }, [content, isUser, preserveMarkdown]);
 
   return (
     <div
