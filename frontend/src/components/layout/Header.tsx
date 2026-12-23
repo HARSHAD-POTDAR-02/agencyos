@@ -29,7 +29,8 @@ import {
   Command,
   Plus,
   Sun,
-  Moon
+  Moon,
+  Menu
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useAuth } from "@/lib/auth-context";
@@ -406,8 +407,16 @@ export function Header() {
 
   return (
     <header className="h-14 bg-white dark:bg-[#17171E] border-b border-black/[0.08] dark:border-white/[0.08] px-4 sm:px-6 flex items-center justify-between gap-4 shrink-0 relative z-30">
-      {/* ── Left: Clean Page Title on Desktop, Mobile Workspace Switcher on Small Screens ── */}
+      {/* ── Left: Mobile Menu Trigger, Clean Page Title on Desktop, Mobile Workspace Switcher ── */}
       <div className="flex items-center gap-2 min-w-0 shrink-0">
+        <button
+          type="button"
+          onClick={() => window.dispatchEvent(new CustomEvent("agencyos:toggle-mobile-sidebar"))}
+          aria-label="Open navigation menu"
+          className="md:hidden w-11 h-11 -ml-2 flex items-center justify-center rounded-lg text-[#191919] dark:text-[#F2F0F7] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] transition-colors cursor-pointer shrink-0"
+        >
+          <Menu className="w-5 h-5" />
+        </button>
         <span className="hidden md:inline font-heading text-sm font-semibold text-[#191919] dark:text-[#F2F0F7] truncate">
           {currentPageTitle}
         </span>
@@ -461,9 +470,6 @@ export function Header() {
             </div>
           )}
         </div>
-
-        <span className="text-black/[0.2] dark:text-white/[0.2] text-xs font-mono">/</span>
-        <span className="text-[#191919] dark:text-[#F2F0F7] text-xs font-bold font-mono tracking-wide truncate">{currentPageTitle}</span>
       </div>
 
       {/* ── Center: Command Bar Trigger (Linear / Raycast Style) ── */}

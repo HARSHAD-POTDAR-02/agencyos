@@ -896,7 +896,7 @@ function TasksContent() {
           </div>
           <div className="mt-2 flex items-baseline gap-2">
             <span className="text-2xl font-bold font-mono text-[#191919] dark:text-[#F2F0F7]">{remainingCount}</span>
-            <span className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] font-mono">in progress</span>
+            <span className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] font-mono">remaining</span>
           </div>
         </div>
 
@@ -1284,7 +1284,7 @@ function TasksContent() {
                           </Link>
 
                           {/* SLA / Due Date & Quick Links */}
-                          <div className="flex items-center justify-between text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] pt-0.5">
+                          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] pt-0.5">
                             {sla ? (
                               <span
                                 className={`font-mono text-[11px] flex items-center gap-1 ${
@@ -1302,7 +1302,7 @@ function TasksContent() {
                               <span className="text-[#71717A] font-mono text-[11px]">No deadline</span>
                             )}
 
-                            <div className="flex items-center gap-2">
+                            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
                               {t.deliverable_id && (
                                 <button
                                   type="button"
@@ -1371,7 +1371,7 @@ function TasksContent() {
                                 value={t.assignee_id || ""}
                                 disabled={updatingTaskId === t.id}
                                 onChange={(e) => handleUpdateAssignee(t.id, e.target.value || null)}
-                                className="text-[11px] font-medium bg-[#F7F6F3] dark:bg-[#101014] text-[#191919] dark:text-[#F2F0F7] px-1.5 py-0.5 rounded border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]/50 max-w-[125px] truncate cursor-pointer transition-colors"
+                                className="text-[11px] font-medium bg-[#F7F6F3] dark:bg-[#101014] text-[#191919] dark:text-[#F2F0F7] px-1.5 py-0.5 rounded border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]/50 flex-1 min-w-0 max-w-full truncate cursor-pointer transition-colors"
                               >
                                 <option value="">Unassigned</option>
                                 {members.map((m) => (

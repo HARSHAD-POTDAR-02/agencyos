@@ -833,7 +833,22 @@ function CampaignPlansContent() {
 
           {/* 30-Day Calendar Grid View */}
           {viewMode === "calendar" ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-3.5">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
+                  {deliverables.length === 0 && (
+                    <div className="col-span-full surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-12 text-center">
+                      <p className="text-sm font-heading font-semibold text-[#191919] dark:text-[#F2F0F7] mb-1">No deliverables generated yet</p>
+                      <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0] mb-4 max-w-md mx-auto">
+                        This sprint is still in planning. Continue in Campaign Studio to finish generating your content plan.
+                      </p>
+                      <Link
+                        href={`/campaigns?clientId=${selectedClientId || ""}&campaignId=${selectedCampaign.id}`}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[#191919] hover:bg-[#2F2E2B] text-white dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] dark:text-[#101014]"
+                      >
+                        <Sparkles className="w-3.5 h-3.5" />
+                        <span>Continue in Campaign Studio →</span>
+                      </Link>
+                    </div>
+                  )}
               {filteredDeliverables.map((item, idx) => {
                 const cardKey = item.slot_index !== undefined ? `${item.day_number}-${item.slot_index}` : `${item.day_number}-${idx}`;
                 const isReel = item.deliverable_type.toLowerCase().includes("reel") || item.deliverable_type.toLowerCase().includes("video");
@@ -1118,6 +1133,21 @@ function CampaignPlansContent() {
           ) : (
             /* Detailed List View */
             <div className="space-y-4">
+                  {deliverables.length === 0 && (
+                    <div className="col-span-full surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-12 text-center">
+                      <p className="text-sm font-heading font-semibold text-[#191919] dark:text-[#F2F0F7] mb-1">No deliverables generated yet</p>
+                      <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0] mb-4 max-w-md mx-auto">
+                        This sprint is still in planning. Continue in Campaign Studio to finish generating your content plan.
+                      </p>
+                      <Link
+                        href={`/campaigns?clientId=${selectedClientId || ""}&campaignId=${selectedCampaign.id}`}
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-[#191919] hover:bg-[#2F2E2B] text-white dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] dark:text-[#101014]"
+                      >
+                        <Sparkles className="w-3.5 h-3.5" />
+                        <span>Continue in Campaign Studio →</span>
+                      </Link>
+                    </div>
+                  )}
               {filteredDeliverables.map((item, idx) => {
                 const listCardKey = item.slot_index !== undefined ? `${item.day_number}-${item.slot_index}` : `${item.day_number}-${idx}`;
                 const isReel = item.deliverable_type.toLowerCase().includes("reel") || item.deliverable_type.toLowerCase().includes("video");

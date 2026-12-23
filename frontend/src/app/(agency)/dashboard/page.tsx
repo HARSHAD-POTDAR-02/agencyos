@@ -189,12 +189,12 @@ export default function DashboardPage() {
       {/* ──────────────────────────────────────────────
           1. Operational Header & Quick Action Dock
       ────────────────────────────────────────────── */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/[0.08]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-black/[0.08] dark:border-white/[0.08]">
         <div>
-          <div className="flex items-center gap-2 text-[11px] font-mono text-[#A3A0B0] uppercase tracking-wider mb-1">
+          <div className="flex items-center gap-2 text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider mb-1">
             <span>Breiva</span>
-            <span className="text-white/[0.2]">/</span>
-            <span className="text-[#A78BFA] flex items-center gap-1.5 font-medium">
+            <span className="text-black/[0.2] dark:text-white/[0.2]">/</span>
+            <span className="text-[#2383E2] dark:text-[#A78BFA] flex items-center gap-1.5 font-medium">
               <span className="w-1.5 h-1.5 rounded-full bg-[#45B88A] animate-pulse inline-block" />
               Live Operations
             </span>
@@ -231,9 +231,9 @@ export default function DashboardPage() {
 
           <Link
             href="/campaigns"
-            className="bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] text-xs font-semibold px-4 py-1.5 rounded-xl flex items-center gap-1.5 btn-press shadow-[0_1px_10px_rgba(167,139,250,0.3)] hover:shadow-[0_2px_14px_rgba(167,139,250,0.45)] cursor-pointer"
+            className="bg-[#191919] hover:bg-[#2F2E2B] text-white dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] dark:text-[#101014] text-xs font-semibold px-4 py-1.5 rounded-xl flex items-center gap-1.5 btn-press shadow-xs cursor-pointer"
           >
-            <Sparkles className="w-3.5 h-3.5 text-[#101014]" />
+            <Sparkles className="w-3.5 h-3.5" />
             <span>Plan with AI</span>
           </Link>
         </div>
@@ -413,20 +413,20 @@ export default function DashboardPage() {
                   onClick={() => setTaskFilter("in_progress")}
                   className={`px-2.5 py-1 rounded-lg text-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer inline-flex items-center gap-1.5 ${
                     taskFilter === "in_progress" 
-                      ? "bg-[#20202A] text-[#F2F0F7] shadow-xs font-semibold border border-white/[0.08]" 
-                      : "text-[#A3A0B0] hover:text-[#F2F0F7]"
+                      ? "bg-[#EFEFED] dark:bg-[#20202A] text-[#191919] dark:text-[#F2F0F7] shadow-xs font-semibold border border-black/[0.08] dark:border-white/[0.08]" 
+                      : "text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#191919] dark:hover:text-[#F2F0F7]"
                   }`}
                 >
                   <span>Active</span>
-                  <span className="font-mono text-[11px] text-[#69A9D8]">{inProgressTasksCount}</span>
+                  <span className="font-mono text-[11px] text-[#0B6E99] dark:text-[#69A9D8]">{inProgressTasksCount}</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setTaskFilter("done")}
                   className={`px-2.5 py-1 rounded-lg text-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer inline-flex items-center gap-1.5 ${
                     taskFilter === "done" 
-                      ? "bg-[#20202A] text-[#F2F0F7] shadow-xs font-semibold border border-white/[0.08]" 
-                      : "text-[#A3A0B0] hover:text-[#F2F0F7]"
+                      ? "bg-[#EFEFED] dark:bg-[#20202A] text-[#191919] dark:text-[#F2F0F7] shadow-xs font-semibold border border-black/[0.08] dark:border-white/[0.08]" 
+                      : "text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#191919] dark:hover:text-[#F2F0F7]"
                   }`}
                 >
                   <span>Done</span>
@@ -442,25 +442,42 @@ export default function DashboardPage() {
                 <span>Loading active production pipeline...</span>
               </div>
             ) : filteredTasks.length === 0 ? (
-              <div className="p-12 text-center text-xs text-[#A3A0B0] space-y-2">
-                <CheckSquare className="w-8 h-8 mx-auto text-[#A3A0B0]/40 mb-1" />
-                <p className="font-semibold text-[#F2F0F7] text-sm">No tasks matching this filter</p>
-                <p className="text-xs text-[#A3A0B0] max-w-sm mx-auto">
+              <div className="p-12 text-center text-xs text-[#6B6A65] dark:text-[#A3A0B0] space-y-3">
+                <CheckSquare className="w-8 h-8 mx-auto text-[#6B6A65]/40 dark:text-[#A3A0B0]/40 mb-1" />
+                <p className="font-semibold text-[#191919] dark:text-[#F2F0F7] text-sm">No tasks matching this filter</p>
+                <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0] max-w-sm mx-auto">
                   All deliverables in this category are completed or currently unassigned.
                 </p>
+                <div className="flex items-center justify-center gap-2 pt-1">
+                  {taskFilter !== "all" && (
+                    <button
+                      type="button"
+                      onClick={() => setTaskFilter("all")}
+                      className="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-[#EFEFED] dark:bg-[#20202A] text-[#191919] dark:text-[#F2F0F7] border border-black/[0.08] dark:border-white/[0.08] cursor-pointer"
+                    >
+                      Reset Filter
+                    </button>
+                  )}
+                  <Link
+                    href="/campaigns"
+                    className="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#191919] hover:bg-[#2F2E2B] text-white dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] dark:text-[#101014]"
+                  >
+                    Open Campaign Studio →
+                  </Link>
+                </div>
               </div>
             ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
                     <tr className="border-b border-black/[0.08] dark:border-white/[0.08] bg-[#F7F6F3] dark:bg-[#121217]/90 text-[#6B6A65] dark:text-[#A3A0B0] text-[11px] font-mono uppercase tracking-wider">
-                      <th className="py-2.5 px-4 font-semibold">Deliverable / Task</th>
-                      <th className="py-2.5 px-4 font-semibold">Client</th>
-                      <th className="py-2.5 px-4 font-semibold">Assignee</th>
-                      <th className="py-2.5 px-4 font-semibold">Status</th>
-                      <th className="py-2.5 px-4 font-semibold">Priority</th>
-                      <th className="py-2.5 px-4 font-semibold">Due</th>
-                      <th className="py-2.5 px-4 text-right font-semibold">Open</th>
+                      <th className="py-2.5 px-3 font-semibold">Deliverable / Task</th>
+                      <th className="py-2.5 px-3 font-semibold">Client</th>
+                      <th className="py-2.5 px-3 font-semibold">Assignee</th>
+                      <th className="py-2.5 px-3 font-semibold">Status</th>
+                      <th className="py-2.5 px-3 font-semibold">Priority</th>
+                      <th className="py-2.5 px-3 font-semibold">Due</th>
+                      <th className="py-2.5 px-3 text-right font-semibold">Open</th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-black/[0.08] dark:divide-white/[0.05]">
@@ -485,7 +502,7 @@ export default function DashboardPage() {
                               ) : (
                                 <Layers className="w-3.5 h-3.5 text-emerald-600 dark:text-[#45B88A] shrink-0" />
                               )}
-                              <span className="font-medium text-[#191919] dark:text-[#F2F0F7] group-hover:text-[#2383E2] dark:group-hover:text-[#A78BFA] transition-colors truncate max-w-[200px] sm:max-w-[260px]">
+                              <span className="font-medium text-[#191919] dark:text-[#F2F0F7] group-hover:text-[#2383E2] dark:group-hover:text-[#A78BFA] transition-colors truncate max-w-[160px] sm:max-w-[200px]">
                                 {t.title}
                               </span>
                             </Link>

@@ -470,16 +470,33 @@ function ApprovalsContent() {
 
       {/* ── Deliverables Queue Surface ── */}
       {filtered.length === 0 ? (
-        <div className="surface-card rounded-2xl border border-white/[0.08] p-16 text-center shadow-xs">
-          <div className="w-10 h-10 rounded-xl bg-[#20202A] border border-white/[0.08] text-[#45B88A] flex items-center justify-center mx-auto mb-3">
-            <CheckCircle2 className="w-5 h-5 text-[#45B88A]" />
+        <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-16 text-center shadow-xs">
+          <div className="w-10 h-10 rounded-xl bg-[#EFEFED] dark:bg-[#20202A] border border-black/[0.08] dark:border-white/[0.08] text-emerald-600 dark:text-[#45B88A] flex items-center justify-center mx-auto mb-3">
+            <CheckCircle2 className="w-5 h-5" />
           </div>
-          <h3 className="text-sm font-heading font-semibold text-[#F2F0F7] mb-1">Queue is clear</h3>
-          <p className="text-xs text-[#A3A0B0] font-mono">
+          <h3 className="text-sm font-heading font-semibold text-[#191919] dark:text-[#F2F0F7] mb-1">Queue is clear</h3>
+          <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0] mb-5">
             {filter === "all"
-              ? "No deliverables currently in the approvals queue."
-              : `No items with status "${filter}".`}
+              ? "No deliverables are waiting for review right now."
+              : `No deliverables currently in "${STATUS_CONFIG[filter]?.label || filter.replace(/_/g, " ")}".`}
           </p>
+          <div className="flex items-center justify-center gap-2.5">
+            {filter !== "all" && (
+              <button
+                type="button"
+                onClick={() => setFilter("all")}
+                className="px-3.5 py-1.5 rounded-xl text-xs font-medium bg-[#EFEFED] dark:bg-[#20202A] text-[#191919] dark:text-[#F2F0F7] border border-black/[0.08] dark:border-white/[0.08] cursor-pointer"
+              >
+                Show All Items
+              </button>
+            )}
+            <Link
+              href="/tasks"
+              className="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-[#191919] hover:bg-[#2F2E2B] text-white dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] dark:text-[#101014]"
+            >
+              View Active Tasks →
+            </Link>
+          </div>
         </div>
       ) : (
         <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] overflow-hidden shadow-xs divide-y divide-black/[0.08] dark:divide-white/[0.04]">

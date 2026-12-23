@@ -264,6 +264,7 @@ function ClientWorkspaceContent() {
   const [deletingRuleId, setDeletingRuleId] = useState<string | null>(null);
 
   const loadData = useCallback(async () => {
+    if (isLoading) return;
     if (!token || !effectiveAgencyId || !clientId || isSpecialist) {
       setLoading(false);
       return;
@@ -347,7 +348,7 @@ function ClientWorkspaceContent() {
     } finally {
       setLoading(false);
     }
-  }, [token, effectiveAgencyId, clientId, isSpecialist]);
+  }, [token, effectiveAgencyId, clientId, isSpecialist, isLoading]);
 
   useEffect(() => {
     loadData();
@@ -770,7 +771,7 @@ function ClientWorkspaceContent() {
     return null;
   }
 
-  if (loading) {
+  if (isLoading || loading) {
     return (
       <main className="p-8 max-w-7xl mx-auto flex items-center justify-center min-h-[60vh]">
         <div className="flex flex-col items-center gap-3">
@@ -993,37 +994,39 @@ function ClientWorkspaceContent() {
             className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer whitespace-nowrap ${
               activeTab === "brand"
                 ? "bg-[#EFEFED] dark:bg-[#20202A] text-[#191919] dark:text-[#F2F0F7] border border-black/[0.1] dark:border-white/[0.1] shadow-xs font-semibold"
-                : "text-[#6B6A65] dark:text-[#A3A0B0] hover:bg-white/[0.04] hover:text-[#F2F0F7]"
+                : "text-[#6B6A65] dark:text-[#A3A0B0] hover:bg-black/[0.04] dark:hover:bg-white/[0.04] hover:text-[#191919] dark:hover:text-[#F2F0F7]"
             }`}
           >
             <ShieldCheck className="w-3.5 h-3.5 text-[#A78BFA]" />
             <span>Brand Voice & Parameters</span>
+            {isConfirmed && <CheckCircle2 className="w-3 h-3 text-emerald-600 dark:text-[#45B88A]" />}
           </button>
           <button
             onClick={() => setActiveTab("contracts")}
             className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer whitespace-nowrap ${
               activeTab === "contracts"
                 ? "bg-[#EFEFED] dark:bg-[#20202A] text-[#191919] dark:text-[#F2F0F7] border border-black/[0.1] dark:border-white/[0.1] shadow-xs font-semibold"
-                : "text-[#6B6A65] dark:text-[#A3A0B0] hover:bg-white/[0.04] hover:text-[#F2F0F7]"
+                : "text-[#6B6A65] dark:text-[#A3A0B0] hover:bg-black/[0.04] dark:hover:bg-white/[0.04] hover:text-[#191919] dark:hover:text-[#F2F0F7]"
             }`}
           >
             <Layers className="w-3.5 h-3.5 text-[#69A9D8]" />
             <span>Contracts &amp; Limits</span>
-            <span className="px-1.5 py-0.2 rounded font-mono text-[11px] bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0]">
+            <span className="px-1.5 py-0.2 rounded font-mono text-[11px] bg-black/[0.05] dark:bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0]">
               {contracts.length}
             </span>
+            {contracts.length > 0 && <CheckCircle2 className="w-3 h-3 text-emerald-600 dark:text-[#45B88A]" />}
           </button>
           <button
             onClick={() => setActiveTab("campaigns")}
             className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer whitespace-nowrap ${
               activeTab === "campaigns"
                 ? "bg-[#EFEFED] dark:bg-[#20202A] text-[#191919] dark:text-[#F2F0F7] border border-black/[0.1] dark:border-white/[0.1] shadow-xs font-semibold"
-                : "text-[#6B6A65] dark:text-[#A3A0B0] hover:bg-white/[0.04] hover:text-[#F2F0F7]"
+                : "text-[#6B6A65] dark:text-[#A3A0B0] hover:bg-black/[0.04] dark:hover:bg-white/[0.04] hover:text-[#191919] dark:hover:text-[#F2F0F7]"
             }`}
           >
             <Calendar className="w-3.5 h-3.5 text-[#E5AA58]" />
             <span>Campaign Sprints</span>
-            <span className="px-1.5 py-0.2 rounded font-mono text-[11px] bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0]">
+            <span className="px-1.5 py-0.2 rounded font-mono text-[11px] bg-black/[0.05] dark:bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0]">
               {campaigns.length}
             </span>
           </button>
@@ -1032,12 +1035,12 @@ function ClientWorkspaceContent() {
             className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer whitespace-nowrap ${
               activeTab === "reviewers"
                 ? "bg-[#EFEFED] dark:bg-[#20202A] text-[#191919] dark:text-[#F2F0F7] border border-black/[0.1] dark:border-white/[0.1] shadow-xs font-semibold"
-                : "text-[#6B6A65] dark:text-[#A3A0B0] hover:bg-white/[0.04] hover:text-[#F2F0F7]"
+                : "text-[#6B6A65] dark:text-[#A3A0B0] hover:bg-black/[0.04] dark:hover:bg-white/[0.04] hover:text-[#191919] dark:hover:text-[#F2F0F7]"
             }`}
           >
             <UserCheck className="w-3.5 h-3.5 text-[#45B88A]" />
             <span>Reviewers</span>
-            <span className="px-1.5 py-0.2 rounded font-mono text-[11px] bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0]">
+            <span className="px-1.5 py-0.2 rounded font-mono text-[11px] bg-black/[0.05] dark:bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0]">
               {reviewers.length}
             </span>
           </button>
@@ -1046,14 +1049,15 @@ function ClientWorkspaceContent() {
             className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer whitespace-nowrap ${
               activeTab === "social"
                 ? "bg-[#EFEFED] dark:bg-[#20202A] text-[#191919] dark:text-[#F2F0F7] border border-black/[0.1] dark:border-white/[0.1] shadow-xs font-semibold"
-                : "text-[#6B6A65] dark:text-[#A3A0B0] hover:bg-white/[0.04] hover:text-[#F2F0F7]"
+                : "text-[#6B6A65] dark:text-[#A3A0B0] hover:bg-black/[0.04] dark:hover:bg-white/[0.04] hover:text-[#191919] dark:hover:text-[#F2F0F7]"
             }`}
           >
             <Share2 className="w-3.5 h-3.5 text-[#A78BFA]" />
             <span>Social & Publishing</span>
-            <span className="px-1.5 py-0.2 rounded font-mono text-[11px] bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0]">
+            <span className="px-1.5 py-0.2 rounded font-mono text-[11px] bg-black/[0.05] dark:bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0]">
               {socialAccounts.length}
             </span>
+            {socialAccounts.length > 0 && <CheckCircle2 className="w-3 h-3 text-emerald-600 dark:text-[#45B88A]" />}
           </button>
           <button
             onClick={() => {
@@ -1063,7 +1067,7 @@ function ClientWorkspaceContent() {
             className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer whitespace-nowrap ${
               activeTab === "reports"
                 ? "bg-[#EFEFED] dark:bg-[#20202A] text-[#191919] dark:text-[#F2F0F7] border border-black/[0.1] dark:border-white/[0.1] shadow-xs font-semibold"
-                : "text-[#6B6A65] dark:text-[#A3A0B0] hover:bg-white/[0.04] hover:text-[#F2F0F7]"
+                : "text-[#6B6A65] dark:text-[#A3A0B0] hover:bg-black/[0.04] dark:hover:bg-white/[0.04] hover:text-[#191919] dark:hover:text-[#F2F0F7]"
             }`}
           >
             <BarChart3 className="w-3.5 h-3.5 text-[#69A9D8]" />
@@ -1652,8 +1656,8 @@ function ClientWorkspaceContent() {
                       <span className="text-[11px] font-mono font-semibold text-[#A78BFA] uppercase tracking-wider bg-[rgba(167,139,250,0.1)] px-2 py-0.5 rounded border border-[#A78BFA]/20">
                         {camp.period_month && camp.period_year ? `${camp.period_month}/${camp.period_year}` : "Sprint"}
                       </span>
-                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-semibold uppercase bg-[#EFEFED] dark:bg-[#20202A] text-[#6B6A65] dark:text-[#A3A0B0] border border-black/[0.08] dark:border-white/[0.08]">
-                        {camp.status}
+                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-semibold capitalize bg-[#EFEFED] dark:bg-[#20202A] text-[#6B6A65] dark:text-[#A3A0B0] border border-black/[0.08] dark:border-white/[0.08]">
+                        {String(camp.status || "planning").replace(/_/g, " ")}
                       </span>
                     </div>
                     <h4 className="font-heading text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] mb-1">{camp.name}</h4>
@@ -1662,10 +1666,10 @@ function ClientWorkspaceContent() {
                   <div className="pt-3.5 mt-4 border-t border-black/[0.06] dark:border-white/[0.06] flex items-center justify-between">
                     <span className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">Created {new Date(camp.created_at).toLocaleDateString()}</span>
                     <Link
-                      href={`/campaigns?campaignId=${camp.id}`}
-                      className="text-xs font-medium text-[#A78BFA] hover:text-[#B69BFF] flex items-center gap-1 transition-colors"
+                      href={`/campaign-plans?campaignId=${camp.id}`}
+                      className="text-xs font-medium text-[#2383E2] dark:text-[#A78BFA] hover:underline flex items-center gap-1 transition-colors"
                     >
-                      <span>View Content Calendar</span>
+                      <span>Open Campaign Plan</span>
                       <ExternalLink className="w-3 h-3" />
                     </Link>
                   </div>
@@ -1749,13 +1753,14 @@ function ClientWorkspaceContent() {
             </div>
           )}
           <div className="flex justify-end pt-2">
-            <Link
-              href={`/campaigns?clientId=${client.id}`}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#191919] hover:bg-[#2e2e2e] dark:text-[#101014] dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] rounded-xl cursor-pointer"
+            <button
+              type="button"
+              onClick={() => setActiveTab("social")}
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] bg-black/[0.04] hover:bg-black/[0.08] dark:bg-white/[0.06] dark:hover:bg-white/[0.12] border border-black/[0.08] dark:border-white/[0.1] rounded-xl cursor-pointer"
             >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>Ready: Generate Campaign</span>
-            </Link>
+              <span>Next Step: Social &amp; Publishing</span>
+              <ArrowLeft className="w-3.5 h-3.5 rotate-180" />
+            </button>
           </div>
         </div>
       )}
@@ -1996,14 +2001,13 @@ function ClientWorkspaceContent() {
             </div>
           )}
           <div className="flex justify-end pt-2">
-            <button
-              type="button"
-              onClick={() => setActiveTab("reviewers")}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] bg-black/[0.04] hover:bg-black/[0.08] dark:bg-white/[0.06] dark:hover:bg-white/[0.12] border border-black/[0.08] dark:border-white/[0.1] rounded-xl cursor-pointer"
+            <Link
+              href={`/campaigns?clientId=${client.id}`}
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#191919] hover:bg-[#2e2e2e] dark:text-[#101014] dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] rounded-xl cursor-pointer"
             >
-              <span>Next Step: Client Reviewers</span>
-              <ArrowLeft className="w-3.5 h-3.5 rotate-180" />
-            </button>
+              <Sparkles className="w-3.5 h-3.5" />
+              <span>Ready: Generate Campaign</span>
+            </Link>
           </div>
         </div>
       )}

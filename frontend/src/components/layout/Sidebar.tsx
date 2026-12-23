@@ -58,7 +58,20 @@ export function Sidebar() {
   const [newAgencyName, setNewAgencyName] = useState("");
   const [creatingAgency, setCreatingAgency] = useState(false);
   const [isCollapsed, setIsCollapsed] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
   const agencyDropdownRef = useRef<HTMLDivElement>(null);
+
+  // Close mobile drawer on route change
+  useEffect(() => {
+    setMobileOpen(false);
+  }, [pathname]);
+
+  // Listen for Header mobile menu button toggle
+  useEffect(() => {
+    const handleToggle = () => setMobileOpen((prev) => !prev);
+    window.addEventListener("agencyos:toggle-mobile-sidebar", handleToggle);
+    return () => window.removeEventListener("agencyos:toggle-mobile-sidebar", handleToggle);
+  }, []);
 
   // Load and persist sidebar collapse state
   useEffect(() => {
@@ -310,10 +323,20 @@ export function Sidebar() {
   };
 
   return (
+    <>
+    {mobileOpen && (
+      <div
+        className="fixed inset-0 bg-black/60 backdrop-blur-xs z-40 md:hidden"
+        onClick={() => setMobileOpen(false)}
+        aria-hidden="true"
+      />
+    )}
     <aside 
       className={cn(
-        "shrink-0 bg-[#17171E] text-[#A3A0B0] border-r border-white/[0.08] flex flex-col h-screen select-none relative z-30 transition-[width] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
-        isCollapsed ? "w-[72px]" : "w-[240px]"
+        "shrink-0 bg-[#17171E] text-[#A3A0B0] border-r border-white/[0.08] flex flex-col h-screen select-none transition-[width,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
+        "fixed inset-y-0 left-0 z-50 w-[260px] md:static md:z-30 md:translate-x-0",
+        mobileOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full md:translate-x-0",
+        isCollapsed ? "md:w-[72px]" : "md:w-[240px]"
       )}
     >
       {/* ── Brand & Workspace Context Header with Interactive Switcher ── */}
@@ -446,10 +469,10 @@ export function Sidebar() {
                     <Link
                       href={item.href}
                       className={cn(
-                        "flex items-center rounded-lg text-xs font-medium transition-[background-color,color,transform,box-shadow] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.98] relative cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]",
+                        "flex items-center rounded-lg text-xs font-medium transition-[background-color,color,transform,box-shadow] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.98] relative cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA] min-h-[44px] md:min-h-0",
                         isCollapsed 
                           ? "justify-center p-2" 
-                          : "justify-between px-2.5 py-1.5",
+                          : "justify-between px-2.5 py-2 md:py-1.5",
                         isActive
                           ? "bg-white/[0.06] text-[#F2F0F7] font-semibold shadow-xs"
                           : "text-[#A3A0B0] hover:text-[#F2F0F7] hover:bg-white/[0.03]"
@@ -510,26 +533,6 @@ export function Sidebar() {
           </div>
         ))}
       </nav>
-
-      {/* ── Quick Command Menu Launcher (Raycast Style) ── */}
-      <div className="px-2.5 py-2 border-t border-black/[0.08] dark:border-white/[0.06] bg-[#F7F6F3] dark:bg-[#101014]/40">
-        <button
-          onClick={openCommandPalette}
-          title="Search resources & commands (⌘K)"
-          className={cn(
-            "w-full flex items-center rounded-lg surface-card surface-card-hover border border-black/[0.08] dark:border-white/[0.08] text-xs transition-colors group cursor-pointer",
-            isCollapsed ? "justify-center p-2" : "justify-between px-2.5 py-1.5"
-          )}
-        >
-          <div className="flex items-center gap-2 min-w-0">
-            <Command className="w-3.5 h-3.5 text-[#2383E2] dark:text-[#A78BFA] shrink-0" />
-            {!isCollapsed && (
-              <span className="font-medium text-[#37352F] dark:text-[#F2F0F7] truncate text-[11px]">Command Menu</span>
-            )}
-          </div>
-          {!isCollapsed && <span className="kbd-pill text-[11px]">⌘K</span>}
-        </button>
-      </div>
 
       {/* ── User Profile & Sign Out Footer ── */}
       <div className={cn("border-t border-black/[0.08] dark:border-white/[0.08] bg-[#F7F6F3] dark:bg-[#14141A]/60 p-2", isCollapsed ? "flex flex-col items-center" : "")}>
@@ -616,5 +619,6 @@ export function Sidebar() {
           document.body
         )}
     </aside>
+    </>
   );
 }

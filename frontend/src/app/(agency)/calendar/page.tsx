@@ -702,7 +702,7 @@ function CalendarContent() {
 
           <Link
             href="/campaigns"
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#2383E2] hover:bg-[#1D6FBF] dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] text-white dark:text-[#101014] text-xs font-semibold shadow-2xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] ml-1"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-[#191919] hover:bg-[#2F2E2B] dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] text-white dark:text-[#101014] text-xs font-semibold shadow-2xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] ml-1"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>Generate Sprint</span>
