@@ -508,11 +508,11 @@ export function Header() {
           onClick={() => window.dispatchEvent(new CustomEvent("agencyos:toggle-copilot"))}
           aria-label="Open Breiva Copilot"
           title="Open Breiva Copilot (⌘J)"
-          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.1] bg-[#EFEFED] hover:bg-[#E5E5E2] dark:bg-[#20202A] dark:hover:bg-[#282836] text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] cursor-pointer shrink-0"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#191919] hover:bg-[#2F2E2B] text-white dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] dark:text-[#101014] text-xs font-semibold shadow-sm ring-1 ring-black/10 dark:ring-[#A78BFA]/40 transition-[transform,background-color,box-shadow] duration-150 active:scale-[0.97] cursor-pointer shrink-0 whitespace-nowrap"
         >
-          <Sparkles className="w-3.5 h-3.5 text-[#2383E2] dark:text-[#A78BFA]" />
-          <span className="hidden lg:inline">Copilot</span>
-          <kbd className="hidden xl:inline-block px-1 py-0.2 rounded text-[11px] font-mono bg-black/[0.06] dark:bg-white/[0.08] text-[#6B6A65] dark:text-[#A3A0B0]">⌘J</kbd>
+          <Sparkles className="w-3.5 h-3.5 text-[#A78BFA] dark:text-[#101014]" />
+          <span className="hidden sm:inline">Ask Copilot</span>
+          <kbd className="hidden xl:inline-block px-1 py-0.2 rounded text-[11px] font-mono bg-white/20 text-white border border-white/25 dark:bg-[#101014]/20 dark:text-[#101014] dark:border-[#101014]/25">⌘J</kbd>
         </button>
         {/* Period Selector ("This Month") */}
         <div ref={periodRef} className="relative">
