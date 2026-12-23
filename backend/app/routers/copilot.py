@@ -47,6 +47,7 @@ ALLOWED_ACTION_TYPES = {
     "generate_task_metadata",
     "lock_brand_guidelines",
     "create_contract",
+    "delete_contract",
     "create_campaign_sprint",
     "delete_campaign",
     "schedule_deliverable",
@@ -64,13 +65,14 @@ MANAGER_ONLY_ACTIONS = {
     "delete_task",
     "lock_brand_guidelines",
     "create_contract",
+    "delete_contract",
     "create_campaign_sprint",
     "delete_campaign",
     "schedule_deliverable",
     "update_deliverable_status",
     "mark_comment_status",
 }
-HIGH_RISK_ACTIONS = {"delete_task", "delete_campaign"}
+HIGH_RISK_ACTIONS = {"delete_task", "delete_campaign", "delete_contract"}
 
 
 def _describe_current_page(path: str | None) -> str:
@@ -192,6 +194,7 @@ class CopilotPendingAction(BaseModel):
         "generate_task_metadata",
         "lock_brand_guidelines",
         "create_contract",
+        "delete_contract",
         "create_campaign_sprint",
         "delete_campaign",
         "schedule_deliverable",
@@ -336,12 +339,23 @@ async def _build_workspace_snapshot(
     client_map = {str(c.id): c.business_name for c in clients}
 
     contracts_by_client: set[uuid.UUID] = set()
+    contracts_list_by_client: dict[uuid.UUID, list[dict[str, Any]]] = {}
     social_by_client: set[uuid.UUID] = set()
     if client_ids:
         ct_res = await db.execute(
-            select(Contract.client_id).where(Contract.client_id.in_(client_ids))
+            select(Contract).where(Contract.client_id.in_(client_ids))
         )
-        contracts_by_client = set(ct_res.scalars().all())
+        for ct in ct_res.scalars().all():
+            contracts_by_client.add(ct.client_id)
+            contracts_list_by_client.setdefault(ct.client_id, []).append(
+                {
+                    "id": str(ct.id),
+                    "name": ct.name,
+                    "status": ct.status.value if hasattr(ct.status, "value") else str(ct.status),
+                    "end_date": ct.end_date.isoformat() if ct.end_date else None,
+                    "monthly_fee_inr": float(ct.monthly_fee_inr) if ct.monthly_fee_inr is not None else None,
+                }
+            )
         soc_res = await db.execute(
             select(ClientSocialAccount.client_id).where(ClientSocialAccount.client_id.in_(client_ids))
         )
@@ -374,6 +388,7 @@ async def _build_workspace_snapshot(
                 "status": c.status.value if hasattr(c.status, "value") else str(c.status),
                 "brand_guidelines_locked": c.id in brand_confirmed_by_client,
                 "has_contract": c.id in contracts_by_client,
+                "contracts": contracts_list_by_client.get(c.id, []),
                 "has_meta_social": c.id in social_by_client,
                 "missing_setup": missing,
             }
@@ -810,6 +825,7 @@ async def copilot_chat(
         "- create_client: {business_name, industry?, website?}\n"
         "- lock_brand_guidelines: {client_id}\n"
         "- create_contract: {client_id, name, start_date? (YYYY-MM-DD), duration_days? (30/60/90), monthly_fee_inr?, items?: [{deliverable_type, platform, monthly_quantity}]}\n"
+        "- delete_contract (tier2 high-risk): {contract_id}\n"
         "- create_campaign_sprint: {client_id, name, objective?, period_month?, period_year?}\n"
         "- delete_campaign (tier2 high-risk): {campaign_id}\n"
         "- create_task: {title, client_id?, task_type?, due_date? (YYYY-MM-DD), priority?, assignee_id?}\n"
@@ -1143,6 +1159,26 @@ async def copilot_execute(
             message=f"Created active contract '{contract.name}' for '{client.business_name}' ({start.isoformat()} → {end.isoformat()}).",
             navigate_to=f"/clients/{client.id}",
             result={"contract_id": str(contract.id)},
+        )
+
+    # 5b. Delete Contract (Tier 2 high-risk)
+    if action == "delete_contract":
+        raw_ct_id = data.get("contract_id")
+        if not raw_ct_id:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="contract_id is required")
+        contract = await db.get(Contract, uuid.UUID(str(raw_ct_id)))
+        if not contract:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Contract not found")
+        client = await db.get(Client, contract.client_id)
+        if not client or client.agency_id != agency_id:
+            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Access denied")
+        cname = contract.name
+        await db.delete(contract)
+        await db.commit()
+        return CopilotExecuteResponse(
+            success=True,
+            message=f"Deleted contract '{cname}' from '{client.business_name}'.",
+            navigate_to=f"/clients/{client.id}",
         )
 
     # 6. Create Campaign Sprint
