@@ -533,14 +533,18 @@ async def update_contract(
     return ContractOut.model_validate(contract)
 
 
-@router.delete("/{client_id}/contracts/{contract_id}", status_code=status.HTTP_204_NO_CONTENT)
+@router.delete(
+    "/{client_id}/contracts/{contract_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+    response_class=Response,
+)
 async def delete_contract(
     agency_id: uuid.UUID,
     client_id: uuid.UUID,
     contract_id: uuid.UUID,
     membership: Membership = Depends(require_agency_member),
     db: AsyncSession = Depends(get_db),
-) -> None:
+) -> Response:
     """Permanently delete a client contract and its scope quotas."""
     allowed_roles = {RoleEnum.owner, RoleEnum.manager, RoleEnum.account_manager}
     if membership.role not in allowed_roles:
@@ -558,6 +562,7 @@ async def delete_contract(
     await db.execute(delete(ScopeItem).where(ScopeItem.contract_id == contract.id))
     await db.delete(contract)
     await db.commit()
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
 # ---------------------------------------------------------------------------
