@@ -68,6 +68,7 @@ export function CopilotDrawer() {
   const [activeSubject, setActiveSubject] = useState<CopilotActiveSubject | null>(null);
   const [hydratedAgencyId, setHydratedAgencyId] = useState<string | null>(null);
   const [executingId, setExecutingId] = useState<string | null>(null);
+  const [formValues, setFormValues] = useState<Record<string, Record<string, string>>>({});
   const [actionStatus, setActionStatus] = useState<Record<string, { state: "done" | "cancelled" | "error"; text: string; href?: string }>>({});
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
@@ -205,12 +206,51 @@ export function CopilotDrawer() {
     }
   };
 
+  const getFieldVal = (act: CopilotPendingAction, name: string, fallback: unknown) => {
+    const existing = formValues[act.id]?.[name];
+    if (existing !== undefined) return existing;
+    if (fallback !== undefined && fallback !== null) return String(fallback);
+    const fromPayload = act.payload?.[name];
+    return fromPayload !== undefined && fromPayload !== null ? String(fromPayload) : "";
+  };
+
+  const setFieldVal = (actId: string, name: string, value: string) => {
+    setFormValues((prev) => ({
+      ...prev,
+      [actId]: {
+        ...(prev[actId] || {}),
+        [name]: value,
+      },
+    }));
+  };
+
   const confirmAction = async (act: CopilotPendingAction) => {
+    const mergedPayload: Record<string, unknown> = { ...(act.payload || {}) };
+    if (act.fields && act.fields.length > 0) {
+      for (const f of act.fields) {
+        const val = getFieldVal(act, f.name, f.value).trim();
+        if (f.required && !val) {
+          setActionStatus((prev) => ({
+            ...prev,
+            [act.id]: { state: "error", text: `Please fill in "${f.label}".` },
+          }));
+          return;
+        }
+        if (val !== "") {
+          mergedPayload[f.name] = f.type === "number" ? Number(val) : val;
+        }
+      }
+    }
     setExecutingId(act.id);
+    setActionStatus((prev) => {
+      const next = { ...prev };
+      if (next[act.id]?.state === "error") delete next[act.id];
+      return next;
+    });
     try {
       const res = await copilotApi.execute(
         effectiveAgencyId,
-        { action_type: act.action_type, payload: act.payload },
+        { action_type: act.action_type, payload: mergedPayload },
         token
       );
       setActionStatus((prev) => ({
@@ -433,7 +473,62 @@ export function CopilotDrawer() {
                             </div>
                           </div>
 
-                          {!st ? (
+                          {/* Interactive Editable Form Fields */}
+                          {(!st || st.state === "error") && act.fields && act.fields.length > 0 && (
+                            <div className="space-y-2 pt-1.5 border-t border-black/[0.06] dark:border-white/[0.06]">
+                              {act.fields.map((f) => {
+                                const val = getFieldVal(act, f.name, f.value);
+                                const inputCls =
+                                  "w-full rounded-lg border border-black/[0.1] dark:border-white/[0.12] bg-[#F7F6F3] dark:bg-[#17171E] px-2.5 py-1.5 text-[11px] text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#6B6A65]/60 dark:placeholder:text-[#A3A0B0]/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40";
+                                return (
+                                  <label key={f.name} className="block space-y-1">
+                                    <span className="text-[11px] font-medium text-[#6B6A65] dark:text-[#A3A0B0]">
+                                      {f.label}
+                                      {f.required && <span className="text-rose-500 ml-0.5">*</span>}
+                                    </span>
+                                    {f.type === "textarea" ? (
+                                      <textarea
+                                        rows={2}
+                                        value={val}
+                                        placeholder={f.placeholder || ""}
+                                        onChange={(e) => setFieldVal(act.id, f.name, e.target.value)}
+                                        className={`${inputCls} resize-y`}
+                                      />
+                                    ) : f.type === "select" ? (
+                                      <select
+                                        value={val}
+                                        onChange={(e) => setFieldVal(act.id, f.name, e.target.value)}
+                                        className={inputCls}
+                                      >
+                                        <option value="">Select...</option>
+                                        {(f.options || []).map((opt) => (
+                                          <option key={opt} value={opt}>
+                                            {opt.replace(/_/g, " ")}
+                                          </option>
+                                        ))}
+                                      </select>
+                                    ) : (
+                                      <input
+                                        type={f.type}
+                                        value={val}
+                                        placeholder={f.placeholder || ""}
+                                        onChange={(e) => setFieldVal(act.id, f.name, e.target.value)}
+                                        className={inputCls}
+                                      />
+                                    )}
+                                  </label>
+                                );
+                              })}
+                            </div>
+                          )}
+
+                          {st?.state === "error" && (
+                            <p className="text-[11px] font-medium text-rose-600 dark:text-rose-400">
+                              {st.text}
+                            </p>
+                          )}
+
+                          {!st || st.state === "error" ? (
                             <div className="flex items-center justify-end gap-2 pt-1">
                               <button
                                 type="button"
@@ -454,7 +549,13 @@ export function CopilotDrawer() {
                                 }`}
                               >
                                 {executingId === act.id && <Loader2 className="w-3 h-3 animate-spin" />}
-                                <span>{isHighRisk ? "Confirm Delete" : "Confirm"}</span>
+                                <span>
+                                  {isHighRisk
+                                    ? "Confirm Delete"
+                                    : act.fields && act.fields.length > 0
+                                    ? "Submit & Confirm"
+                                    : "Confirm"}
+                                </span>
                               </button>
                             </div>
                           ) : (
@@ -463,8 +564,6 @@ export function CopilotDrawer() {
                                 className={`inline-flex items-center gap-1 font-medium ${
                                   st.state === "done"
                                     ? "text-emerald-700 dark:text-[#45B88A]"
-                                    : st.state === "error"
-                                    ? "text-rose-600 dark:text-rose-400"
                                     : "text-[#6B6A65] dark:text-[#A3A0B0]"
                                 }`}
                               >

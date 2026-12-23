@@ -821,21 +821,24 @@ export interface CopilotLink {
   href: string;
 }
 
+export interface CopilotFormField {
+  name: string;
+  label: string;
+  type: "text" | "email" | "number" | "date" | "select" | "textarea";
+  required?: boolean;
+  placeholder?: string | null;
+  options?: string[];
+  value?: string | number | null;
+}
+
 export interface CopilotPendingAction {
   id: string;
   tier: "tier1" | "tier2";
   title: string;
   summary: string;
-  action_type:
-    | "create_client"
-    | "create_task"
-    | "assign_task"
-    | "reschedule_task"
-    | "update_task_status"
-    | "undo_task_approval"
-    | "delete_task"
-    | "generate_task_metadata";
+  action_type: string;
   payload: Record<string, unknown>;
+  fields?: CopilotFormField[];
 }
 
 export interface CopilotActiveSubject {

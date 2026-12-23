@@ -10,17 +10,20 @@ from typing import Any, Literal
 from fastapi import APIRouter, Depends, HTTPException, status
 from langchain_core.messages import AIMessage, HumanMessage, SystemMessage
 from pydantic import BaseModel, Field, field_validator
-from sqlalchemy import select
+from sqlalchemy import delete as sql_delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.config import settings
 from app.core.database import get_db
 from app.dependencies import require_agency_member
 from app.core.llm import invoke_structured_llm
-from app.models.user import Membership, User
+from app.models.agency import Agency
+from app.models.user import Membership, RoleEnum, User
 from app.models.brand_profile import BrandProfile
 from app.models.campaign import Campaign, CampaignStatus
 from app.models.client import Client, ClientStatus
+from app.models.client_reviewer import ClientReviewer
+from app.models.comment import DeliverableComment
 from app.models.contract import Contract, ContractStatus, ScopeItem
 from app.models.copilot_memory import CopilotThread, CopilotThreadMessage
 from app.models.deliverable import Deliverable, DeliverableStatus
@@ -34,8 +37,28 @@ router = APIRouter(prefix="/agencies/{agency_id}/copilot", tags=["copilot"])
 
 MANAGER_ROLES = {"owner", "manager", "account_manager"}
 ALLOWED_ACTION_TYPES = {
+    # Clients & Brand Setup
     "create_client",
+    "update_client",
+    "delete_client",
+    "update_brand_profile",
+    "lock_brand_guidelines",
+    "create_contract",
+    "edit_contract",
+    "delete_contract",
+    "invite_client_reviewer",
+    # Team & Permissions
+    "add_team_member",
+    "change_member_role",
+    "remove_team_member",
+    # Campaigns & Strategy
+    "create_campaign_sprint",
+    "edit_campaign",
+    "push_campaign_to_production",
+    "delete_campaign",
+    # Tasks & Production
     "create_task",
+    "edit_task",
     "assign_task",
     "bulk_assign_tasks",
     "reschedule_task",
@@ -45,17 +68,33 @@ ALLOWED_ACTION_TYPES = {
     "undo_task_approval",
     "delete_task",
     "generate_task_metadata",
-    "lock_brand_guidelines",
-    "create_contract",
-    "delete_contract",
-    "create_campaign_sprint",
-    "delete_campaign",
+    # Approvals, Calendar & Comments
     "schedule_deliverable",
     "update_deliverable_status",
+    "send_review_email",
+    "add_deliverable_comment",
+    # Community Inbox
     "mark_comment_status",
+    # Agency Settings
+    "update_agency_settings",
 }
 MANAGER_ONLY_ACTIONS = {
     "create_client",
+    "update_client",
+    "delete_client",
+    "update_brand_profile",
+    "lock_brand_guidelines",
+    "create_contract",
+    "edit_contract",
+    "delete_contract",
+    "invite_client_reviewer",
+    "add_team_member",
+    "change_member_role",
+    "remove_team_member",
+    "create_campaign_sprint",
+    "edit_campaign",
+    "push_campaign_to_production",
+    "delete_campaign",
     "create_task",
     "assign_task",
     "bulk_assign_tasks",
@@ -63,16 +102,14 @@ MANAGER_ONLY_ACTIONS = {
     "request_task_revision",
     "undo_task_approval",
     "delete_task",
-    "lock_brand_guidelines",
-    "create_contract",
-    "delete_contract",
-    "create_campaign_sprint",
-    "delete_campaign",
     "schedule_deliverable",
     "update_deliverable_status",
+    "send_review_email",
+    "add_deliverable_comment",
     "mark_comment_status",
+    "update_agency_settings",
 }
-HIGH_RISK_ACTIONS = {"delete_task", "delete_campaign", "delete_contract"}
+HIGH_RISK_ACTIONS = {"delete_task", "delete_campaign", "delete_contract", "delete_client", "remove_team_member"}
 
 
 def _describe_current_page(path: str | None) -> str:
@@ -175,6 +212,16 @@ class CopilotLink(BaseModel):
     href: str
 
 
+class CopilotFormField(BaseModel):
+    name: str
+    label: str
+    type: Literal["text", "email", "number", "date", "select", "textarea"] = "text"
+    required: bool = False
+    placeholder: str | None = None
+    options: list[str] = Field(default_factory=list)
+    value: str | int | None = None
+
+
 class CopilotPendingAction(BaseModel):
     id: str = Field(default_factory=lambda: str(uuid.uuid4()))
     tier: Literal["tier1", "tier2"] = "tier1"
@@ -182,7 +229,23 @@ class CopilotPendingAction(BaseModel):
     summary: str
     action_type: Literal[
         "create_client",
+        "update_client",
+        "delete_client",
+        "update_brand_profile",
+        "lock_brand_guidelines",
+        "create_contract",
+        "edit_contract",
+        "delete_contract",
+        "invite_client_reviewer",
+        "add_team_member",
+        "change_member_role",
+        "remove_team_member",
+        "create_campaign_sprint",
+        "edit_campaign",
+        "push_campaign_to_production",
+        "delete_campaign",
         "create_task",
+        "edit_task",
         "assign_task",
         "bulk_assign_tasks",
         "reschedule_task",
@@ -192,16 +255,15 @@ class CopilotPendingAction(BaseModel):
         "undo_task_approval",
         "delete_task",
         "generate_task_metadata",
-        "lock_brand_guidelines",
-        "create_contract",
-        "delete_contract",
-        "create_campaign_sprint",
-        "delete_campaign",
         "schedule_deliverable",
         "update_deliverable_status",
+        "send_review_email",
+        "add_deliverable_comment",
         "mark_comment_status",
+        "update_agency_settings",
     ]
     payload: dict[str, Any] = Field(default_factory=dict)
+    fields: list[CopilotFormField] = Field(default_factory=list)
 
     @field_validator("payload", mode="before")
     @classmethod
@@ -787,6 +849,118 @@ async def reset_copilot_thread(
     return {"reset": True}
 
 
+def _enrich_action_fields(act: CopilotPendingAction) -> CopilotPendingAction:
+    """Guarantee crisp editable inline form fields for form-backed actions and clear warnings."""
+    p = act.payload or {}
+
+    def _f(
+        name: str,
+        label: str,
+        ftype: Literal["text", "email", "number", "date", "select", "textarea"] = "text",
+        required: bool = False,
+        placeholder: str | None = None,
+        options: list[str] | None = None,
+    ) -> CopilotFormField:
+        raw_val = p.get(name)
+        val: str | int | None = None
+        if raw_val is not None and not isinstance(raw_val, (dict, list)):
+            val = raw_val if isinstance(raw_val, int) else str(raw_val)
+        return CopilotFormField(
+            name=name,
+            label=label,
+            type=ftype,
+            required=required,
+            placeholder=placeholder,
+            options=options or [],
+            value=val,
+        )
+
+    if act.action_type == "push_campaign_to_production":
+        warning = "Note: Copilot pushes ALL deliverables in this campaign to production at once — it cannot push only 1–2 items and leave others in the planner."
+        if warning not in act.summary:
+            act.summary = f"{act.summary.strip()} {warning}".strip()
+
+    if act.fields:
+        return act
+
+    role_opts = ["manager", "account_manager", "strategist", "writer", "designer", "editor", "owner"]
+    client_status_opts = ["onboarding", "active", "paused", "offboarded"]
+    priority_opts = ["low", "medium", "high", "urgent"]
+
+    templates: dict[str, list[CopilotFormField]] = {
+        "create_client": [
+            _f("business_name", "Business Name", "text", True, "e.g. Acme Studio"),
+            _f("industry", "Industry", "text", False, "e.g. Hospitality, D2C, SaaS"),
+            _f("website", "Website", "text", False, "https://..."),
+        ],
+        "update_client": [
+            _f("business_name", "Business Name", "text", False),
+            _f("industry", "Industry", "text", False),
+            _f("website", "Website", "text", False),
+            _f("status", "Status", "select", False, options=client_status_opts),
+        ],
+        "update_brand_profile": [
+            _f("brand_voice", "Brand Voice & Tone", "textarea", False, "Describe tone, style, and voice..."),
+        ],
+        "create_contract": [
+            _f("name", "Contract Name", "text", True, "e.g. Monthly Retainer"),
+            _f("start_date", "Start Date", "date", False),
+            _f("duration_days", "Duration (Days)", "number", False, "30 / 60 / 90"),
+            _f("monthly_fee_inr", "Monthly Fee (INR)", "number", False, "e.g. 35000"),
+            _f("revision_allowance", "Revisions Included", "number", False, "2"),
+        ],
+        "edit_contract": [
+            _f("name", "Contract Name", "text", False),
+            _f("start_date", "Start Date", "date", False),
+            _f("end_date", "End Date", "date", False),
+            _f("monthly_fee_inr", "Monthly Fee (INR)", "number", False),
+            _f("status", "Status", "select", False, options=["draft", "active", "paused", "ended"]),
+            _f("revision_allowance", "Revisions Included", "number", False),
+            _f("notes", "Notes", "textarea", False),
+        ],
+        "invite_client_reviewer": [
+            _f("email", "Reviewer Email", "email", True, "client@company.com"),
+            _f("full_name", "Full Name", "text", False, "e.g. Priya Shah"),
+        ],
+        "add_team_member": [
+            _f("email", "Work Email", "email", True, "member@youragency.com"),
+            _f("full_name", "Full Name", "text", True, "e.g. Rohan Mehta"),
+            _f("role", "Role", "select", True, options=role_opts),
+        ],
+        "change_member_role": [
+            _f("role", "New Role", "select", True, options=role_opts),
+        ],
+        "edit_campaign": [
+            _f("name", "Campaign Name", "text", False),
+            _f("objective", "Objective", "textarea", False),
+            _f("status", "Status", "select", False, options=["draft", "planning", "approved", "in_production", "completed"]),
+        ],
+        "edit_task": [
+            _f("title", "Task Title", "text", False),
+            _f("priority", "Priority", "select", False, options=priority_opts),
+            _f("task_type", "Task Type", "text", False, "e.g. reel, carousel, script, edit"),
+            _f("due_date", "Due Date", "date", False),
+            _f("notes", "Notes", "textarea", False),
+        ],
+        "send_review_email": [
+            _f("recipient_email", "Recipient Email", "email", True, "client@company.com"),
+            _f("custom_note", "Optional Note for Client", "textarea", False, "Add any quick context for the reviewer..."),
+        ],
+        "add_deliverable_comment": [
+            _f("message", "Comment", "textarea", True, "Write your internal comment or reply..."),
+        ],
+        "update_agency_settings": [
+            _f("name", "Agency Name", "text", False),
+            _f("timezone", "Timezone", "text", False, "Asia/Kolkata"),
+            _f("brand_color", "Brand Accent Hex", "text", False, "#111114"),
+        ],
+    }
+
+    if act.action_type in templates:
+        act.fields = templates[act.action_type]
+    return act
+
+
 @router.post("/chat", response_model=CopilotChatResponse)
 async def copilot_chat(
     agency_id: uuid.UUID,
@@ -822,27 +996,47 @@ async def copilot_chat(
     persisted_history = list(reversed(hist_res.scalars().all()))
 
     allowed_actions_doc = (
-        "- create_client: {business_name, industry?, website?}\n"
+        "CLIENTS & BRAND:\n"
+        "- create_client (ONLY for client businesses, NEVER team members!): {business_name, industry?, website?}\n"
+        "- update_client: {client_id, business_name?, industry?, website?, status?}\n"
+        "- delete_client (tier2 high-risk): {client_id}\n"
+        "- update_brand_profile: {client_id, brand_voice}\n"
         "- lock_brand_guidelines: {client_id}\n"
-        "- create_contract: {client_id, name, start_date? (YYYY-MM-DD), duration_days? (30/60/90), monthly_fee_inr?, items?: [{deliverable_type, platform, monthly_quantity}]}\n"
+        "- create_contract: {client_id, name, start_date?, duration_days?, monthly_fee_inr?, revision_allowance?, items?: [{deliverable_type, platform, monthly_quantity}]}\n"
+        "- edit_contract: {contract_id, name?, start_date?, end_date?, monthly_fee_inr?, status?, revision_allowance?, notes?, items?}\n"
         "- delete_contract (tier2 high-risk): {contract_id}\n"
+        "- invite_client_reviewer: {client_id, email, full_name?}\n"
+        "TEAM & PERMISSIONS:\n"
+        "- add_team_member (USE THIS to onboard employees/specialists, NEVER create_client!): {email, full_name, role (manager|account_manager|strategist|writer|designer|editor|owner)}\n"
+        "- change_member_role: {user_id, role}\n"
+        "- remove_team_member (tier2 high-risk): {user_id}\n"
+        "CAMPAIGNS:\n"
         "- create_campaign_sprint: {client_id, name, objective?, period_month?, period_year?}\n"
+        "- edit_campaign: {campaign_id, name?, objective?, status?}\n"
+        "- push_campaign_to_production (pushes ALL deliverables in the campaign — warn user!): {campaign_id}\n"
         "- delete_campaign (tier2 high-risk): {campaign_id}\n"
-        "- create_task: {title, client_id?, task_type?, due_date? (YYYY-MM-DD), priority?, assignee_id?}\n"
+        "TASKS:\n"
+        "- create_task: {title, client_id?, task_type?, due_date?, priority?, assignee_id?}\n"
+        "- edit_task: {task_id, title?, priority?, task_type?, due_date?, notes?}\n"
         "- assign_task: {task_id, assignee_id}\n"
         "- bulk_assign_tasks: {task_ids: [uuid], assignee_id}\n"
-        "- reschedule_task: {task_id, due_date (YYYY-MM-DD)}\n"
-        "- update_task_status: {task_id, status (backlog|todo|in_progress|internal_review|changes_requested|approved|done)}\n"
+        "- reschedule_task: {task_id, due_date}\n"
+        "- update_task_status: {task_id, status}\n"
         "- approve_task_step: {task_id}\n"
         "- request_task_revision: {task_id, feedback?}\n"
         "- undo_task_approval: {task_id}\n"
         "- delete_task (tier2 high-risk): {task_id}\n"
         "- generate_task_metadata: {task_id}\n"
-        "- schedule_deliverable: {deliverable_id, scheduled_at (ISO datetime e.g. 2026-12-28T10:00:00Z)}\n"
+        "APPROVALS, COMMENTS & SETTINGS:\n"
+        "- schedule_deliverable: {deliverable_id, scheduled_at (ISO datetime)}\n"
         "- update_deliverable_status: {deliverable_id, status (client_review|approved|changes_requested|cancelled)}\n"
+        "- send_review_email (direct email with magic review link + optional note): {deliverable_id, recipient_email?, custom_note?}\n"
+        "- add_deliverable_comment (internal comment/reply): {deliverable_id, message}\n"
         "- mark_comment_status: {comment_id, status (resolved|ignored|hidden)}\n"
+        "- update_agency_settings: {name?, timezone?, brand_color?}\n"
         if is_mgr
-        else "- reschedule_task: {task_id, due_date (YYYY-MM-DD)} (own tasks only)\n"
+        else "- edit_task: {task_id, title?, notes?} (own tasks only)\n"
+        "- reschedule_task: {task_id, due_date} (own tasks only)\n"
         "- update_task_status: {task_id, status (in_progress|internal_review)} (own tasks only)\n"
         "- generate_task_metadata: {task_id} (own tasks only)\n"
     )
@@ -878,13 +1072,12 @@ async def copilot_chat(
         "   - For step-by-step instructions, put each step on its own line (`1. ...`, `2. ...`)\n"
         "   - Add a blank line between sections\n"
         "   - Do NOT write raw `Link: /tasks` inside `reply`; put routes inside the `links` array instead.\n"
-        "6. MUTATIONS & PERMISSIONS:\n"
-        "   - For ANY requested mutation (create_client, create_task, assign_task, reschedule_task, update_task_status, undo_task_approval, delete_task, generate_task_metadata), "
-        "ALWAYS emit a `pending_actions` card so the human can click **Confirm** or **Cancel**.\n"
-        "   - NEVER say the action already ran (do NOT start with 'Created', 'Rescheduled', 'Deleted', 'Updated', 'Assigned', 'Generated'). "
-        "Instead write: 'Ready to <action> — review and click **Confirm** below.'\n"
-        "   - Owners and Managers ARE fully authorized to emit ALL 8 allowed actions — NEVER refuse `create_client`, `delete_task`, or `generate_task_metadata` for an Owner or Manager.\n"
-        "   - Mark `delete_task` as `tier: 'tier2'`. All other actions are `tier: 'tier1'`.\n"
+        "6. MUTATIONS, FORMS & PERMISSIONS:\n"
+        "   - Emit a `pending_actions` card for ANY requested action so the human can review/edit form fields and click Confirm or Cancel.\n"
+        "   - CRITICAL ENTITY RULE: NEVER use `create_client` for team members/employees/specialists — ALWAYS use `add_team_member` (one card per person!).\n"
+        "   - For `push_campaign_to_production`, explicitly state WHICH campaign name is being pushed and warn that Copilot pushes ALL deliverables in that campaign at once (cannot push only 1–2 items).\n"
+        "   - NEVER say the action already ran before Confirm. Write: 'Ready — review/fill the form below and click **Submit & Confirm**.'\n"
+        "   - Owners and Managers are authorized for ALL listed actions. Mark destructive deletes/removals (`delete_task`, `delete_campaign`, `delete_contract`, `delete_client`, `remove_team_member`) as `tier: 'tier2'`.\n"
         "   - If the caller is a specialist (non-manager), politely refuse manager-only actions.\n"
         "7. NON-AUTOMATED FLOWS: For flows without a tool (Meta OAuth, editing a contract, uploading from Google Drive, exporting Pitch Deck PDF), "
         "give clear numbered steps tailored to the CURRENT PAGE GUIDE below and include the right link.\n"
@@ -935,7 +1128,7 @@ async def copilot_chat(
         if not is_mgr and act.action_type in MANAGER_ONLY_ACTIONS:
             continue
         act.tier = "tier2" if act.action_type in HIGH_RISK_ACTIONS else "tier1"
-        safe_actions.append(act)
+        safe_actions.append(_enrich_action_fields(act))
 
     clean_reply = _sanitize_copilot_reply(output.reply, has_pending_actions=bool(safe_actions))
     clean_links = (output.links or [])[:3]
@@ -1287,6 +1480,348 @@ async def copilot_execute(
             navigate_to="/engagement",
         )
 
+    # ── V3 Handlers: Clients, Brand, Contracts, Team, Campaigns, Review Email, Comments, Settings ──
+
+    if action == "update_client":
+        raw_cid = data.get("client_id")
+        if not raw_cid:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="client_id is required")
+        client = await db.get(Client, uuid.UUID(str(raw_cid)))
+        if not client or client.agency_id != agency_id:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Client not found")
+        if data.get("business_name"):
+            client.business_name = str(data["business_name"]).strip()
+        if data.get("industry"):
+            client.industry = str(data["industry"]).strip()
+        if data.get("website"):
+            client.website = str(data["website"]).strip()
+        if data.get("status") and str(data["status"]).lower() in ClientStatus._value2member_map_:
+            client.status = ClientStatus(str(data["status"]).lower())
+        await db.commit()
+        return CopilotExecuteResponse(
+            success=True,
+            message=f"Updated client '{client.business_name}'.",
+            navigate_to=f"/clients/{client.id}",
+        )
+
+    if action == "delete_client":
+        raw_cid = data.get("client_id")
+        if not raw_cid:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="client_id is required")
+        client = await db.get(Client, uuid.UUID(str(raw_cid)))
+        if not client or client.agency_id != agency_id:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Client not found")
+        cname = client.business_name
+        await db.delete(client)
+        await db.commit()
+        return CopilotExecuteResponse(
+            success=True,
+            message=f"Deleted client workspace '{cname}'.",
+            navigate_to="/clients",
+        )
+
+    if action == "update_brand_profile":
+        raw_cid = data.get("client_id")
+        if not raw_cid:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="client_id is required")
+        client = await db.get(Client, uuid.UUID(str(raw_cid)))
+        if not client or client.agency_id != agency_id:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Client not found")
+        bp_res = await db.execute(
+            select(BrandProfile).where(BrandProfile.client_id == client.id).order_by(BrandProfile.version.desc()).limit(1)
+        )
+        bp = bp_res.scalars().first()
+        if not bp:
+            bp = BrandProfile(client_id=client.id, version=1)
+            db.add(bp)
+        if data.get("brand_voice") is not None:
+            bp.brand_voice = str(data["brand_voice"]).strip()[:2000]
+        await db.commit()
+        return CopilotExecuteResponse(
+            success=True,
+            message=f"Updated Brand Profile for '{client.business_name}'.",
+            navigate_to=f"/clients/{client.id}",
+        )
+
+    if action == "edit_contract":
+        raw_ct_id = data.get("contract_id")
+        if not raw_ct_id:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="contract_id is required")
+        contract = await db.get(Contract, uuid.UUID(str(raw_ct_id)))
+        if not contract:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Contract not found")
+        client = await db.get(Client, contract.client_id)
+        if not client or client.agency_id != agency_id:
+            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Access denied")
+        if data.get("name"):
+            contract.name = str(data["name"]).strip()
+        if data.get("start_date"):
+            contract.start_date = date.fromisoformat(str(data["start_date"]))
+        if data.get("end_date"):
+            contract.end_date = date.fromisoformat(str(data["end_date"]))
+        if data.get("monthly_fee_inr") is not None and str(data["monthly_fee_inr"]).strip() != "":
+            contract.monthly_fee_inr = float(data["monthly_fee_inr"])
+        if data.get("status") and str(data["status"]).lower() in ContractStatus._value2member_map_:
+            contract.status = ContractStatus(str(data["status"]).lower())
+        if data.get("revision_allowance") is not None and str(data["revision_allowance"]).strip() != "":
+            contract.revision_allowance = max(0, int(data["revision_allowance"]))
+        if data.get("notes") is not None:
+            contract.notes = str(data["notes"]).strip()[:2000]
+        if isinstance(data.get("items"), list) and data["items"]:
+            await db.execute(sql_delete(ScopeItem).where(ScopeItem.contract_id == contract.id))
+            for it in data["items"][:12]:
+                if isinstance(it, dict) and it.get("deliverable_type"):
+                    db.add(
+                        ScopeItem(
+                            contract_id=contract.id,
+                            deliverable_type=str(it["deliverable_type"]),
+                            platform=str(it.get("platform") or "instagram"),
+                            monthly_quantity=max(1, int(it.get("monthly_quantity") or 1)),
+                        )
+                    )
+        await db.commit()
+        return CopilotExecuteResponse(
+            success=True,
+            message=f"Updated contract '{contract.name}' for '{client.business_name}'.",
+            navigate_to=f"/clients/{client.id}",
+        )
+
+    if action == "invite_client_reviewer":
+        import secrets
+        from app.core.security import hash_password
+        raw_cid = data.get("client_id")
+        email_clean = str(data.get("email") or "").lower().strip()
+        if not raw_cid or not email_clean:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="client_id and email are required")
+        client = await db.get(Client, uuid.UUID(str(raw_cid)))
+        if not client or client.agency_id != agency_id:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Client not found")
+        u_res = await db.execute(select(User).where(User.email == email_clean))
+        target_user = u_res.scalar_one_or_none()
+        if target_user is None:
+            target_user = User(
+                id=uuid.uuid4(),
+                email=email_clean,
+                full_name=str(data.get("full_name") or email_clean.split("@")[0]).strip(),
+                hashed_password=hash_password(secrets.token_urlsafe(24)),
+                is_active=True,
+                is_verified=True,
+            )
+            db.add(target_user)
+            await db.flush()
+        cr_res = await db.execute(
+            select(ClientReviewer).where(ClientReviewer.client_id == client.id, ClientReviewer.user_id == target_user.id)
+        )
+        if cr_res.scalars().first() is None:
+            db.add(ClientReviewer(id=uuid.uuid4(), client_id=client.id, user_id=target_user.id))
+        await db.commit()
+        return CopilotExecuteResponse(
+            success=True,
+            message=f"Added reviewer '{email_clean}' for '{client.business_name}'.",
+            navigate_to=f"/clients/{client.id}",
+        )
+
+    if action == "add_team_member":
+        import secrets
+        from app.core.security import hash_password
+        email_clean = str(data.get("email") or "").lower().strip()
+        if not email_clean:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="email is required")
+        role_str = str(data.get("role") or "writer").lower().strip()
+        if role_str not in RoleEnum._value2member_map_:
+            role_str = "writer"
+        u_res = await db.execute(select(User).where(User.email == email_clean))
+        target_user = u_res.scalar_one_or_none()
+        if target_user is None:
+            target_user = User(
+                id=uuid.uuid4(),
+                email=email_clean,
+                full_name=str(data.get("full_name") or email_clean.split("@")[0]).strip(),
+                hashed_password=hash_password(secrets.token_urlsafe(24)),
+                is_active=True,
+            )
+            db.add(target_user)
+            await db.flush()
+        m_res = await db.execute(
+            select(Membership).where(Membership.agency_id == agency_id, Membership.user_id == target_user.id)
+        )
+        existing_mem = m_res.scalar_one_or_none()
+        if existing_mem:
+            existing_mem.is_active = True
+            existing_mem.role = RoleEnum(role_str)
+        else:
+            db.add(
+                Membership(
+                    id=uuid.uuid4(),
+                    agency_id=agency_id,
+                    user_id=target_user.id,
+                    role=RoleEnum(role_str),
+                    is_active=True,
+                )
+            )
+        await db.commit()
+        return CopilotExecuteResponse(
+            success=True,
+            message=f"Added team member '{target_user.full_name or email_clean}' ({role_str.replace('_', ' ')}).",
+            navigate_to="/team",
+        )
+
+    if action == "change_member_role":
+        raw_uid = data.get("user_id")
+        role_str = str(data.get("role") or "").lower().strip()
+        if not raw_uid or role_str not in RoleEnum._value2member_map_:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="user_id and valid role are required")
+        m_res = await db.execute(
+            select(Membership).where(Membership.agency_id == agency_id, Membership.user_id == uuid.UUID(str(raw_uid)))
+        )
+        mem = m_res.scalar_one_or_none()
+        if not mem:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Team member not found")
+        mem.role = RoleEnum(role_str)
+        await db.commit()
+        return CopilotExecuteResponse(
+            success=True,
+            message=f"Updated member role to {role_str.replace('_', ' ')}.",
+            navigate_to="/team",
+        )
+
+    if action == "remove_team_member":
+        raw_uid = data.get("user_id")
+        if not raw_uid:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="user_id is required")
+        if str(raw_uid) == str(membership.user_id):
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="You cannot remove yourself.")
+        m_res = await db.execute(
+            select(Membership).where(Membership.agency_id == agency_id, Membership.user_id == uuid.UUID(str(raw_uid)))
+        )
+        mem = m_res.scalar_one_or_none()
+        if not mem:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Team member not found")
+        await db.delete(mem)
+        await db.commit()
+        return CopilotExecuteResponse(
+            success=True,
+            message="Removed team member from agency workspace.",
+            navigate_to="/team",
+        )
+
+    if action == "edit_campaign":
+        raw_camp_id = data.get("campaign_id")
+        if not raw_camp_id:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="campaign_id is required")
+        camp = await db.get(Campaign, uuid.UUID(str(raw_camp_id)))
+        if not camp:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Campaign not found")
+        client = await db.get(Client, camp.client_id)
+        if not client or client.agency_id != agency_id:
+            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Access denied")
+        if data.get("name"):
+            camp.name = str(data["name"]).strip()
+        if data.get("objective") is not None:
+            camp.objective = str(data["objective"]).strip()[:1000]
+        if data.get("status") and str(data["status"]).lower() in CampaignStatus._value2member_map_:
+            camp.status = CampaignStatus(str(data["status"]).lower())
+        await db.commit()
+        return CopilotExecuteResponse(
+            success=True,
+            message=f"Updated campaign '{camp.name}'.",
+            navigate_to=f"/campaign-plans?campaign_id={camp.id}",
+        )
+
+    if action == "push_campaign_to_production":
+        raw_camp_id = data.get("campaign_id")
+        if not raw_camp_id:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="campaign_id is required")
+        from app.routers.campaigns import convert_campaign_to_tasks
+        conv_res = await convert_campaign_to_tasks(
+            agency_id=agency_id,
+            campaign_id=uuid.UUID(str(raw_camp_id)),
+            payload=None,
+            _=membership,
+            db=db,
+        )
+        return CopilotExecuteResponse(
+            success=True,
+            message=f"Pushed entire campaign to production ({conv_res.deliverables_created} deliverables, {conv_res.tasks_created} tasks created).",
+            navigate_to="/tasks",
+        )
+
+    if action == "send_review_email":
+        raw_did = data.get("deliverable_id")
+        if not raw_did:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="deliverable_id is required")
+        deliv = await db.get(Deliverable, uuid.UUID(str(raw_did)))
+        if not deliv:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Deliverable not found")
+        camp = await db.get(Campaign, deliv.campaign_id)
+        client = await db.get(Client, camp.client_id) if camp else None
+        if not client or client.agency_id != agency_id:
+            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Access denied")
+        from app.routers.review import send_deliverable_review_invite
+        email_res = await send_deliverable_review_invite(
+            deliverable=deliv,
+            client=client,
+            agency_id=agency_id,
+            created_by_id=membership.user_id,
+            db=db,
+            recipient_email=str(data.get("recipient_email")).strip() if data.get("recipient_email") else None,
+            custom_note=str(data.get("custom_note")).strip() if data.get("custom_note") else None,
+        )
+        return CopilotExecuteResponse(
+            success=bool(email_res.sent),
+            message=(
+                f"Sent review link email for '{deliv.title}' to {email_res.recipient_email}."
+                if email_res.sent
+                else (email_res.error or f"Could not send email for '{deliv.title}'.")
+            ),
+            navigate_to="/approvals",
+        )
+
+    if action == "add_deliverable_comment":
+        raw_did = data.get("deliverable_id")
+        msg_text = str(data.get("message") or "").strip()
+        if not raw_did or not msg_text:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="deliverable_id and message are required")
+        deliv = await db.get(Deliverable, uuid.UUID(str(raw_did)))
+        if not deliv:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Deliverable not found")
+        camp = await db.get(Campaign, deliv.campaign_id)
+        client = await db.get(Client, camp.client_id) if camp else None
+        if not client or client.agency_id != agency_id:
+            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Access denied")
+        db.add(
+            DeliverableComment(
+                id=uuid.uuid4(),
+                deliverable_id=deliv.id,
+                author_id=membership.user_id,
+                message=msg_text[:2000],
+                is_internal=True,
+            )
+        )
+        await db.commit()
+        return CopilotExecuteResponse(
+            success=True,
+            message=f"Added internal comment on '{deliv.title}'.",
+            navigate_to="/approvals",
+        )
+
+    if action == "update_agency_settings":
+        agency = await db.get(Agency, agency_id)
+        if not agency:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Agency not found")
+        if data.get("name"):
+            agency.name = str(data["name"]).strip()[:255]
+        if data.get("timezone"):
+            agency.timezone = str(data["timezone"]).strip()[:64]
+        if data.get("brand_color"):
+            agency.brand_color = str(data["brand_color"]).strip()[:32]
+        await db.commit()
+        return CopilotExecuteResponse(
+            success=True,
+            message=f"Updated settings for '{agency.name}'.",
+            navigate_to="/settings",
+        )
+
     # Actions requiring an existing task_id
     raw_task_id = data.get("task_id")
     if not raw_task_id:
@@ -1301,6 +1836,24 @@ async def copilot_execute(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Task not found")
     if not is_mgr and task.assignee_id != membership.user_id:
         raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="You can only modify your own assigned tasks.")
+
+    if action == "edit_task":
+        if data.get("title"):
+            task.title = str(data["title"]).strip()[:255]
+        if data.get("priority") and str(data["priority"]).lower() in TaskPriority._value2member_map_:
+            task.priority = TaskPriority(str(data["priority"]).lower())
+        if data.get("task_type"):
+            task.task_type = str(data["task_type"]).strip()[:100]
+        if data.get("due_date"):
+            task.due_date = date.fromisoformat(str(data["due_date"]))
+        if data.get("notes") is not None:
+            task.notes = str(data["notes"]).strip()
+        await db.commit()
+        return CopilotExecuteResponse(
+            success=True,
+            message=f"Updated task '{task.title}'.",
+            navigate_to=f"/tasks/{task.id}",
+        )
 
     if action == "assign_task":
         raw_assignee = data.get("assignee_id")
