@@ -697,7 +697,7 @@ export function InteractiveWorkspace({
                       )}
                       {item.id === "billing" && (
                         <span className={`px-1.5 py-0.2 rounded text-[9px] font-mono tabular-nums ${inputBg}`}>
-                          38k / 50k
+                          980 / 1,500
                         </span>
                       )}
                     </button>
@@ -2212,7 +2212,7 @@ export function InteractiveWorkspace({
                   <div className={`p-4 rounded-xl border space-y-2 ${cardBg}`}>
                     <div className="flex items-center justify-between text-[11px]">
                       <span className={`font-semibold ${mutedTxt}`}>Available Credits</span>
-                      <span className="font-mono text-[#0F7B6C] font-semibold tabular-nums">38.2k / 50k</span>
+                      <span className="font-mono text-[#0F7B6C] font-semibold tabular-nums">980 / 1,500</span>
                     </div>
                     <div className="w-full h-1.5 rounded-full bg-black/[0.08] overflow-hidden">
                       <div className="w-[76%] h-full bg-[#191919] rounded-full" />

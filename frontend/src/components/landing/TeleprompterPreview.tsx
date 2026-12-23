@@ -22,29 +22,29 @@ interface ClientScriptPreset {
 const SCRIPT_PRESETS: Record<TeleprompterClientKey, ClientScriptPreset> = {
   solis: {
     clientName: "Osteria Solis",
-    reelTitle: "Winter Truffle Tasting Reel (60s Short-Form)",
-    wordCount: 138,
+    reelTitle: "Winter Truffle Tasting Reel (30s Short-Form)",
+    wordCount: 65,
     scenes: [
       {
-        marker: "Scene 1 · [00:00 - 00:12]",
+        marker: "Scene 1 · [00:00 - 00:06]",
         cue: "Visual Hook & Entrance",
         copy: "This is what happens when you shave black winter truffles directly over handmade burrata gnocchi.",
         directorNote: "Elena (Video Producer): Hold eye contact on the word 'burrata'. Cut to tabletop slow-mo shaving at second 3.",
       },
       {
-        marker: "Scene 2 · [00:13 - 00:28]",
+        marker: "Scene 2 · [00:07 - 00:12]",
         cue: "Sensory Detail & Kitchen Atmosphere",
         copy: "Every plate is finished by hand, with black winter truffle shaved at the table.",
         directorNote: "Facts sourced from client brief. Pan across the wood-fired hearth copper pans. Keep speaking cadence warm and unhurried.",
       },
       {
-        marker: "Scene 3 · [00:29 - 00:46]",
+        marker: "Scene 3 · [00:13 - 00:21]",
         cue: "Limited Harvest & Signature Rule",
         copy: "We only prepare thirty portions every Friday evening. Once the kitchen clears the nightly harvest, it is gone until next week.",
         directorNote: "Enforces RULE-04: Never mention markdowns or discounts. Emphasize culinary rarity and seasonal allocation.",
       },
       {
-        marker: "Scene 4 · [00:47 - 00:58]",
+        marker: "Scene 4 · [00:22 - 00:28]",
         cue: "Call to Action",
         copy: "Reserve your tasting table through the link in our bio before Friday seating closes out.",
         directorNote: "Direct gesture to the camera lens, warm smile, fade to Osteria Solis closing emblem.",

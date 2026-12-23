@@ -73,7 +73,7 @@ const SCENARIOS: Scenario[] = [
     heading: "High-risk action requires confirmation",
     bullets: [
       "Deleting a campaign sprint permanently removes its draft deliverables.",
-      "Only owners and managers can confirm Tier 2 actions.",
+      "Only owners and managers can confirm destructive actions.",
     ],
     action: {
       tier: "tier2",
@@ -149,7 +149,7 @@ export function CopilotShowcase() {
             {
               icon: ShieldCheck,
               title: "Permission Before Action",
-              desc: "Every edit waits for a Confirm click; destructive actions show a Tier 2 warning.",
+              desc: "Every edit waits for a Confirm click; destructive actions show an extra warning.",
             },
           ].map(({ icon: Icon, title, desc }) => (
             <div
@@ -321,7 +321,7 @@ export function CopilotShowcase() {
 
           {/* Footer Bar */}
           <div className="px-5 py-3 border-t border-[#EAE7DF] bg-[#FAF9F6] flex items-center justify-between text-[11px] font-mono text-[#6B6A65]">
-            <span>18 confirmed actions · Role-scoped RBAC</span>
+            <span>Asks permission before every change</span>
             <span className="text-[#0F7B6C] font-semibold">Live in Breiva</span>
           </div>
         </div>

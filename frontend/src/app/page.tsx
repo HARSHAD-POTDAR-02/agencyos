@@ -62,7 +62,7 @@ const FAQ_ITEMS = [
   },
   {
     q: "Does Breiva Copilot change client data without asking?",
-    a: "Never. Every edit, assignment, contract, schedule change, or deletion waits for your explicit Confirm click via a Tier 1 or Tier 2 warning card—and respects your team's role permissions.",
+    a: "Never. Every edit, assignment, contract, schedule change, or deletion waits for your explicit Confirm click—and destructive actions show an extra warning while respecting your team's role permissions.",
   },
   {
     q: "Does Copilot remember what we were talking about?",
@@ -218,7 +218,7 @@ export default function LandingPage() {
                 className="font-heading text-4xl sm:text-5xl lg:text-[56px] font-bold tracking-[-0.04em] text-[#111114] leading-[1.06] hero-enter"
                 style={{ "--enter-delay": "50ms" } as React.CSSProperties}
               >
-                Run your agency. Or ask Breiva Copilot to do it.
+                On-brand campaigns, approved by your clients from one link.
               </h1>
 
               <p
@@ -1291,7 +1291,7 @@ export default function LandingPage() {
                 <p className="text-2xl font-heading font-bold text-[#111114]">$50 / mo</p>
                 <p className="text-[11px] font-mono text-[#6B6A65]">Approx. ₹4,200 / month</p>
                 <p className="text-xs text-[#6B6A65] leading-relaxed">
-                  Unlimited team members, up to 5 client workspaces, Breiva Copilot (⌘J), 1,500 AI credits/mo, white-label portals, and Meta publishing.
+                  Unlimited team members, up to 5 client workspaces, Breiva Copilot (⌘J), 1,500 AI credits/mo, client review links, and Meta publishing.
                 </p>
               </div>
             </div>
@@ -1415,7 +1415,7 @@ export default function LandingPage() {
 
             <div className="space-y-1.5 font-sans">
               <p className="font-semibold text-[#111114]">Company</p>
-              <p><Link href="/waitlist" className="nav-link-underline hover:text-[#111114]">Contact</Link></p>
+              <p><a href="mailto:hello@breiva.in" className="nav-link-underline hover:text-[#111114]">Contact</a></p>
               <p><a href="mailto:hello@breiva.in" className="nav-link-underline hover:text-[#111114]">hello@breiva.in</a></p>
             </div>
 
