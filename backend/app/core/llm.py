@@ -300,6 +300,18 @@ def get_llm(
         nvidia_key = api_key if (api_key and api_key.startswith("nvapi-")) else settings.NVIDIA_API_KEY
         token_limit = max(effective_max_tokens, 4096)
         
+        # Nemotron 3.5 Lightning 30B: ultra-fast Copilot routing with thinking off (0.63s JSON ping on OCI)
+        if chosen_model == "nvidia/nemotron-3.5-lightning-30b-a3b":
+            return ChatOpenAI(
+                base_url=settings.NVIDIA_BASE_URL,
+                api_key=nvidia_key,
+                model=chosen_model,
+                temperature=effective_temp,
+                max_tokens=token_limit,
+                timeout=max(effective_timeout, 60),
+                extra_body={"chat_template_kwargs": {"enable_thinking": False}},
+            )
+
         # Nemotron 3 Ultra 550B: Use ChatOpenAI directly with thinking off (verified on OCI:
         # 0.77s ping, 20.73s full 5-scene reel JSON, sharper creative specificity).
         if chosen_model == "nvidia/nemotron-3-ultra-550b-a55b":
@@ -553,7 +565,7 @@ async def invoke_structured_llm(
         try:
             if is_nvidia:
                 # NVIDIA NIM: invoke directly with bounded reasoning budget for fast structured generation
-                if ChatNVIDIA is not None and not current_model.startswith("minimaxai/") and current_model not in ("nvidia/nemotron-3.5-super-vl-120b-a12b", "nvidia/nemotron-3-ultra-550b-a55b"):
+                if ChatNVIDIA is not None and not current_model.startswith("minimaxai/") and current_model not in ("nvidia/nemotron-3.5-super-vl-120b-a12b", "nvidia/nemotron-3-ultra-550b-a55b", "nvidia/nemotron-3.5-lightning-30b-a3b"):
                     fast_client = ChatNVIDIA(
                         model=current_model,
                         api_key=active_key,

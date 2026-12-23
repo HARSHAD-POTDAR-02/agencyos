@@ -335,7 +335,7 @@ async def copilot_chat(
             prompt=system_prompt,
             schema_class=CopilotLLMOutput,
             temperature=0.2,
-            model=settings.GROQ_MODEL,
+            model=settings.COPILOT_MODEL,
         )
     except Exception as exc:
         logger.warning(f"copilot_chat LLM error: {exc}")
