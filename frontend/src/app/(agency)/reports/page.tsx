@@ -249,7 +249,7 @@ function EngagementTrendChart({ posts }: { posts: LiveMetaPostItem[] }) {
         {/* Floating Tooltip */}
         {hoveredPoint && (
           <div
-            className="absolute z-20 pointer-events-none bg-[#17171E] border border-[#A78BFA]/50 shadow-xl px-2.5 py-1.5 rounded-lg text-left text-xs font-mono"
+            className="absolute z-20 pointer-events-none bg-white dark:bg-[#17171E] border border-[#A78BFA]/50 shadow-xl px-2.5 py-1.5 rounded-lg text-left text-xs font-mono"
             style={{
               left: `${(hoveredPoint.x / width) * 100}%`,
               top: `${Math.max(15, (hoveredPoint.y / height) * 100 - 30)}%`,
@@ -257,11 +257,11 @@ function EngagementTrendChart({ posts }: { posts: LiveMetaPostItem[] }) {
             }}
           >
             <div className="text-[10px] text-[#A78BFA] font-bold">{hoveredPoint.date}</div>
-            <div className="text-[#F2F0F7] text-[11px] font-bold mt-0.5">
+            <div className="text-[#191919] dark:text-[#F2F0F7] text-[11px] font-bold mt-0.5">
               ♥ {hoveredPoint.likes} Likes &bull; 💬 {hoveredPoint.comments} Comments
             </div>
             {hoveredPoint.sampleCaption && (
-              <div className="text-[9px] text-[#A3A0B0] line-clamp-1 max-w-[160px] mt-0.5">
+              <div className="text-[9px] text-[#6B6A65] dark:text-[#A3A0B0] line-clamp-1 max-w-[160px] mt-0.5">
                 &ldquo;{hoveredPoint.sampleCaption}&rdquo;
               </div>
             )}
@@ -289,13 +289,13 @@ function EngagementDonutChart({ likes, comments, shares }: { likes: number; comm
   const sharesDash = (shares / total) * circ;
 
   return (
-    <div className="surface-card rounded-2xl border border-white/[0.08] p-5 space-y-3.5 shadow-xs flex flex-col justify-between">
+    <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-5 space-y-3.5 shadow-xs flex flex-col justify-between">
       <div className="flex items-center justify-between text-xs">
-        <span className="font-heading font-bold text-[#F2F0F7] flex items-center gap-1.5">
+        <span className="font-heading font-bold text-[#191919] dark:text-[#F2F0F7] flex items-center gap-1.5">
           <PieChart className="w-4 h-4 text-[#E16F7B]" />
           Interaction Mix
         </span>
-        <span className="text-[10px] font-mono text-[#A3A0B0] bg-[#101014] px-2 py-0.5 rounded border border-white/[0.06]">
+        <span className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] bg-[#F7F6F3] dark:bg-[#101014] px-2 py-0.5 rounded border border-black/[0.06] dark:border-white/[0.06]">
           {likes + comments + shares} Total
         </span>
       </div>
@@ -338,29 +338,29 @@ function EngagementDonutChart({ likes, comments, shares }: { likes: number; comm
             )}
           </svg>
           <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-            <span className="text-sm font-bold font-mono text-[#F2F0F7]">{likes + comments + shares}</span>
-            <span className="text-[8px] font-mono uppercase tracking-wider text-[#A3A0B0]">Interactions</span>
+            <span className="text-sm font-bold font-mono text-[#191919] dark:text-[#F2F0F7]">{likes + comments + shares}</span>
+            <span className="text-[8px] font-mono uppercase tracking-wider text-[#6B6A65] dark:text-[#A3A0B0]">Interactions</span>
           </div>
         </div>
 
         <div className="space-y-2 font-mono text-xs flex-1">
-          <div className="flex items-center justify-between p-1.5 rounded-lg bg-[#101014] border border-white/[0.04]">
-            <span className="flex items-center gap-1.5 text-[11px] text-[#A3A0B0]">
+          <div className="flex items-center justify-between p-1.5 rounded-lg bg-[#F7F6F3] dark:bg-[#101014] border border-white/[0.04]">
+            <span className="flex items-center gap-1.5 text-[11px] text-[#6B6A65] dark:text-[#A3A0B0]">
               <span className="w-2 h-2 rounded-full bg-[#E16F7B]" /> Likes
             </span>
-            <span className="font-bold text-[#F2F0F7] text-[11px]">{likes} ({likesPct}%)</span>
+            <span className="font-bold text-[#191919] dark:text-[#F2F0F7] text-[11px]">{likes} ({likesPct}%)</span>
           </div>
-          <div className="flex items-center justify-between p-1.5 rounded-lg bg-[#101014] border border-white/[0.04]">
-            <span className="flex items-center gap-1.5 text-[11px] text-[#A3A0B0]">
+          <div className="flex items-center justify-between p-1.5 rounded-lg bg-[#F7F6F3] dark:bg-[#101014] border border-white/[0.04]">
+            <span className="flex items-center gap-1.5 text-[11px] text-[#6B6A65] dark:text-[#A3A0B0]">
               <span className="w-2 h-2 rounded-full bg-[#69A9D8]" /> Comments
             </span>
-            <span className="font-bold text-[#F2F0F7] text-[11px]">{comments} ({commentsPct}%)</span>
+            <span className="font-bold text-[#191919] dark:text-[#F2F0F7] text-[11px]">{comments} ({commentsPct}%)</span>
           </div>
-          <div className="flex items-center justify-between p-1.5 rounded-lg bg-[#101014] border border-white/[0.04]">
-            <span className="flex items-center gap-1.5 text-[11px] text-[#A3A0B0]">
+          <div className="flex items-center justify-between p-1.5 rounded-lg bg-[#F7F6F3] dark:bg-[#101014] border border-white/[0.04]">
+            <span className="flex items-center gap-1.5 text-[11px] text-[#6B6A65] dark:text-[#A3A0B0]">
               <span className="w-2 h-2 rounded-full bg-[#45B88A]" /> Shares
             </span>
-            <span className="font-bold text-[#F2F0F7] text-[11px]">{shares} ({sharesPct}%)</span>
+            <span className="font-bold text-[#191919] dark:text-[#F2F0F7] text-[11px]">{shares} ({sharesPct}%)</span>
           </div>
         </div>
       </div>
@@ -393,9 +393,9 @@ function DayOfWeekEngagementChart({ posts }: { posts: LiveMetaPostItem[] }) {
   }, [posts]);
 
   return (
-    <div className="surface-card rounded-2xl border border-white/[0.08] p-5 space-y-3.5 shadow-xs">
+    <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-5 space-y-3.5 shadow-xs">
       <div className="flex items-center justify-between text-xs">
-        <span className="font-heading font-bold text-[#F2F0F7] flex items-center gap-1.5">
+        <span className="font-heading font-bold text-[#191919] dark:text-[#F2F0F7] flex items-center gap-1.5">
           <CalendarDays className="w-4 h-4 text-[#E5AA58]" />
           Best Day to Publish
         </span>
@@ -414,8 +414,8 @@ function DayOfWeekEngagementChart({ posts }: { posts: LiveMetaPostItem[] }) {
 
           return (
             <div key={day} className="flex flex-col items-center justify-end h-28 space-y-1.5 group">
-              <span className="text-[10px] font-bold text-[#A3A0B0] group-hover:text-[#F2F0F7]">{count}</span>
-              <div className="w-full bg-[#101014] rounded-lg h-20 flex items-end p-1 border border-white/[0.04]">
+              <span className="text-[10px] font-bold text-[#6B6A65] dark:text-[#A3A0B0] group-hover:text-[#F2F0F7]">{count}</span>
+              <div className="w-full bg-[#F7F6F3] dark:bg-[#101014] rounded-lg h-20 flex items-end p-1 border border-white/[0.04]">
                 <div
                   className={`w-full rounded transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-300 ${
                     isPeak
@@ -427,7 +427,7 @@ function DayOfWeekEngagementChart({ posts }: { posts: LiveMetaPostItem[] }) {
                   style={{ height: `${heightPct}%` }}
                 />
               </div>
-              <span className={`text-[10px] ${isPeak ? "text-[#45B88A] font-bold" : "text-[#A3A0B0]"}`}>{day}</span>
+              <span className={`text-[10px] ${isPeak ? "text-[#45B88A] font-bold" : "text-[#6B6A65] dark:text-[#A3A0B0]"}`}>{day}</span>
             </div>
           );
         })}
@@ -491,9 +491,9 @@ function FormatPerformanceComparison({ posts }: { posts: LiveMetaPostItem[] }) {
   }, [posts]);
 
   return (
-    <div className="surface-card rounded-2xl border border-white/[0.08] p-6 space-y-4 shadow-xs">
-      <div className="flex items-center justify-between pb-2 border-b border-white/[0.08]">
-        <h3 className="text-sm font-heading font-bold text-[#F2F0F7] tracking-tight flex items-center gap-2">
+    <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-6 space-y-4 shadow-xs">
+      <div className="flex items-center justify-between pb-2 border-b border-black/[0.08] dark:border-white/[0.08]">
+        <h3 className="text-sm font-heading font-bold text-[#191919] dark:text-[#F2F0F7] tracking-tight flex items-center gap-2">
           <BarChart3 className="w-4 h-4 text-[#A78BFA]" />
           <span>Content Format Effectiveness</span>
         </h3>
@@ -504,18 +504,18 @@ function FormatPerformanceComparison({ posts }: { posts: LiveMetaPostItem[] }) {
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         {stats.map((s) => (
-          <div key={s.name} className="p-3.5 rounded-xl bg-[#101014] border border-white/[0.08] space-y-2">
+          <div key={s.name} className="p-3.5 rounded-xl bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] space-y-2">
             <div className="flex items-center justify-between">
-              <span className="text-xs font-bold text-[#F2F0F7]">{s.name}</span>
-              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-white/[0.06] text-[#A3A0B0]">
+              <span className="text-xs font-bold text-[#191919] dark:text-[#F2F0F7]">{s.name}</span>
+              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0]">
                 {s.count} posts
               </span>
             </div>
             <div className="flex items-baseline gap-1.5 font-mono">
-              <span className="text-2xl font-bold text-[#F2F0F7]">{s.avg}</span>
-              <span className="text-[10px] text-[#A3A0B0]">avg interactions</span>
+              <span className="text-2xl font-bold text-[#191919] dark:text-[#F2F0F7]">{s.avg}</span>
+              <span className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0]">avg interactions</span>
             </div>
-            <div className="flex items-center gap-2 text-[10px] font-mono text-[#A3A0B0] pt-1 border-t border-white/[0.04]">
+            <div className="flex items-center gap-2 text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] pt-1 border-t border-white/[0.04]">
               <span className="text-[#E16F7B]">♥ {s.likes} likes</span>
               <span>&bull;</span>
               <span className="text-[#69A9D8]">💬 {s.comments} cmts</span>
@@ -969,9 +969,9 @@ function ReportsContent() {
   return (
     <main className="flex-1 overflow-y-auto p-6 lg:p-8 max-w-7xl mx-auto space-y-6 print:p-0 print:max-w-none text-[#191919] dark:text-[#F2F0F7]">
       {/* ── Editorial Header ── */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-white/[0.08] print:border-none">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-3 border-b border-black/[0.08] dark:border-white/[0.08] print:border-none">
         <div className="space-y-1">
-          <div className="flex items-center gap-2 text-xs font-mono text-[#A3A0B0]">
+          <div className="flex items-center gap-2 text-xs font-mono text-[#6B6A65] dark:text-[#A3A0B0]">
             <span>Operations</span>
             <span className="text-white/[0.2]">/</span>
             <span className="text-[#A78BFA] font-medium">Performance & ROI Reports</span>
@@ -985,7 +985,7 @@ function ReportsContent() {
             <BarChart3 className="w-6 h-6 text-[#191919] dark:text-white" />
             <span>Performance, Charts & ROI Reports</span>
           </h1>
-          <p className="text-xs text-[#A3A0B0] max-w-2xl leading-relaxed">
+          <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0] max-w-2xl leading-relaxed">
             Audit contract retainer SLA delivery, interactive engagement velocity curves, format effectiveness, and itemized Earned Media Value (EMV).
           </p>
         </div>
@@ -995,18 +995,18 @@ function ReportsContent() {
             onClick={() => loadReport()}
             disabled={loadingReport || !selectedClientId}
             title="Sync Live Telemetry from Meta (Shortcut: R)"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#F2F0F7] surface-card border border-white/[0.08] hover:bg-[#20202A] rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer disabled:opacity-50 shadow-xs active:scale-[0.98]"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#191919] dark:text-[#F2F0F7] surface-card border border-black/[0.08] dark:border-white/[0.08] hover:bg-[#20202A] rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer disabled:opacity-50 shadow-xs active:scale-[0.98]"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${loadingReport ? "animate-spin text-[#A78BFA]" : "text-[#A3A0B0]"}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${loadingReport ? "animate-spin text-[#A78BFA]" : "text-[#6B6A65] dark:text-[#A3A0B0]"}`} />
             <span>Sync Meta</span>
-            <kbd className="hidden sm:inline-block px-1.5 py-0.2 rounded bg-white/[0.06] border border-white/[0.08] text-[9px] font-mono text-[#A3A0B0]">R</kbd>
+            <kbd className="hidden sm:inline-block px-1.5 py-0.2 rounded bg-white/[0.06] border border-black/[0.08] dark:border-white/[0.08] text-[9px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">R</kbd>
           </button>
 
           <button
             onClick={handleShareReport}
             disabled={sharingReport || !selectedClientId}
             title="Copy White-Label Client Report Link"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#F2F0F7] surface-card border border-white/[0.08] hover:bg-[#20202A] rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer disabled:opacity-50 shadow-xs active:scale-[0.98]"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#191919] dark:text-[#F2F0F7] surface-card border border-black/[0.08] dark:border-white/[0.08] hover:bg-[#20202A] rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer disabled:opacity-50 shadow-xs active:scale-[0.98]"
           >
             {shareCopied ? (
               <Check className="w-3.5 h-3.5 text-[#45B88A]" />
@@ -1037,23 +1037,23 @@ function ReportsContent() {
                 <CheckCircle2 className="w-4 h-4 text-[#45B88A]" />
                 Delivery &amp; Approval Velocity
               </h3>
-              <span className="text-[11px] font-mono text-[#A3A0B0]">{overview.execution.total_deliverables} total</span>
+              <span className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">{overview.execution.total_deliverables} total</span>
             </div>
             <div className="grid grid-cols-4 gap-2.5">
               <div className="rounded-xl bg-black/[0.03] dark:bg-white/[0.03] p-2.5">
-                <div className="text-[10px] font-mono text-[#A3A0B0] uppercase">Published</div>
+                <div className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase">Published</div>
                 <div className="text-lg font-bold mt-0.5">{overview.execution.published_count}</div>
               </div>
               <div className="rounded-xl bg-black/[0.03] dark:bg-white/[0.03] p-2.5">
-                <div className="text-[10px] font-mono text-[#A3A0B0] uppercase">On-Time</div>
+                <div className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase">On-Time</div>
                 <div className="text-lg font-bold mt-0.5 text-[#45B88A]">{overview.execution.on_time_rate}%</div>
               </div>
               <div className="rounded-xl bg-black/[0.03] dark:bg-white/[0.03] p-2.5">
-                <div className="text-[10px] font-mono text-[#A3A0B0] uppercase">Revision</div>
+                <div className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase">Revision</div>
                 <div className="text-lg font-bold mt-0.5">{overview.execution.revision_rate}%</div>
               </div>
               <div className="rounded-xl bg-black/[0.03] dark:bg-white/[0.03] p-2.5">
-                <div className="text-[10px] font-mono text-[#A3A0B0] uppercase">Approval</div>
+                <div className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase">Approval</div>
                 <div className="text-lg font-bold mt-0.5">
                   {overview.execution.avg_approval_hours !== null ? `${overview.execution.avg_approval_hours}h` : "—"}
                 </div>
@@ -1067,7 +1067,7 @@ function ReportsContent() {
                 <TrendingUp className="w-4 h-4 text-[#A78BFA]" />
                 Community Sentiment &amp; Inbox SLA
               </h3>
-              <span className="text-[11px] font-mono text-[#A3A0B0]">{overview.sentiment.total_comments} comments</span>
+              <span className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">{overview.sentiment.total_comments} comments</span>
             </div>
             {(() => {
               const tot = overview.sentiment.positive_count + overview.sentiment.neutral_count + overview.sentiment.negative_count;
@@ -1081,7 +1081,7 @@ function ReportsContent() {
                     {neu > 0 && <div style={{ width: `${neu}%` }} className="bg-slate-400" />}
                     {neg > 0 && <div style={{ width: `${neg}%` }} className="bg-rose-500" />}
                   </div>
-                  <div className="flex items-center justify-between text-[11px] font-mono text-[#A3A0B0]">
+                  <div className="flex items-center justify-between text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">
                     <span className="text-[#45B88A]">Positive {pos}%</span>
                     <span>Neutral {neu}%</span>
                     <span className="text-rose-400">Negative {neg}%</span>
@@ -1159,17 +1159,17 @@ function ReportsContent() {
 
         {/* Client quick link & Avatar Monogram */}
         {selectedClientId && selectedClient && (
-          <div className="flex items-center gap-2.5 text-xs text-[#A3A0B0]">
+          <div className="flex items-center gap-2.5 text-xs text-[#6B6A65] dark:text-[#A3A0B0]">
             <span className="hidden sm:inline">Active Workspace:</span>
             <Link
               href={`/clients/${selectedClientId}`}
-              className="font-medium text-[#F2F0F7] hover:text-[#A78BFA] bg-[#101014] hover:bg-[#20202A] px-2.5 py-1 rounded-lg border border-white/[0.08] inline-flex items-center gap-2 transition-colors group shadow-xs"
+              className="font-medium text-[#191919] dark:text-[#F2F0F7] hover:text-[#A78BFA] bg-[#F7F6F3] dark:bg-[#101014] hover:bg-[#20202A] px-2.5 py-1 rounded-lg border border-black/[0.08] dark:border-white/[0.08] inline-flex items-center gap-2 transition-colors group shadow-xs"
             >
               <div className="w-5 h-5 rounded-md bg-[#A78BFA]/20 border border-[#A78BFA]/40 flex items-center justify-center text-[10px] font-mono font-bold text-[#A78BFA]">
                 {getClientInitials(selectedClient.business_name)}
               </div>
               <span className="font-semibold text-xs">{selectedClient.business_name}</span>
-              <ExternalLink className="w-3 h-3 text-[#A3A0B0] group-hover:text-[#A78BFA] transition-colors" />
+              <ExternalLink className="w-3 h-3 text-[#6B6A65] dark:text-[#A3A0B0] group-hover:text-[#A78BFA] transition-colors" />
             </Link>
           </div>
         )}
@@ -1177,10 +1177,10 @@ function ReportsContent() {
 
       {/* Loading state */}
       {loadingReport && (
-        <div className="surface-card rounded-2xl border border-white/[0.08] p-12 text-center space-y-3">
+        <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-12 text-center space-y-3">
           <div className="w-8 h-8 border-2 border-[#A78BFA] border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-xs font-semibold text-[#F2F0F7]">Compiling live performance & ROI telemetry...</p>
-          <p className="text-[11px] text-[#A3A0B0]">Auditing active retainer scope and querying Meta Graph API v22.0 for live follower and post metrics</p>
+          <p className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7]">Compiling live performance & ROI telemetry...</p>
+          <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0]">Auditing active retainer scope and querying Meta Graph API v22.0 for live follower and post metrics</p>
         </div>
       )}
 
@@ -1190,13 +1190,13 @@ function ReportsContent() {
           <div className="flex items-center gap-3">
             <AlertCircle className="w-5 h-5 text-[#E16F7B] shrink-0" />
             <div>
-              <p className="font-bold text-[#F2F0F7]">Failed to load performance report</p>
+              <p className="font-bold text-[#191919] dark:text-[#F2F0F7]">Failed to load performance report</p>
               <p className="text-[#E16F7B] mt-0.5">{reportError}</p>
             </div>
           </div>
           <button
             onClick={() => loadReport()}
-            className="px-3 py-1.5 rounded-lg bg-[#E16F7B]/20 text-[#F2F0F7] hover:bg-[#E16F7B]/30 font-semibold transition-colors cursor-pointer"
+            className="px-3 py-1.5 rounded-lg bg-[#E16F7B]/20 text-[#191919] dark:text-[#F2F0F7] hover:bg-[#E16F7B]/30 font-semibold transition-colors cursor-pointer"
           >
             Retry
           </button>
@@ -1207,10 +1207,10 @@ function ReportsContent() {
       {!loadingReport && report && (
         <div className="space-y-6">
           {/* Executive Summary Card (Framer / Raycast Surface) */}
-          <div className="surface-card rounded-2xl p-6 border border-white/[0.08] space-y-4 relative overflow-hidden shadow-xs print:bg-white print:text-slate-900 print:border-slate-300">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/[0.08] print:border-slate-200">
+          <div className="surface-card rounded-2xl p-6 border border-black/[0.08] dark:border-white/[0.08] space-y-4 relative overflow-hidden shadow-xs print:bg-white print:text-slate-900 print:border-slate-300">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-black/[0.08] dark:border-white/[0.08] print:border-slate-200">
               <div className="flex items-center gap-3">
-                <div className="w-9 h-9 rounded-xl bg-[#20202A] border border-white/[0.08] flex items-center justify-center text-[#A78BFA] shadow-xs print:bg-purple-100 print:text-purple-700">
+                <div className="w-9 h-9 rounded-xl bg-[#EFEFED] dark:bg-[#20202A] border border-black/[0.08] dark:border-white/[0.08] flex items-center justify-center text-[#A78BFA] shadow-xs print:bg-purple-100 print:text-purple-700">
                   <Sparkles className="w-4 h-4 text-[#A78BFA]" />
                 </div>
                 <div>
@@ -1219,7 +1219,7 @@ function ReportsContent() {
                       Executive Summary &bull; {monthName} {report.year}
                     </h2>
                   </div>
-                  <p className="text-sm font-heading font-bold text-[#F2F0F7] print:text-slate-900 mt-0.5">
+                  <p className="text-sm font-heading font-bold text-[#191919] dark:text-[#F2F0F7] print:text-slate-900 mt-0.5">
                     {report.client_name}
                   </p>
                 </div>
@@ -1227,23 +1227,23 @@ function ReportsContent() {
 
               <button
                 onClick={handleCopySummary}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#20202A] hover:bg-[#262630] border border-white/[0.08] text-[#F2F0F7] text-xs font-medium rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer self-start sm:self-auto print:hidden shadow-xs active:scale-[0.98]"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[#EFEFED] dark:bg-[#20202A] hover:bg-[#262630] border border-black/[0.08] dark:border-white/[0.08] text-[#191919] dark:text-[#F2F0F7] text-xs font-medium rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer self-start sm:self-auto print:hidden shadow-xs active:scale-[0.98]"
               >
-                {copiedSummary ? <Check className="w-3.5 h-3.5 text-[#45B88A]" /> : <Copy className="w-3.5 h-3.5 text-[#A3A0B0]" />}
+                {copiedSummary ? <Check className="w-3.5 h-3.5 text-[#45B88A]" /> : <Copy className="w-3.5 h-3.5 text-[#6B6A65] dark:text-[#A3A0B0]" />}
                 <span>{copiedSummary ? "Copied" : "Copy Brief"}</span>
               </button>
             </div>
 
-            <p className="text-xs text-[#F2F0F7] leading-relaxed font-normal print:text-slate-800">
+            <p className="text-xs text-[#191919] dark:text-[#F2F0F7] leading-relaxed font-normal print:text-slate-800">
               {report.executive_summary}
             </p>
 
             <div className="flex flex-wrap items-center gap-2.5 pt-1 text-xs">
-              <span className="font-mono text-[11px] bg-[#101014] text-[#A3A0B0] px-3 py-1 rounded-lg border border-white/[0.08] print:border-slate-200 print:bg-slate-100 print:text-slate-800">
-                Scope Target: <strong className="text-[#F2F0F7] print:text-slate-900">{report.total_scope_quota} items</strong>
+              <span className="font-mono text-[11px] bg-[#F7F6F3] dark:bg-[#101014] text-[#6B6A65] dark:text-[#A3A0B0] px-3 py-1 rounded-lg border border-black/[0.08] dark:border-white/[0.08] print:border-slate-200 print:bg-slate-100 print:text-slate-800">
+                Scope Target: <strong className="text-[#191919] dark:text-[#F2F0F7] print:text-slate-900">{report.total_scope_quota} items</strong>
               </span>
-              <span className="font-mono text-[11px] bg-[#101014] text-[#A3A0B0] px-3 py-1 rounded-lg border border-white/[0.08] print:border-slate-200 print:bg-slate-100 print:text-slate-800">
-                Delivered: <strong className="text-[#F2F0F7] print:text-slate-900">{report.deliverables_delivered} approved</strong>
+              <span className="font-mono text-[11px] bg-[#F7F6F3] dark:bg-[#101014] text-[#6B6A65] dark:text-[#A3A0B0] px-3 py-1 rounded-lg border border-black/[0.08] dark:border-white/[0.08] print:border-slate-200 print:bg-slate-100 print:text-slate-800">
+                Delivered: <strong className="text-[#191919] dark:text-[#F2F0F7] print:text-slate-900">{report.deliverables_delivered} approved</strong>
               </span>
               <span
                 className={`font-mono text-[11px] font-bold px-3 py-1 rounded-lg border ${
@@ -1273,36 +1273,36 @@ function ReportsContent() {
 
           {/* ── SECTION 1: LIVE META ACCOUNTS & AUDIENCE TELEMETRY ── */}
           {hasMetaProfiles && (
-            <div className="surface-card rounded-2xl border border-white/[0.08] p-6 space-y-4 shadow-xs">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/[0.08]">
+            <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-6 space-y-4 shadow-xs">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-black/[0.08] dark:border-white/[0.08]">
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#E16F7B]/20 via-[#A78BFA]/20 to-[#69A9D8]/20 border border-white/[0.1] flex items-center justify-center text-[#A78BFA]">
+                  <div className="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#E16F7B]/20 via-[#A78BFA]/20 to-[#69A9D8]/20 border border-black/[0.1] dark:border-white/[0.1] flex items-center justify-center text-[#A78BFA]">
                     <Globe className="w-4 h-4 text-[#A78BFA]" />
                   </div>
                   <div>
-                    <h3 className="text-sm font-heading font-bold text-[#F2F0F7] tracking-tight flex items-center gap-2">
+                    <h3 className="text-sm font-heading font-bold text-[#191919] dark:text-[#F2F0F7] tracking-tight flex items-center gap-2">
                       <span>Live Meta Social Accounts & Audience Telemetry</span>
                       <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-[#45B88A]/10 text-[#45B88A] border border-[#45B88A]/30 font-bold">
                         Verified Graph API v22.0
                       </span>
                     </h3>
-                    <p className="text-xs text-[#A3A0B0]">
+                    <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0]">
                       Real-time profile status, follower reach, and media count streamed directly from Meta servers
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-2 text-xs font-mono bg-[#101014] px-3 py-1.5 rounded-xl border border-white/[0.08] text-[#A3A0B0]">
+                <div className="flex items-center gap-2 text-xs font-mono bg-[#F7F6F3] dark:bg-[#101014] px-3 py-1.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] text-[#6B6A65] dark:text-[#A3A0B0]">
                   <Users className="w-3.5 h-3.5 text-[#A78BFA]" />
                   <span>Total Verified Reach:</span>
-                  <strong className="text-[#F2F0F7]">{report.roi_metrics?.total_audience || 0} followers</strong>
+                  <strong className="text-[#191919] dark:text-[#F2F0F7]">{report.roi_metrics?.total_audience || 0} followers</strong>
                 </div>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {/* Instagram Profile Card */}
                 {report.instagram_profile?.connected ? (
-                  <div className="p-4 rounded-xl bg-[#101014] border border-white/[0.08] flex flex-col justify-between space-y-4 hover:border-[#E16F7B]/30 transition-colors group">
+                  <div className="p-4 rounded-xl bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] flex flex-col justify-between space-y-4 hover:border-[#E16F7B]/30 transition-colors group">
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-3">
                         {report.instagram_profile.profile_picture_url ? (
@@ -1310,7 +1310,7 @@ function ReportsContent() {
                           <img
                             src={report.instagram_profile.profile_picture_url}
                             alt={report.instagram_profile.username || "Instagram Avatar"}
-                            className="w-12 h-12 rounded-full border border-white/[0.1] object-cover ring-2 ring-[#E16F7B]/30"
+                            className="w-12 h-12 rounded-full border border-black/[0.1] dark:border-white/[0.1] object-cover ring-2 ring-[#E16F7B]/30"
                           />
                         ) : (
                           <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-[#E16F7B] to-[#E5AA58] flex items-center justify-center text-white font-bold text-sm">
@@ -1319,12 +1319,12 @@ function ReportsContent() {
                         )}
                         <div>
                           <div className="flex items-center gap-1.5">
-                            <span className="text-sm font-bold text-[#F2F0F7] group-hover:text-[#E16F7B] transition-colors">
+                            <span className="text-sm font-bold text-[#191919] dark:text-[#F2F0F7] group-hover:text-[#E16F7B] transition-colors">
                               @{report.instagram_profile.username}
                             </span>
                             <span className="w-1.5 h-1.5 rounded-full bg-[#45B88A] inline-block" />
                           </div>
-                          <p className="text-xs text-[#A3A0B0]">{report.instagram_profile.name || "Instagram Business Profile"}</p>
+                          <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0]">{report.instagram_profile.name || "Instagram Business Profile"}</p>
                           {report.instagram_profile.biography && (
                             <p className="text-[11px] text-[#A3A0B0]/80 line-clamp-1 mt-0.5">
                               {report.instagram_profile.biography}
@@ -1345,29 +1345,29 @@ function ReportsContent() {
                     </div>
 
                     <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/[0.04] text-center font-mono">
-                      <div className="p-2 rounded-lg bg-[#17171E] border border-white/[0.04]">
-                        <span className="text-[10px] text-[#A3A0B0] block uppercase tracking-wider">Followers</span>
-                        <strong className="text-sm text-[#F2F0F7] mt-0.5 block">{report.instagram_profile.followers_count.toLocaleString()}</strong>
+                      <div className="p-2 rounded-lg bg-white dark:bg-[#17171E] border border-white/[0.04]">
+                        <span className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] block uppercase tracking-wider">Followers</span>
+                        <strong className="text-sm text-[#191919] dark:text-[#F2F0F7] mt-0.5 block">{report.instagram_profile.followers_count.toLocaleString()}</strong>
                       </div>
-                      <div className="p-2 rounded-lg bg-[#17171E] border border-white/[0.04]">
-                        <span className="text-[10px] text-[#A3A0B0] block uppercase tracking-wider">Following</span>
-                        <strong className="text-sm text-[#F2F0F7] mt-0.5 block">{report.instagram_profile.follows_count.toLocaleString()}</strong>
+                      <div className="p-2 rounded-lg bg-white dark:bg-[#17171E] border border-white/[0.04]">
+                        <span className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] block uppercase tracking-wider">Following</span>
+                        <strong className="text-sm text-[#191919] dark:text-[#F2F0F7] mt-0.5 block">{report.instagram_profile.follows_count.toLocaleString()}</strong>
                       </div>
-                      <div className="p-2 rounded-lg bg-[#17171E] border border-white/[0.04]">
-                        <span className="text-[10px] text-[#A3A0B0] block uppercase tracking-wider">Media</span>
-                        <strong className="text-sm text-[#F2F0F7] mt-0.5 block">{report.instagram_profile.media_count.toLocaleString()}</strong>
+                      <div className="p-2 rounded-lg bg-white dark:bg-[#17171E] border border-white/[0.04]">
+                        <span className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] block uppercase tracking-wider">Media</span>
+                        <strong className="text-sm text-[#191919] dark:text-[#F2F0F7] mt-0.5 block">{report.instagram_profile.media_count.toLocaleString()}</strong>
                       </div>
                     </div>
                   </div>
                 ) : (
-                  <div className="p-4 rounded-xl bg-[#101014] border border-white/[0.06] flex items-center justify-center text-center text-xs text-[#A3A0B0]">
+                  <div className="p-4 rounded-xl bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.06] dark:border-white/[0.06] flex items-center justify-center text-center text-xs text-[#6B6A65] dark:text-[#A3A0B0]">
                     Instagram account not connected for this client.
                   </div>
                 )}
 
                 {/* Facebook Page Card */}
                 {report.facebook_profile?.connected ? (
-                  <div className="p-4 rounded-xl bg-[#101014] border border-white/[0.08] flex flex-col justify-between space-y-4 hover:border-[#69A9D8]/30 transition-colors group">
+                  <div className="p-4 rounded-xl bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] flex flex-col justify-between space-y-4 hover:border-[#69A9D8]/30 transition-colors group">
                     <div className="flex items-start justify-between gap-3">
                       <div className="flex items-center gap-3">
                         {report.facebook_profile.avatar_url ? (
@@ -1375,7 +1375,7 @@ function ReportsContent() {
                           <img
                             src={report.facebook_profile.avatar_url}
                             alt={report.facebook_profile.page_name || "Facebook Page Avatar"}
-                            className="w-12 h-12 rounded-full border border-white/[0.1] object-cover ring-2 ring-[#69A9D8]/30"
+                            className="w-12 h-12 rounded-full border border-black/[0.1] dark:border-white/[0.1] object-cover ring-2 ring-[#69A9D8]/30"
                           />
                         ) : (
                           <div className="w-12 h-12 rounded-full bg-gradient-to-tr from-[#69A9D8] to-[#A78BFA] flex items-center justify-center text-white font-bold text-sm">
@@ -1384,12 +1384,12 @@ function ReportsContent() {
                         )}
                         <div>
                           <div className="flex items-center gap-1.5">
-                            <span className="text-sm font-bold text-[#F2F0F7] group-hover:text-[#69A9D8] transition-colors">
+                            <span className="text-sm font-bold text-[#191919] dark:text-[#F2F0F7] group-hover:text-[#69A9D8] transition-colors">
                               {report.facebook_profile.page_name}
                             </span>
                             <span className="w-1.5 h-1.5 rounded-full bg-[#45B88A] inline-block" />
                           </div>
-                          <p className="text-xs text-[#A3A0B0]">Facebook Official Page</p>
+                          <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0]">Facebook Official Page</p>
                           <p className="text-[10px] font-mono text-[#A3A0B0]/80 mt-0.5">
                             ID: {report.facebook_profile.id || "Connected"}
                           </p>
@@ -1410,22 +1410,22 @@ function ReportsContent() {
                     </div>
 
                     <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/[0.04] text-center font-mono">
-                      <div className="p-2 rounded-lg bg-[#17171E] border border-white/[0.04]">
-                        <span className="text-[10px] text-[#A3A0B0] block uppercase tracking-wider">Followers</span>
-                        <strong className="text-sm text-[#F2F0F7] mt-0.5 block">{report.facebook_profile.followers_count.toLocaleString()}</strong>
+                      <div className="p-2 rounded-lg bg-white dark:bg-[#17171E] border border-white/[0.04]">
+                        <span className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] block uppercase tracking-wider">Followers</span>
+                        <strong className="text-sm text-[#191919] dark:text-[#F2F0F7] mt-0.5 block">{report.facebook_profile.followers_count.toLocaleString()}</strong>
                       </div>
-                      <div className="p-2 rounded-lg bg-[#17171E] border border-white/[0.04]">
-                        <span className="text-[10px] text-[#A3A0B0] block uppercase tracking-wider">Page Fans</span>
-                        <strong className="text-sm text-[#F2F0F7] mt-0.5 block">{report.facebook_profile.fan_count.toLocaleString()}</strong>
+                      <div className="p-2 rounded-lg bg-white dark:bg-[#17171E] border border-white/[0.04]">
+                        <span className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] block uppercase tracking-wider">Page Fans</span>
+                        <strong className="text-sm text-[#191919] dark:text-[#F2F0F7] mt-0.5 block">{report.facebook_profile.fan_count.toLocaleString()}</strong>
                       </div>
-                      <div className="p-2 rounded-lg bg-[#17171E] border border-white/[0.04]">
-                        <span className="text-[10px] text-[#A3A0B0] block uppercase tracking-wider">Talking About</span>
-                        <strong className="text-sm text-[#F2F0F7] mt-0.5 block">{report.facebook_profile.talking_about_count.toLocaleString()}</strong>
+                      <div className="p-2 rounded-lg bg-white dark:bg-[#17171E] border border-white/[0.04]">
+                        <span className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] block uppercase tracking-wider">Talking About</span>
+                        <strong className="text-sm text-[#191919] dark:text-[#F2F0F7] mt-0.5 block">{report.facebook_profile.talking_about_count.toLocaleString()}</strong>
                       </div>
                     </div>
                   </div>
                 ) : (
-                  <div className="p-4 rounded-xl bg-[#101014] border border-white/[0.06] flex items-center justify-center text-center text-xs text-[#A3A0B0]">
+                  <div className="p-4 rounded-xl bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.06] dark:border-white/[0.06] flex items-center justify-center text-center text-xs text-[#6B6A65] dark:text-[#A3A0B0]">
                     Facebook Page not connected for this client.
                   </div>
                 )}
@@ -1437,11 +1437,11 @@ function ReportsContent() {
           <div className="space-y-4">
             <div className="flex items-center justify-between pb-1">
               <div>
-                <h2 className="text-base font-heading font-bold text-[#F2F0F7] tracking-tight flex items-center gap-2">
+                <h2 className="text-base font-heading font-bold text-[#191919] dark:text-[#F2F0F7] tracking-tight flex items-center gap-2">
                   <BarChart3 className="w-5 h-5 text-[#A78BFA]" />
                   <span>Audience Telemetry & Visual Analytics</span>
                 </h2>
-                <p className="text-xs text-[#A3A0B0]">
+                <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0]">
                   Real-time curves and distribution computed from live Meta Graph API telemetry
                 </p>
               </div>
@@ -1648,16 +1648,16 @@ function ReportsContent() {
           </div>
 
           {/* ── SECTION 5: CONTENT SHOWCASE (DELIVERABLES VS LIVE SOCIAL FEED) ── */}
-          <div className="surface-card rounded-2xl border border-white/[0.08] overflow-hidden shadow-xs">
-            <div className="p-5 border-b border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] overflow-hidden shadow-xs">
+            <div className="p-5 border-b border-black/[0.08] dark:border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div>
                 <div className="flex flex-wrap items-center gap-3">
                   <button
                     onClick={() => setActiveTab("deliverables")}
                     className={`text-sm font-heading font-bold tracking-tight pb-1 border-b-2 transition-colors cursor-pointer ${
                       activeTab === "deliverables"
-                        ? "text-[#F2F0F7] border-[#A78BFA]"
-                        : "text-[#A3A0B0] border-transparent hover:text-[#F2F0F7]"
+                        ? "text-[#191919] dark:text-[#F2F0F7] border-[#A78BFA]"
+                        : "text-[#6B6A65] dark:text-[#A3A0B0] border-transparent hover:text-[#F2F0F7]"
                     }`}
                   >
                     Contract Deliverables Leaderboard ({report.top_deliverables.length})
@@ -1667,8 +1667,8 @@ function ReportsContent() {
                     onClick={() => setActiveTab("live_feed")}
                     className={`text-sm font-heading font-bold tracking-tight pb-1 border-b-2 transition-colors cursor-pointer flex items-center gap-1.5 ${
                       activeTab === "live_feed"
-                        ? "text-[#F2F0F7] border-[#A78BFA]"
-                        : "text-[#A3A0B0] border-transparent hover:text-[#F2F0F7]"
+                        ? "text-[#191919] dark:text-[#F2F0F7] border-[#A78BFA]"
+                        : "text-[#6B6A65] dark:text-[#A3A0B0] border-transparent hover:text-[#F2F0F7]"
                     }`}
                   >
                     <span>Live Meta Social Feed</span>
@@ -1681,8 +1681,8 @@ function ReportsContent() {
                     onClick={() => setActiveTab("benchmarks")}
                     className={`text-sm font-heading font-bold tracking-tight pb-1 border-b-2 transition-colors cursor-pointer flex items-center gap-1.5 ${
                       activeTab === "benchmarks"
-                        ? "text-[#F2F0F7] border-[#A78BFA]"
-                        : "text-[#A3A0B0] border-transparent hover:text-[#F2F0F7]"
+                        ? "text-[#191919] dark:text-[#F2F0F7] border-[#A78BFA]"
+                        : "text-[#6B6A65] dark:text-[#A3A0B0] border-transparent hover:text-[#F2F0F7]"
                     }`}
                   >
                     <Sparkles className="w-3.5 h-3.5 text-[#A78BFA]" />
@@ -1694,7 +1694,7 @@ function ReportsContent() {
                     )}
                   </button>
                 </div>
-                <p className="text-xs text-[#A3A0B0] mt-1">
+                <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0] mt-1">
                   {activeTab === "deliverables"
                     ? "Ranked by live impressions, audience likes, and comments on Meta"
                     : activeTab === "live_feed"
@@ -1785,11 +1785,11 @@ function ReportsContent() {
             {activeTab === "deliverables" && (
               filteredDeliverables.length === 0 ? (
                 <div className="p-12 text-center space-y-2">
-                  <div className="w-10 h-10 rounded-xl bg-[#20202A] border border-white/[0.08] text-[#A3A0B0] flex items-center justify-center mx-auto">
-                    <Film className="w-5 h-5 text-[#A3A0B0]" />
+                  <div className="w-10 h-10 rounded-xl bg-[#EFEFED] dark:bg-[#20202A] border border-black/[0.08] dark:border-white/[0.08] text-[#6B6A65] dark:text-[#A3A0B0] flex items-center justify-center mx-auto">
+                    <Film className="w-5 h-5 text-[#6B6A65] dark:text-[#A3A0B0]" />
                   </div>
-                  <p className="text-xs font-semibold text-[#F2F0F7]">No deliverables matching this filter</p>
-                  <p className="text-[11px] text-[#A3A0B0]">
+                  <p className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7]">No deliverables matching this filter</p>
+                  <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0]">
                     Publish deliverables to Instagram and Facebook to automatically track real-time impressions and engagement.
                   </p>
                 </div>
@@ -1924,11 +1924,11 @@ function ReportsContent() {
             {activeTab === "live_feed" && (
               filteredLivePosts.length === 0 ? (
                 <div className="p-12 text-center space-y-2">
-                  <div className="w-10 h-10 rounded-xl bg-[#20202A] border border-white/[0.08] text-[#A3A0B0] flex items-center justify-center mx-auto">
-                    <Radio className="w-5 h-5 text-[#A3A0B0]" />
+                  <div className="w-10 h-10 rounded-xl bg-[#EFEFED] dark:bg-[#20202A] border border-black/[0.08] dark:border-white/[0.08] text-[#6B6A65] dark:text-[#A3A0B0] flex items-center justify-center mx-auto">
+                    <Radio className="w-5 h-5 text-[#6B6A65] dark:text-[#A3A0B0]" />
                   </div>
-                  <p className="text-xs font-semibold text-[#F2F0F7]">No live Meta posts retrieved</p>
-                  <p className="text-[11px] text-[#A3A0B0]">
+                  <p className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7]">No live Meta posts retrieved</p>
+                  <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0]">
                     Connect client social accounts or publish posts to view live feed telemetry.
                   </p>
                 </div>
@@ -1941,10 +1941,10 @@ function ReportsContent() {
                     return (
                       <div
                         key={post.id}
-                        className="rounded-xl bg-[#101014] border border-white/[0.08] overflow-hidden flex flex-col justify-between hover:border-white/[0.2] transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group"
+                        className="rounded-xl bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] overflow-hidden flex flex-col justify-between hover:border-white/[0.2] transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group"
                       >
                         {/* Media image or placeholder */}
-                        <div className="relative aspect-video w-full bg-[#17171E] overflow-hidden flex items-center justify-center">
+                        <div className="relative aspect-video w-full bg-white dark:bg-[#17171E] overflow-hidden flex items-center justify-center">
                           {post.media_url ? (
                             /* eslint-disable-next-line @next/next/no-img-element */
                             <img
@@ -1962,7 +1962,7 @@ function ReportsContent() {
                               ) : (
                                 <ImageIcon className="w-8 h-8 text-[#69A9D8] mx-auto opacity-40" />
                               )}
-                              <span className="text-[10px] font-mono text-[#A3A0B0] block mt-1">
+                              <span className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] block mt-1">
                                 {post.media_type || "Post"}
                               </span>
                             </div>
@@ -1976,7 +1976,7 @@ function ReportsContent() {
                                   ? "bg-[#E16F7B] text-white border-[#E16F7B]/50 shadow-xs"
                                   : isFacebook
                                   ? "bg-[#69A9D8] text-white border-[#69A9D8]/50 shadow-xs"
-                                  : "bg-[#20202A] text-[#A3A0B0] border-white/[0.08]"
+                                  : "bg-[#EFEFED] dark:bg-[#20202A] text-[#6B6A65] dark:text-[#A3A0B0] border-black/[0.08] dark:border-white/[0.08]"
                               }`}
                             >
                               {post.platform}
@@ -2002,18 +2002,18 @@ function ReportsContent() {
                                 {post.deliverable_title}
                               </p>
                             )}
-                            <p className="text-xs text-[#F2F0F7] line-clamp-3 leading-relaxed">
+                            <p className="text-xs text-[#191919] dark:text-[#F2F0F7] line-clamp-3 leading-relaxed">
                               {post.caption || "No caption text"}
                             </p>
                           </div>
 
                           <div className="pt-2 border-t border-white/[0.04] flex items-center justify-between text-xs font-mono">
                             <div className="flex items-center gap-2.5">
-                              <span className="inline-flex items-center gap-1 text-[#F2F0F7]" title="Likes">
+                              <span className="inline-flex items-center gap-1 text-[#191919] dark:text-[#F2F0F7]" title="Likes">
                                 <Heart className="w-3 h-3 text-[#E16F7B]" />
                                 <span>{post.likes_count}</span>
                               </span>
-                              <span className="inline-flex items-center gap-1 text-[#F2F0F7]" title="Comments">
+                              <span className="inline-flex items-center gap-1 text-[#191919] dark:text-[#F2F0F7]" title="Comments">
                                 <MessageCircle className="w-3 h-3 text-[#69A9D8]" />
                                 <span>{post.comments_count}</span>
                               </span>
@@ -2047,7 +2047,7 @@ function ReportsContent() {
             {activeTab === "benchmarks" && (
               <div className="p-5 space-y-6">
                 {backfillMessage && (
-                  <div className="p-3.5 bg-[#A78BFA]/10 border border-[#A78BFA]/30 rounded-xl text-xs text-[#F2F0F7] flex items-center justify-between animate-fadeIn">
+                  <div className="p-3.5 bg-[#A78BFA]/10 border border-[#A78BFA]/30 rounded-xl text-xs text-[#191919] dark:text-[#F2F0F7] flex items-center justify-between animate-fadeIn">
                     <div className="flex items-center gap-2">
                       <Sparkles className="w-4 h-4 text-[#A78BFA] shrink-0" />
                       <span>{backfillMessage}</span>
@@ -2057,38 +2057,38 @@ function ReportsContent() {
 
                 {/* 4 Summary Benchmark Metric Cards */}
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-                  <div className="p-4 rounded-xl bg-[#101014] border border-white/[0.08]">
-                    <div className="text-[11px] font-mono text-[#A3A0B0] uppercase tracking-wider">Posts Analyzed</div>
-                    <div className="text-xl font-bold font-heading text-[#F2F0F7] mt-1">
+                  <div className="p-4 rounded-xl bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08]">
+                    <div className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider">Posts Analyzed</div>
+                    <div className="text-xl font-bold font-heading text-[#191919] dark:text-[#F2F0F7] mt-1">
                       {benchmarks?.total_posts_analyzed || 0}
                     </div>
-                    <div className="text-[10px] text-[#A3A0B0] mt-0.5">
+                    <div className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] mt-0.5">
                       {benchmarks?.date_range_days ? `${benchmarks.date_range_days}-day historical depth` : "Lifetime connected feed"}
                     </div>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-[#101014] border border-white/[0.08]">
-                    <div className="text-[11px] font-mono text-[#A3A0B0] uppercase tracking-wider">Baseline Interaction Rate</div>
+                  <div className="p-4 rounded-xl bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08]">
+                    <div className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider">Baseline Interaction Rate</div>
                     <div className="text-xl font-bold font-heading text-[#45B88A] mt-1">
                       {benchmarks?.baseline_engagement_rate ? `${benchmarks.baseline_engagement_rate}%` : "0.0%"}
                     </div>
-                    <div className="text-[10px] text-[#A3A0B0] mt-0.5">Average across all past posts</div>
+                    <div className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] mt-0.5">Average across all past posts</div>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-[#101014] border border-white/[0.08]">
-                    <div className="text-[11px] font-mono text-[#A3A0B0] uppercase tracking-wider">Dominant Winning Format</div>
+                  <div className="p-4 rounded-xl bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08]">
+                    <div className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider">Dominant Winning Format</div>
                     <div className="text-xl font-bold font-heading text-[#A78BFA] mt-1">
                       {benchmarks?.dominant_winning_format || "REEL"}
                     </div>
-                    <div className="text-[10px] text-[#A3A0B0] mt-0.5">Highest engagement delivery</div>
+                    <div className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] mt-0.5">Highest engagement delivery</div>
                   </div>
 
-                  <div className="p-4 rounded-xl bg-[#101014] border border-white/[0.08]">
-                    <div className="text-[11px] font-mono text-[#A3A0B0] uppercase tracking-wider">Top Outlier Multiplier</div>
+                  <div className="p-4 rounded-xl bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08]">
+                    <div className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider">Top Outlier Multiplier</div>
                     <div className="text-xl font-bold font-heading text-[#E5AA58] mt-1">
                       {benchmarks?.outlier_multiplier_ceiling ? `${benchmarks.outlier_multiplier_ceiling}x` : "1.0x"}
                     </div>
-                    <div className="text-[10px] text-[#A3A0B0] mt-0.5">Above baseline performance</div>
+                    <div className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] mt-0.5">Above baseline performance</div>
                   </div>
                 </div>
 
@@ -2096,11 +2096,11 @@ function ReportsContent() {
                 <div className="space-y-3">
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
-                      <h4 className="text-sm font-heading font-bold text-[#F2F0F7] flex items-center gap-2">
+                      <h4 className="text-sm font-heading font-bold text-[#191919] dark:text-[#F2F0F7] flex items-center gap-2">
                         <Award className="w-4 h-4 text-[#E5AA58]" />
                         <span>Top 10% Winning Outlier Posts</span>
                       </h4>
-                      <p className="text-[11px] text-[#A3A0B0]">
+                      <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0]">
                         Posts driving 2x–5x baseline interaction. Hook framework &amp; psychological archetype classified automatically by Breiva AI.
                       </p>
                     </div>
@@ -2110,7 +2110,7 @@ function ReportsContent() {
                   </div>
 
                   {(!benchmarks?.top_winning_outliers || benchmarks.top_winning_outliers.length === 0) ? (
-                    <div className="p-8 text-center text-xs text-[#A3A0B0] bg-[#101014] rounded-xl border border-white/[0.08]">
+                    <div className="p-8 text-center text-xs text-[#6B6A65] dark:text-[#A3A0B0] bg-[#F7F6F3] dark:bg-[#101014] rounded-xl border border-black/[0.08] dark:border-white/[0.08]">
                       No outlier posts computed yet. Click &quot;Run Social Backfill&quot; to ingest and classify posts automatically.
                     </div>
                   ) : (
@@ -2118,7 +2118,7 @@ function ReportsContent() {
                       {benchmarks.top_winning_outliers.map((outlier, idx) => (
                         <div
                           key={outlier.id || idx}
-                          className="p-4 rounded-xl bg-[#101014] border border-white/[0.08] hover:border-[#A78BFA]/40 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] flex flex-col justify-between gap-3 group"
+                          className="p-4 rounded-xl bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] hover:border-[#A78BFA]/40 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] flex flex-col justify-between gap-3 group"
                         >
                           <div className="space-y-2.5">
                             <div className="flex items-center justify-between gap-2">
@@ -2126,7 +2126,7 @@ function ReportsContent() {
                                 <span className="px-2 py-0.5 rounded text-[10px] font-mono uppercase font-bold bg-[#A78BFA]/15 text-[#A78BFA] border border-[#A78BFA]/30">
                                   {outlier.deliverable_format}
                                 </span>
-                                <span className="text-[10px] font-mono text-[#A3A0B0] capitalize">
+                                <span className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] capitalize">
                                   {outlier.platform}
                                 </span>
                               </div>
@@ -2136,30 +2136,30 @@ function ReportsContent() {
                             </div>
 
                             {/* Hook & Archetype Badge */}
-                            <div className="p-3 rounded-lg bg-[#17171E] border border-white/[0.06] space-y-1.5">
+                            <div className="p-3 rounded-lg bg-white dark:bg-[#17171E] border border-black/[0.06] dark:border-white/[0.06] space-y-1.5">
                               <div className="flex items-center gap-1.5 text-[10px] font-mono text-[#A78BFA]">
                                 <Sparkles className="w-3 h-3 text-[#A78BFA]" />
                                 <span className="font-semibold">{outlier.hook_archetype}</span>
                               </div>
-                              <p className="text-xs text-[#F2F0F7] font-semibold leading-relaxed">
+                              <p className="text-xs text-[#191919] dark:text-[#F2F0F7] font-semibold leading-relaxed">
                                 &ldquo;{outlier.extracted_hook}&rdquo;
                               </p>
                             </div>
 
                             {/* Caption snippet */}
-                            <p className="text-[11px] text-[#A3A0B0] line-clamp-2 leading-relaxed">
+                            <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] line-clamp-2 leading-relaxed">
                               {outlier.caption_snippet}
                             </p>
                           </div>
 
                           {/* Stats footer */}
-                          <div className="pt-2 border-t border-white/[0.06] flex items-center justify-between text-xs font-mono">
-                            <div className="flex items-center gap-3 text-[#A3A0B0]">
-                              <span className="flex items-center gap-1 text-[#F2F0F7]" title="Likes">
+                          <div className="pt-2 border-t border-black/[0.06] dark:border-white/[0.06] flex items-center justify-between text-xs font-mono">
+                            <div className="flex items-center gap-3 text-[#6B6A65] dark:text-[#A3A0B0]">
+                              <span className="flex items-center gap-1 text-[#191919] dark:text-[#F2F0F7]" title="Likes">
                                 <Heart className="w-3 h-3 text-[#E16F7B]" />
                                 <span>{outlier.likes}</span>
                               </span>
-                              <span className="flex items-center gap-1 text-[#F2F0F7]" title="Comments">
+                              <span className="flex items-center gap-1 text-[#191919] dark:text-[#F2F0F7]" title="Comments">
                                 <MessageCircle className="w-3 h-3 text-[#69A9D8]" />
                                 <span>{outlier.comments}</span>
                               </span>
@@ -2193,13 +2193,13 @@ function ReportsContent() {
                 {/* Format Win-Rate Matrix Table */}
                 {benchmarks && benchmarks.format_benchmarks.length > 0 && (
                   <div className="space-y-3">
-                    <h4 className="text-sm font-heading font-bold text-[#F2F0F7] flex items-center gap-2">
+                    <h4 className="text-sm font-heading font-bold text-[#191919] dark:text-[#F2F0F7] flex items-center gap-2">
                       <BarChart3 className="w-4 h-4 text-[#A78BFA]" />
                       <span>Format Win-Rate &amp; Historical Distribution</span>
                     </h4>
-                    <div className="overflow-x-auto rounded-xl border border-white/[0.08] bg-[#101014]">
+                    <div className="overflow-x-auto rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[#F7F6F3] dark:bg-[#101014]">
                       <table className="w-full text-left text-xs font-mono">
-                        <thead className="bg-[#17171E] border-b border-white/[0.08] text-[#A3A0B0] uppercase text-[10px]">
+                        <thead className="bg-white dark:bg-[#17171E] border-b border-black/[0.08] dark:border-white/[0.08] text-[#6B6A65] dark:text-[#A3A0B0] uppercase text-[10px]">
                           <tr>
                             <th className="p-3">Format</th>
                             <th className="p-3">Sample Volume</th>
@@ -2212,7 +2212,7 @@ function ReportsContent() {
                         <tbody className="divide-y divide-white/[0.06]">
                           {benchmarks.format_benchmarks.map((fmt, i) => (
                             <tr key={i} className="hover:bg-white/[0.02]">
-                              <td className="p-3 font-bold text-[#F2F0F7] flex items-center gap-2">
+                              <td className="p-3 font-bold text-[#191919] dark:text-[#F2F0F7] flex items-center gap-2">
                                 <span className="uppercase">{fmt.deliverable_format}</span>
                                 {fmt.is_dominant_format && (
                                   <span className="px-1.5 py-0.2 bg-[#A78BFA]/20 text-[#A78BFA] text-[9px] rounded font-mono font-bold">
@@ -2220,10 +2220,10 @@ function ReportsContent() {
                                   </span>
                                 )}
                               </td>
-                              <td className="p-3 text-[#A3A0B0]">{fmt.total_posts} ({fmt.share_of_volume_pct}%)</td>
-                              <td className="p-3 text-[#F2F0F7]">{fmt.avg_likes}</td>
-                              <td className="p-3 text-[#F2F0F7]">{fmt.avg_comments}</td>
-                              <td className="p-3 text-[#F2F0F7]">{fmt.avg_reach || fmt.avg_views || "N/A"}</td>
+                              <td className="p-3 text-[#6B6A65] dark:text-[#A3A0B0]">{fmt.total_posts} ({fmt.share_of_volume_pct}%)</td>
+                              <td className="p-3 text-[#191919] dark:text-[#F2F0F7]">{fmt.avg_likes}</td>
+                              <td className="p-3 text-[#191919] dark:text-[#F2F0F7]">{fmt.avg_comments}</td>
+                              <td className="p-3 text-[#191919] dark:text-[#F2F0F7]">{fmt.avg_reach || fmt.avg_views || "N/A"}</td>
                               <td className="p-3">
                                 <span className="text-[#45B88A] font-bold">{fmt.avg_engagement_rate}%</span>
                               </td>
@@ -2238,11 +2238,11 @@ function ReportsContent() {
                 {/* Continuous Loop to Campaign Studio Banner */}
                 <div className="p-4 rounded-xl bg-gradient-to-r from-[#A78BFA]/10 to-[#69A9D8]/10 border border-[#A78BFA]/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                   <div className="space-y-1">
-                    <div className="flex items-center gap-2 text-xs font-bold text-[#F2F0F7]">
+                    <div className="flex items-center gap-2 text-xs font-bold text-[#191919] dark:text-[#F2F0F7]">
                       <Sparkles className="w-4 h-4 text-[#A78BFA]" />
                       <span>Continuous Loop to Campaign Studio Active</span>
                     </div>
-                    <p className="text-[11px] text-[#A3A0B0] max-w-xl leading-relaxed">
+                    <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] max-w-xl leading-relaxed">
                       These {benchmarks?.total_posts_analyzed || 0} historical posts and winning hook archetypes are automatically ingested by the Historical Performance Agent and passed into Campaign Studio AI when generating 30-day plans.
                     </p>
                   </div>
@@ -2262,12 +2262,12 @@ function ReportsContent() {
 
       {/* Empty State: No clients in Agency */}
       {!loadingClients && clients.length === 0 && (
-        <div className="surface-card rounded-2xl border border-white/[0.08] p-12 text-center space-y-3">
-          <div className="w-12 h-12 rounded-xl bg-[#20202A] border border-white/[0.08] text-[#A3A0B0] flex items-center justify-center mx-auto">
+        <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-12 text-center space-y-3">
+          <div className="w-12 h-12 rounded-xl bg-[#EFEFED] dark:bg-[#20202A] border border-black/[0.08] dark:border-white/[0.08] text-[#6B6A65] dark:text-[#A3A0B0] flex items-center justify-center mx-auto">
             <Building2 className="w-6 h-6" />
           </div>
-          <h3 className="text-sm font-heading font-bold text-[#F2F0F7]">No Clients Found</h3>
-          <p className="text-xs text-[#A3A0B0] max-w-sm mx-auto">
+          <h3 className="text-sm font-heading font-bold text-[#191919] dark:text-[#F2F0F7]">No Clients Found</h3>
+          <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0] max-w-sm mx-auto">
             Add your agency clients and define monthly retainer contracts to start auditing deliverables and generating performance reports.
           </p>
           <Link
@@ -2286,7 +2286,7 @@ export default function ReportsPage() {
   return (
     <Suspense
       fallback={
-        <div className="p-8 text-center text-xs text-[#A3A0B0]">Loading performance reports...</div>
+        <div className="p-8 text-center text-xs text-[#6B6A65] dark:text-[#A3A0B0]">Loading performance reports...</div>
       }
     >
       <ReportsContent />

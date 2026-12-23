@@ -427,7 +427,7 @@ function CampaignPlansContent() {
       : deliverables.filter((d) => (d.pillar || "").toLowerCase() === selectedPillarFilter.toLowerCase());
 
   return (
-    <div className="space-y-6 max-w-7xl mx-auto px-4 py-4 text-[#F2F0F7]">
+    <div className="space-y-6 max-w-7xl mx-auto px-4 py-4 text-[#191919] dark:text-[#F2F0F7]">
       {/* Notifications */}
       {notification && (
         <div
@@ -455,14 +455,14 @@ function CampaignPlansContent() {
       )}
 
       {/* Top Header */}
-      <header className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-white/[0.08]">
+      <header className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-black/[0.08] dark:border-white/[0.08]">
         <div>
           <div className="flex items-center gap-2.5">
-            <div className="w-9 h-9 rounded-xl bg-[#20202A] text-[#A78BFA] border border-white/[0.08] flex items-center justify-center shadow-xs">
+            <div className="w-9 h-9 rounded-xl bg-[#EFEFED] dark:bg-[#20202A] text-[#A78BFA] border border-black/[0.08] dark:border-white/[0.08] flex items-center justify-center shadow-xs">
               <CalendarDays className="w-4 h-4 text-[#A78BFA]" />
             </div>
             <div>
-              <div className="flex items-center gap-2 text-xs font-mono text-[#A3A0B0]">
+              <div className="flex items-center gap-2 text-xs font-mono text-[#6B6A65] dark:text-[#A3A0B0]">
                 <span>Operations</span>
                 <span className="text-white/[0.2]">/</span>
                 <span className="text-[#A78BFA] font-medium">Campaign Plans</span>
@@ -478,15 +478,15 @@ function CampaignPlansContent() {
         {/* Client & Campaign Selectors (Linear Toolstrip) */}
         <div className="flex flex-wrap items-center gap-2.5">
           {/* Client Select */}
-          <div className="flex items-center gap-2 bg-[#101014] px-3 py-1.5 rounded-lg border border-white/[0.08] shadow-xs">
+          <div className="flex items-center gap-2 bg-[#F7F6F3] dark:bg-[#101014] px-3 py-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] shadow-xs">
             <Building2 className="w-3.5 h-3.5 text-[#A78BFA]" />
             <select
               value={selectedClientId}
               onChange={(e) => setSelectedClientId(e.target.value)}
-              className="bg-transparent text-xs font-medium text-[#F2F0F7] focus:outline-none cursor-pointer"
+              className="bg-transparent text-xs font-medium text-[#191919] dark:text-[#F2F0F7] focus:outline-none cursor-pointer"
             >
               {clients.map((c) => (
-                <option key={c.id} value={c.id} className="bg-[#17171E] text-[#F2F0F7]">
+                <option key={c.id} value={c.id} className="bg-white dark:bg-[#17171E] text-[#191919] dark:text-[#F2F0F7]">
                   {c.business_name}
                 </option>
               ))}
@@ -495,19 +495,19 @@ function CampaignPlansContent() {
 
           {/* Campaign Sprint Select */}
           {campaigns.length > 0 && (
-            <div className="flex items-center gap-2 bg-[#101014] px-3 py-1.5 rounded-lg border border-white/[0.08] shadow-xs">
+            <div className="flex items-center gap-2 bg-[#F7F6F3] dark:bg-[#101014] px-3 py-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] shadow-xs">
               <select
                 value={selectedCampaign?.id || ""}
                 onChange={(e) => {
                   const match = campaigns.find((c) => c.id === e.target.value);
                   if (match) setSelectedCampaign(match);
                 }}
-                className="bg-transparent text-xs font-medium text-[#F2F0F7] focus:outline-none cursor-pointer max-w-[280px] md:max-w-[380px] truncate font-sans"
+                className="bg-transparent text-xs font-medium text-[#191919] dark:text-[#F2F0F7] focus:outline-none cursor-pointer max-w-[280px] md:max-w-[380px] truncate font-sans"
               >
                 {campaigns.map((c) => {
                   const delivCount = c.ai_plan_draft?.deliverables?.length || 0;
                   return (
-                    <option key={c.id} value={c.id} className="bg-[#17171E] text-[#F2F0F7]">
+                    <option key={c.id} value={c.id} className="bg-white dark:bg-[#17171E] text-[#191919] dark:text-[#F2F0F7]">
                       {c.name} {delivCount > 0 ? `(${delivCount} days)` : `(${c.status})`}
                     </option>
                   );
@@ -529,12 +529,12 @@ function CampaignPlansContent() {
 
       {/* Main Campaign Plan View */}
       {!selectedCampaign ? (
-        <div className="flex flex-col items-center justify-center p-12 text-center border border-dashed border-white/[0.08] rounded-2xl surface-card shadow-xs">
-          <div className="w-14 h-14 rounded-2xl bg-[#20202A] text-[#A78BFA] border border-white/[0.08] flex items-center justify-center mb-4 shadow-xs">
+        <div className="flex flex-col items-center justify-center p-12 text-center border border-dashed border-black/[0.08] dark:border-white/[0.08] rounded-2xl surface-card shadow-xs">
+          <div className="w-14 h-14 rounded-2xl bg-[#EFEFED] dark:bg-[#20202A] text-[#A78BFA] border border-black/[0.08] dark:border-white/[0.08] flex items-center justify-center mb-4 shadow-xs">
             <Sparkles className="w-7 h-7 text-[#A78BFA]" />
           </div>
-          <h2 className="text-base font-heading font-bold text-[#F2F0F7]">No Campaign Sprint Found</h2>
-          <p className="text-xs text-[#A3A0B0] mt-1 max-w-md leading-relaxed">
+          <h2 className="text-base font-heading font-bold text-[#191919] dark:text-[#F2F0F7]">No Campaign Sprint Found</h2>
+          <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0] mt-1 max-w-md leading-relaxed">
             There are no campaigns generated for this client yet. Launch Campaign Studio to chat with the AI Co-Director and architect your first 30-day sprint.
           </p>
           <Link
@@ -548,11 +548,11 @@ function CampaignPlansContent() {
       ) : (
         <div className="space-y-6">
           {/* Action & Strategy Header Banner */}
-          <div className="p-6 rounded-2xl surface-card border border-white/[0.08] shadow-xs space-y-4">
+          <div className="p-6 rounded-2xl surface-card border border-black/[0.08] dark:border-white/[0.08] shadow-xs space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-4">
               <div>
                 <div className="flex items-center gap-2.5 flex-wrap">
-                  <h2 className="text-lg font-heading font-bold text-[#F2F0F7]">{selectedCampaign.name}</h2>
+                  <h2 className="text-lg font-heading font-bold text-[#191919] dark:text-[#F2F0F7]">{selectedCampaign.name}</h2>
                   <span
                     className={`px-2.5 py-0.5 text-[10px] font-mono font-bold uppercase rounded-md border ${
                       selectedCampaign.status === "in_production"
@@ -583,17 +583,17 @@ function CampaignPlansContent() {
                           : 95}% Overall Ready
                       </span>
                       {typeof quality.brand_compliance_score === "number" && (
-                        <span className="px-2 py-0.5 text-[10px] font-mono rounded-md bg-white/[0.04] text-[#A3A0B0] border border-white/[0.08]">
+                        <span className="px-2 py-0.5 text-[10px] font-mono rounded-md bg-white/[0.04] text-[#6B6A65] dark:text-[#A3A0B0] border border-black/[0.08] dark:border-white/[0.08]">
                           Brand {Math.round(quality.brand_compliance_score * 100)}%
                         </span>
                       )}
                       {typeof quality.completeness_score === "number" && (
-                        <span className="px-2 py-0.5 text-[10px] font-mono rounded-md bg-white/[0.04] text-[#A3A0B0] border border-white/[0.08]">
+                        <span className="px-2 py-0.5 text-[10px] font-mono rounded-md bg-white/[0.04] text-[#6B6A65] dark:text-[#A3A0B0] border border-black/[0.08] dark:border-white/[0.08]">
                           Complete {Math.round(quality.completeness_score * 100)}%
                         </span>
                       )}
                       {typeof quality.marketing_effectiveness_score === "number" && (
-                        <span className="px-2 py-0.5 text-[10px] font-mono rounded-md bg-white/[0.04] text-[#A3A0B0] border border-white/[0.08]">
+                        <span className="px-2 py-0.5 text-[10px] font-mono rounded-md bg-white/[0.04] text-[#6B6A65] dark:text-[#A3A0B0] border border-black/[0.08] dark:border-white/[0.08]">
                           Impact {Math.round(quality.marketing_effectiveness_score * 100)}%
                         </span>
                       )}
@@ -616,8 +616,8 @@ function CampaignPlansContent() {
                   )}
                 </div>
                 {strategy?.campaign_theme && (
-                  <p className="text-xs text-[#A3A0B0] mt-1 leading-relaxed">
-                    Theme: <span className="text-[#F2F0F7] font-semibold">&ldquo;{strategy.campaign_theme}&rdquo;</span>
+                  <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0] mt-1 leading-relaxed">
+                    Theme: <span className="text-[#191919] dark:text-[#F2F0F7] font-semibold">&ldquo;{strategy.campaign_theme}&rdquo;</span>
                     {strategy.target_audience_definition && (
                       <span className="font-mono text-[11px]"> • Target: {strategy.target_audience_definition}</span>
                     )}
@@ -639,7 +639,7 @@ function CampaignPlansContent() {
                 <button
                   type="button"
                   onClick={() => setShowPitchDeck(true)}
-                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#20202A] hover:bg-[#282836] text-[#F2F0F7] border border-white/[0.08] text-xs font-semibold shadow-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.98] cursor-pointer"
+                  className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#EFEFED] dark:bg-[#20202A] hover:bg-[#282836] text-[#191919] dark:text-[#F2F0F7] border border-black/[0.08] dark:border-white/[0.08] text-xs font-semibold shadow-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] active:scale-[0.98] cursor-pointer"
                   title="Present Executive Strategy Pitch Deck (Fullscreen & Print PDF)"
                 >
                   <Presentation className="w-3.5 h-3.5 text-[#A78BFA]" />
@@ -675,7 +675,7 @@ function CampaignPlansContent() {
                       setSavingLearnings(false);
                     }
                   }}
-                  className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#20202A] hover:bg-[#282836] text-[#F2F0F7] border border-white/[0.08] text-xs font-semibold shadow-xs transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
+                  className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#EFEFED] dark:bg-[#20202A] hover:bg-[#282836] text-[#191919] dark:text-[#F2F0F7] border border-black/[0.08] dark:border-white/[0.08] text-xs font-semibold shadow-xs transition-colors disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer"
                   title={
                     inProductionCount === 0 && selectedCampaign.status === "planning"
                       ? "Push deliverables to production and publish at least one post before saving learnings"
@@ -723,7 +723,7 @@ function CampaignPlansContent() {
                   onClick={() => setShowDeleteConfirm(true)}
                   disabled={deleting}
                   title="Delete Campaign Sprint"
-                  className="p-2 rounded-xl border border-white/[0.08] bg-[#101014] hover:bg-[#E16F7B]/10 hover:border-[#E16F7B]/30 text-[#A3A0B0] hover:text-[#E16F7B] transition-colors cursor-pointer shadow-xs"
+                  className="p-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[#F7F6F3] dark:bg-[#101014] hover:bg-[#E16F7B]/10 hover:border-[#E16F7B]/30 text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#E16F7B] transition-colors cursor-pointer shadow-xs"
                 >
                   <Trash2 className="w-4 h-4" />
                 </button>
@@ -732,12 +732,12 @@ function CampaignPlansContent() {
 
             {/* Strategic Pillars Pills */}
             {pillars.length > 0 && (
-              <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-white/[0.08] text-xs">
-                <span className="text-[#A3A0B0] font-medium">Core Content Pillars:</span>
+              <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-black/[0.08] dark:border-white/[0.08] text-xs">
+                <span className="text-[#6B6A65] dark:text-[#A3A0B0] font-medium">Core Content Pillars:</span>
                 {pillars.map((pillar, i) => (
                   <span
                     key={i}
-                    className="px-2.5 py-0.5 rounded-lg bg-[#101014] border border-white/[0.08] font-mono text-[11px] font-medium text-[#F2F0F7]"
+                    className="px-2.5 py-0.5 rounded-lg bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] font-mono text-[11px] font-medium text-[#191919] dark:text-[#F2F0F7]"
                   >
                     {pillar}
                   </span>
@@ -749,20 +749,20 @@ function CampaignPlansContent() {
           {/* Delete Confirmation Modal */}
           {showDeleteConfirm && (
             <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-xs p-4">
-              <div className="surface-card border border-white/[0.08] rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4">
+              <div className="surface-card border border-black/[0.08] dark:border-white/[0.08] rounded-2xl p-6 max-w-md w-full shadow-2xl space-y-4">
                 <div className="flex items-center gap-3 text-[#E16F7B]">
                   <AlertCircle className="w-6 h-6" />
-                  <h3 className="font-heading font-bold text-base text-[#F2F0F7]">Delete Campaign Sprint?</h3>
+                  <h3 className="font-heading font-bold text-base text-[#191919] dark:text-[#F2F0F7]">Delete Campaign Sprint?</h3>
                 </div>
-                <p className="text-xs text-[#A3A0B0] leading-relaxed">
+                <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0] leading-relaxed">
                   Are you sure you want to delete <strong>&ldquo;{selectedCampaign.name}&rdquo;</strong>?
                   This will permanently remove the AI draft, deliverables, and associated pipeline tasks.
                 </p>
-                <div className="flex items-center justify-end gap-2 pt-2 border-t border-white/[0.08]">
+                <div className="flex items-center justify-end gap-2 pt-2 border-t border-black/[0.08] dark:border-white/[0.08]">
                   <button
                     onClick={() => setShowDeleteConfirm(false)}
                     disabled={deleting}
-                    className="px-3.5 py-1.5 rounded-xl border border-white/[0.08] text-xs font-semibold hover:bg-[#20202A] text-[#F2F0F7] transition-colors cursor-pointer"
+                    className="px-3.5 py-1.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] text-xs font-semibold hover:bg-[#20202A] text-[#191919] dark:text-[#F2F0F7] transition-colors cursor-pointer"
                   >
                     Cancel
                   </button>
@@ -782,7 +782,7 @@ function CampaignPlansContent() {
           {/* Deliverables Section Controls (Linear Toolstrip) */}
           <div className="flex flex-wrap items-center justify-between gap-3 pt-2">
             <div className="flex items-center gap-2.5">
-              <h3 className="text-sm font-heading font-bold text-[#F2F0F7] flex items-center gap-2">
+              <h3 className="text-sm font-heading font-bold text-[#191919] dark:text-[#F2F0F7] flex items-center gap-2">
                 <span>Planned Deliverables</span>
                 <span className="px-2 py-0.2 rounded-full bg-white/[0.06] text-[10px] font-mono font-bold text-[#A78BFA]">
                   {filteredDeliverables.length}
@@ -793,7 +793,7 @@ function CampaignPlansContent() {
               <select
                 value={selectedPillarFilter}
                 onChange={(e) => setSelectedPillarFilter(e.target.value)}
-                className="text-xs font-mono font-medium bg-[#101014] border border-white/[0.08] rounded-lg px-2.5 py-1 text-[#F2F0F7] cursor-pointer shadow-xs focus:outline-none focus:border-[#A78BFA]/50"
+                className="text-xs font-mono font-medium bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-lg px-2.5 py-1 text-[#191919] dark:text-[#F2F0F7] cursor-pointer shadow-xs focus:outline-none focus:border-[#A78BFA]/50"
               >
                 <option value="all">All Content Pillars</option>
                 {pillars.map((p, i) => (
@@ -805,13 +805,13 @@ function CampaignPlansContent() {
             </div>
 
             {/* View Switcher (Calendar vs List) */}
-            <div className="flex items-center bg-[#101014] rounded-lg p-0.5 border border-white/[0.08]">
+            <div className="flex items-center bg-[#F7F6F3] dark:bg-[#101014] rounded-lg p-0.5 border border-black/[0.08] dark:border-white/[0.08]">
               <button
                 onClick={() => setViewMode("calendar")}
                 className={`flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-md transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer ${
                   viewMode === "calendar"
-                    ? "bg-white/[0.08] text-[#A78BFA] shadow-xs border border-white/[0.08]"
-                    : "text-[#A3A0B0] hover:text-[#F2F0F7]"
+                    ? "bg-white/[0.08] text-[#A78BFA] shadow-xs border border-black/[0.08] dark:border-white/[0.08]"
+                    : "text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#F2F0F7]"
                 }`}
               >
                 <Grid className="w-3.5 h-3.5" />
@@ -821,8 +821,8 @@ function CampaignPlansContent() {
                 onClick={() => setViewMode("list")}
                 className={`flex items-center gap-1.5 px-3 py-1 text-xs font-semibold rounded-md transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer ${
                   viewMode === "list"
-                    ? "bg-white/[0.08] text-[#A78BFA] shadow-xs border border-white/[0.08]"
-                    : "text-[#A3A0B0] hover:text-[#F2F0F7]"
+                    ? "bg-white/[0.08] text-[#A78BFA] shadow-xs border border-black/[0.08] dark:border-white/[0.08]"
+                    : "text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#F2F0F7]"
                 }`}
               >
                 <List className="w-3.5 h-3.5" />
@@ -852,18 +852,18 @@ function CampaignPlansContent() {
                         ? "opacity-60 border-white/[0.04] bg-[#141418]"
                         : isExpanded
                         ? "border-[#A78BFA] ring-1 ring-[#A78BFA]/30"
-                        : "border-white/[0.08] hover:border-white/[0.18]"
+                        : "border-black/[0.08] dark:border-white/[0.08] hover:border-white/[0.18]"
                     }`}
                   >
                     {/* Card Header */}
                     <div>
-                      <div className="flex items-center justify-between gap-1 pb-2 border-b border-white/[0.06]">
+                      <div className="flex items-center justify-between gap-1 pb-2 border-b border-black/[0.06] dark:border-white/[0.06]">
                         <div className="flex flex-col min-w-0">
                           <div className="flex items-center gap-1.5">
-                            <span className="font-heading font-bold text-[#F2F0F7] text-xs">
+                            <span className="font-heading font-bold text-[#191919] dark:text-[#F2F0F7] text-xs">
                               Deliverable {idx + 1}
                             </span>
-                            <span className="text-[10px] font-mono text-[#A3A0B0]">
+                            <span className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">
                               · Day {item.planned_day || item.day_number}
                             </span>
                           </div>
@@ -879,7 +879,7 @@ function CampaignPlansContent() {
                               e.stopPropagation();
                               setEditingDeliverable(item);
                             }}
-                            className="p-1 rounded-md text-[#A3A0B0] hover:text-[#A78BFA] hover:bg-[#A78BFA]/10 cursor-pointer transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]"
+                            className="p-1 rounded-md text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#A78BFA] hover:bg-[#A78BFA]/10 cursor-pointer transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]"
                             title={`Deep Dive & Edit Day ${item.day_number} with Scriptwriter AI`}
                           >
                             <Sparkles className="w-3.5 h-3.5 text-[#A78BFA]" />
@@ -920,34 +920,34 @@ function CampaignPlansContent() {
                       {/* Title, Hook & Pillar */}
                       <div className="mt-2 space-y-1">
                         {item.title && (
-                          <p className="font-bold text-[#F2F0F7] text-xs leading-snug line-clamp-1">
+                          <p className="font-bold text-[#191919] dark:text-[#F2F0F7] text-xs leading-snug line-clamp-1">
                             {item.title}
                           </p>
                         )}
-                        <span className="text-[10px] font-mono font-medium text-[#A3A0B0] block truncate">
+                        <span className="text-[10px] font-mono font-medium text-[#6B6A65] dark:text-[#A3A0B0] block truncate">
                           🎯 {item.pillar}
                         </span>
-                        <p className="font-semibold text-[#F2F0F7] text-xs leading-snug line-clamp-2">
+                        <p className="font-semibold text-[#191919] dark:text-[#F2F0F7] text-xs leading-snug line-clamp-2">
                           &ldquo;{item.hook}&rdquo;
                         </p>
                       </div>
 
                       {/* Expandable Details */}
                       {isExpanded && (
-                        <div className="mt-3 pt-3 border-t border-white/[0.06] space-y-2 text-[11px]">
+                        <div className="mt-3 pt-3 border-t border-black/[0.06] dark:border-white/[0.06] space-y-2 text-[11px]">
                           <div>
-                            <span className="font-medium text-[#A3A0B0]">Visual Concept:</span>
-                            <p className="text-[#F2F0F7] mt-0.5 leading-normal">{item.visual_concept}</p>
+                            <span className="font-medium text-[#6B6A65] dark:text-[#A3A0B0]">Visual Concept:</span>
+                            <p className="text-[#191919] dark:text-[#F2F0F7] mt-0.5 leading-normal">{item.visual_concept}</p>
                           </div>
                           <div>
-                            <span className="font-medium text-[#A3A0B0]">Caption:</span>
-                            <p className="text-[#F2F0F7] mt-0.5 leading-normal italic line-clamp-3 bg-[#101014] p-2 rounded-lg border border-white/[0.04]">
+                            <span className="font-medium text-[#6B6A65] dark:text-[#A3A0B0]">Caption:</span>
+                            <p className="text-[#191919] dark:text-[#F2F0F7] mt-0.5 leading-normal italic line-clamp-3 bg-[#F7F6F3] dark:bg-[#101014] p-2 rounded-lg border border-white/[0.04]">
                               {item.caption}
                             </p>
                           </div>
                           {item.cta && (
                             <div>
-                              <span className="font-medium text-[#A3A0B0]">Call to Action:</span>
+                              <span className="font-medium text-[#6B6A65] dark:text-[#A3A0B0]">Call to Action:</span>
                               <p className="text-[#45B88A] font-medium mt-0.5">{item.cta}</p>
                             </div>
                           )}
@@ -978,12 +978,12 @@ function CampaignPlansContent() {
                               {isReelExpanded && (
                                 <div className="mt-2 space-y-1.5 max-h-48 overflow-y-auto pr-1">
                                   {item.reel_scenes.map((s, sIdx) => (
-                                    <div key={`${cardKey}-s-${s.scene_number}-${sIdx}`} className="p-2 rounded-lg bg-[#101014] border border-white/[0.06] text-[10px]">
+                                    <div key={`${cardKey}-s-${s.scene_number}-${sIdx}`} className="p-2 rounded-lg bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.06] dark:border-white/[0.06] text-[10px]">
                                       <div className="flex items-center justify-between font-mono text-[#A78BFA] font-bold">
                                         <span>S{s.scene_number}</span>
-                                        <span className="text-[#A3A0B0]">{s.timestamp_range}</span>
+                                        <span className="text-[#6B6A65] dark:text-[#A3A0B0]">{s.timestamp_range}</span>
                                       </div>
-                                      <p className="text-[#F2F0F7] line-clamp-2 mt-0.5">{s.visual_action}</p>
+                                      <p className="text-[#191919] dark:text-[#F2F0F7] line-clamp-2 mt-0.5">{s.visual_action}</p>
                                       {s.hero_focus && s.hero_focus.length > 0 && (
                                         <span className="inline-block mt-1 px-1.5 py-0.5 rounded text-[9px] font-semibold bg-amber-100 text-amber-900 border border-amber-300 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30">
                                           ⭐ {s.hero_focus.join(", ")}
@@ -1013,12 +1013,12 @@ function CampaignPlansContent() {
                               {isCarouselExpanded && (
                                 <div className="mt-2 space-y-1.5 max-h-48 overflow-y-auto pr-1">
                                   {item.carousel_slides.map((cs, csIdx) => (
-                                    <div key={`${cardKey}-cs-${cs.slide_number}-${csIdx}`} className="p-2 rounded-lg bg-[#101014] border border-white/[0.06] text-[10px]">
+                                    <div key={`${cardKey}-cs-${cs.slide_number}-${csIdx}`} className="p-2 rounded-lg bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.06] dark:border-white/[0.06] text-[10px]">
                                       <div className="flex items-center justify-between font-mono text-[#69A9D8] font-bold">
                                         <span>Slide {cs.slide_number} ({cs.slide_type})</span>
                                       </div>
-                                      <p className="text-[#F2F0F7] font-semibold mt-0.5">{cs.headline}</p>
-                                      <p className="text-[#A3A0B0] line-clamp-2 mt-0.5">{cs.body_copy}</p>
+                                      <p className="text-[#191919] dark:text-[#F2F0F7] font-semibold mt-0.5">{cs.headline}</p>
+                                      <p className="text-[#6B6A65] dark:text-[#A3A0B0] line-clamp-2 mt-0.5">{cs.body_copy}</p>
                                     </div>
                                   ))}
                                 </div>
@@ -1030,7 +1030,7 @@ function CampaignPlansContent() {
                     </div>
 
                     {/* Card Footer Actions & Controls */}
-                    <div className="mt-3 pt-2.5 border-t border-white/[0.06] flex items-center justify-between gap-1.5 flex-wrap">
+                    <div className="mt-3 pt-2.5 border-t border-black/[0.06] dark:border-white/[0.06] flex items-center justify-between gap-1.5 flex-wrap">
                       {/* Left: Rejection & Single Push Controls */}
                       {isInProduction ? (
                         <span className="text-[10px] text-[#45B88A] font-mono font-semibold flex items-center gap-1">
@@ -1044,7 +1044,7 @@ function CampaignPlansContent() {
                             e.stopPropagation();
                             handleToggleReject(item);
                           }}
-                          className="text-[10px] font-semibold text-[#A3A0B0] hover:text-[#F2F0F7] bg-white/[0.05] hover:bg-white/[0.1] px-2 py-0.5 rounded-md border border-white/[0.08] transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer flex items-center gap-1"
+                          className="text-[10px] font-semibold text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#F2F0F7] bg-white/[0.05] hover:bg-white/[0.1] px-2 py-0.5 rounded-md border border-black/[0.08] dark:border-white/[0.08] transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer flex items-center gap-1"
                           title="Restore this deliverable into active sprint"
                         >
                           <RotateCcw className="w-2.5 h-2.5" />
@@ -1090,7 +1090,7 @@ function CampaignPlansContent() {
                         <button
                           type="button"
                           onClick={() => copyToClipboard(item.hook || "", item.day_number)}
-                          className="text-[10px] text-[#A3A0B0] hover:text-[#F2F0F7] flex items-center gap-1 cursor-pointer font-mono"
+                          className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#F2F0F7] flex items-center gap-1 cursor-pointer font-mono"
                           title="Copy Hook Text"
                         >
                           {copiedHookDay === item.day_number ? (
@@ -1129,20 +1129,20 @@ function CampaignPlansContent() {
                   <div
                     key={listCardKey}
                     className={`p-5 rounded-2xl border surface-card shadow-xs space-y-4 text-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] ${
-                      isRejected ? "opacity-60 border-white/[0.04] bg-[#141418]" : "border-white/[0.08]"
+                      isRejected ? "opacity-60 border-white/[0.04] bg-[#141418]" : "border-black/[0.08] dark:border-white/[0.08]"
                     }`}
                   >
-                    <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/[0.06]">
+                    <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-black/[0.06] dark:border-white/[0.06]">
                       <div className="flex items-center gap-3">
                         <span className="w-8 h-8 rounded-xl bg-[#A78BFA]/10 text-[#A78BFA] border border-[#A78BFA]/30 font-mono font-bold flex items-center justify-center text-xs shrink-0">
                           D{item.day_number}
                         </span>
                         <div>
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className="font-heading font-bold text-sm text-[#F2F0F7]">
+                            <span className="font-heading font-bold text-sm text-[#191919] dark:text-[#F2F0F7]">
                               {item.title || (item.hook ? `Day ${item.day_number}: ${item.hook.slice(0, 45)}...` : `Day ${item.day_number}`)}
                             </span>
-                            <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase bg-[#101014] text-[#A3A0B0] border border-white/[0.08]">
+                            <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase bg-[#F7F6F3] dark:bg-[#101014] text-[#6B6A65] dark:text-[#A3A0B0] border border-black/[0.08] dark:border-white/[0.08]">
                               {item.platform} • {item.deliverable_type}
                             </span>
                             {isInProduction ? (
@@ -1166,7 +1166,7 @@ function CampaignPlansContent() {
                               </span>
                             )}
                           </div>
-                          <div className="flex items-center gap-2 text-xs text-[#A3A0B0] mt-0.5 font-mono">
+                          <div className="flex items-center gap-2 text-xs text-[#6B6A65] dark:text-[#A3A0B0] mt-0.5 font-mono">
                             {item.date_label && (
                               <span className="font-semibold text-[#A78BFA] flex items-center gap-1">
                                 <CalendarDays className="w-3 h-3" />
@@ -1192,7 +1192,7 @@ function CampaignPlansContent() {
                           <button
                             type="button"
                             onClick={() => handleToggleReject(item)}
-                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-[#A3A0B0] hover:text-[#F2F0F7] border border-white/[0.08] text-xs font-semibold transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer"
+                            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/[0.05] hover:bg-white/[0.1] text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#F2F0F7] border border-black/[0.08] dark:border-white/[0.08] text-xs font-semibold transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer"
                           >
                             <RotateCcw className="w-3.5 h-3.5" />
                             <span>Restore Idea</span>
@@ -1237,7 +1237,7 @@ function CampaignPlansContent() {
                         <button
                           type="button"
                           onClick={() => copyToClipboard(item.hook || "", item.day_number)}
-                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-white/[0.08] bg-[#101014] hover:bg-[#20202A] text-[#F2F0F7] transition-colors cursor-pointer text-xs font-mono shadow-xs"
+                          className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[#F7F6F3] dark:bg-[#101014] hover:bg-[#20202A] text-[#191919] dark:text-[#F2F0F7] transition-colors cursor-pointer text-xs font-mono shadow-xs"
                         >
                           {copiedHookDay === item.day_number ? (
                             <Check className="w-3.5 h-3.5 text-[#45B88A]" />
@@ -1251,18 +1251,18 @@ function CampaignPlansContent() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                       <div>
-                        <span className="font-mono uppercase text-[10px] tracking-wider text-[#A3A0B0] block mb-1">
+                        <span className="font-mono uppercase text-[10px] tracking-wider text-[#6B6A65] dark:text-[#A3A0B0] block mb-1">
                           Hook & Opening Angle
                         </span>
-                        <p className="font-semibold text-[#F2F0F7] text-sm">&ldquo;{item.hook}&rdquo;</p>
-                        <p className="text-[#A3A0B0] mt-2 leading-relaxed">
-                          <strong className="text-[#F2F0F7]">Visual Concept:</strong> {item.visual_concept}
+                        <p className="font-semibold text-[#191919] dark:text-[#F2F0F7] text-sm">&ldquo;{item.hook}&rdquo;</p>
+                        <p className="text-[#6B6A65] dark:text-[#A3A0B0] mt-2 leading-relaxed">
+                          <strong className="text-[#191919] dark:text-[#F2F0F7]">Visual Concept:</strong> {item.visual_concept}
                         </p>
                       </div>
 
                       <div>
                         <div className="flex items-center justify-between mb-1">
-                          <span className="font-mono uppercase text-[10px] tracking-wider text-[#A3A0B0] block">
+                          <span className="font-mono uppercase text-[10px] tracking-wider text-[#6B6A65] dark:text-[#A3A0B0] block">
                             Caption & CTA
                           </span>
                           {(item.caption || (item.hashtags && item.hashtags.length > 0)) && (
@@ -1275,13 +1275,13 @@ function CampaignPlansContent() {
                                 const fullText = [item.caption, tags].filter(Boolean).join("\n\n");
                                 navigator.clipboard?.writeText(fullText);
                               }}
-                              className="inline-flex items-center gap-1 text-[10px] font-mono text-[#A3A0B0] hover:text-[#F2F0F7] cursor-pointer"
+                              className="inline-flex items-center gap-1 text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#F2F0F7] cursor-pointer"
                             >
                               <Copy className="w-3 h-3" /> Copy Caption
                             </button>
                           )}
                         </div>
-                        <p className="text-[#F2F0F7] leading-relaxed italic whitespace-pre-line bg-[#101014] p-3 rounded-xl border border-white/[0.06]">
+                        <p className="text-[#191919] dark:text-[#F2F0F7] leading-relaxed italic whitespace-pre-line bg-[#F7F6F3] dark:bg-[#101014] p-3 rounded-xl border border-black/[0.06] dark:border-white/[0.06]">
                           {item.caption || "Caption pending generation."}
                         </p>
                         {item.hashtags && item.hashtags.length > 0 && (
@@ -1306,7 +1306,7 @@ function CampaignPlansContent() {
 
                     {/* Reel Scene Director Breakdown */}
                     {isReel && item.reel_scenes && item.reel_scenes.length > 0 && (
-                      <div className="mt-4 pt-3 border-t border-white/[0.06]">
+                      <div className="mt-4 pt-3 border-t border-black/[0.06] dark:border-white/[0.06]">
                         <div className="flex items-center justify-between mb-2.5">
                           <span className="font-mono font-bold text-[#A78BFA] text-xs flex items-center gap-1.5">
                             <Video className="w-4 h-4" />
@@ -1324,21 +1324,21 @@ function CampaignPlansContent() {
                           {item.reel_scenes.map((scene) => (
                             <div
                               key={scene.scene_number}
-                              className="p-3 rounded-xl bg-[#101014] border border-white/[0.08] text-[11px] space-y-1.5"
+                              className="p-3 rounded-xl bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] text-[11px] space-y-1.5"
                             >
-                              <div className="flex items-center justify-between font-bold text-[#F2F0F7]">
+                              <div className="flex items-center justify-between font-bold text-[#191919] dark:text-[#F2F0F7]">
                                 <span className="font-mono text-xs">Scene {scene.scene_number}</span>
-                                <span className="font-mono text-[#A3A0B0] text-[10px]">{scene.timestamp_range}</span>
+                                <span className="font-mono text-[#6B6A65] dark:text-[#A3A0B0] text-[10px]">{scene.timestamp_range}</span>
                               </div>
-                              <p className="text-[#F2F0F7]">
-                                <strong className="text-[#A3A0B0]">Visual:</strong> {scene.visual_action}
+                              <p className="text-[#191919] dark:text-[#F2F0F7]">
+                                <strong className="text-[#6B6A65] dark:text-[#A3A0B0]">Visual:</strong> {scene.visual_action}
                               </p>
                               {scene.on_screen_text && (
                                 <p className="text-[#69A9D8] font-medium">
                                   <strong>Text Overlay:</strong> &ldquo;{scene.on_screen_text}&rdquo;
                                 </p>
                               )}
-                              <p className="text-[#A3A0B0] italic">
+                              <p className="text-[#6B6A65] dark:text-[#A3A0B0] italic">
                                 <strong>Voiceover:</strong> &ldquo;{scene.spoken_audio_or_voiceover}&rdquo;
                               </p>
                               {scene.hero_focus && scene.hero_focus.length > 0 && (
@@ -1358,7 +1358,7 @@ function CampaignPlansContent() {
 
                     {/* Carousel Slides Breakdown */}
                     {isCarousel && item.carousel_slides && item.carousel_slides.length > 0 && (
-                      <div className="mt-4 pt-3 border-t border-white/[0.06]">
+                      <div className="mt-4 pt-3 border-t border-black/[0.06] dark:border-white/[0.06]">
                         <span className="font-mono font-bold text-[#69A9D8] text-xs flex items-center gap-1.5 mb-2.5">
                           <Layers2 className="w-4 h-4" />
                           <span>Carousel Slide Deck ({item.carousel_slides.length} Slides)</span>
@@ -1367,16 +1367,16 @@ function CampaignPlansContent() {
                           {item.carousel_slides.map((slide) => (
                             <div
                               key={slide.slide_number}
-                              className="p-3 rounded-xl bg-[#101014] border border-white/[0.08] text-[11px] space-y-1.5"
+                              className="p-3 rounded-xl bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] text-[11px] space-y-1.5"
                             >
-                              <div className="flex items-center justify-between font-bold text-[#F2F0F7]">
+                              <div className="flex items-center justify-between font-bold text-[#191919] dark:text-[#F2F0F7]">
                                 <span className="font-mono text-xs">Slide {slide.slide_number}</span>
-                                <span className="text-[10px] uppercase px-1.5 py-0.5 rounded bg-[#20202A] text-[#A3A0B0] border border-white/[0.08] font-mono font-semibold">
+                                <span className="text-[10px] uppercase px-1.5 py-0.5 rounded bg-[#EFEFED] dark:bg-[#20202A] text-[#6B6A65] dark:text-[#A3A0B0] border border-black/[0.08] dark:border-white/[0.08] font-mono font-semibold">
                                   {slide.slide_type}
                                 </span>
                               </div>
-                              <p className="font-bold text-[#F2F0F7]">&ldquo;{slide.headline}&rdquo;</p>
-                              <p className="text-[#A3A0B0] leading-normal">{slide.body_copy}</p>
+                              <p className="font-bold text-[#191919] dark:text-[#F2F0F7]">&ldquo;{slide.headline}&rdquo;</p>
+                              <p className="text-[#6B6A65] dark:text-[#A3A0B0] leading-normal">{slide.body_copy}</p>
                               <p className="text-[#69A9D8] text-[10px] font-mono">
                                 <strong>Layout:</strong> {slide.visual_layout}
                               </p>
