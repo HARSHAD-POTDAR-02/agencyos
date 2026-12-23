@@ -501,8 +501,19 @@ export function Header() {
         </button>
       </div>
 
-      {/* ── Right: Global Actions (Period, Notifications, Profile) ── */}
+      {/* ── Right: Global Actions (Copilot, Period, Notifications, Profile) ── */}
       <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+        <button
+          type="button"
+          onClick={() => window.dispatchEvent(new CustomEvent("agencyos:toggle-copilot"))}
+          aria-label="Open Breiva Copilot"
+          title="Open Breiva Copilot (⌘J)"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.1] bg-[#EFEFED] hover:bg-[#E5E5E2] dark:bg-[#20202A] dark:hover:bg-[#282836] text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] cursor-pointer shrink-0"
+        >
+          <Sparkles className="w-3.5 h-3.5 text-[#2383E2] dark:text-[#A78BFA]" />
+          <span className="hidden lg:inline">Copilot</span>
+          <kbd className="hidden xl:inline-block px-1 py-0.2 rounded text-[11px] font-mono bg-black/[0.06] dark:bg-white/[0.08] text-[#6B6A65] dark:text-[#A3A0B0]">⌘J</kbd>
+        </button>
         {/* Period Selector ("This Month") */}
         <div ref={periodRef} className="relative">
           <button

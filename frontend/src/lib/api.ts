@@ -798,6 +798,65 @@ export const taskApi = {
     ),
 };
 
+export interface CopilotLink {
+  label: string;
+  href: string;
+}
+
+export interface CopilotPendingAction {
+  id: string;
+  tier: "tier1" | "tier2";
+  title: string;
+  summary: string;
+  action_type:
+    | "create_client"
+    | "create_task"
+    | "assign_task"
+    | "reschedule_task"
+    | "update_task_status"
+    | "undo_task_approval"
+    | "delete_task"
+    | "generate_task_metadata";
+  payload: Record<string, unknown>;
+}
+
+export const copilotApi = {
+  chat: (
+    agencyId: string,
+    data: {
+      messages: Array<{ role: "user" | "assistant"; content: string }>;
+      current_path?: string;
+      client_id?: string | null;
+    },
+    token: string
+  ) =>
+    apiFetch<{
+      reply: string;
+      links: CopilotLink[];
+      pending_actions: CopilotPendingAction[];
+    }>(`/agencies/${agencyId}/copilot/chat`, {
+      method: "POST",
+      body: data,
+      token,
+    }),
+
+  execute: (
+    agencyId: string,
+    data: { action_type: string; payload: Record<string, unknown> },
+    token: string
+  ) =>
+    apiFetch<{
+      success: boolean;
+      message: string;
+      navigate_to?: string | null;
+      result?: Record<string, unknown> | null;
+    }>(`/agencies/${agencyId}/copilot/execute`, {
+      method: "POST",
+      body: data,
+      token,
+    }),
+};
+
 export interface ScriptBlock {
   id: string;
   scene_number: number;

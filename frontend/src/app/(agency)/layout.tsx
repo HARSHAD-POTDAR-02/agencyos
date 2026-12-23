@@ -4,6 +4,7 @@ import React, { useEffect, Suspense } from "react";
 import { useRouter } from "next/navigation";
 import { Sidebar } from "@/components/layout/Sidebar";
 import { Header } from "@/components/layout/Header";
+import { CopilotDrawer } from "@/components/layout/CopilotDrawer";
 import { useAuth } from "@/lib/auth-context";
 import { WebSocketProvider } from "@/lib/websocket-context";
 
@@ -50,6 +51,7 @@ export default function AgencyLayout({
           </div>
         </div>
       </div>
+      <CopilotDrawer />
     </WebSocketProvider>
   );
 }

@@ -25,6 +25,7 @@ from app.routers import (
     auth,
     campaigns,
     clients,
+    copilot,
     deliverables,
     engagement,
     integrations,
@@ -168,6 +169,7 @@ app.include_router(engagement.router)
 app.include_router(review.router)
 app.include_router(operational_workflows.router)
 app.include_router(cortex.router)
+app.include_router(copilot.router)
 app.include_router(websockets.router)
 app.include_router(webhooks.router)
 app.include_router(waitlist.router)
