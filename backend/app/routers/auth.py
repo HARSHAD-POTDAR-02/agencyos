@@ -1,9 +1,13 @@
 from __future__ import annotations
 
+import secrets
+import urllib.parse
 import uuid
 from datetime import timedelta
 
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, status
+import httpx
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request, status
+from fastapi.responses import RedirectResponse
 from jose import JWTError
 from sqlalchemy import select, update
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -151,6 +155,105 @@ async def verify_magic_login_link(
         )
     token = create_access_token(data={"sub": str(user.id)})
     return TokenResponse(access_token=token)
+
+
+def _google_redirect_uri(request: Request) -> str:
+    base = str(request.base_url).rstrip("/")
+    # Behind OCI/reverse proxy, ensure https for breiva.in
+    if "api.breiva.in" in base and base.startswith("http://"):
+        base = base.replace("http://", "https://", 1)
+    return f"{base}/auth/google/callback"
+
+
+@router.get("/google/login")
+async def google_login(request: Request) -> RedirectResponse:
+    """Redirect the user to Google OAuth for one-click sign-in."""
+    client_id = (settings.GOOGLE_CLIENT_ID or "").strip()
+    if not client_id:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Google Sign-In is not configured on the backend.",
+        )
+    redirect_uri = _google_redirect_uri(request)
+    params = {
+        "client_id": client_id,
+        "redirect_uri": redirect_uri,
+        "response_type": "code",
+        "scope": "openid email profile",
+        "prompt": "select_account",
+    }
+    url = f"https://accounts.google.com/o/oauth2/v2/auth?{urllib.parse.urlencode(params)}"
+    return RedirectResponse(url=url)
+
+
+@router.get("/google/callback")
+async def google_callback(
+    request: Request,
+    code: str | None = None,
+    error: str | None = None,
+    db: AsyncSession = Depends(get_db),
+) -> RedirectResponse:
+    """Handle Google OAuth callback, upsert user by email, and redirect with session JWT."""
+    frontend = _frontend_base_url()
+    if error or not code:
+        return RedirectResponse(url=f"{frontend}/login?google_error=cancelled")
+
+    client_id = (settings.GOOGLE_CLIENT_ID or "").strip()
+    client_secret = (settings.GOOGLE_CLIENT_SECRET or "").strip()
+    redirect_uri = _google_redirect_uri(request)
+
+    try:
+        async with httpx.AsyncClient(timeout=15.0) as client:
+            tok_res = await client.post(
+                "https://oauth2.googleapis.com/token",
+                data={
+                    "code": code,
+                    "client_id": client_id,
+                    "client_secret": client_secret,
+                    "redirect_uri": redirect_uri,
+                    "grant_type": "authorization_code",
+                },
+            )
+            if tok_res.status_code != 200:
+                return RedirectResponse(url=f"{frontend}/login?google_error=token_exchange")
+            access_tok = tok_res.json().get("access_token")
+            if not access_tok:
+                return RedirectResponse(url=f"{frontend}/login?google_error=no_token")
+
+            info_res = await client.get(
+                "https://www.googleapis.com/oauth2/v3/userinfo",
+                headers={"Authorization": f"Bearer {access_tok}"},
+            )
+            if info_res.status_code != 200:
+                return RedirectResponse(url=f"{frontend}/login?google_error=userinfo")
+            info = info_res.json()
+    except Exception:
+        return RedirectResponse(url=f"{frontend}/login?google_error=network")
+
+    email = str(info.get("email") or "").lower().strip()
+    if not email:
+        return RedirectResponse(url=f"{frontend}/login?google_error=no_email")
+    full_name = str(info.get("name") or email.split("@")[0]).strip()[:255]
+
+    res = await db.execute(select(User).where(User.email == email))
+    user = res.scalar_one_or_none()
+    if user is None:
+        user = User(
+            id=uuid.uuid4(),
+            email=email,
+            full_name=full_name,
+            hashed_password=hash_password(secrets.token_urlsafe(32)),
+            is_active=True,
+            is_verified=True,
+        )
+        db.add(user)
+        await db.commit()
+        await db.refresh(user)
+    elif not user.is_active:
+        return RedirectResponse(url=f"{frontend}/login?google_error=inactive")
+
+    jwt_token = create_access_token(data={"sub": str(user.id)})
+    return RedirectResponse(url=f"{frontend}/login?google_token={jwt_token}")
 
 
 @router.get("/me", response_model=UserOut)
