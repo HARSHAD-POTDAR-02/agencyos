@@ -109,7 +109,7 @@ export default function BillingPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-black/[0.08] dark:border-white/[0.08] pb-6">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-purple-600 dark:text-[#A78BFA] bg-purple-500/10 border border-purple-500/20 px-2 py-0.5 rounded">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-purple-600 dark:text-[#A78BFA] bg-purple-500/10 border border-purple-500/20 px-2 py-0.5 rounded">
               Administration
             </span>
             <span className="text-xs text-[#6B6A65] dark:text-[#A3A0B0]">•</span>
@@ -160,7 +160,7 @@ export default function BillingPage() {
               <Zap className="w-4 h-4 text-purple-600 dark:text-[#A78BFA]" />
               Available AI Credits
             </span>
-            <span className="text-[10px] font-mono font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-1.5 py-0.5 rounded">
+            <span className="text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-1.5 py-0.5 rounded">
               {loadingBilling ? "Syncing..." : `${creditPercent}% Pool`}
             </span>
           </div>
@@ -194,7 +194,7 @@ export default function BillingPage() {
               <ShieldCheck className="w-4 h-4 text-indigo-600 dark:text-indigo-400" />
               Active Subscription
             </span>
-            <span className="text-[10px] font-mono font-bold text-purple-600 dark:text-[#A78BFA] bg-purple-500/10 border border-purple-500/20 px-1.5 py-0.5 rounded">
+            <span className="text-[11px] font-mono font-bold text-purple-600 dark:text-[#A78BFA] bg-purple-500/10 border border-purple-500/20 px-1.5 py-0.5 rounded">
               Pro Tier
             </span>
           </div>
@@ -298,7 +298,7 @@ export default function BillingPage() {
                     +{pack.credits.toLocaleString()} Credits
                   </span>
                   {pack.popular && (
-                    <span className="text-[9.5px] font-mono font-bold text-purple-600 dark:text-[#A78BFA] bg-purple-500/10 border border-purple-500/20 px-1.5 py-0.5 rounded">
+                    <span className="text-[11px] font-mono font-bold text-purple-600 dark:text-[#A78BFA] bg-purple-500/10 border border-purple-500/20 px-1.5 py-0.5 rounded">
                       Best Value
                     </span>
                   )}
@@ -383,7 +383,7 @@ export default function BillingPage() {
               </div>
               <div className="text-right shrink-0">
                 <span className="font-mono font-bold text-[#191919] dark:text-[#F2F0F7]">{item.used}</span>
-                <span className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] block font-mono">({item.share})</span>
+                <span className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] block font-mono">({item.share})</span>
               </div>
             </div>
           ))}

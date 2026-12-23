@@ -169,7 +169,7 @@ export default function DashboardPage() {
   const filteredTasks = tasks.filter((t) => {
     if (taskFilter === "all") return true;
     if (taskFilter === "review") return t.status === "client_review" || t.status === "internal_review" || t.status === "changes_requested";
-    if (taskFilter === "in_progress") return t.status === "in_progress" || t.status === "todo";
+    if (taskFilter === "in_progress") return t.status === "in_progress" || t.status === "todo" || t.status === "backlog";
     if (taskFilter === "done") return t.status === "done" || t.status === "approved";
     return true;
   });
@@ -177,7 +177,7 @@ export default function DashboardPage() {
   // Calculate real-time counts for filter tabs
   const allTasksCount = tasks.length;
   const reviewTasksCount = tasks.filter((t) => t.status === "client_review" || t.status === "internal_review" || t.status === "changes_requested").length;
-  const inProgressTasksCount = tasks.filter((t) => t.status === "in_progress" || t.status === "todo").length;
+  const inProgressTasksCount = tasks.filter((t) => t.status === "in_progress" || t.status === "todo" || t.status === "backlog").length;
   const doneTasksCount = tasks.filter((t) => t.status === "done" || t.status === "approved").length;
 
   if (!isLoading && isSpecialist) {
@@ -473,9 +473,9 @@ export default function DashboardPage() {
                     <tr className="border-b border-black/[0.08] dark:border-white/[0.08] bg-[#F7F6F3] dark:bg-[#121217]/90 text-[#6B6A65] dark:text-[#A3A0B0] text-[11px] font-mono uppercase tracking-wider">
                       <th className="py-2.5 px-3 font-semibold">Deliverable / Task</th>
                       <th className="py-2.5 px-3 font-semibold">Client</th>
-                      <th className="py-2.5 px-3 font-semibold">Assignee</th>
+                      <th className="py-2.5 px-3 font-semibold hidden xl:table-cell">Assignee</th>
                       <th className="py-2.5 px-3 font-semibold">Status</th>
-                      <th className="py-2.5 px-3 font-semibold">Priority</th>
+                      <th className="py-2.5 px-3 font-semibold hidden 2xl:table-cell">Priority</th>
                       <th className="py-2.5 px-3 font-semibold">Due</th>
                       <th className="py-2.5 px-3 text-right font-semibold">Open</th>
                     </tr>
@@ -509,7 +509,7 @@ export default function DashboardPage() {
                           </td>
 
                           {/* Client */}
-                          <td className="py-2.5 px-4 text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] truncate max-w-[120px]">
+                          <td className="py-2.5 px-3 text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] truncate max-w-[120px]">
                             <span className="inline-flex items-center gap-1.5 truncate">
                               <span className="w-3.5 h-3.5 rounded bg-black/[0.06] dark:bg-white/[0.06] text-[11px] font-mono font-semibold flex items-center justify-center shrink-0 text-[#191919] dark:text-[#F2F0F7]">
                                 {(clientsMap[t.client_id] || "C").charAt(0).toUpperCase()}
@@ -519,7 +519,7 @@ export default function DashboardPage() {
                           </td>
 
                           {/* Assignee */}
-                          <td className="py-2.5 px-4">
+                          <td className="py-2.5 px-3 hidden xl:table-cell">
                             <div className="flex items-center gap-1.5">
                               <span className="w-5 h-5 rounded-full bg-gradient-to-br from-[#262630] to-[#17171E] border border-white/[0.1] text-[#F2F0F7] font-mono text-[11px] font-semibold flex items-center justify-center shrink-0 shadow-inner">
                                 {t.assignee_id ? (membersMap[t.assignee_id]?.charAt(0).toUpperCase() || "S") : "—"}
@@ -531,7 +531,7 @@ export default function DashboardPage() {
                           </td>
 
                           {/* Status */}
-                          <td className="py-2.5 px-4">
+                          <td className="py-2.5 px-3">
                             <span className="inline-flex items-center gap-1.5 text-[11px] font-medium">
                               {isDone ? (
                                 <span className="w-1.5 h-1.5 rounded-full bg-[#45B88A] shrink-0" />
@@ -549,7 +549,7 @@ export default function DashboardPage() {
                           </td>
 
                           {/* Priority */}
-                          <td className="py-2.5 px-4">
+                          <td className="py-2.5 px-3 hidden 2xl:table-cell">
                             <span className={`px-1.5 py-0.5 rounded text-[11px] font-mono uppercase font-semibold border ${
                               t.priority === "urgent"
                                 ? "bg-[rgba(225,111,123,0.12)] text-[#E16F7B] border-[#E16F7B]/30"
@@ -562,7 +562,7 @@ export default function DashboardPage() {
                           </td>
 
                           {/* Due Date */}
-                          <td className="py-2.5 px-4 text-[11px] font-mono text-[#A3A0B0] whitespace-nowrap">
+                          <td className="py-2.5 px-3 text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] whitespace-nowrap">
                             {t.due_date ? formatRelativeTime(t.due_date) : "No SLA"}
                           </td>
 

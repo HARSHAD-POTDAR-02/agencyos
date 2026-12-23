@@ -33,7 +33,7 @@ export default function SettingsPage() {
   const [logoUrl, setLogoUrl] = useState("");
   const [brandColor, setBrandColor] = useState("#7C3AED");
   const [storageInfo, setStorageInfo] = useState<{ used_bytes: number; quota_bytes: number; file_count: number; used_percent: number } | null>(null);
-  const [currency, setCurrency] = useState("USD ($)");
+  const [currency, setCurrency] = useState("INR (₹)");
   const [primaryModel, setPrimaryModel] = useState("claude-3-5-sonnet");
   const [strictBrandEnforcement, setStrictBrandEnforcement] = useState(true);
   const [autoFlagTaboos, setAutoFlagTaboos] = useState(true);
@@ -152,7 +152,7 @@ export default function SettingsPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-black/[0.08] dark:border-white/[0.08] pb-6">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-purple-600 dark:text-[#A78BFA] bg-purple-500/10 border border-purple-500/20 px-2 py-0.5 rounded">
+            <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-purple-600 dark:text-[#A78BFA] bg-purple-500/10 border border-purple-500/20 px-2 py-0.5 rounded">
               Administration
             </span>
             <span className="text-xs text-[#6B6A65] dark:text-[#A3A0B0]">•</span>
@@ -209,7 +209,7 @@ export default function SettingsPage() {
               type="text"
               value={agencyName}
               onChange={(e) => setAgencyName(e.target.value)}
-              className="w-full h-9 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[#FBFBFA] dark:bg-[#101014] px-3 text-xs text-[#191919] dark:text-[#F2F0F7] focus:outline-none focus:border-purple-500"
+              className="w-full h-9 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[#FBFBFA] dark:bg-[#101014] px-3 text-xs text-[#191919] dark:text-[#F2F0F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-purple-500"
             />
           </div>
 
@@ -220,7 +220,7 @@ export default function SettingsPage() {
             <select
               value={currency}
               onChange={(e) => setCurrency(e.target.value)}
-              className="w-full h-9 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[#FBFBFA] dark:bg-[#101014] px-3 text-xs text-[#191919] dark:text-[#F2F0F7] focus:outline-none focus:border-purple-500"
+              className="w-full h-9 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[#FBFBFA] dark:bg-[#101014] px-3 text-xs text-[#191919] dark:text-[#F2F0F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-purple-500"
             >
               <option value="USD ($)">USD ($)</option>
               <option value="EUR (€)">EUR (€)</option>
@@ -236,7 +236,7 @@ export default function SettingsPage() {
             <select
               value={timezone}
               onChange={(e) => setTimezone(e.target.value)}
-              className="w-full h-9 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[#FBFBFA] dark:bg-[#101014] px-3 text-xs text-[#191919] dark:text-[#F2F0F7] focus:outline-none focus:border-purple-500"
+              className="w-full h-9 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[#FBFBFA] dark:bg-[#101014] px-3 text-xs text-[#191919] dark:text-[#F2F0F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-purple-500"
             >
               <option value="UTC">UTC (Universal Coordinated Time)</option>
               <option value="America/New_York">Eastern Time (America/New_York)</option>
@@ -265,7 +265,7 @@ export default function SettingsPage() {
                 placeholder="https://youragency.com/logo.png"
                 value={logoUrl}
                 onChange={(e) => setLogoUrl(e.target.value)}
-                className="w-full h-9 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[#FBFBFA] dark:bg-[#101014] px-3 text-xs text-[#191919] dark:text-[#F2F0F7] focus:outline-none focus:border-purple-500"
+                className="w-full h-9 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[#FBFBFA] dark:bg-[#101014] px-3 text-xs text-[#191919] dark:text-[#F2F0F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-purple-500"
               />
               {logoUrl.trim() && (
                 <img
@@ -293,7 +293,7 @@ export default function SettingsPage() {
                 value={brandColor}
                 onChange={(e) => setBrandColor(e.target.value)}
                 placeholder="#7C3AED"
-                className="w-full h-9 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[#FBFBFA] dark:bg-[#101014] px-3 text-xs font-mono text-[#191919] dark:text-[#F2F0F7] focus:outline-none focus:border-purple-500"
+                className="w-full h-9 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[#FBFBFA] dark:bg-[#101014] px-3 text-xs font-mono text-[#191919] dark:text-[#F2F0F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-purple-500"
               />
             </div>
           </div>
@@ -338,14 +338,14 @@ export default function SettingsPage() {
             <select
               value={primaryModel}
               onChange={(e) => setPrimaryModel(e.target.value)}
-              className="w-full h-9 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[#FBFBFA] dark:bg-[#101014] px-3 text-xs text-[#191919] dark:text-[#F2F0F7] focus:outline-none focus:border-purple-500"
+              className="w-full h-9 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[#FBFBFA] dark:bg-[#101014] px-3 text-xs text-[#191919] dark:text-[#F2F0F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-purple-500"
             >
               <option value="claude-3-5-sonnet">Balanced Strategy &amp; Direction (Recommended)</option>
               <option value="gpt-4o">High-Speed Campaign Drafting</option>
               <option value="gemini-1-5-pro">Deep Research &amp; Long-Context</option>
               <option value="nvidia-nemotron">Precision Brand Compliance</option>
             </select>
-            <p className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] mt-1">
+            <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] mt-1">
               Applied automatically across Campaign Studio and Viral Scriptwriter.
             </p>
           </div>
@@ -357,7 +357,7 @@ export default function SettingsPage() {
             <div className="h-9 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-black/[0.02] dark:bg-white/[0.02] px-3 flex items-center text-xs text-purple-600 dark:text-[#A78BFA] font-medium">
               Zero-Markdown-Clutter Active (No asterisks/emojis)
             </div>
-            <p className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] mt-1">
+            <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] mt-1">
               Guarantees executive presentation formatting across all client deliverables.
             </p>
           </div>
@@ -436,11 +436,11 @@ export default function SettingsPage() {
             <div className="flex items-center gap-2">
               <span className="text-xs font-bold text-[#191919] dark:text-[#F2F0F7]">Google Drive</span>
               {driveStatus?.connected ? (
-                <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-[#45B88A] border border-emerald-500/30">
+                <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-[#45B88A] border border-emerald-500/30">
                   Connected
                 </span>
               ) : (
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-black/[0.05] dark:bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0]">
+                <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-black/[0.05] dark:bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0]">
                   Not connected
                 </span>
               )}
@@ -562,7 +562,7 @@ export default function SettingsPage() {
               value={deletePassword}
               onChange={(e) => setDeletePassword(e.target.value)}
               placeholder="Enter your password"
-              className="w-full h-9 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[#FBFBFA] dark:bg-[#101014] px-3 text-xs text-[#191919] dark:text-[#F2F0F7] focus:outline-none focus:border-rose-500"
+              className="w-full h-9 rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[#FBFBFA] dark:bg-[#101014] px-3 text-xs text-[#191919] dark:text-[#F2F0F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-rose-500"
             />
             <div className="flex items-center justify-end gap-2 pt-2">
               <button

@@ -189,7 +189,7 @@ export default function DiscussionPage() {
             <select
               value={selectedClientId}
               onChange={(e) => setSelectedClientId(e.target.value)}
-              className="bg-transparent text-xs font-medium focus:outline-none cursor-pointer"
+              className="bg-transparent text-xs font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 cursor-pointer"
               aria-label="Select Client"
             >
               {clients.length === 0 ? (
@@ -209,7 +209,7 @@ export default function DiscussionPage() {
             <select
               value={selectedCampaignId}
               onChange={(e) => setSelectedCampaignId(e.target.value)}
-              className="bg-transparent text-xs font-medium focus:outline-none cursor-pointer max-w-[240px]"
+              className="bg-transparent text-xs font-medium focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 cursor-pointer max-w-[240px]"
               aria-label="Select Campaign"
             >
               {campaigns.length === 0 ? (
@@ -228,7 +228,7 @@ export default function DiscussionPage() {
             type="button"
             disabled={!selectedClientId}
             onClick={() => setShowNewCampaign((v) => !v)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#191919] hover:bg-[#2F2E2B] dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] text-white dark:text-[#101014] text-xs font-semibold disabled:opacity-50 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#EFEFED] hover:bg-[#E5E5E2] dark:bg-[#20202A] dark:hover:bg-[#282836] text-[#191919] dark:text-[#F2F0F7] border border-black/[0.08] dark:border-white/[0.08] text-xs font-medium disabled:opacity-50 cursor-pointer"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>New Campaign</span>
@@ -304,7 +304,7 @@ export default function DiscussionPage() {
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-semibold">{m.author_name}</span>
-                  <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded bg-black/[0.05] dark:bg-white/[0.08] text-[#6B6A65] dark:text-[#A3A0B0]">
+                  <span className="text-[11px] font-mono uppercase px-1.5 py-0.5 rounded bg-black/[0.05] dark:bg-white/[0.08] text-[#6B6A65] dark:text-[#A3A0B0]">
                     {m.author_role}
                   </span>
                 </div>

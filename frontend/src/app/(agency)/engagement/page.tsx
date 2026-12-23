@@ -168,7 +168,7 @@ function getSentimentBadge(sentiment: string) {
     default:
       return {
         label: "General",
-        style: "bg-zinc-800/50 text-zinc-400 border-zinc-700/40",
+        style: "bg-black/[0.06] text-[#37352F] border-black/[0.1] dark:bg-zinc-800/60 dark:text-zinc-300 dark:border-zinc-700/50",
         dot: "bg-zinc-500",
       };
   }
@@ -488,7 +488,7 @@ function EngagementContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#101014] text-[#E4E4E7] flex flex-col">
+    <div className="min-h-screen bg-[#F7F6F3] dark:bg-[#101014] text-[#E4E4E7] flex flex-col">
       {/* Toast Notification */}
       {toast && (
         <div
@@ -516,7 +516,7 @@ function EngagementContent() {
             <div>
               <h1 className="text-2xl font-heading font-bold text-[#191919] dark:text-[#F2F0F7] tracking-tight flex items-center gap-2.5">
                 Community Engagement
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 flex items-center gap-1 font-bold">
+                <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30 flex items-center gap-1 font-bold">
                   <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse" />
                   Live Inbox
                 </span>
@@ -599,7 +599,7 @@ function EngagementContent() {
             <select
               value={selectedClientId}
               onChange={(e) => setSelectedClientId(e.target.value)}
-              className="h-8 bg-white dark:bg-[#181822] border border-black/[0.08] dark:border-[#2C2C3C] rounded-lg px-2.5 pr-7 text-xs text-[#191919] dark:text-[#E4E4E7] focus:outline-none focus:border-[#2383E2] dark:focus:border-purple-500 appearance-none cursor-pointer"
+              className="h-8 bg-white dark:bg-[#181822] border border-black/[0.08] dark:border-[#2C2C3C] rounded-lg px-2.5 pr-7 text-xs text-[#191919] dark:text-[#E4E4E7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#2383E2] dark:focus:border-purple-500 appearance-none cursor-pointer"
             >
               <option value="all">All Clients</option>
               {clients.map((c) => (
@@ -641,7 +641,7 @@ function EngagementContent() {
             <select
               value={selectedStatus}
               onChange={(e) => setSelectedStatus(e.target.value)}
-              className="h-8 bg-white dark:bg-[#181822] border border-black/[0.08] dark:border-[#2C2C3C] rounded-lg px-2.5 pr-7 text-xs text-[#191919] dark:text-[#E4E4E7] focus:outline-none focus:border-[#2383E2] dark:focus:border-purple-500 appearance-none cursor-pointer"
+              className="h-8 bg-white dark:bg-[#181822] border border-black/[0.08] dark:border-[#2C2C3C] rounded-lg px-2.5 pr-7 text-xs text-[#191919] dark:text-[#E4E4E7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#2383E2] dark:focus:border-purple-500 appearance-none cursor-pointer"
             >
               <option value="all">All Statuses</option>
               <option value="pending">Needs Reply</option>
@@ -659,7 +659,7 @@ function EngagementContent() {
               placeholder="Search feed..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="h-8 w-44 bg-white dark:bg-[#181822] border border-black/[0.08] dark:border-[#2C2C3C] rounded-lg pl-8 pr-2.5 text-xs text-[#191919] dark:text-white placeholder:text-[#9B9A97] dark:placeholder-[#8A8797] focus:outline-none focus:border-[#2383E2] dark:focus:border-purple-500"
+              className="h-8 w-44 bg-white dark:bg-[#181822] border border-black/[0.08] dark:border-[#2C2C3C] rounded-lg pl-8 pr-2.5 text-xs text-[#191919] dark:text-white placeholder:text-[#9B9A97] dark:placeholder-[#8A8797] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#2383E2] dark:focus:border-purple-500"
             />
           </div>
         </div>
@@ -698,7 +698,7 @@ function EngagementContent() {
                   >
                     <div className="flex items-center justify-between gap-1">
                       <div className="flex items-center gap-2">
-                        <div className="w-7 h-7 rounded-full bg-[#EFEFED] text-[#37352F] border border-black/[0.1] dark:border-transparent dark:bg-gradient-to-tr dark:from-purple-500 dark:to-indigo-500 dark:text-white flex items-center justify-center text-[10px] font-bold shadow-2xs">
+                        <div className="w-7 h-7 rounded-full bg-[#EFEFED] text-[#37352F] border border-black/[0.1] dark:border-transparent dark:bg-gradient-to-tr dark:from-purple-500 dark:to-indigo-500 dark:text-white flex items-center justify-center text-[11px] font-bold shadow-2xs">
                           {c.author_username.slice(0, 2).toUpperCase()}
                         </div>
                         <div>
@@ -706,16 +706,16 @@ function EngagementContent() {
                             @{c.author_username}
                             <PlatformIcon platform={c.platform} className="w-3 h-3 text-[#6B6A65] dark:text-[#A1A1AA]" />
                           </p>
-                          <p className="text-[10px] text-[#6B6A65] dark:text-[#71717A] truncate max-w-[120px]">
+                          <p className="text-[11px] text-[#6B6A65] dark:text-[#71717A] truncate max-w-[120px]">
                             {c.client_name || "Client"}
                           </p>
                         </div>
                       </div>
 
                       <div className="flex flex-col items-end gap-1">
-                        <span className="text-[10px] text-[#6B6A65] dark:text-[#71717A]">{formatRelativeTime(c.commented_at)}</span>
+                        <span className="text-[11px] text-[#6B6A65] dark:text-[#71717A]">{formatRelativeTime(c.commented_at)}</span>
                         <span
-                          className={`text-[9px] font-medium px-1.5 py-0.5 rounded border flex items-center gap-1 ${sentimentBadge.style}`}
+                          className={`text-[11px] font-medium px-1.5 py-0.5 rounded border flex items-center gap-1 ${sentimentBadge.style}`}
                         >
                           <span className={`w-1.5 h-1.5 rounded-full ${sentimentBadge.dot}`} />
                           {sentimentBadge.label}
@@ -725,7 +725,7 @@ function EngagementContent() {
 
                     <p className="text-xs text-[#37352F] dark:text-[#D4D4D8] line-clamp-2 leading-relaxed">{c.comment_text}</p>
 
-                    <div className="flex items-center justify-between text-[10px] text-[#6B6A65] dark:text-[#71717A] pt-1">
+                    <div className="flex items-center justify-between text-[11px] text-[#6B6A65] dark:text-[#71717A] pt-1">
                       <span className="flex items-center gap-1">
                         <Heart className="w-2.5 h-2.5" />
                         {c.like_count}
@@ -764,7 +764,7 @@ function EngagementContent() {
                     <li>Tap <strong className="text-white">Message controls</strong> &gt; <strong className="text-white">Connected tools</strong>.</li>
                     <li>Toggle <strong className="text-purple-300">"Allow access to messages"</strong> to <strong className="text-emerald-400">ON</strong>.</li>
                   </ol>
-                  <p className="pt-1 text-[10px] text-purple-300/80">
+                  <p className="pt-1 text-[11px] text-purple-300/80">
                     Once enabled, click <strong>"Sync Live Feed"</strong> above to import incoming DMs.
                   </p>
                 </div>
@@ -783,7 +783,7 @@ function EngagementContent() {
                   >
                     <div className="flex items-center justify-between gap-1">
                       <div className="flex items-center gap-2">
-                        <div className="w-7 h-7 rounded-full bg-[#EFEFED] text-[#37352F] border border-black/[0.08] dark:bg-white/[0.08] dark:text-[#F2F0F7] dark:border-white/[0.08] flex items-center justify-center text-[10px] font-bold shadow-2xs">
+                        <div className="w-7 h-7 rounded-full bg-[#EFEFED] text-[#37352F] border border-black/[0.08] dark:bg-white/[0.08] dark:text-[#F2F0F7] dark:border-white/[0.08] flex items-center justify-center text-[11px] font-bold shadow-2xs">
                           {conv.participant_username.slice(0, 2).toUpperCase()}
                         </div>
                         <div>
@@ -791,11 +791,11 @@ function EngagementContent() {
                             @{conv.participant_username}
                             <PlatformIcon platform={conv.platform} className="w-3 h-3 text-[#6B6A65] dark:text-[#A1A1AA]" />
                           </p>
-                          <p className="text-[10px] text-[#6B6A65] dark:text-[#71717A]">{conv.client_name || "Client"}</p>
+                          <p className="text-[11px] text-[#6B6A65] dark:text-[#71717A]">{conv.client_name || "Client"}</p>
                         </div>
                       </div>
 
-                      <span className="text-[10px] text-[#6B6A65] dark:text-[#71717A]">{formatRelativeTime(conv.last_message_at)}</span>
+                      <span className="text-[11px] text-[#6B6A65] dark:text-[#71717A]">{formatRelativeTime(conv.last_message_at)}</span>
                     </div>
 
                     <p className="text-xs text-[#37352F] dark:text-[#D4D4D8] line-clamp-2 leading-relaxed">
@@ -869,7 +869,7 @@ function EngagementContent() {
                       </div>
                       <div>
                         <h3 className="text-xs font-semibold text-[#191919] dark:text-white">@{activeComment.author_username}</h3>
-                        <p className="text-[10px] text-[#6B6A65] dark:text-[#71717A]">{formatRelativeTime(activeComment.commented_at)}</p>
+                        <p className="text-[11px] text-[#6B6A65] dark:text-[#71717A]">{formatRelativeTime(activeComment.commented_at)}</p>
                       </div>
                     </div>
 
@@ -916,7 +916,7 @@ function EngagementContent() {
                         Brand Reply Published
                       </span>
                       {activeComment.replied_at && (
-                        <span className="text-[10px] text-[#6B6A65] dark:text-[#8A8797]">{formatRelativeTime(activeComment.replied_at)}</span>
+                        <span className="text-[11px] text-[#6B6A65] dark:text-[#8A8797]">{formatRelativeTime(activeComment.replied_at)}</span>
                       )}
                     </div>
                     <p className="text-xs text-[#37352F] dark:text-[#D4D4D8] leading-relaxed italic">"{activeComment.reply_text}"</p>
@@ -952,10 +952,19 @@ function EngagementContent() {
                       {aiSuggestions.map((opt, idx) => (
                         <div
                           key={idx}
-                          onClick={() => setReplyText(opt.reply)}
+                          onClick={() => {
+                            setReplyText(opt.reply);
+                            setTimeout(() => {
+                              const el = document.getElementById("engagement-reply-textarea") as HTMLTextAreaElement | null;
+                              if (el) {
+                                el.scrollIntoView({ behavior: "smooth", block: "center" });
+                                el.focus();
+                              }
+                            }, 50);
+                          }}
                           className="p-2.5 rounded-lg bg-[#F7F6F3] dark:bg-[#121218] border border-black/[0.08] dark:border-[#262634] hover:border-[#2383E2] dark:hover:border-purple-500/50 cursor-pointer transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] flex flex-col gap-1 group"
                         >
-                          <div className="flex items-center justify-between text-[10px]">
+                          <div className="flex items-center justify-between text-[11px]">
                             <span className="font-semibold text-[#2383E2] dark:text-purple-300 uppercase tracking-wider">{opt.title}</span>
                             <span className="text-xs text-[#2383E2] dark:text-purple-400 opacity-0 group-hover:opacity-100 transition-opacity font-medium">
                               Use this reply →
@@ -976,15 +985,16 @@ function EngagementContent() {
                 <div className="p-4 rounded-xl bg-white dark:bg-[#181822] border border-black/[0.08] dark:border-[#2B2B3B] flex flex-col gap-3 shadow-xs">
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-semibold text-[#191919] dark:text-white">Reply as Brand</span>
-                    <span className="text-[10px] text-[#6B6A65] dark:text-[#71717A]">{replyText.length}/2200 characters</span>
+                    <span className="text-[11px] text-[#6B6A65] dark:text-[#71717A]">{replyText.length}/2200 characters</span>
                   </div>
 
                   <textarea
+                    id="engagement-reply-textarea"
                     rows={3}
                     placeholder="Type brand reply to user..."
                     value={replyText}
                     onChange={(e) => setReplyText(e.target.value)}
-                    className="w-full bg-[#F7F6F3] dark:bg-[#121218] border border-black/[0.08] dark:border-[#2B2B3B] rounded-xl p-3 text-xs text-[#191919] dark:text-white placeholder:text-[#9B9A97] dark:placeholder-[#71717A] focus:outline-none focus:border-[#2383E2] dark:focus:border-purple-500 resize-none leading-relaxed"
+                    className="w-full bg-[#F7F6F3] dark:bg-[#121218] border border-black/[0.08] dark:border-[#2B2B3B] rounded-xl p-3 text-xs text-[#191919] dark:text-white placeholder:text-[#9B9A97] dark:placeholder-[#71717A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#2383E2] dark:focus:border-purple-500 resize-none leading-relaxed"
                   />
 
                   <div className="flex justify-end">
@@ -1015,7 +1025,7 @@ function EngagementContent() {
                     </div>
                     <div>
                       <h3 className="text-xs font-semibold text-[#191919] dark:text-white">@{activeConversation.participant_username}</h3>
-                      <p className="text-[10px] text-[#6B6A65] dark:text-[#71717A]">
+                      <p className="text-[11px] text-[#6B6A65] dark:text-[#71717A]">
                         Instagram DM Thread • Human Agent 7-Day Window Active
                       </p>
                     </div>
@@ -1042,7 +1052,7 @@ function EngagementContent() {
                           >
                             {m.message_text}
                           </div>
-                          <span className="text-[9px] text-[#6B6A65] dark:text-[#71717A] mt-1 px-1">{formatRelativeTime(m.sent_at)}</span>
+                          <span className="text-[11px] text-[#6B6A65] dark:text-[#71717A] mt-1 px-1">{formatRelativeTime(m.sent_at)}</span>
                         </div>
                       ))}
                       <div ref={messagesEndRef} />
@@ -1065,7 +1075,7 @@ function EngagementContent() {
                         handleSendDm();
                       }
                     }}
-                    className="flex-1 bg-transparent text-xs text-[#191919] dark:text-white placeholder-[#9B9A97] dark:placeholder-[#71717A] focus:outline-none px-2"
+                    className="flex-1 bg-transparent text-xs text-[#191919] dark:text-white placeholder-[#9B9A97] dark:placeholder-[#71717A] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 px-2"
                   />
                   <button
                     onClick={handleSendDm}
@@ -1102,7 +1112,7 @@ function EngagementContent() {
                   </div>
                   <div>
                     <h5 className="text-xs font-semibold text-[#191919] dark:text-white">@{activeComment.author_username}</h5>
-                    <p className="text-[10px] text-[#2383E2] dark:text-purple-300 capitalize">{activeComment.platform} User</p>
+                    <p className="text-[11px] text-[#2383E2] dark:text-purple-300 capitalize">{activeComment.platform} User</p>
                   </div>
                 </div>
 
@@ -1151,7 +1161,7 @@ function EngagementContent() {
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                   Instagram Comments
                 </span>
-                <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
                   Active
                 </span>
               </div>
@@ -1161,7 +1171,7 @@ function EngagementContent() {
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                   Direct Messages (DMs)
                 </span>
-                <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
                   Active
                 </span>
               </div>
@@ -1171,7 +1181,7 @@ function EngagementContent() {
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                   Human Agent 7-Day Window
                 </span>
-                <span className="text-[10px] font-semibold text-[#2383E2] dark:text-purple-300 bg-blue-500/10 dark:bg-purple-500/10 px-2 py-0.5 rounded border border-[#2383E2]/20 dark:border-purple-500/20">
+                <span className="text-[11px] font-semibold text-[#2383E2] dark:text-purple-300 bg-blue-500/10 dark:bg-purple-500/10 px-2 py-0.5 rounded border border-[#2383E2]/20 dark:border-purple-500/20">
                   Ready
                 </span>
               </div>
@@ -1181,13 +1191,13 @@ function EngagementContent() {
                   <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
                   Comment / Reel Liking
                 </span>
-                <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
+                <span className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded border border-emerald-500/20">
                   Active
                 </span>
               </div>
             </div>
 
-            <p className="text-[10px] text-[#71717A] mt-1 leading-normal">
+            <p className="text-[11px] text-[#71717A] mt-1 leading-normal">
               App Mode: Development/Live with Standard Access active for AI Social Media Manager.
             </p>
           </div>
@@ -1201,7 +1211,7 @@ export default function EngagementPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#101014] flex items-center justify-center text-zinc-400">
+        <div className="min-h-screen bg-[#F7F6F3] dark:bg-[#101014] flex items-center justify-center text-zinc-400">
           <RefreshCw className="w-6 h-6 animate-spin text-purple-400" />
         </div>
       }

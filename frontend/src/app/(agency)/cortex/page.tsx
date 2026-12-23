@@ -229,7 +229,7 @@ export default function CortexMemoryPage() {
             <span>System</span>
             <span className="text-black/[0.2] dark:text-white/[0.2]">/</span>
             <span className="text-[#2383E2] dark:text-[#A78BFA] font-medium">Institutional Memory</span>
-            <span className="px-1.5 py-0.2 rounded bg-black/[0.06] dark:bg-white/[0.06] text-[10px] font-bold text-[#191919] dark:text-white">
+            <span className="px-1.5 py-0.2 rounded bg-black/[0.06] dark:bg-white/[0.06] text-[11px] font-bold text-[#191919] dark:text-white">
               v2.0 Mind
             </span>
           </div>
@@ -251,7 +251,7 @@ export default function CortexMemoryPage() {
           <select
             value={selectedClientId}
             onChange={(e) => setSelectedClientId(e.target.value)}
-            className="bg-white dark:bg-[#181822] text-xs font-medium text-[#191919] dark:text-[#F2F0F7] px-3 py-2 rounded-xl border border-black/[0.1] dark:border-white/[0.08] focus:outline-none focus:border-[#2383E2] shadow-2xs cursor-pointer min-w-[200px]"
+            className="bg-white dark:bg-[#181822] text-xs font-medium text-[#191919] dark:text-[#F2F0F7] px-3 py-2 rounded-xl border border-black/[0.1] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#2383E2] shadow-2xs cursor-pointer min-w-[200px]"
           >
             {clients.map((c) => (
               <option key={c.id} value={c.id}>
@@ -276,7 +276,7 @@ export default function CortexMemoryPage() {
             <ShieldAlert className="w-3.5 h-3.5 text-amber-500" />
             <span>Memory Review Queue</span>
             {reviewQueue.length > 0 && (
-              <span className="px-1.5 py-0.2 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300 text-[10px] font-bold font-mono">
+              <span className="px-1.5 py-0.2 rounded-full bg-amber-500/20 text-amber-700 dark:text-amber-300 text-[11px] font-bold font-mono">
                 {reviewQueue.length}
               </span>
             )}
@@ -293,7 +293,7 @@ export default function CortexMemoryPage() {
             <FileCheck className="w-3.5 h-3.5 text-emerald-600" />
             <span>Living Brand Vault</span>
             {vaultData && (
-              <span className="px-1.5 py-0.2 rounded-full bg-black/[0.06] dark:bg-white/[0.06] text-[10px] font-mono font-bold text-[#191919] dark:text-white">
+              <span className="px-1.5 py-0.2 rounded-full bg-black/[0.06] dark:bg-white/[0.06] text-[11px] font-mono font-bold text-[#191919] dark:text-white">
                 {vaultData.total_active_rules} rules
               </span>
             )}
@@ -390,7 +390,7 @@ export default function CortexMemoryPage() {
                     <div className="flex items-center justify-between gap-2 flex-wrap mb-3">
                       <div className="flex items-center gap-2">
                         <span
-                          className={`text-[10px] font-mono uppercase font-bold px-2 py-0.5 rounded border ${
+                          className={`text-[11px] font-mono uppercase font-bold px-2 py-0.5 rounded border ${
                             fact.fact_type === "taboo"
                               ? "bg-rose-500/10 text-rose-700 border-rose-500/30 dark:text-rose-400"
                               : fact.fact_type === "guardrail"
@@ -403,21 +403,21 @@ export default function CortexMemoryPage() {
                           {fact.fact_type}
                         </span>
 
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-black/[0.05] dark:bg-white/[0.05] text-[#6B6A65] dark:text-[#A3A0B0]">
+                        <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-black/[0.05] dark:bg-white/[0.05] text-[#6B6A65] dark:text-[#A3A0B0]">
                           Scope: {fact.scope}
                         </span>
 
-                        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-black/[0.05] dark:bg-white/[0.05] text-[#6B6A65] dark:text-[#A3A0B0]">
+                        <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-black/[0.05] dark:bg-white/[0.05] text-[#6B6A65] dark:text-[#A3A0B0]">
                           Channels: {fact.channels?.join(", ") || "all"}
                         </span>
 
-                        <span className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">
+                        <span className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">
                           Confidence: {Math.round(fact.confidence_score * 100)}%
                         </span>
                       </div>
 
                       {hasConflict && (
-                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10.5px] font-bold font-mono bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30 animate-pulse">
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-bold font-mono bg-amber-500/15 text-amber-800 dark:text-amber-300 border border-amber-500/30 animate-pulse">
                           <AlertTriangle className="w-3 h-3" />
                           Rule Conflict Detected
                         </span>
@@ -429,7 +429,7 @@ export default function CortexMemoryPage() {
                       <div className="mb-4 p-4 rounded-xl bg-amber-500/[0.04] border border-amber-500/20 grid grid-cols-1 md:grid-cols-2 gap-4">
                         {/* Currently Active Contradictory Rule */}
                         <div className="p-3 rounded-lg bg-white dark:bg-[#181822] border border-red-500/30 space-y-1">
-                          <div className="flex items-center justify-between text-[10px] font-mono font-bold text-red-600 dark:text-red-400">
+                          <div className="flex items-center justify-between text-[11px] font-mono font-bold text-red-600 dark:text-red-400">
                             <span>CURRENTLY ACTIVE RULE</span>
                             <span>STATUS: ACTIVE</span>
                           </div>
@@ -445,7 +445,7 @@ export default function CortexMemoryPage() {
 
                         {/* Proposed New Rule */}
                         <div className="p-3 rounded-lg bg-white dark:bg-[#181822] border border-emerald-500/30 space-y-1">
-                          <div className="flex items-center justify-between text-[10px] font-mono font-bold text-emerald-600 dark:text-emerald-400">
+                          <div className="flex items-center justify-between text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400">
                             <span>PROPOSED REPLACEMENT</span>
                             <span>STATUS: PROPOSED</span>
                           </div>
@@ -478,7 +478,7 @@ export default function CortexMemoryPage() {
                       <div className="p-2.5 rounded-lg bg-[#F7F6F3] dark:bg-[#121218] border border-black/[0.06] dark:border-white/[0.04] text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] italic mb-4">
                         <span>"{fact.provenance_quote}"</span>
                         {fact.provenance_location && (
-                          <span className="not-italic font-mono text-[10px] ml-2 text-[#9B9A97]">
+                          <span className="not-italic font-mono text-[11px] ml-2 text-[#9B9A97]">
                             [{fact.provenance_location}]
                           </span>
                         )}
@@ -535,7 +535,7 @@ export default function CortexMemoryPage() {
           <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-4 shadow-xs flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-4">
               <div className="flex flex-col">
-                <span className="text-[10px] font-mono uppercase text-[#6B6A65] dark:text-[#A3A0B0]">
+                <span className="text-[11px] font-mono uppercase text-[#6B6A65] dark:text-[#A3A0B0]">
                   Living Brand Document
                 </span>
                 <span className="text-sm font-bold text-[#191919] dark:text-white">
@@ -667,7 +667,7 @@ export default function CortexMemoryPage() {
                           >
                             <div className="space-y-2">
                               <div className="flex flex-wrap items-center justify-between gap-2">
-                                <span className="font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-rose-500/15 text-rose-700 dark:text-rose-300">
+                                <span className="font-mono text-[11px] uppercase font-bold px-2 py-0.5 rounded bg-rose-500/15 text-rose-700 dark:text-rose-300">
                                   Rule {fact.id.slice(0, 8)}
                                 </span>
                                 {fact.channels && fact.channels.length > 0 && (
@@ -675,7 +675,7 @@ export default function CortexMemoryPage() {
                                     {fact.channels.map((ch, idx) => (
                                       <span
                                         key={idx}
-                                        className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-black/[0.05] dark:bg-white/[0.08] text-[#4A4944] dark:text-[#D1CFD7]"
+                                        className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-black/[0.05] dark:bg-white/[0.08] text-[#4A4944] dark:text-[#D1CFD7]"
                                       >
                                         {ch}
                                       </span>
@@ -700,7 +700,7 @@ export default function CortexMemoryPage() {
                               <div className="text-[11px] italic bg-white/70 dark:bg-black/30 p-2.5 rounded-lg border-l-2 border-rose-500 text-[#4A4944] dark:text-[#D1CFD7] mt-2">
                                 &ldquo;{fact.provenance_quote}&rdquo;
                                 {fact.provenance_location && (
-                                  <span className="block mt-1 not-italic font-mono text-[9px] text-[#8C8B85] dark:text-[#8E8B9E]">
+                                  <span className="block mt-1 not-italic font-mono text-[11px] text-[#8C8B85] dark:text-[#8E8B9E]">
                                     Verified Citation: {fact.provenance_location}
                                   </span>
                                 )}
@@ -746,7 +746,7 @@ export default function CortexMemoryPage() {
                           >
                             <div className="space-y-2">
                               <div className="flex flex-wrap items-center justify-between gap-2">
-                                <span className="font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-blue-500/15 text-blue-700 dark:text-blue-300">
+                                <span className="font-mono text-[11px] uppercase font-bold px-2 py-0.5 rounded bg-blue-500/15 text-blue-700 dark:text-blue-300">
                                   Rule {fact.id.slice(0, 8)}
                                 </span>
                                 {fact.channels && fact.channels.length > 0 && (
@@ -754,7 +754,7 @@ export default function CortexMemoryPage() {
                                     {fact.channels.map((ch, idx) => (
                                       <span
                                         key={idx}
-                                        className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-black/[0.05] dark:bg-white/[0.08] text-[#4A4944] dark:text-[#D1CFD7]"
+                                        className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-black/[0.05] dark:bg-white/[0.08] text-[#4A4944] dark:text-[#D1CFD7]"
                                       >
                                         {ch}
                                       </span>
@@ -779,7 +779,7 @@ export default function CortexMemoryPage() {
                               <div className="text-[11px] italic bg-white/70 dark:bg-black/30 p-2.5 rounded-lg border-l-2 border-blue-500 text-[#4A4944] dark:text-[#D1CFD7] mt-2">
                                 &ldquo;{fact.provenance_quote}&rdquo;
                                 {fact.provenance_location && (
-                                  <span className="block mt-1 not-italic font-mono text-[9px] text-[#8C8B85] dark:text-[#8E8B9E]">
+                                  <span className="block mt-1 not-italic font-mono text-[11px] text-[#8C8B85] dark:text-[#8E8B9E]">
                                     Verified Citation: {fact.provenance_location}
                                   </span>
                                 )}
@@ -824,7 +824,7 @@ export default function CortexMemoryPage() {
                             className="p-4 rounded-xl border border-purple-500/20 bg-purple-500/[0.02] dark:bg-purple-500/[0.04] dark:border-purple-500/30 space-y-2.5"
                           >
                             <div className="flex flex-wrap items-center justify-between gap-2">
-                              <span className="font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-purple-500/15 text-purple-700 dark:text-purple-300">
+                              <span className="font-mono text-[11px] uppercase font-bold px-2 py-0.5 rounded bg-purple-500/15 text-purple-700 dark:text-purple-300">
                                 Persona {fact.id.slice(0, 8)}
                               </span>
                               {fact.channels && fact.channels.length > 0 && (
@@ -832,7 +832,7 @@ export default function CortexMemoryPage() {
                                   {fact.channels.map((ch, idx) => (
                                     <span
                                       key={idx}
-                                      className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-black/[0.05] dark:bg-white/[0.08] text-[#4A4944] dark:text-[#D1CFD7]"
+                                      className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-black/[0.05] dark:bg-white/[0.08] text-[#4A4944] dark:text-[#D1CFD7]"
                                     >
                                       {ch}
                                     </span>
@@ -890,7 +890,7 @@ export default function CortexMemoryPage() {
                             className="p-4 rounded-xl border border-emerald-500/20 bg-emerald-500/[0.02] dark:bg-emerald-500/[0.04] dark:border-emerald-500/30 space-y-2.5"
                           >
                             <div className="flex flex-wrap items-center justify-between gap-2">
-                              <span className="font-mono text-[10px] uppercase font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+                              <span className="font-mono text-[11px] uppercase font-bold px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
                                 Playbook {fact.id.slice(0, 8)}
                               </span>
                               {fact.channels && fact.channels.length > 0 && (
@@ -898,7 +898,7 @@ export default function CortexMemoryPage() {
                                   {fact.channels.map((ch, idx) => (
                                     <span
                                       key={idx}
-                                      className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-black/[0.05] dark:bg-white/[0.08] text-[#4A4944] dark:text-[#D1CFD7]"
+                                      className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-black/[0.05] dark:bg-white/[0.08] text-[#4A4944] dark:text-[#D1CFD7]"
                                     >
                                       {ch}
                                     </span>
@@ -991,7 +991,7 @@ export default function CortexMemoryPage() {
                 }
                 value={docTitle}
                 onChange={(e) => setDocTitle(e.target.value)}
-                className="w-full bg-white dark:bg-[#121218] border border-black/[0.1] dark:border-white/[0.08] rounded-xl px-3.5 py-2 text-xs text-[#191919] dark:text-white placeholder:text-[#9B9A97] focus:outline-none focus:border-[#2383E2]"
+                className="w-full bg-white dark:bg-[#121218] border border-black/[0.1] dark:border-white/[0.08] rounded-xl px-3.5 py-2 text-xs text-[#191919] dark:text-white placeholder:text-[#9B9A97] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#2383E2]"
               />
             </div>
 
@@ -1004,7 +1004,7 @@ export default function CortexMemoryPage() {
                   type="date"
                   value={callDate}
                   onChange={(e) => setCallDate(e.target.value)}
-                  className="bg-white dark:bg-[#121218] border border-black/[0.1] dark:border-white/[0.08] rounded-xl px-3 py-1.5 text-xs text-[#191919] dark:text-white focus:outline-none focus:border-[#2383E2]"
+                  className="bg-white dark:bg-[#121218] border border-black/[0.1] dark:border-white/[0.08] rounded-xl px-3 py-1.5 text-xs text-[#191919] dark:text-white focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#2383E2]"
                 />
               </div>
             )}
@@ -1023,7 +1023,7 @@ export default function CortexMemoryPage() {
                 }
                 value={docContent}
                 onChange={(e) => setDocContent(e.target.value)}
-                className="w-full bg-white dark:bg-[#121218] border border-black/[0.1] dark:border-white/[0.08] rounded-xl p-3.5 text-xs text-[#191919] dark:text-white placeholder:text-[#9B9A97] focus:outline-none focus:border-[#2383E2] font-mono leading-relaxed resize-y"
+                className="w-full bg-white dark:bg-[#121218] border border-black/[0.1] dark:border-white/[0.08] rounded-xl p-3.5 text-xs text-[#191919] dark:text-white placeholder:text-[#9B9A97] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#2383E2] font-mono leading-relaxed resize-y"
               />
             </div>
 
@@ -1065,7 +1065,7 @@ export default function CortexMemoryPage() {
                 placeholder="Ask about brand guardrails, taboo words, competitor rules, or winning hooks..."
                 value={askQuery}
                 onChange={(e) => setAskQuery(e.target.value)}
-                className="w-full bg-[#F7F6F3] dark:bg-[#121218] border border-black/[0.1] dark:border-white/[0.08] rounded-xl px-4 py-3 pr-28 text-xs text-[#191919] dark:text-white placeholder:text-[#9B9A97] focus:outline-none focus:border-[#2383E2] shadow-2xs"
+                className="w-full bg-[#F7F6F3] dark:bg-[#121218] border border-black/[0.1] dark:border-white/[0.08] rounded-xl px-4 py-3 pr-28 text-xs text-[#191919] dark:text-white placeholder:text-[#9B9A97] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#2383E2] shadow-2xs"
               />
               <button
                 type="submit"
@@ -1123,7 +1123,7 @@ export default function CortexMemoryPage() {
                         key={i}
                         className="p-3 rounded-xl bg-white dark:bg-[#181822] border border-black/[0.08] dark:border-white/[0.08] space-y-1"
                       >
-                        <div className="flex items-center justify-between text-[10px] font-mono">
+                        <div className="flex items-center justify-between text-[11px] font-mono">
                           <span className="font-bold text-[#191919] dark:text-white truncate">
                             {src.title}
                           </span>

@@ -769,13 +769,18 @@ html:not(.dark):not([data-marketing="true"]) .border-\[\#F472B6\]\/20 {
 }
 
 /* ── Keyboard Shortcut & Kanban Count Badges in Notion Light Mode ── */
-html:not(.dark):not([data-marketing="true"]) kbd,
 html:not(.dark):not([data-marketing="true"]) .kbd-pill,
 html:not(.dark):not([data-marketing="true"]) span.kbd-pill {
   color: #37352F !important;
   background-color: #EFEFED !important;
   border: 1px solid rgba(55, 53, 47, 0.14) !important;
   box-shadow: 0 1px 0 rgba(55, 53, 47, 0.08) !important;
+}
+
+html:not(.dark):not([data-marketing="true"]) kbd {
+  color: #37352F;
+  background-color: #EFEFED;
+  border: 1px solid rgba(55, 53, 47, 0.14);
 }
 
 html:not(.dark):not([data-marketing="true"]) span.bg-\[\#1a1a22\],

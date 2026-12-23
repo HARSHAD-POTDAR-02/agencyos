@@ -274,26 +274,26 @@ export default function EmployeeWorkspacePage() {
     switch (priority) {
       case "urgent":
         return (
-          <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-[#E16F7B]/10 text-[#E16F7B] border border-[#E16F7B]/30 uppercase">
+          <span className="inline-flex items-center gap-1 text-[11px] font-mono font-bold px-2 py-0.5 rounded-md bg-[#E16F7B]/10 text-[#E16F7B] border border-[#E16F7B]/30 uppercase">
             <span className="w-1.5 h-1.5 rounded-full bg-[#E16F7B] animate-pulse" />
             Urgent
           </span>
         );
       case "high":
         return (
-          <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-[#E5AA58]/10 text-[#E5AA58] border border-[#E5AA58]/30 uppercase">
+          <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-md bg-[#E5AA58]/10 text-[#E5AA58] border border-[#E5AA58]/30 uppercase">
             High
           </span>
         );
       case "low":
         return (
-          <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-md bg-[#17171E] text-[#A3A0B0]/60 border border-white/[0.08] uppercase">
+          <span className="text-[11px] font-mono font-medium px-2 py-0.5 rounded-md bg-white dark:bg-[#17171E] text-[#A3A0B0]/60 border border-black/[0.08] dark:border-white/[0.08] uppercase">
             Low
           </span>
         );
       default:
         return (
-          <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-md bg-[#20202A] text-[#A3A0B0] border border-white/[0.08] uppercase">
+          <span className="text-[11px] font-mono font-medium px-2 py-0.5 rounded-md bg-[#EFEFED] dark:bg-[#20202A] text-[#6B6A65] dark:text-[#A3A0B0] border border-black/[0.08] dark:border-white/[0.08] uppercase">
             Medium
           </span>
         );
@@ -301,12 +301,12 @@ export default function EmployeeWorkspacePage() {
   };
 
   return (
-    <main className="p-6 lg:p-8 space-y-6 max-w-7xl mx-auto text-[#F2F0F7]">
+    <main className="p-6 lg:p-8 space-y-6 max-w-7xl mx-auto text-[#191919] dark:text-[#F2F0F7]">
       {/* ── Welcome Cockpit Banner Card ── */}
-      <div className="surface-card rounded-2xl border border-white/[0.08] p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-6 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="space-y-1.5">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-[#20202A] border border-white/[0.08] flex items-center justify-center text-[#A78BFA] shadow-xs">
+            <div className="w-10 h-10 rounded-xl bg-[#EFEFED] dark:bg-[#20202A] border border-black/[0.08] dark:border-white/[0.08] flex items-center justify-center text-[#A78BFA] shadow-xs">
               <Briefcase className="w-5 h-5 text-[#A78BFA]" />
             </div>
             <div>
@@ -317,12 +317,12 @@ export default function EmployeeWorkspacePage() {
                 <span className="px-2.5 py-0.5 text-xs font-mono font-bold rounded-full bg-[#A78BFA]/10 text-[#A78BFA] border border-[#A78BFA]/30 capitalize">
                   {currentMembership?.role?.replace("_", " ") || "Specialist"}
                 </span>
-                <span className="inline-flex items-center gap-1 text-[10px] font-mono text-[#45B88A] bg-[#45B88A]/10 border border-[#45B88A]/30 px-2 py-0.5 rounded-full font-bold">
+                <span className="inline-flex items-center gap-1 text-[11px] font-mono text-[#45B88A] bg-[#45B88A]/10 border border-[#45B88A]/30 px-2 py-0.5 rounded-full font-bold">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#45B88A] animate-pulse" />
                   Active Cockpit
                 </span>
               </div>
-              <p className="text-xs text-[#A3A0B0] mt-0.5">
+              <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0] mt-0.5">
                 Focused operational workspace for your creative assignments, script drafts, and asset submissions.
               </p>
             </div>
@@ -331,13 +331,13 @@ export default function EmployeeWorkspacePage() {
 
         <div className="flex items-center gap-2.5 flex-wrap">
           {isManagerOrOwner && (
-            <div className="flex items-center gap-1 bg-[#101014] p-1 rounded-xl border border-white/[0.08] text-xs font-semibold">
+            <div className="flex items-center gap-1 bg-[#F7F6F3] dark:bg-[#101014] p-1 rounded-xl border border-black/[0.08] dark:border-white/[0.08] text-xs font-semibold">
               <button
                 onClick={() => setViewScope("my")}
                 className={`px-3 py-1.5 rounded-lg transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer ${
                   viewScope === "my"
-                    ? "bg-[#20202A] text-[#A78BFA] border border-white/[0.08] font-bold shadow-xs"
-                    : "text-[#A3A0B0] hover:text-[#F2F0F7]"
+                    ? "bg-[#EFEFED] dark:bg-[#20202A] text-[#A78BFA] border border-black/[0.08] dark:border-white/[0.08] font-bold shadow-xs"
+                    : "text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#F2F0F7]"
                 }`}
               >
                 My Tasks
@@ -346,8 +346,8 @@ export default function EmployeeWorkspacePage() {
                 onClick={() => setViewScope("all")}
                 className={`px-3 py-1.5 rounded-lg transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer ${
                   viewScope === "all"
-                    ? "bg-[#20202A] text-[#A78BFA] border border-white/[0.08] font-bold shadow-xs"
-                    : "text-[#A3A0B0] hover:text-[#F2F0F7]"
+                    ? "bg-[#EFEFED] dark:bg-[#20202A] text-[#A78BFA] border border-black/[0.08] dark:border-white/[0.08] font-bold shadow-xs"
+                    : "text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#F2F0F7]"
                 }`}
               >
                 All Agency Tasks
@@ -359,11 +359,11 @@ export default function EmployeeWorkspacePage() {
             onClick={loadMyTasks}
             disabled={loading}
             title="Sync Tasks (Shortcut: R)"
-            className="inline-flex items-center gap-1.5 bg-[#20202A] hover:bg-[#262630] text-[#F2F0F7] text-xs font-semibold px-3.5 py-2 rounded-xl border border-white/[0.08] transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer disabled:opacity-50 shadow-xs active:scale-[0.98]"
+            className="inline-flex items-center gap-1.5 bg-[#EFEFED] dark:bg-[#20202A] hover:bg-[#262630] text-[#191919] dark:text-[#F2F0F7] text-xs font-semibold px-3.5 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer disabled:opacity-50 shadow-xs active:scale-[0.98]"
           >
-            <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin text-[#A78BFA]" : "text-[#A3A0B0]"}`} />
+            <RefreshCw className={`w-3.5 h-3.5 ${loading ? "animate-spin text-[#A78BFA]" : "text-[#6B6A65] dark:text-[#A3A0B0]"}`} />
             <span>Sync</span>
-            <kbd className="hidden sm:inline-block px-1.5 py-0.2 rounded bg-white/[0.06] border border-white/[0.08] text-[9px] font-mono text-[#A3A0B0]">R</kbd>
+            <kbd className="hidden sm:inline-block px-1.5 py-0.2 rounded bg-white/[0.06] border border-black/[0.08] dark:border-white/[0.08] text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">R</kbd>
           </button>
 
           <Link
@@ -410,7 +410,7 @@ export default function EmployeeWorkspacePage() {
             }`}>
               {activeTasks.length}
             </span>
-            <span className={`text-[10px] font-mono transition-colors ${
+            <span className={`text-[11px] font-mono transition-colors ${
               activeTab === "action_required"
                 ? "text-[#2383E2] dark:text-[#C4B5FD] font-semibold"
                 : activeTab === "all"
@@ -453,7 +453,7 @@ export default function EmployeeWorkspacePage() {
             }`}>
               {pendingRevisions.length}
             </span>
-            <span className={`text-[10px] font-mono transition-colors ${
+            <span className={`text-[11px] font-mono transition-colors ${
               activeTab === "revisions"
                 ? "text-[#9A6700] dark:text-[#FBBF24] font-semibold"
                 : activeTab === "all"
@@ -496,7 +496,7 @@ export default function EmployeeWorkspacePage() {
             }`}>
               {awaitingReview.length}
             </span>
-            <span className={`text-[10px] font-mono transition-colors ${
+            <span className={`text-[11px] font-mono transition-colors ${
               activeTab === "in_review"
                 ? "text-[#0B6E99] dark:text-[#93C5FD] font-semibold"
                 : activeTab === "all"
@@ -518,7 +518,7 @@ export default function EmployeeWorkspacePage() {
             <span className={`text-2xl font-bold font-mono transition-colors ${overdue.length > 0 ? "text-[#E03E3E] dark:text-[#E16F7B]" : "text-[#37352F] dark:text-[#E16F7B]/35 group-hover:text-[#E03E3E] dark:group-hover:text-[#E16F7B]/60"}`}>
               {dueToday.length + overdue.length}
             </span>
-            <span className="text-[10px] text-[#6B6A65] dark:text-[#E16F7B]/30 group-hover:text-[#E03E3E] dark:group-hover:text-[#E16F7B]/60 font-mono transition-colors">
+            <span className="text-[11px] text-[#6B6A65] dark:text-[#E16F7B]/30 group-hover:text-[#E03E3E] dark:group-hover:text-[#E16F7B]/60 font-mono transition-colors">
               {overdue.length > 0 ? `${overdue.length} overdue` : "on track"}
             </span>
           </div>
@@ -555,7 +555,7 @@ export default function EmployeeWorkspacePage() {
             }`}>
               {completed.length}
             </span>
-            <span className={`text-[10px] font-mono transition-colors ${
+            <span className={`text-[11px] font-mono transition-colors ${
               activeTab === "completed"
                 ? "text-[#0F7B6C] dark:text-[#6EE7B7] font-semibold"
                 : activeTab === "all"
@@ -581,7 +581,7 @@ export default function EmployeeWorkspacePage() {
             }`}
           >
             <span>Action Required</span>
-            <span className="px-1.5 py-0.2 rounded bg-[#2383E2]/10 text-[#2383E2] dark:bg-white/[0.06] dark:text-[#A78BFA] text-[10px] font-mono font-bold">
+            <span className="px-1.5 py-0.2 rounded bg-[#2383E2]/10 text-[#2383E2] dark:bg-white/[0.06] dark:text-[#A78BFA] text-[11px] font-mono font-bold">
               {activeTasks.length + pendingRevisions.length}
             </span>
           </button>
@@ -595,7 +595,7 @@ export default function EmployeeWorkspacePage() {
             }`}
           >
             <span>Revisions</span>
-            <span className="px-1.5 py-0.2 rounded bg-amber-500/10 text-amber-700 dark:bg-[#E5AA58]/10 text-[10px] font-mono font-bold dark:text-[#E5AA58]">
+            <span className="px-1.5 py-0.2 rounded bg-amber-500/10 text-amber-700 dark:bg-[#E5AA58]/10 text-[11px] font-mono font-bold dark:text-[#E5AA58]">
               {pendingRevisions.length}
             </span>
           </button>
@@ -609,7 +609,7 @@ export default function EmployeeWorkspacePage() {
             }`}
           >
             <span>In Review</span>
-            <span className="px-1.5 py-0.2 rounded bg-sky-500/10 text-sky-700 dark:bg-[#69A9D8]/10 text-[10px] font-mono font-bold dark:text-[#69A9D8]">
+            <span className="px-1.5 py-0.2 rounded bg-sky-500/10 text-sky-700 dark:bg-[#69A9D8]/10 text-[11px] font-mono font-bold dark:text-[#69A9D8]">
               {awaitingReview.length}
             </span>
           </button>
@@ -623,7 +623,7 @@ export default function EmployeeWorkspacePage() {
             }`}
           >
             <span>Approved</span>
-            <span className="px-1.5 py-0.2 rounded bg-emerald-500/10 text-emerald-700 dark:bg-[#45B88A]/10 text-[10px] font-mono font-bold dark:text-[#45B88A]">
+            <span className="px-1.5 py-0.2 rounded bg-emerald-500/10 text-emerald-700 dark:bg-[#45B88A]/10 text-[11px] font-mono font-bold dark:text-[#45B88A]">
               {completed.length}
             </span>
           </button>
@@ -637,7 +637,7 @@ export default function EmployeeWorkspacePage() {
             }`}
           >
             <span>All Assigned</span>
-            <span className="px-1.5 py-0.2 rounded bg-black/[0.06] text-[#191919] dark:bg-white/[0.06] text-[10px] font-mono font-bold dark:text-[#F2F0F7]">
+            <span className="px-1.5 py-0.2 rounded bg-black/[0.06] text-[#191919] dark:bg-white/[0.06] text-[11px] font-mono font-bold dark:text-[#F2F0F7]">
               {tasks.length}
             </span>
           </button>
@@ -654,7 +654,7 @@ export default function EmployeeWorkspacePage() {
               placeholder="Search tasks... (/)"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#6B6A65] dark:placeholder:text-[#A3A0B0]/50 pl-8.5 pr-8 py-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#2383E2] dark:focus:border-[#A78BFA]/50 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] font-mono"
+              className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#6B6A65] dark:placeholder:text-[#A3A0B0]/50 pl-8.5 pr-8 py-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#2383E2] dark:focus:border-[#A78BFA]/50 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] font-mono"
             />
             {searchQuery && (
               <button
@@ -670,7 +670,7 @@ export default function EmployeeWorkspacePage() {
           <select
             value={selectedTaskType}
             onChange={(e) => setSelectedTaskType(e.target.value)}
-            className="bg-[#F7F6F3] dark:bg-[#101014] text-xs font-mono font-medium text-[#191919] dark:text-[#F2F0F7] px-2.5 py-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#2383E2] dark:focus:border-[#A78BFA]/50 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer"
+            className="bg-[#F7F6F3] dark:bg-[#101014] text-xs font-mono font-medium text-[#191919] dark:text-[#F2F0F7] px-2.5 py-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#2383E2] dark:focus:border-[#A78BFA]/50 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer"
           >
             <option value="all">All Specialties</option>
             <option value="script">Scriptwriting</option>
@@ -731,10 +731,10 @@ export default function EmployeeWorkspacePage() {
 
       {/* Task Content */}
       {loading ? (
-        <div className="surface-card rounded-2xl border border-white/[0.08] py-24 text-center space-y-3">
+        <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] py-24 text-center space-y-3">
           <RefreshCw className="w-8 h-8 text-[#A78BFA] animate-spin mx-auto" />
-          <p className="text-xs font-semibold text-[#F2F0F7]">Loading your assigned tasks...</p>
-          <p className="text-[11px] text-[#A3A0B0]">Synchronizing production pipeline and delivery queue</p>
+          <p className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7]">Loading your assigned tasks...</p>
+          <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0]">Synchronizing production pipeline and delivery queue</p>
         </div>
       ) : filteredTasks.length === 0 ? (
         <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] border-dashed p-12 text-center space-y-3 shadow-xs">
@@ -753,14 +753,24 @@ export default function EmployeeWorkspacePage() {
               ? "No tasks currently submitted for internal review."
               : "No tasks found with the selected filters."}
           </p>
-          {viewScope === "my" && tasks.length === 0 && isManagerOrOwner && (
-            <div className="pt-2 flex items-center justify-center gap-3">
-              <button
-                onClick={() => setViewScope("all")}
-                className="px-4 py-2 rounded-xl bg-[#EFEFED] hover:bg-[#E5E5E2] dark:bg-[#20202A] dark:hover:bg-[#262630] text-[#191919] dark:text-[#A78BFA] font-semibold text-xs border border-black/[0.08] dark:border-white/[0.08] transition-colors cursor-pointer"
-              >
-                View All Agency Tasks
-              </button>
+          {(activeTab !== "all" || (viewScope === "my" && isManagerOrOwner)) && (
+            <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
+              {viewScope === "my" && isManagerOrOwner && (
+                <button
+                  onClick={() => setViewScope("all")}
+                  className="px-4 py-2 rounded-xl bg-[#EFEFED] hover:bg-[#E5E5E2] dark:bg-[#20202A] dark:hover:bg-[#262630] text-[#191919] dark:text-[#A78BFA] font-semibold text-xs border border-black/[0.08] dark:border-white/[0.08] transition-colors cursor-pointer"
+                >
+                  View All Agency Tasks
+                </button>
+              )}
+              {activeTab !== "all" && (
+                <button
+                  onClick={() => setActiveTab("all")}
+                  className="px-4 py-2 rounded-xl bg-[#EFEFED] hover:bg-[#E5E5E2] dark:bg-[#20202A] dark:hover:bg-[#262630] text-[#191919] dark:text-[#F2F0F7] font-semibold text-xs border border-black/[0.08] dark:border-white/[0.08] transition-colors cursor-pointer"
+                >
+                  Show All Tabs
+                </button>
+              )}
               <Link
                 href="/tasks"
                 className="px-4 py-2 rounded-xl bg-[#191919] hover:bg-[#2F2E2B] dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] text-white dark:text-[#101014] font-bold text-xs transition-colors shadow-xs"
@@ -772,11 +782,11 @@ export default function EmployeeWorkspacePage() {
         </div>
       ) : viewMode === "list" ? (
         /* ── Compact Linear 38px Table View ── */
-        <div className="surface-card rounded-2xl border border-white/[0.08] overflow-hidden shadow-xs">
+        <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] overflow-hidden shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-white/[0.08] bg-[#101014]/60 text-[10px] font-mono uppercase tracking-wider text-[#A3A0B0]">
+                <tr className="border-b border-black/[0.08] dark:border-white/[0.08] bg-[#101014]/60 text-[11px] font-mono uppercase tracking-wider text-[#6B6A65] dark:text-[#A3A0B0]">
                   <th className="py-2.5 px-4 w-12 text-center">Priority</th>
                   <th className="py-2.5 px-4">Task & Creative</th>
                   <th className="py-2.5 px-4">Client / Campaign</th>
@@ -821,7 +831,7 @@ export default function EmployeeWorkspacePage() {
                           )}
                           <Link
                             href={`/tasks/${t.id}`}
-                            className="font-medium text-[#F2F0F7] group-hover:text-[#A78BFA] transition-colors truncate block max-w-sm"
+                            className="font-medium text-[#191919] dark:text-[#F2F0F7] group-hover:text-[#A78BFA] transition-colors truncate block max-w-sm"
                           >
                             {t.title}
                           </Link>
@@ -834,7 +844,7 @@ export default function EmployeeWorkspacePage() {
                           <span className="w-4 h-4 rounded bg-[#A78BFA]/10 border border-[#A78BFA]/30 flex items-center justify-center text-[8px] font-mono font-bold text-[#A78BFA] shrink-0">
                             {getClientInitials(t.client_name)}
                           </span>
-                          <span className="truncate max-w-[140px] text-[#F2F0F7] font-medium text-[11px]">
+                          <span className="truncate max-w-[140px] text-[#191919] dark:text-[#F2F0F7] font-medium text-[11px]">
                             {t.client_name || (t.is_operational ? "General Ops" : "Client")}
                           </span>
                         </div>
@@ -852,7 +862,7 @@ export default function EmployeeWorkspacePage() {
                             ? "text-[#E16F7B] font-bold"
                             : dueInfo.tone === "today" && !isApproved
                             ? "text-[#E5AA58] font-bold"
-                            : "text-[#A3A0B0]"
+                            : "text-[#6B6A65] dark:text-[#A3A0B0]"
                         }`}>
                           {dueInfo.label}
                         </span>
@@ -860,14 +870,14 @@ export default function EmployeeWorkspacePage() {
 
                       {/* Status */}
                       <td className="py-2 px-4 whitespace-nowrap">
-                        <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md font-mono text-[10px] uppercase font-bold border ${
+                        <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md font-mono text-[11px] uppercase font-bold border ${
                           isRevision
                             ? "bg-[#E5AA58]/10 text-[#E5AA58] border-[#E5AA58]/30"
                             : isInReview
                             ? "bg-[#69A9D8]/10 text-[#69A9D8] border-[#69A9D8]/30"
                             : isApproved
                             ? "bg-[#45B88A]/10 text-[#45B88A] border-[#45B88A]/30"
-                            : "bg-[#20202A] text-[#A3A0B0] border-white/[0.08]"
+                            : "bg-[#EFEFED] dark:bg-[#20202A] text-[#6B6A65] dark:text-[#A3A0B0] border-black/[0.08] dark:border-white/[0.08]"
                         }`}>
                           {t.status.replace("_", " ")}
                         </span>
@@ -878,7 +888,7 @@ export default function EmployeeWorkspacePage() {
                         <div className="inline-flex items-center gap-1.5 justify-end">
                           <Link
                             href={`/tasks/${t.id}`}
-                            className="p-1.5 rounded-lg bg-[#20202A] hover:bg-[#2a2a38] text-[#A78BFA] border border-white/[0.08] transition-colors"
+                            className="p-1.5 rounded-lg bg-[#EFEFED] dark:bg-[#20202A] hover:bg-[#2a2a38] text-[#A78BFA] border border-black/[0.08] dark:border-white/[0.08] transition-colors"
                             title="Quick AI Copilot"
                           >
                             <Sparkles className="w-3.5 h-3.5 text-[#A78BFA]" />
@@ -917,7 +927,7 @@ export default function EmployeeWorkspacePage() {
             return (
               <div
                 key={t.id}
-                className="group relative surface-card rounded-2xl border border-white/[0.08] hover:border-white/[0.18] p-5 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] flex flex-col justify-between shadow-xs"
+                className="group relative surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] hover:border-white/[0.18] p-5 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] flex flex-col justify-between shadow-xs"
               >
                 {/* Card Top: Badges & Deadline */}
                 <div className="space-y-3">
@@ -926,21 +936,21 @@ export default function EmployeeWorkspacePage() {
                       {getTaskTypeBadge(t.task_type, t.is_operational)}
                       {getPriorityBadge(t.priority)}
                       {t.is_locked && (
-                        <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-[#E5AA58]/10 text-[#E5AA58] border border-[#E5AA58]/30">
+                        <span className="inline-flex items-center gap-1 text-[11px] font-mono font-bold px-2 py-0.5 rounded-md bg-[#E5AA58]/10 text-[#E5AA58] border border-[#E5AA58]/30">
                           <Lock className="w-3 h-3 text-[#E5AA58]" />
                           <span>Locked</span>
                         </span>
                       )}
                     </div>
 
-                    <div className="flex items-center gap-1.5 text-xs text-[#A3A0B0]">
-                      <Clock className="w-3 h-3 text-[#A3A0B0]" />
+                    <div className="flex items-center gap-1.5 text-xs text-[#6B6A65] dark:text-[#A3A0B0]">
+                      <Clock className="w-3 h-3 text-[#6B6A65] dark:text-[#A3A0B0]" />
                       <span className={`font-mono text-[11px] ${
                         dueInfo.tone === "overdue" && !isApproved
                           ? "text-[#E16F7B] font-bold"
                           : dueInfo.tone === "today" && !isApproved
                           ? "text-[#E5AA58] font-bold"
-                          : "text-[#A3A0B0]"
+                          : "text-[#6B6A65] dark:text-[#A3A0B0]"
                       }`}>
                         {dueInfo.label}
                       </span>
@@ -948,15 +958,15 @@ export default function EmployeeWorkspacePage() {
                   </div>
 
                   {/* Client & Campaign Context with Monogram */}
-                  <div className="flex items-center gap-2 text-[11px] text-[#A3A0B0]">
-                    <div className="w-5 h-5 rounded-md bg-[#A78BFA]/10 border border-[#A78BFA]/30 flex items-center justify-center text-[9px] font-mono font-bold text-[#A78BFA] shrink-0">
+                  <div className="flex items-center gap-2 text-[11px] text-[#6B6A65] dark:text-[#A3A0B0]">
+                    <div className="w-5 h-5 rounded-md bg-[#A78BFA]/10 border border-[#A78BFA]/30 flex items-center justify-center text-[11px] font-mono font-bold text-[#A78BFA] shrink-0">
                       {getClientInitials(t.client_name)}
                     </div>
-                    <span className="font-semibold text-[#F2F0F7] truncate max-w-[160px]">
+                    <span className="font-semibold text-[#191919] dark:text-[#F2F0F7] truncate max-w-[160px]">
                       {t.client_name || (t.is_operational ? "General Operations" : "Client")}
                     </span>
                     <span className="text-white/[0.2]">&bull;</span>
-                    <span className="truncate max-w-[200px] text-[#A3A0B0] font-mono">
+                    <span className="truncate max-w-[200px] text-[#6B6A65] dark:text-[#A3A0B0] font-mono">
                       {t.campaign_title || (t.is_operational ? "Internal Workflow" : "Campaign")}
                     </span>
                   </div>
@@ -964,7 +974,7 @@ export default function EmployeeWorkspacePage() {
                   {/* Task Title */}
                   <Link
                     href={`/tasks/${t.id}`}
-                    className="block text-sm font-semibold text-[#F2F0F7] group-hover:text-[#A78BFA] transition-colors line-clamp-1"
+                    className="block text-sm font-semibold text-[#191919] dark:text-[#F2F0F7] group-hover:text-[#A78BFA] transition-colors line-clamp-1"
                   >
                     {t.title}
                   </Link>
@@ -979,7 +989,7 @@ export default function EmployeeWorkspacePage() {
 
                   {/* Context Note preview */}
                   {t.notes && (
-                    <p className="text-[11px] text-[#A3A0B0] line-clamp-2 leading-relaxed bg-[#101014] p-2.5 rounded-lg border border-white/[0.06] font-mono">
+                    <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] line-clamp-2 leading-relaxed bg-[#F7F6F3] dark:bg-[#101014] p-2.5 rounded-lg border border-black/[0.06] dark:border-white/[0.06] font-mono">
                       {t.notes.slice(0, 160)}...
                     </p>
                   )}
@@ -1010,15 +1020,15 @@ export default function EmployeeWorkspacePage() {
                 </div>
 
                 {/* Card Bottom: Open Task Action */}
-                <div className="pt-3 mt-3 border-t border-white/[0.06] flex items-center justify-between gap-2 flex-wrap">
-                  <span className="text-[10px] font-mono text-[#A3A0B0] uppercase tracking-wider">
-                    Status: <span className="text-[#F2F0F7] font-medium">{t.status.replace("_", " ")}</span>
+                <div className="pt-3 mt-3 border-t border-black/[0.06] dark:border-white/[0.06] flex items-center justify-between gap-2 flex-wrap">
+                  <span className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider">
+                    Status: <span className="text-[#191919] dark:text-[#F2F0F7] font-medium">{t.status.replace("_", " ")}</span>
                   </span>
 
                   <div className="flex items-center gap-2">
                     <Link
                       href={`/tasks/${t.id}`}
-                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#20202A] hover:bg-[#282836] text-[#A78BFA] border border-[#A78BFA]/30 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-xs"
+                      className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-[#EFEFED] dark:bg-[#20202A] hover:bg-[#282836] text-[#A78BFA] border border-[#A78BFA]/30 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-xs"
                       title="Open AI Copilot"
                     >
                       <Sparkles className="w-3.5 h-3.5 text-[#A78BFA]" />

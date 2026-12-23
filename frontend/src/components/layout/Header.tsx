@@ -472,18 +472,28 @@ export function Header() {
         </div>
       </div>
 
-      {/* ── Center: Command Bar Trigger (Linear / Raycast Style) ── */}
-      <div className="flex-1 max-w-md mx-2">
+      {/* ── Center: Command Bar Trigger (Icon on mobile <sm, full bar on sm+) ── */}
+      <div className="flex-1 flex justify-end sm:justify-center max-w-md mx-1 sm:mx-2">
         <button
           onClick={() => {
             setIsSearchOpen(true);
             setTimeout(() => searchInputRef.current?.focus(), 50);
           }}
-          className="w-full flex items-center justify-between px-3 py-1.5 rounded-lg bg-[#101014] border border-white/[0.08] hover:border-white/[0.18] text-xs text-[#A3A0B0] hover:text-[#F2F0F7] btn-press shadow-[inset_0_1px_2px_rgba(0,0,0,0.4)] cursor-pointer group"
+          aria-label="Search or jump to"
+          className="sm:hidden w-10 h-10 flex items-center justify-center rounded-lg bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#191919] dark:hover:text-[#F2F0F7] cursor-pointer shrink-0"
+        >
+          <Search className="w-4 h-4" />
+        </button>
+        <button
+          onClick={() => {
+            setIsSearchOpen(true);
+            setTimeout(() => searchInputRef.current?.focus(), 50);
+          }}
+          className="hidden sm:flex w-full items-center justify-between px-3 py-1.5 rounded-lg bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] hover:border-black/[0.18] dark:hover:border-white/[0.18] text-xs text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#191919] dark:hover:text-[#F2F0F7] btn-press cursor-pointer group"
         >
           <div className="flex items-center gap-2 min-w-0">
-            <Search className="w-3.5 h-3.5 text-[#A3A0B0] group-hover:text-[#A78BFA] transition-colors shrink-0" />
-            <span className="truncate text-xs text-[#A3A0B0]/60 group-hover:text-[#A3A0B0]">
+            <Search className="w-3.5 h-3.5 text-[#6B6A65] dark:text-[#A3A0B0] group-hover:text-[#2383E2] dark:group-hover:text-[#A78BFA] transition-colors shrink-0" />
+            <span className="truncate text-xs text-[#6B6A65]/80 dark:text-[#A3A0B0]/60 group-hover:text-[#191919] dark:group-hover:text-[#A3A0B0]">
               Search or jump to...
             </span>
           </div>

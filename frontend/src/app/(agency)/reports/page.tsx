@@ -998,8 +998,8 @@ function ReportsContent() {
             className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#191919] dark:text-[#F2F0F7] surface-card border border-black/[0.08] dark:border-white/[0.08] hover:bg-[#20202A] rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer disabled:opacity-50 shadow-xs active:scale-[0.98]"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loadingReport ? "animate-spin text-[#A78BFA]" : "text-[#6B6A65] dark:text-[#A3A0B0]"}`} />
-            <span>Sync Meta</span>
-            <kbd className="hidden sm:inline-block px-1.5 py-0.2 rounded bg-white/[0.06] border border-black/[0.08] dark:border-white/[0.08] text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">R</kbd>
+            <span className="whitespace-nowrap">Sync Meta</span>
+            <kbd className="hidden sm:inline-block px-1.5 py-0.2 rounded bg-black/[0.06] dark:bg-white/[0.06] border border-black/[0.08] dark:border-white/[0.08] text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">R</kbd>
           </button>
 
           <button
@@ -1013,18 +1013,18 @@ function ReportsContent() {
             ) : (
               <Share2 className="w-3.5 h-3.5 text-[#A78BFA]" />
             )}
-            <span>{shareCopied ? "Link Copied!" : sharingReport ? "Sharing..." : "Share Report"}</span>
+            <span className="whitespace-nowrap">{shareCopied ? "Link Copied!" : sharingReport ? "Sharing..." : "Share Report"}</span>
           </button>
 
           <button
             onClick={handlePrint}
             disabled={!report}
             title="Print or Save as PDF (Shortcut: ⌘P)"
-            className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold text-[#101014] bg-[#A78BFA] hover:bg-[#B69BFF] rounded-xl shadow-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer disabled:opacity-50 active:scale-[0.98]"
+            className="inline-flex items-center gap-1.5 px-4 py-1.5 text-xs font-semibold text-white bg-[#191919] hover:bg-[#2F2E2B] dark:text-[#101014] dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] rounded-xl shadow-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer disabled:opacity-50 active:scale-[0.98] whitespace-nowrap"
           >
             <Printer className="w-3.5 h-3.5" />
             <span>Export Executive PDF</span>
-            <kbd className="hidden sm:inline-block px-1.5 py-0.2 rounded bg-[#101014]/20 text-[11px] font-mono text-[#101014]">⌘P</kbd>
+            <kbd className="hidden sm:inline-block px-1.5 py-0.2 rounded bg-white/20 text-white border border-white/25 dark:bg-[#101014]/20 dark:text-[#101014] dark:border-[#101014]/25 text-[11px] font-mono">⌘P</kbd>
           </button>
         </div>
       </div>

@@ -1610,10 +1610,10 @@ function TaskWorkspaceContent() {
                       setTeleprompterPlaying(false);
                       setTeleprompterModalOpen(true);
                     }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#191919] hover:bg-[#2e2e2e] text-white dark:bg-[#20202A] dark:hover:bg-[#2a2a38] dark:text-[#F2F0F7] text-xs font-semibold border border-black/[0.08] dark:border-white/[0.08] transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer shadow-xs"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#EFEFED] hover:bg-[#E5E5E2] text-[#191919] dark:bg-[#20202A] dark:hover:bg-[#2a2a38] dark:text-[#F2F0F7] text-xs font-semibold border border-black/[0.1] dark:border-white/[0.08] transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer shadow-xs"
                     title="Open Fullscreen Teleprompter for Recording"
                   >
-                    <Maximize2 className="w-3.5 h-3.5 text-white dark:text-[#A78BFA]" />
+                    <Maximize2 className="w-3.5 h-3.5 text-[#191919] dark:text-[#A78BFA]" />
                     <span>Teleprompter Mode</span>
                   </button>
 

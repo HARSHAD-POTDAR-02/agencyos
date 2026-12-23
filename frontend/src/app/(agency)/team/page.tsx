@@ -354,7 +354,7 @@ export default function TeamManagementPage() {
           >
             <UserPlus className="w-3.5 h-3.5" />
             <span>Add Specialist</span>
-            <kbd className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-white/25 text-white border border-white/20 dark:bg-[#101014]/15 dark:text-[#101014] dark:border-[#101014]/25">C</kbd>
+            <kbd className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-white/20 text-white border border-white/25 dark:bg-[#101014]/15 dark:text-[#101014] dark:border-[#101014]/25">C</kbd>
           </button>
         )}
       </div>
@@ -435,7 +435,7 @@ export default function TeamManagementPage() {
               <X className="w-3.5 h-3.5" />
             </button>
           ) : (
-            <kbd className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[9px] font-mono px-1 py-0.5 rounded bg-black/[0.06] dark:bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0] border border-black/[0.08] dark:border-white/[0.08] pointer-events-none">
+            <kbd className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-mono px-1 py-0.5 rounded bg-black/[0.06] dark:bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0] border border-black/[0.08] dark:border-white/[0.08] pointer-events-none">
               /
             </kbd>
           )}
@@ -474,7 +474,7 @@ export default function TeamManagementPage() {
             >
               <span>{tab.label}</span>
               <span
-                className={`text-[10px] font-mono px-1.5 py-0.5 rounded font-semibold ${
+                className={`text-[11px] font-mono px-1.5 py-0.5 rounded font-semibold ${
                   roleFilter === tab.id
                     ? "bg-white/20 text-white dark:bg-black/40 dark:text-[#71717A]"
                     : "bg-black/[0.06] text-[#37352F] dark:bg-black/40 dark:text-[#71717A]"
@@ -490,19 +490,19 @@ export default function TeamManagementPage() {
       {/* ── Team Members Table (Linear Density 38-40px rows) ── */}
       <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] shadow-xs overflow-hidden">
         {loading ? (
-          <div className="py-16 text-center text-[#A3A0B0] text-xs font-mono">
+          <div className="py-16 text-center text-[#6B6A65] dark:text-[#A3A0B0] text-xs font-mono">
             <RefreshCw className="w-5 h-5 text-[#A78BFA] animate-spin mx-auto mb-2" />
             Loading agency members & active workloads...
           </div>
         ) : filteredMembers.length === 0 ? (
           <div className="py-16 text-center space-y-3">
-            <div className="w-10 h-10 rounded-xl bg-[#20202A] border border-white/[0.08] flex items-center justify-center mx-auto text-[#A3A0B0]">
+            <div className="w-10 h-10 rounded-xl bg-[#EFEFED] dark:bg-[#20202A] border border-black/[0.08] dark:border-white/[0.08] flex items-center justify-center mx-auto text-[#6B6A65] dark:text-[#A3A0B0]">
               <Users className="w-5 h-5" />
             </div>
-            <h3 className="text-xs font-heading font-semibold text-[#F2F0F7]">
+            <h3 className="text-xs font-heading font-semibold text-[#191919] dark:text-[#F2F0F7]">
               No members match your criteria
             </h3>
-            <p className="text-[11px] text-[#A3A0B0] max-w-sm mx-auto font-mono">
+            <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] max-w-sm mx-auto font-mono">
               Add your scriptwriter, video editor, or designer so Breiva can auto-route production tasks.
             </p>
             {isManagerOrOwner && (
@@ -518,7 +518,7 @@ export default function TeamManagementPage() {
         ) : (
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-[#F7F6F3] dark:bg-[#121217] border-b border-black/[0.08] dark:border-white/[0.08] text-[#6B6A65] dark:text-[#A3A0B0] font-mono text-[10px] uppercase tracking-wider">
+              <thead className="bg-[#F7F6F3] dark:bg-[#121217] border-b border-black/[0.08] dark:border-white/[0.08] text-[#6B6A65] dark:text-[#A3A0B0] font-mono text-[11px] uppercase tracking-wider">
                 <tr>
                   <th className="py-2.5 px-4 font-medium">Member</th>
                   <th className="py-2.5 px-4 font-medium">Role & Specialization</th>
@@ -555,12 +555,12 @@ export default function TeamManagementPage() {
                                 {m.user_full_name || m.user_email?.split("@")[0]}
                               </span>
                               {isSelf && (
-                                <span className="px-1.5 py-0.2 rounded bg-[#2383E2]/10 text-[#2383E2] border border-[#2383E2]/30 dark:bg-[#A78BFA]/10 dark:text-[#A78BFA] dark:border-[#A78BFA]/30 text-[9px] font-mono font-bold uppercase">
+                                <span className="px-1.5 py-0.2 rounded bg-[#2383E2]/10 text-[#2383E2] border border-[#2383E2]/30 dark:bg-[#A78BFA]/10 dark:text-[#A78BFA] dark:border-[#A78BFA]/30 text-[11px] font-mono font-bold uppercase">
                                   You
                                 </span>
                               )}
                             </div>
-                            <span className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] font-mono truncate block">
+                            <span className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] font-mono truncate block">
                               {m.user_email}
                             </span>
                           </div>
@@ -574,7 +574,7 @@ export default function TeamManagementPage() {
                             <select
                               value={m.role}
                               onChange={(e) => handleRoleChange(m.id, e.target.value)}
-                              className={`text-[11px] font-medium px-2 py-1 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[#F7F6F3] dark:bg-[#101014] text-[#191919] dark:text-[#F2F0F7] cursor-pointer focus:outline-none focus:border-[#2383E2] dark:focus:border-[#A78BFA]/50 transition-colors ${roleMeta.color}`}
+                              className={`text-[11px] font-medium px-2 py-1 rounded-lg border border-black/[0.08] dark:border-white/[0.08] bg-[#F7F6F3] dark:bg-[#101014] text-[#191919] dark:text-[#F2F0F7] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#2383E2] dark:focus:border-[#A78BFA]/50 transition-colors ${roleMeta.color}`}
                             >
                               <option value="editor">Video Editor</option>
                               <option value="writer">Scriptwriter / Copywriter</option>
@@ -597,7 +597,7 @@ export default function TeamManagementPage() {
                       {/* Workload Pill */}
                       <td className="py-3 px-4">
                         <span
-                          className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-mono font-semibold ${
+                          className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[11px] font-mono font-semibold ${
                             activeTasks > 5
                               ? "bg-amber-500/10 text-amber-700 dark:text-[#E5AA58] border border-amber-500/30"
                               : activeTasks > 0
@@ -695,24 +695,24 @@ export default function TeamManagementPage() {
       {/* ── Raycast-Inspired Add Specialist Modal ── */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm p-4">
-          <div className="surface-card rounded-2xl max-w-lg w-full p-5 border border-white/[0.1] shadow-2xl animate-in fade-in zoom-in-95 duration-150">
-            <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
+          <div className="surface-card rounded-2xl max-w-lg w-full p-5 border border-black/[0.1] dark:border-white/[0.1] shadow-2xl animate-in fade-in zoom-in-95 duration-150">
+            <div className="flex items-center justify-between pb-3 border-b border-black/[0.08] dark:border-white/[0.08]">
               <div className="flex items-center gap-2.5">
-                <div className="w-7 h-7 rounded-lg bg-[#20202A] border border-white/[0.08] flex items-center justify-center text-[#A78BFA]">
+                <div className="w-7 h-7 rounded-lg bg-[#EFEFED] dark:bg-[#20202A] border border-black/[0.08] dark:border-white/[0.08] flex items-center justify-center text-[#A78BFA]">
                   <UserPlus className="w-3.5 h-3.5" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-heading font-semibold text-[#F2F0F7]">
+                  <h3 className="text-sm font-heading font-semibold text-[#191919] dark:text-[#F2F0F7]">
                     Add Specialist
                   </h3>
-                  <p className="text-[11px] text-[#A3A0B0]">
+                  <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0]">
                     Register an employee for autonomous deliverable routing
                   </p>
                 </div>
               </div>
               <button
                 onClick={() => setShowAddModal(false)}
-                className="text-[#A3A0B0] hover:text-[#F2F0F7] text-sm leading-none p-1 rounded-md transition-colors cursor-pointer"
+                className="text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#F2F0F7] text-sm leading-none p-1 rounded-md transition-colors cursor-pointer"
               >
                 ✕
               </button>
@@ -725,21 +725,21 @@ export default function TeamManagementPage() {
                     <CheckCircle2 className="w-3.5 h-3.5 text-[#45B88A]" />
                     <span>Specialist Added Successfully!</span>
                   </div>
-                  <p className="text-[11px] text-[#A3A0B0]">
+                  <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0]">
                     Share these credentials with your team member so they can sign in to their workbench:
                   </p>
-                  <div className="bg-[#101014] rounded-lg p-3 text-xs font-mono space-y-1 border border-white/[0.08] text-[#F2F0F7]">
+                  <div className="bg-[#F7F6F3] dark:bg-[#101014] rounded-lg p-3 text-xs font-mono space-y-1 border border-black/[0.08] dark:border-white/[0.08] text-[#191919] dark:text-[#F2F0F7]">
                     <div>
-                      <strong className="text-[#A3A0B0]">Email:</strong> {createdCredentials.email}
+                      <strong className="text-[#6B6A65] dark:text-[#A3A0B0]">Email:</strong> {createdCredentials.email}
                     </div>
                     <div>
-                      <strong className="text-[#A3A0B0]">Password:</strong> {createdCredentials.pass}
+                      <strong className="text-[#6B6A65] dark:text-[#A3A0B0]">Password:</strong> {createdCredentials.pass}
                     </div>
                     <div>
-                      <strong className="text-[#A3A0B0]">Role:</strong> {createdCredentials.role}
+                      <strong className="text-[#6B6A65] dark:text-[#A3A0B0]">Role:</strong> {createdCredentials.role}
                     </div>
                     <div>
-                      <strong className="text-[#A3A0B0]">Login URL:</strong>{" "}
+                      <strong className="text-[#6B6A65] dark:text-[#A3A0B0]">Login URL:</strong>{" "}
                       {typeof window !== "undefined" ? window.location.origin : ""}/login
                     </div>
                   </div>
@@ -752,13 +752,13 @@ export default function TeamManagementPage() {
                   </button>
                 </div>
 
-                <div className="flex justify-end gap-2 pt-2 border-t border-white/[0.06]">
+                <div className="flex justify-end gap-2 pt-2 border-t border-black/[0.06] dark:border-white/[0.06]">
                   <button
                     onClick={() => {
                       setCreatedCredentials(null);
                       setShowAddModal(false);
                     }}
-                    className="px-3.5 py-1.5 bg-[#20202A] text-[#F2F0F7] text-xs font-medium rounded-lg hover:bg-[#262630] border border-white/[0.08] transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer"
+                    className="px-3.5 py-1.5 bg-[#EFEFED] dark:bg-[#20202A] text-[#191919] dark:text-[#F2F0F7] text-xs font-medium rounded-lg hover:bg-[#262630] border border-black/[0.08] dark:border-white/[0.08] transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer"
                   >
                     Done
                   </button>
@@ -774,46 +774,46 @@ export default function TeamManagementPage() {
                 )}
 
                 <div>
-                  <label className="block text-xs font-medium text-[#A3A0B0] mb-1">
+                  <label className="block text-xs font-medium text-[#6B6A65] dark:text-[#A3A0B0] mb-1">
                     Full Name
                   </label>
                   <div className="relative">
-                    <User className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#A3A0B0]" />
+                    <User className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#6B6A65] dark:text-[#A3A0B0]" />
                     <input
                       type="text"
                       placeholder="e.g. Liam Vance"
                       value={fullName}
                       onChange={(e) => setFullName(e.target.value)}
-                      className="w-full bg-[#101014] border border-white/[0.08] rounded-lg pl-8.5 pr-3 py-1.5 text-xs text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 focus:outline-none focus:border-[#A78BFA]/50"
+                      className="w-full bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-lg pl-8.5 pr-3 py-1.5 text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]/50"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[#A3A0B0] mb-1">
+                  <label className="block text-xs font-medium text-[#6B6A65] dark:text-[#A3A0B0] mb-1">
                     Email Address *
                   </label>
                   <div className="relative">
-                    <Mail className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#A3A0B0]" />
+                    <Mail className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#6B6A65] dark:text-[#A3A0B0]" />
                     <input
                       type="email"
                       required
                       placeholder="e.g. liam.editor@agency.com"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
-                      className="w-full bg-[#101014] border border-white/[0.08] rounded-lg pl-8.5 pr-3 py-1.5 text-xs text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 focus:outline-none focus:border-[#A78BFA]/50"
+                      className="w-full bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-lg pl-8.5 pr-3 py-1.5 text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]/50"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[#A3A0B0] mb-1">
+                  <label className="block text-xs font-medium text-[#6B6A65] dark:text-[#A3A0B0] mb-1">
                     Specialist Role *
                   </label>
                   <select
                     value={selectedRole}
                     onChange={(e) => setSelectedRole(e.target.value)}
-                    className="w-full bg-[#101014] border border-white/[0.08] rounded-lg px-3 py-1.5 text-xs font-medium text-[#F2F0F7] focus:outline-none focus:border-[#A78BFA]/50 cursor-pointer"
+                    className="w-full bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-lg px-3 py-1.5 text-xs font-medium text-[#191919] dark:text-[#F2F0F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]/50 cursor-pointer"
                   >
                     <option value="editor">Video Editor (Filming, Editing, Sound Design)</option>
                     <option value="writer">
@@ -826,34 +826,34 @@ export default function TeamManagementPage() {
                     <option value="account_manager">Account Manager (Client Relations)</option>
                     <option value="manager">Production Manager (Task Supervision)</option>
                   </select>
-                  <p className="text-[10px] text-[#A3A0B0] mt-1 font-mono">
+                  <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] mt-1 font-mono">
                     Tasks requiring this specialty will be automatically routed to this specialist.
                   </p>
                 </div>
 
                 <div>
-                  <label className="block text-xs font-medium text-[#A3A0B0] mb-1">
+                  <label className="block text-xs font-medium text-[#6B6A65] dark:text-[#A3A0B0] mb-1">
                     Temporary Password
                   </label>
                   <div className="relative">
-                    <Key className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#A3A0B0]" />
+                    <Key className="w-3.5 h-3.5 absolute left-3 top-1/2 -translate-y-1/2 text-[#6B6A65] dark:text-[#A3A0B0]" />
                     <input
                       type="text"
                       value={password}
                       onChange={(e) => setPassword(e.target.value)}
-                      className="w-full bg-[#101014] border border-white/[0.08] rounded-lg pl-8.5 pr-3 py-1.5 text-xs font-mono text-[#F2F0F7] focus:outline-none focus:border-[#A78BFA]/50"
+                      className="w-full bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-lg pl-8.5 pr-3 py-1.5 text-xs font-mono text-[#191919] dark:text-[#F2F0F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]/50"
                     />
                   </div>
-                  <p className="text-[10px] text-[#A3A0B0] mt-1 font-mono">
+                  <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] mt-1 font-mono">
                     If this specialist does not have an account yet, one will be created with this password.
                   </p>
                 </div>
 
-                <div className="flex items-center justify-end gap-2 pt-2.5 border-t border-white/[0.06]">
+                <div className="flex items-center justify-end gap-2 pt-2.5 border-t border-black/[0.06] dark:border-white/[0.06]">
                   <button
                     type="button"
                     onClick={() => setShowAddModal(false)}
-                    className="px-3 py-1.5 text-xs font-medium text-[#A3A0B0] hover:text-[#F2F0F7] cursor-pointer"
+                    className="px-3 py-1.5 text-xs font-medium text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#F2F0F7] cursor-pointer"
                   >
                     Cancel
                   </button>
