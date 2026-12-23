@@ -1990,3 +1990,69 @@ async def sync_task_to_campaign_studio(
         deliverable_id=deliverable.id,
         message="Script and visual directives successfully synchronized to Campaign Studio master plan.",
     )
+
+
+class TaskMetadataGenerateRequest(BaseModel):
+    context_text: str | None = None
+    platform: str | None = "instagram"
+    deliverable_type: str | None = "reel"
+
+
+class TaskMetadataGenerateResponse(BaseModel):
+    titles: list[str]
+    hashtags: list[str]
+
+
+@router.post(
+    "/agencies/{agency_id}/tasks/{task_id}/generate-metadata",
+    response_model=TaskMetadataGenerateResponse,
+)
+async def generate_task_metadata(
+    agency_id: uuid.UUID,
+    task_id: uuid.UUID,
+    payload: TaskMetadataGenerateRequest,
+    _: Membership = Depends(require_agency_member),
+    db: AsyncSession = Depends(get_db),
+) -> TaskMetadataGenerateResponse:
+    """Generate crisp title options and relevant hashtags for a task/deliverable submission."""
+    task = await db.get(Task, task_id)
+    if not task or task.agency_id != agency_id:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Task not found")
+
+    context_bits = [f"Task Title: {task.title}"]
+    desc = getattr(task, "description", None) or getattr(task, "notes", None)
+    if desc:
+        context_bits.append(f"Brief: {str(desc)[:1200]}")
+    if payload.context_text:
+        context_bits.append(f"Draft / Script:\n{payload.context_text[:2500]}")
+
+    from app.core.llm import invoke_structured_llm
+    from app.core.config import settings
+
+    prompt = (
+        f"You are a senior social media strategist for {payload.platform or 'instagram'} "
+        f"({payload.deliverable_type or 'reel'} format).\n\n"
+        f"{chr(10).join(context_bits)}\n\n"
+        "Generate:\n"
+        "1. `titles`: Exactly 3 concise, high-retention, specific titles (no clickbait, no fake stats, 4–9 words each).\n"
+        "2. `hashtags`: Exactly 10 relevant, realistic hashtags starting with `#` (mix of niche, industry, and discovery tags; no spammy tags like #viral or #fyp)."
+    )
+
+    try:
+        result = await invoke_structured_llm(
+            prompt=prompt,
+            schema_class=TaskMetadataGenerateResponse,
+            temperature=0.6,
+            model=settings.CAMPAIGN_EVALUATION_MODEL,
+        )
+        clean_tags = [t if t.startswith("#") else f"#{t.lstrip('#')}" for t in (result.hashtags or []) if t.strip()]
+        return TaskMetadataGenerateResponse(
+            titles=[t.strip() for t in (result.titles or []) if t.strip()][:3],
+            hashtags=clean_tags[:10],
+        )
+    except Exception as exc:
+        logger.warning(f"generate_task_metadata LLM failed: {exc}")
+        raise HTTPException(
+            status_code=status.HTTP_502_BAD_GATEWAY,
+            detail="Could not generate titles & hashtags right now. Please retry.",
+        )

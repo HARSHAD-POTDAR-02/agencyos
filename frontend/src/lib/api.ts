@@ -785,6 +785,17 @@ export const taskApi = {
       body: data,
       token,
     }),
+
+  generateMetadata: (
+    agencyId: string,
+    taskId: string,
+    data: { context_text?: string; platform?: string; deliverable_type?: string },
+    token: string
+  ) =>
+    apiFetch<{ titles: string[]; hashtags: string[] }>(
+      `/agencies/${agencyId}/tasks/${taskId}/generate-metadata`,
+      { method: "POST", body: data, token }
+    ),
 };
 
 export interface ScriptBlock {

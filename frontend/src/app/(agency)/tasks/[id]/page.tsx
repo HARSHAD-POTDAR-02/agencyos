@@ -207,14 +207,53 @@ function getSlaStatus(dueDate: string | null) {
   }
 }
 
-// 5-Stage Linear Lifecycle Stepper
-const PRODUCTION_STAGES = [
-  { id: "backlog", label: "Backlog", statuses: ["backlog"] },
-  { id: "todo", label: "Scripting / Prep", statuses: ["todo"] },
-  { id: "in_progress", label: "In Production", statuses: ["in_progress"] },
-  { id: "review", label: "Review & Quality", statuses: ["internal_review", "client_review", "changes_requested"] },
-  { id: "done", label: "Approved / Done", statuses: ["approved", "done"] },
-];
+// Dynamic 5-Stage Lifecycle Stepper tailored to task_type
+function getProductionStages(taskType?: string | null) {
+  const t = (taskType || "").toLowerCase();
+  if (t.includes("script")) {
+    return [
+      { id: "backlog", label: "Brief", statuses: ["backlog"] },
+      { id: "todo", label: "Drafting", statuses: ["todo"] },
+      { id: "in_progress", label: "Script Ready", statuses: ["in_progress"] },
+      { id: "review", label: "Manager QA", statuses: ["internal_review", "client_review", "changes_requested"] },
+      { id: "done", label: "Script Locked", statuses: ["approved", "done"] },
+    ];
+  }
+  if (t.includes("shoot") || t.includes("video_prod") || t.includes("camera")) {
+    return [
+      { id: "backlog", label: "Shot List", statuses: ["backlog"] },
+      { id: "todo", label: "Shoot Prep", statuses: ["todo"] },
+      { id: "in_progress", label: "Shooting", statuses: ["in_progress"] },
+      { id: "review", label: "Footage Review", statuses: ["internal_review", "client_review", "changes_requested"] },
+      { id: "done", label: "Uploaded", statuses: ["approved", "done"] },
+    ];
+  }
+  if (t.includes("edit")) {
+    return [
+      { id: "backlog", label: "Raw Footage", statuses: ["backlog"] },
+      { id: "todo", label: "Cut Prep", statuses: ["todo"] },
+      { id: "in_progress", label: "Editing", statuses: ["in_progress"] },
+      { id: "review", label: "Quality Review", statuses: ["internal_review", "client_review", "changes_requested"] },
+      { id: "done", label: "Ready to Post", statuses: ["approved", "done"] },
+    ];
+  }
+  if (t.includes("design") || t.includes("graphic") || t.includes("carousel")) {
+    return [
+      { id: "backlog", label: "Concept", statuses: ["backlog"] },
+      { id: "todo", label: "Layout Prep", statuses: ["todo"] },
+      { id: "in_progress", label: "Designing", statuses: ["in_progress"] },
+      { id: "review", label: "Visual Review", statuses: ["internal_review", "client_review", "changes_requested"] },
+      { id: "done", label: "Approved", statuses: ["approved", "done"] },
+    ];
+  }
+  return [
+    { id: "backlog", label: "Brief", statuses: ["backlog"] },
+    { id: "todo", label: "Prep", statuses: ["todo"] },
+    { id: "in_progress", label: "In Progress", statuses: ["in_progress"] },
+    { id: "review", label: "Review", statuses: ["internal_review", "client_review", "changes_requested"] },
+    { id: "done", label: "Done", statuses: ["approved", "done"] },
+  ];
+}
 
 function parseScriptIntoSceneBlocks(
   text: string,
@@ -305,7 +344,7 @@ function TaskWorkspaceContent() {
   const params = useParams();
   const taskId = (params?.id as string) || "";
 
-  const { user, token, activeAgencyId, agencies } = useAuth();
+  const { user, token, activeAgencyId, agencies, currentRole } = useAuth();
   const effectiveAgencyId = activeAgencyId || (agencies.length > 0 ? agencies[0].agency_id : null);
   const currentMembership = agencies.find((a) => a.agency_id === effectiveAgencyId);
 
@@ -488,6 +527,60 @@ function TaskWorkspaceContent() {
   const [previewContent, setPreviewContent] = useState<string | null>(null);
   const [previewLoading, setPreviewLoading] = useState(false);
   const [copiedBrief, setCopiedBrief] = useState(false);
+
+  // Role-focused workbench toggle & Undo Approval & AI Title/Hashtag Generator
+  const [showFullWorkbench, setShowFullWorkbench] = useState(false);
+  const [revertingApproval, setRevertingApproval] = useState(false);
+  const [generatingMetadata, setGeneratingMetadata] = useState(false);
+  const [aiTitles, setAiTitles] = useState<string[]>([]);
+  const [aiHashtags, setAiHashtags] = useState<string[]>([]);
+
+  const handleGenerateMetadata = async () => {
+    if (!effectiveAgencyId || !token || !task) return;
+    setGeneratingMetadata(true);
+    setNotification(null);
+    try {
+      const contextText = [
+        scriptBlocks.map((b) => b.spoken_words).filter(Boolean).join("\n"),
+        task.storyboard_text || "",
+        task.campaign_objective || "",
+      ]
+        .filter(Boolean)
+        .join("\n\n");
+      const res = await taskApi.generateMetadata(
+        effectiveAgencyId,
+        task.id,
+        {
+          context_text: contextText || task.title,
+          platform: task.platform || "instagram",
+          deliverable_type: task.deliverable_type || "reel",
+        },
+        token
+      );
+      setAiTitles(res.titles || []);
+      setAiHashtags(res.hashtags || []);
+    } catch (err: any) {
+      setNotification({ type: "error", text: err?.message || "Failed to generate titles & hashtags." });
+    } finally {
+      setGeneratingMetadata(false);
+    }
+  };
+
+  const handleUndoApproval = async () => {
+    if (!effectiveAgencyId || !token || !task) return;
+    if (!window.confirm("Move this approved task back to Internal Review so it can be edited or re-reviewed?")) return;
+    setRevertingApproval(true);
+    setNotification(null);
+    try {
+      await taskApi.update(effectiveAgencyId, task.id, { status: "internal_review" }, token);
+      await loadTask();
+      setNotification({ type: "success", text: "Approval undone. Task moved back to Internal Review." });
+    } catch (err: any) {
+      setNotification({ type: "error", text: err?.message || "Could not undo approval." });
+    } finally {
+      setRevertingApproval(false);
+    }
+  };
   const [copiedStoryboard, setCopiedStoryboard] = useState(false);
 
   // AI Specialist Drawer State
@@ -1213,8 +1306,14 @@ function TaskWorkspaceContent() {
   const isApproved = ["approved", "done"].includes(task.status);
   const sla = getSlaStatus(task.due_date);
 
-  // Stepper active index
-  const currentStageIndex = PRODUCTION_STAGES.findIndex((stage) =>
+  // Role-focused default visibility (Admin/Manager & Editors stay focused; Scriptwriters see Teleprompter by default)
+  const isScriptTask = (task.task_type || "").toLowerCase().includes("script") || (task.task_type || "").toLowerCase().includes("copy");
+  const isScriptwriterRole = (currentRole || "").toLowerCase().includes("script") || (currentRole || "").toLowerCase().includes("copy");
+  const showScriptStudio = showFullWorkbench || (isScriptTask && (!isManagerOrOwner || isScriptwriterRole));
+
+  // Dynamic Stepper active index
+  const productionStages = getProductionStages(task.task_type);
+  const currentStageIndex = productionStages.findIndex((stage) =>
     stage.statuses.includes(task.status)
   );
 
@@ -1349,7 +1448,7 @@ function TaskWorkspaceContent() {
         {/* ── Linear Lifecycle Progress Stepper ── */}
         <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-4 shadow-xs bg-white dark:bg-[#13131A]">
           <div className="flex items-center justify-between gap-2 overflow-x-auto pb-1">
-            {PRODUCTION_STAGES.map((st, idx) => {
+            {productionStages.map((st, idx) => {
               const isPast = currentStageIndex > idx;
               const isCurrent = currentStageIndex === idx;
 
@@ -1379,7 +1478,7 @@ function TaskWorkspaceContent() {
                       {st.label}
                     </span>
                   </div>
-                  {idx < PRODUCTION_STAGES.length - 1 && (
+                  {idx < productionStages.length - 1 && (
                     <div
                       className={`flex-1 h-[2px] mx-2 rounded-full hidden sm:block ${
                         isPast ? "bg-[#45B88A]/60" : "bg-black/[0.08] dark:bg-white/[0.08]"
@@ -1425,9 +1524,30 @@ function TaskWorkspaceContent() {
                 className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#45B88A] hover:bg-[#52c595] text-[#101014] text-xs font-bold transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 shadow-xs cursor-pointer"
               >
                 <Check className="w-3.5 h-3.5 stroke-[2.5]" />
-                <span>Approve Submission</span>
+                <span>Approve Step &amp; Unlock Next</span>
               </button>
             </div>
+          </div>
+        )}
+
+        {/* ── Final Approval Completed Banner (No Approve/Revision buttons shown; Undo available) ── */}
+        {isApproved && (
+          <div className="surface-card border border-emerald-500/30 bg-emerald-500/5 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5 text-xs text-emerald-700 dark:text-[#45B88A] font-medium">
+              <CheckCircle2 className="w-4 h-4 shrink-0" />
+              <span>This task step is approved and locked. No further review or revision is required.</span>
+            </div>
+            {isManagerOrOwner && (
+              <button
+                type="button"
+                disabled={revertingApproval}
+                onClick={handleUndoApproval}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#191919] dark:hover:text-[#F2F0F7] bg-[#EFEFED] dark:bg-[#20202A] border border-black/[0.08] dark:border-white/[0.08] cursor-pointer shrink-0 disabled:opacity-50"
+              >
+                <RotateCcw className="w-3 h-3" />
+                <span>{revertingApproval ? "Reverting..." : "Undo Approval / Move Back"}</span>
+              </button>
+            )}
           </div>
         )}
 
@@ -1456,681 +1576,6 @@ function TaskWorkspaceContent() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* ── Left Column (Main Workspace, 8 cols) ── */}
           <div className="lg:col-span-8 space-y-6">
-            {/* Creative Brief Card */}
-            <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-5 space-y-4 shadow-xs">
-              <div className="flex items-center justify-between border-b border-black/[0.06] dark:border-white/[0.06] pb-3">
-                <div className="flex items-center gap-2">
-                  <Sparkles className="w-3.5 h-3.5 text-[#A78BFA]" />
-                  <span className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] uppercase tracking-wider">
-                    Creative Brief & Context
-                  </span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-mono font-medium px-2 py-0.5 rounded-md bg-[#A78BFA]/10 text-[#A78BFA] border border-[#A78BFA]/30 uppercase">
-                    {task.platform} • {task.deliverable_type}
-                  </span>
-                  <button
-                    onClick={() =>
-                      copyToClipboard(
-                        `Campaign: ${task.campaign_title}\nObjective: ${task.campaign_objective}\nBrand Voice: ${task.brand_voice}`,
-                        "brief"
-                      )
-                    }
-                    className="p-1 rounded-md text-[#71717A] hover:text-[#F2F0F7] transition-colors"
-                    title="Copy brief to clipboard"
-                  >
-                    {copiedBrief ? (
-                      <Check className="w-3.5 h-3.5 text-[#45B88A]" />
-                    ) : (
-                      <Copy className="w-3.5 h-3.5" />
-                    )}
-                  </button>
-                </div>
-              </div>
-
-              <div className="space-y-3.5 text-xs">
-                <div>
-                  <span className="text-[#6B6A65] dark:text-[#A3A0B0] block font-medium mb-1">Campaign Objective</span>
-                  <p className="text-[#191919] dark:text-[#F2F0F7] leading-relaxed bg-[#F7F6F3] dark:bg-[#101014] p-3 rounded-xl border border-black/[0.06] dark:border-white/[0.06]">
-                    {task.campaign_objective ||
-                      "Promote campaign deliverables and drive target audience engagement."}
-                  </p>
-                </div>
-
-                {task.brand_voice && (
-                  <div>
-                    <span className="text-[#6B6A65] dark:text-[#A3A0B0] block font-medium mb-1">
-                      Brand Voice & Guidelines
-                    </span>
-                    <p className="text-[#191919] dark:text-[#F2F0F7] leading-relaxed bg-[#F7F6F3] dark:bg-[#101014] p-3 rounded-xl border border-black/[0.06] dark:border-white/[0.06]">
-                      {task.brand_voice}
-                    </p>
-                  </div>
-                )}
-
-                {task.target_audience && task.target_audience.length > 0 && (
-                  <div>
-                    <span className="text-[#6B6A65] dark:text-[#A3A0B0] block font-medium mb-1.5">Target Audience</span>
-                    <div className="flex flex-wrap gap-1.5">
-                      {task.target_audience.map((aud, idx) => (
-                        <span
-                          key={idx}
-                          className="px-2 py-0.5 rounded-md bg-[#EFEFED] dark:bg-[#20202A] border border-black/[0.06] dark:border-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0] text-[11px] font-mono"
-                        >
-                          {aud}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </div>
-            </div>
-
-            {/* Storyboard & Work Instructions Card */}
-            <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-5 space-y-3 shadow-xs">
-              <div className="flex items-center justify-between border-b border-black/[0.06] dark:border-white/[0.06] pb-3">
-                <div className="flex items-center gap-2">
-                  <Film className="w-3.5 h-3.5 text-[#2383E2] dark:text-[#A78BFA]" />
-                  <span className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] uppercase tracking-wider">
-                    Storyboard &amp; Script Directions
-                  </span>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">Architect Specs</span>
-                  {task.storyboard_text && (
-                    <button
-                      onClick={() => copyToClipboard(task.storyboard_text || "", "storyboard")}
-                      className="p-1 rounded-md text-[#6B6A65] hover:text-[#191919] dark:text-[#71717A] dark:hover:text-[#F2F0F7] transition-colors"
-                      title="Copy storyboard"
-                    >
-                      {copiedStoryboard ? (
-                        <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-[#45B88A]" />
-                      ) : (
-                        <Copy className="w-3.5 h-3.5" />
-                      )}
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              {task.storyboard_text ? (
-                <div className="space-y-2">
-                  <div className="max-h-[380px] overflow-y-auto bg-[#F7F6F3] dark:bg-[#0D0D12] p-4 rounded-xl border border-black/[0.08] dark:border-white/[0.08] text-xs leading-relaxed select-text shadow-inner">
-                    <MarkdownRenderer content={task.storyboard_text} />
-                  </div>
-                </div>
-              ) : (
-                <p className="text-xs text-[#6B6A65] dark:text-[#71717A] italic py-3 font-mono">
-                  No formal storyboard attached to this deliverable.
-                </p>
-              )}
-            </div>
-
-            {/* ── TRACK 4: VIRAL TELEPROMPTER & SCRIPT PRECISION STUDIO ── */}
-            <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-5 space-y-5 shadow-xs bg-white dark:bg-[#13131A]">
-              {/* Studio Header & Actions */}
-              <div className="flex flex-col gap-3.5 border-b border-black/[0.06] dark:border-white/[0.06] pb-4">
-                <div className="flex items-start gap-2.5">
-                  <div className="w-7 h-7 rounded-lg bg-[#2383E2]/10 dark:bg-[#A78BFA]/10 border border-[#2383E2]/30 dark:border-[#A78BFA]/30 flex items-center justify-center shrink-0 mt-0.5">
-                    <Mic className="w-3.5 h-3.5 text-[#2383E2] dark:text-[#A78BFA]" />
-                  </div>
-                  <div className="min-w-0">
-                    <h3 className="text-sm font-heading font-bold text-[#191919] dark:text-[#F2F0F7] flex flex-wrap items-center gap-2">
-                      <span>Viral Teleprompter &amp; Script Studio</span>
-                      <span className="px-2 py-0.5 rounded-full text-[11px] font-mono font-bold whitespace-nowrap bg-[#2383E2]/10 text-[#2383E2] border border-[#2383E2]/30 dark:bg-[#A78BFA]/10 dark:text-[#A78BFA] dark:border-[#A78BFA]/30 uppercase">
-                        Precision Pacing
-                      </span>
-                    </h3>
-                    <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] mt-0.5">
-                      Structured scene beats, speaking duration pacing &amp; bi-directional Campaign Studio synchronization.
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between gap-2 flex-wrap">
-                  {/* Target Duration Selector */}
-                  <div className="flex items-center gap-1.5 bg-[#FBFBFA] dark:bg-[#20202A] px-2.5 py-1.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] text-xs font-mono text-[#191919] dark:text-[#F2F0F7]">
-                    <Timer className="w-3.5 h-3.5 text-[#6B6A65] dark:text-[#A3A0B0]" />
-                    <span className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0]">Target:</span>
-                    <select
-                      value={targetDuration}
-                      onChange={(e) => setTargetDuration(Number(e.target.value))}
-                      className="bg-transparent text-[#191919] dark:text-[#F2F0F7] font-bold text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 cursor-pointer"
-                    >
-                      <option value={15} className="bg-white dark:bg-[#20202A] text-[#191919] dark:text-[#F2F0F7]">15s (Flash)</option>
-                      <option value={30} className="bg-white dark:bg-[#20202A] text-[#191919] dark:text-[#F2F0F7]">30s (Standard)</option>
-                      <option value={45} className="bg-white dark:bg-[#20202A] text-[#191919] dark:text-[#F2F0F7]">45s (Extended)</option>
-                      <option value={60} className="bg-white dark:bg-[#20202A] text-[#191919] dark:text-[#F2F0F7]">60s (Long)</option>
-                    </select>
-                  </div>
-
-                  {/* Fullscreen Teleprompter Button */}
-                  <button
-                    onClick={() => {
-                      setTeleprompterPlaying(false);
-                      setTeleprompterModalOpen(true);
-                    }}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#EFEFED] hover:bg-[#E5E5E2] text-[#191919] dark:bg-[#20202A] dark:hover:bg-[#2a2a38] dark:text-[#F2F0F7] text-xs font-semibold border border-black/[0.1] dark:border-white/[0.08] transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer shadow-xs"
-                    title="Open Fullscreen Teleprompter for Recording"
-                  >
-                    <Maximize2 className="w-3.5 h-3.5 text-[#191919] dark:text-[#A78BFA]" />
-                    <span>Teleprompter Mode</span>
-                  </button>
-
-                  {/* Sync to Campaign Studio */}
-                  <button
-                    onClick={handleSyncToStudio}
-                    disabled={syncingStudio}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#2383E2]/10 hover:bg-[#2383E2]/20 text-[#2383E2] border border-[#2383E2]/30 dark:bg-[#A78BFA]/10 dark:hover:bg-[#A78BFA]/20 dark:text-[#A78BFA] dark:border-[#A78BFA]/30 text-xs font-bold transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer disabled:opacity-50"
-                    title="Push updated script & hook back to Campaign Studio plan"
-                  >
-                    {syncingStudio ? (
-                      <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-                    ) : (
-                      <Layers className="w-3.5 h-3.5" />
-                    )}
-                    <span>Sync to Studio</span>
-                  </button>
-
-                  {/* Copy Scenes to Submission Draft Form */}
-                  <button
-                    onClick={handleCopyScenesToSubmission}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FBFBFA] hover:bg-[#F1F1EF] text-[#2383E2] border border-[#2383E2]/30 dark:bg-[#20202A] dark:hover:bg-[#2c2c3b] dark:text-[#69A9D8] dark:border-[#69A9D8]/30 text-xs font-semibold transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer shadow-xs"
-                    title="Populate submission draft form below with current teleprompter scenes"
-                  >
-                    <CornerDownLeft className="w-3.5 h-3.5" />
-                    <span>Copy to Draft</span>
-                  </button>
-
-                  {/* Save Script */}
-                  <button
-                    onClick={handleSaveScriptBlocks}
-                    disabled={savingScript}
-                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#191919] hover:bg-[#2e2e2e] text-white dark:bg-[#A78BFA] dark:hover:bg-[#906fe7] dark:text-[#101014] text-xs font-bold transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 shadow-xs cursor-pointer disabled:opacity-50"
-                  >
-                    {savingScript ? (
-                      <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-                    ) : (
-                      <Check className="w-3.5 h-3.5 stroke-[2.5]" />
-                    )}
-                    <span>Save Script</span>
-                  </button>
-                </div>
-              </div>
-
-              {/* ── Live Speaking Duration & Word-Count Meter Bar ── */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                {/* Total Words & Speaking Speed */}
-                <div className="bg-[#FBFBFA] dark:bg-[#101014] border border-black/[0.06] dark:border-white/[0.06] rounded-xl p-3.5 space-y-1">
-                  <div className="flex items-center justify-between text-[#6B6A65] dark:text-[#A3A0B0] text-[11px] font-mono">
-                    <span>Word Count & Pacing</span>
-                    <span className="text-[#2383E2] dark:text-[#A78BFA] font-bold">~140 WPM</span>
-                  </div>
-                  <div className="flex items-baseline gap-2">
-                    <span className="text-xl font-heading font-extrabold text-[#191919] dark:text-[#F2F0F7]">{liveTotalWords}</span>
-                    <span className="text-xs text-[#6B6A65] dark:text-[#A3A0B0]">spoken words</span>
-                  </div>
-                  <p className="text-[11px] text-[#9B9A97] dark:text-[#71717A] font-mono">
-                    Standard viral short-form pace: ~2.3 words/sec
-                  </p>
-                </div>
-
-                {/* Estimated Duration vs Target Gauge */}
-                <div className="bg-[#FBFBFA] dark:bg-[#101014] border border-black/[0.06] dark:border-white/[0.06] rounded-xl p-3.5 space-y-1.5">
-                  <div className="flex items-center justify-between text-[#6B6A65] dark:text-[#A3A0B0] text-[11px] font-mono">
-                    <span>Duration vs Target</span>
-                    <span className={`font-bold ${liveSpeakingSec > targetDuration ? "text-[#E16F7B]" : "text-[#45B88A]"}`}>
-                      {liveSpeakingSec}s / {targetDuration}s
-                    </span>
-                  </div>
-                  {/* Progress Bar */}
-                  <div className="w-full bg-black/[0.08] dark:bg-[#20202A] h-2 rounded-full overflow-hidden">
-                    <div
-                      className={`h-full transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-300 ${
-                        liveSpeakingSec > targetDuration
-                          ? "bg-[#E16F7B]"
-                          : liveSpeakingSec >= targetDuration * 0.8
-                          ? "bg-[#45B88A]"
-                          : "bg-[#2383E2]"
-                      }`}
-                      style={{ width: `${Math.min(100, targetDuration > 0 ? (liveSpeakingSec / targetDuration) * 100 : 0)}%` }}
-                    />
-                  </div>
-                  <div className="flex items-center justify-between text-[11px] font-mono">
-                    <span className="text-[#6B6A65] dark:text-[#A3A0B0]">{pacingLabel}</span>
-                    <span className="text-[#9B9A97] dark:text-[#71717A]">
-                      {targetDuration - liveSpeakingSec >= 0 ? `${targetDuration - liveSpeakingSec}s remaining` : `${liveSpeakingSec - targetDuration}s over target`}
-                    </span>
-                  </div>
-                </div>
-
-                {/* Hook Retention Score */}
-                <div className={`border rounded-xl p-3.5 space-y-1 ${
-                  liveHookWords > 15
-                    ? "bg-[#E16F7B]/10 border-[#E16F7B]/30"
-                    : liveHookWords >= 12
-                    ? "bg-[#E5AA58]/10 border-[#E5AA58]/30"
-                    : "bg-[#45B88A]/10 border-[#45B88A]/30"
-                }`}>
-                  <div className="flex items-center justify-between text-[11px] font-mono">
-                    <span className="font-semibold flex items-center gap-1">
-                      <Flame className={`w-3.5 h-3.5 ${liveHookWords > 15 ? "text-[#E16F7B]" : liveHookWords >= 12 ? "text-[#E5AA58]" : "text-[#45B88A]"}`} />
-                      <span>Hook Retention</span>
-                    </span>
-                    <span className={`font-bold ${liveHookWords > 15 ? "text-[#E16F7B]" : liveHookWords >= 12 ? "text-[#E5AA58]" : "text-[#45B88A]"}`}>
-                      {liveHookWords} words (Scene 1)
-                    </span>
-                  </div>
-                  <p className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] pt-0.5">
-                    {liveHookWords === 0
-                      ? "No hook written yet"
-                      : liveHookWords <= 12
-                      ? "✓ High 3s Retention (<12 words)"
-                      : liveHookWords <= 15
-                      ? "⚠ Borderline Retention (12–15 words)"
-                      : "🚨 High Drop-Off Risk (>15 words)"}
-                  </p>
-                  <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] leading-tight">
-                    {liveHookWords <= 12 ? "Viewers make stay/swipe decisions in 1.5s." : "Hooks over 15 words suffer ~40% viewer drop-off."}
-                  </p>
-                </div>
-              </div>
-
-              {/* Hook Warning Banner (Alert if exceeds 15 words) */}
-              {liveHookWarning && (
-                <div className={`p-3 rounded-xl border flex items-start gap-2.5 text-xs ${
-                  liveHookWords > 15
-                    ? "bg-[#E16F7B]/10 border-[#E16F7B]/30 text-[#E16F7B]"
-                    : "bg-[#E5AA58]/10 border-[#E5AA58]/30 text-[#E5AA58]"
-                }`}>
-                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-                  <div className="space-y-0.5">
-                    <span className="font-bold block">Hook Length Warning (Viewer Retention Guardrail):</span>
-                    <p className="text-[#191919] dark:text-[#F2F0F7] leading-relaxed">{liveHookWarning}</p>
-                  </div>
-                </div>
-              )}
-
-              {/* ── Scene-by-Scene Structured Teleprompter Blocks ── */}
-              <div className="space-y-3 pt-1">
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono font-bold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider">
-                    Structured Scene Beats ({scriptBlocks.length} Scenes)
-                  </span>
-                  <button
-                    onClick={handleAddScene}
-                    className="inline-flex items-center gap-1 text-[11px] font-mono text-[#2383E2] hover:text-[#1D6FBF] dark:text-[#A78BFA] dark:hover:text-[#c4b5fd] transition-colors cursor-pointer"
-                  >
-                    <Plus className="w-3.5 h-3.5" /> Add Scene Take
-                  </button>
-                </div>
-
-                <div className="space-y-3">
-                  {scriptBlocks.map((block, idx) => {
-                    const sceneWords = block.spoken_words.trim().split(/\s+/).filter(Boolean).length;
-                    const sceneDuration = Math.max(2, Math.round((sceneWords / 140) * 60));
-
-                    return (
-                      <div
-                        key={block.id}
-                        className="bg-[#FBFBFA] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] hover:border-[#2383E2]/40 dark:hover:border-[#A78BFA]/30 rounded-xl p-4 space-y-3 transition-colors shadow-xs"
-                      >
-                        {/* Scene Header */}
-                        <div className="flex items-center justify-between gap-2 flex-wrap border-b border-black/[0.06] dark:border-white/[0.04] pb-2.5">
-                          <div className="flex items-center gap-2">
-                            <span className="w-6 h-6 rounded-md bg-white dark:bg-[#20202A] text-[#191919] dark:text-[#A78BFA] font-mono font-bold text-xs flex items-center justify-center border border-black/[0.08] dark:border-white/[0.06]">
-                              {idx + 1}
-                            </span>
-                            <input
-                              type="text"
-                              value={block.title}
-                              onChange={(e) => handleUpdateScene(block.id, "title", e.target.value)}
-                              className="bg-transparent text-xs font-bold text-[#191919] dark:text-[#F2F0F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 hover:border-b border-black/[0.2] dark:border-white/[0.2] py-0.5"
-                            />
-                          </div>
-
-                          <div className="flex items-center gap-2">
-                            <span className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] bg-white dark:bg-[#20202A] px-2 py-0.5 rounded-md border border-black/[0.08] dark:border-white/[0.06]">
-                              {sceneWords} words • ~{sceneDuration}s
-                            </span>
-                            {scriptBlocks.length > 1 && (
-                              <button
-                                onClick={() => handleDeleteScene(block.id)}
-                                className="p-1 rounded-md text-[#9B9A97] dark:text-[#71717A] hover:text-[#E16F7B] transition-colors cursor-pointer"
-                                title="Delete Scene"
-                              >
-                                <Trash2 className="w-3.5 h-3.5" />
-                              </button>
-                            )}
-                          </div>
-                        </div>
-
-                        {/* Scene Fields Grid */}
-                        <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
-                          {/* Spoken Dialogue (Col 7) */}
-                          <div className="md:col-span-7 space-y-1">
-                            <label className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase font-semibold flex items-center gap-1">
-                              <Mic className="w-3 h-3 text-[#2383E2] dark:text-[#A78BFA]" />
-                              <span>Spoken Words / Voiceover</span>
-                            </label>
-                            <textarea
-                              rows={3}
-                              value={block.spoken_words}
-                              onChange={(e) => handleUpdateScene(block.id, "spoken_words", e.target.value)}
-                              placeholder="What the creator / voiceover actually says word-for-word..."
-                              className="w-full bg-white dark:bg-[#0D0D12] text-xs text-[#191919] dark:text-[#F2F0F7] font-mono p-3 rounded-lg border border-black/[0.08] dark:border-white/[0.08] focus:border-[#2383E2] dark:focus:border-[#A78BFA] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 resize-y leading-relaxed placeholder-[#9B9A97] dark:placeholder-[#71717A]"
-                            />
-                          </div>
-
-                          {/* Visual Directive & Audio Notes (Col 5) */}
-                          <div className="md:col-span-5 space-y-2">
-                            <div className="space-y-1">
-                              <label className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase font-semibold flex items-center gap-1">
-                                <Film className="w-3 h-3 text-[#2383E2] dark:text-[#69A9D8]" />
-                                <span>Visual Cue & B-Roll</span>
-                              </label>
-                              <input
-                                type="text"
-                                value={block.visual_cue || ""}
-                                onChange={(e) => handleUpdateScene(block.id, "visual_cue", e.target.value)}
-                                placeholder="Camera angle, split screen, graphic overlay..."
-                                className="w-full bg-white dark:bg-[#0D0D12] text-[11px] text-[#191919] dark:text-[#F2F0F7] px-3 py-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] focus:border-[#2383E2] dark:focus:border-[#69A9D8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 placeholder-[#9B9A97]"
-                              />
-                            </div>
-
-                            <div className="space-y-1">
-                              <label className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase font-semibold flex items-center gap-1">
-                                <Sparkles className="w-3 h-3 text-[#E5AA58]" />
-                                <span>Audio & SFX Notes</span>
-                              </label>
-                              <input
-                                type="text"
-                                value={block.audio_notes || ""}
-                                onChange={(e) => handleUpdateScene(block.id, "audio_notes", e.target.value)}
-                                placeholder="Tension build, riser, chime, upbeat rhythm..."
-                                className="w-full bg-white dark:bg-[#0D0D12] text-[11px] text-[#191919] dark:text-[#F2F0F7] px-3 py-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] focus:border-[#E5AA58] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 placeholder-[#9B9A97]"
-                              />
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
-              </div>
-            </div>
-
-            {/* ── IN-TASK PRODUCTION CHECKLISTS / SUBTASKS ── */}
-            <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-5 space-y-4 shadow-xs">
-              {/* Checklist Header */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-black/[0.06] dark:border-white/[0.06] pb-3">
-                <div className="flex items-center gap-2">
-                  <ListChecks className="w-4 h-4 text-[#A78BFA]" />
-                  <span className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] uppercase tracking-wider">
-                    Production Checklists & Quality Subtasks
-                  </span>
-                </div>
-
-                {/* Filter Pills */}
-                <div className="flex items-center gap-1 bg-[#EFEFED] dark:bg-[#20202A] p-0.5 rounded-xl border border-black/[0.06] dark:border-white/[0.06] text-xs">
-                  {(["all", "scripting", "editing"] as const).map((stage) => (
-                    <button
-                      key={stage}
-                      onClick={() => setChecklistFilter(stage)}
-                      className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 capitalize cursor-pointer ${
-                        checklistFilter === stage
-                          ? "bg-[#A78BFA] text-[#101014] font-bold shadow-xs"
-                          : "text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#F2F0F7]"
-                      }`}
-                    >
-                      {stage === "all" ? "All Stages" : stage}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Progress Bar */}
-              {checklists.length > 0 && (
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between text-xs font-mono">
-                    <span className="text-[#6B6A65] dark:text-[#A3A0B0]">
-                      Completed: {checklists.filter((c) => c.completed).length} / {checklists.length} Subtasks
-                    </span>
-                    <span className="font-bold text-[#A78BFA]">
-                      {Math.round((checklists.filter((c) => c.completed).length / checklists.length) * 100)}%
-                    </span>
-                  </div>
-                  <div className="w-full bg-[#EFEFED] dark:bg-[#20202A] h-2 rounded-full overflow-hidden">
-                    <div
-                      className="bg-gradient-to-r from-[#A78BFA] to-[#45B88A] h-full transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-300"
-                      style={{
-                        width: `${(checklists.filter((c) => c.completed).length / checklists.length) * 100}%`,
-                      }}
-                    />
-                  </div>
-                </div>
-              )}
-
-              {/* Checklist Items List */}
-              <div className="space-y-2">
-                {checklists
-                  .filter((c) => checklistFilter === "all" || c.stage === checklistFilter)
-                  .map((item) => (
-                    <div
-                      key={item.id}
-                      onClick={() => handleToggleChecklist(item.id)}
-                      className={`flex items-center justify-between p-3 rounded-xl border transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer select-none ${
-                        item.completed
-                          ? "bg-[#101014]/60 border-white/[0.04] opacity-70"
-                          : "bg-[#F7F6F3] dark:bg-[#101014] border-black/[0.08] dark:border-white/[0.08] hover:border-[#A78BFA]/40"
-                      }`}
-                    >
-                      <div className="flex items-center gap-3">
-                        <div
-                          className={`w-5 h-5 rounded-md flex items-center justify-center transition-colors border ${
-                            item.completed
-                              ? "bg-[#45B88A] border-[#45B88A] text-[#101014]"
-                              : "bg-[#EFEFED] dark:bg-[#20202A] border-white/[0.12] text-transparent hover:border-[#A78BFA]"
-                          }`}
-                        >
-                          <Check className="w-3.5 h-3.5 stroke-[3]" />
-                        </div>
-                        <span
-                          className={`text-xs ${
-                            item.completed
-                              ? "line-through text-[#71717A]"
-                              : "text-[#191919] dark:text-[#F2F0F7] font-medium"
-                          }`}
-                        >
-                          {item.text}
-                        </span>
-                      </div>
-
-                      <span className="text-[11px] font-mono uppercase px-2 py-0.5 rounded-md bg-[#EFEFED] dark:bg-[#20202A] text-[#6B6A65] dark:text-[#A3A0B0] border border-black/[0.06] dark:border-white/[0.06]">
-                        {item.stage}
-                      </span>
-                    </div>
-                  ))}
-              </div>
-
-              {/* Add Custom Subtask Form */}
-              <form onSubmit={handleAddChecklistItem} className="flex items-center gap-2 pt-2">
-                <input
-                  type="text"
-                  value={newChecklistText}
-                  onChange={(e) => setNewChecklistText(e.target.value)}
-                  placeholder="Add a new production subtask (e.g. Export 9:16 vertical crop)..."
-                  className="flex-1 bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] px-3.5 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:border-[#A78BFA] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40"
-                />
-                <select
-                  value={newChecklistStage}
-                  onChange={(e) => setNewChecklistStage(e.target.value as any)}
-                  className="bg-[#EFEFED] dark:bg-[#20202A] text-[#6B6A65] dark:text-[#A3A0B0] text-xs font-mono px-3 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 cursor-pointer"
-                >
-                  <option value="scripting">Scripting</option>
-                  <option value="editing">Editing</option>
-                  <option value="qa">QA Review</option>
-                </select>
-                <button
-                  type="submit"
-                  aria-label="Add subtask"
-                  className="px-3.5 py-2 rounded-xl bg-[#EFEFED] dark:bg-[#20202A] hover:bg-[#A78BFA] hover:text-[#101014] text-xs font-bold text-[#191919] dark:text-[#F2F0F7] border border-black/[0.08] dark:border-white/[0.08] transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer shrink-0"
-                >
-                  <Plus className="w-3.5 h-3.5" />
-                </button>
-              </form>
-            </div>
-
-            {/* Version History & Submissions Accordion */}
-            <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-5 space-y-4 shadow-xs">
-              <div className="flex items-center justify-between border-b border-black/[0.06] dark:border-white/[0.06] pb-3">
-                <div className="flex items-center gap-2">
-                  <Layers className="w-3.5 h-3.5 text-[#A78BFA]" />
-                  <span className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] uppercase tracking-wider">
-                    Content Versions ({task.submissions.length})
-                  </span>
-                </div>
-                <span className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">Immutable Review Pipeline</span>
-              </div>
-
-              {task.submissions.length === 0 ? (
-                <div className="p-8 text-center border border-dashed border-black/[0.08] dark:border-white/[0.08] rounded-2xl space-y-2 bg-[#101014]/60">
-                  <FileText className="w-8 h-8 text-[#71717A] mx-auto" />
-                  <p className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7]">No versions submitted yet.</p>
-                  <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0]">
-                    Use the submission form below to deliver the first version.
-                  </p>
-                </div>
-              ) : (
-                <div className="space-y-3">
-                  {task.submissions.map((sub) => {
-                    const isApprovedVer = sub.approval_status === "approved";
-                    const isChangesReq = sub.approval_status === "changes_requested";
-
-                    return (
-                      <div
-                        key={sub.id}
-                        className="bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl p-4 space-y-3 transition-colors hover:border-[#A78BFA]/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
-                      >
-                        <div className="flex items-center justify-between gap-2 flex-wrap">
-                          <div className="flex items-center gap-2.5">
-                            <span className="w-7 h-7 rounded-lg bg-[#EFEFED] dark:bg-[#20202A] text-[#A78BFA] border border-black/[0.08] dark:border-white/[0.08] font-mono font-bold text-xs flex items-center justify-center">
-                              v{sub.version_number}
-                            </span>
-                            <div>
-                              <span className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] block">
-                                {sub.file_name}
-                              </span>
-                              <span className="text-[11px] font-mono text-[#71717A]">
-                                {new Date(sub.created_at).toLocaleString()} •{" "}
-                                {sub.file_size_bytes
-                                  ? `${Math.round(sub.file_size_bytes / 1024)} KB`
-                                  : "Asset"}
-                              </span>
-                            </div>
-                          </div>
-
-                          <div className="flex items-center gap-2">
-                            {isApprovedVer && (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-[#45B88A]/10 text-[#45B88A] border border-[#45B88A]/30 uppercase">
-                                <CheckCircle2 className="w-3 h-3 text-[#45B88A]" /> Approved
-                              </span>
-                            )}
-                            {isChangesReq && (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-[#E5AA58]/10 text-[#E5AA58] border border-[#E5AA58]/30 uppercase">
-                                <AlertTriangle className="w-3 h-3 text-[#E5AA58]" /> Revision Needed
-                              </span>
-                            )}
-
-                            <button
-                              onClick={() => openPreview(sub)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EFEFED] dark:bg-[#20202A] hover:bg-[#262630] text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] border border-black/[0.08] dark:border-white/[0.08] transition-colors cursor-pointer"
-                            >
-                              <Eye className="w-3.5 h-3.5 text-[#A78BFA]" />
-                              <span>Preview</span>
-                            </button>
-
-                            {sub.url && (
-                              <a
-                                href={sub.url.startsWith("http") ? sub.url : `${API_BASE}${sub.url}`}
-                                download
-                                className="p-1 rounded-lg bg-[#EFEFED] dark:bg-[#20202A] hover:bg-[#262630] text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#F2F0F7] border border-black/[0.08] dark:border-white/[0.08] transition-colors"
-                                title="Download Asset"
-                              >
-                                <Download className="w-3.5 h-3.5" />
-                              </a>
-                            )}
-                          </div>
-                        </div>
-
-                        {/* Approval / Feedback Note attached to version */}
-                        {sub.approval_notes && (
-                          <div className="bg-white dark:bg-[#17171E] p-3 rounded-lg border border-black/[0.08] dark:border-white/[0.08] text-xs text-[#191919] dark:text-[#F2F0F7]">
-                            <span className="font-semibold text-[#71717A] block text-[11px] uppercase font-mono">
-                              Reviewer Feedback:
-                            </span>
-                            <p className="mt-0.5 font-medium text-[#6B6A65] dark:text-[#A3A0B0] leading-relaxed">
-                              {sub.approval_notes}
-                            </p>
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-            </div>
-
-            {/* Interactive Preview Drawer */}
-            {activePreviewVersion && (
-              <div className="surface-card border border-[#A78BFA]/50 rounded-2xl p-5 space-y-3 shadow-md animate-in fade-in duration-150">
-                <div className="flex items-center justify-between border-b border-black/[0.06] dark:border-white/[0.06] pb-3">
-                  <div className="flex items-center gap-2">
-                    <Eye className="w-3.5 h-3.5 text-[#A78BFA]" />
-                    <span className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7]">
-                      Preview: {activePreviewVersion.file_name} (Version{" "}
-                      {activePreviewVersion.version_number})
-                    </span>
-                  </div>
-                  <button
-                    onClick={() => setActivePreviewVersion(null)}
-                    className="p-1 rounded-lg hover:bg-[#20202A] text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#F2F0F7] cursor-pointer transition-colors"
-                  >
-                    <X className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-
-                {previewLoading ? (
-                  <div className="py-8 text-center text-xs text-[#6B6A65] dark:text-[#A3A0B0] flex items-center justify-center gap-2 font-mono">
-                    <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#A78BFA]" /> Loading asset
-                    preview...
-                  </div>
-                ) : activePreviewVersion.file_type?.includes("video") ||
-                  activePreviewVersion.file_name.endsWith(".mp4") ||
-                  activePreviewVersion.file_name.endsWith(".mov") ? (
-                  <div className="space-y-2">
-                    <video
-                      src={
-                        activePreviewVersion.url?.startsWith("http")
-                          ? activePreviewVersion.url
-                          : `${API_BASE}${activePreviewVersion.url}`
-                      }
-                      controls
-                      className="w-full max-h-[380px] rounded-xl bg-black border border-black/[0.08] dark:border-white/[0.08]"
-                    />
-                  </div>
-                ) : previewContent ? (
-                  <div className="max-h-[320px] overflow-y-auto bg-[#F7F6F3] dark:bg-[#0D0D12] p-4 rounded-xl border border-black/[0.08] dark:border-white/[0.08] font-mono text-xs text-[#191919] dark:text-[#F2F0F7] whitespace-pre-wrap leading-relaxed select-text shadow-inner">
-                    {previewContent}
-                  </div>
-                ) : (
-                  <p className="text-xs text-[#A3A0B0]/60 italic py-3">
-                    Preview not available for this file type. Please download to inspect.
-                  </p>
-                )}
-              </div>
-            )}
-
             {/* Submission Action Workspace (For Employee / Specialist) */}
             <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-5 space-y-4 shadow-xs">
               <div className="flex items-center justify-between border-b border-black/[0.06] dark:border-white/[0.06] pb-3 flex-wrap gap-2">
@@ -2138,7 +1583,20 @@ function TaskWorkspaceContent() {
                   <UploadCloud className="w-3.5 h-3.5 text-[#A78BFA]" /> Submit Deliverable Work
                 </span>
 
-                <div className="flex items-center gap-2">
+                <div className="flex flex-wrap items-center gap-2">
+                  <button
+                    type="button"
+                    disabled={generatingMetadata}
+                    onClick={handleGenerateMetadata}
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold bg-[#EFEFED] dark:bg-[#20202A] text-[#191919] dark:text-[#F2F0F7] border border-black/[0.08] dark:border-white/[0.08] hover:border-[#2383E2] dark:hover:border-[#A78BFA]/40 cursor-pointer disabled:opacity-50"
+                  >
+                    {generatingMetadata ? (
+                      <RefreshCw className="w-3 h-3 animate-spin" />
+                    ) : (
+                      <Sparkles className="w-3 h-3 text-[#2383E2] dark:text-[#A78BFA]" />
+                    )}
+                    <span>{generatingMetadata ? "Generating..." : "AI Titles & Hashtags"}</span>
+                  </button>
                   <button
                     type="button"
                     onClick={() => setAiDrawerOpen((prev) => !prev)}
@@ -2920,6 +2378,648 @@ function TaskWorkspaceContent() {
                 )}
               </form>
             </div>
+
+            {/* Creative Brief Card */}
+            <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-5 space-y-4 shadow-xs">
+              <div className="flex items-center justify-between border-b border-black/[0.06] dark:border-white/[0.06] pb-3">
+                <div className="flex items-center gap-2">
+                  <Sparkles className="w-3.5 h-3.5 text-[#A78BFA]" />
+                  <span className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] uppercase tracking-wider">
+                    Creative Brief & Context
+                  </span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-[11px] font-mono font-medium px-2 py-0.5 rounded-md bg-[#A78BFA]/10 text-[#A78BFA] border border-[#A78BFA]/30 uppercase">
+                    {task.platform} • {task.deliverable_type}
+                  </span>
+                  <button
+                    onClick={() =>
+                      copyToClipboard(
+                        `Campaign: ${task.campaign_title}\nObjective: ${task.campaign_objective}\nBrand Voice: ${task.brand_voice}`,
+                        "brief"
+                      )
+                    }
+                    className="p-1 rounded-md text-[#71717A] hover:text-[#F2F0F7] transition-colors"
+                    title="Copy brief to clipboard"
+                  >
+                    {copiedBrief ? (
+                      <Check className="w-3.5 h-3.5 text-[#45B88A]" />
+                    ) : (
+                      <Copy className="w-3.5 h-3.5" />
+                    )}
+                  </button>
+                </div>
+              </div>
+
+              <div className="space-y-3.5 text-xs">
+                <div>
+                  <span className="text-[#6B6A65] dark:text-[#A3A0B0] block font-medium mb-1">Campaign Objective</span>
+                  <p className="text-[#191919] dark:text-[#F2F0F7] leading-relaxed bg-[#F7F6F3] dark:bg-[#101014] p-3 rounded-xl border border-black/[0.06] dark:border-white/[0.06]">
+                    {task.campaign_objective ||
+                      "Promote campaign deliverables and drive target audience engagement."}
+                  </p>
+                </div>
+
+                {task.brand_voice && (
+                  <div>
+                    <span className="text-[#6B6A65] dark:text-[#A3A0B0] block font-medium mb-1">
+                      Brand Voice & Guidelines
+                    </span>
+                    <p className="text-[#191919] dark:text-[#F2F0F7] leading-relaxed bg-[#F7F6F3] dark:bg-[#101014] p-3 rounded-xl border border-black/[0.06] dark:border-white/[0.06]">
+                      {task.brand_voice}
+                    </p>
+                  </div>
+                )}
+
+                {task.target_audience && task.target_audience.length > 0 && (
+                  <div>
+                    <span className="text-[#6B6A65] dark:text-[#A3A0B0] block font-medium mb-1.5">Target Audience</span>
+                    <div className="flex flex-wrap gap-1.5">
+                      {task.target_audience.map((aud, idx) => (
+                        <span
+                          key={idx}
+                          className="px-2 py-0.5 rounded-md bg-[#EFEFED] dark:bg-[#20202A] border border-black/[0.06] dark:border-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0] text-[11px] font-mono"
+                        >
+                          {aud}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Storyboard & Work Instructions Card */}
+            <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-5 space-y-3 shadow-xs">
+              <div className="flex items-center justify-between border-b border-black/[0.06] dark:border-white/[0.06] pb-3">
+                <div className="flex items-center gap-2">
+                  <Film className="w-3.5 h-3.5 text-[#2383E2] dark:text-[#A78BFA]" />
+                  <span className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] uppercase tracking-wider">
+                    Storyboard &amp; Script Directions
+                  </span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <span className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">Architect Specs</span>
+                  {task.storyboard_text && (
+                    <button
+                      onClick={() => copyToClipboard(task.storyboard_text || "", "storyboard")}
+                      className="p-1 rounded-md text-[#6B6A65] hover:text-[#191919] dark:text-[#71717A] dark:hover:text-[#F2F0F7] transition-colors"
+                      title="Copy storyboard"
+                    >
+                      {copiedStoryboard ? (
+                        <Check className="w-3.5 h-3.5 text-emerald-600 dark:text-[#45B88A]" />
+                      ) : (
+                        <Copy className="w-3.5 h-3.5" />
+                      )}
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              {task.storyboard_text ? (
+                <div className="space-y-2">
+                  <div className="max-h-[380px] overflow-y-auto bg-[#F7F6F3] dark:bg-[#0D0D12] p-4 rounded-xl border border-black/[0.08] dark:border-white/[0.08] text-xs leading-relaxed select-text shadow-inner">
+                    <MarkdownRenderer content={task.storyboard_text} />
+                  </div>
+                </div>
+              ) : (
+                <p className="text-xs text-[#6B6A65] dark:text-[#71717A] italic py-3 font-mono">
+                  No formal storyboard attached to this deliverable.
+                </p>
+              )}
+            </div>
+
+            {/* ── AI Generated Titles & Hashtags Output ── */}
+            {(aiTitles.length > 0 || aiHashtags.length > 0) && (
+              <div className="surface-card rounded-2xl border border-[#2383E2]/25 dark:border-[#A78BFA]/30 p-4 space-y-3 bg-[#F7F6F3] dark:bg-[#14141D]">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5 text-[#2383E2] dark:text-[#A78BFA]" />
+                    AI Title &amp; Hashtag Suggestions
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigator.clipboard.writeText([...aiTitles, "", aiHashtags.join(" ")].join("\n"));
+                      setNotification({ type: "success", text: "Copied titles & hashtags to clipboard!" });
+                    }}
+                    className="text-[11px] font-medium text-[#2383E2] dark:text-[#A78BFA] hover:underline cursor-pointer"
+                  >
+                    Copy All
+                  </button>
+                </div>
+                {aiTitles.length > 0 && (
+                  <div className="space-y-1.5">
+                    <span className="text-[11px] font-mono uppercase text-[#6B6A65] dark:text-[#A3A0B0]">Suggested Titles</span>
+                    <div className="flex flex-col gap-1.5">
+                      {aiTitles.map((title, i) => (
+                        <button
+                          key={i}
+                          type="button"
+                          onClick={() => {
+                            navigator.clipboard.writeText(title);
+                            setNotification({ type: "success", text: `Copied title: ${title}` });
+                          }}
+                          className="text-left px-3 py-1.5 rounded-lg bg-white dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] hover:border-[#2383E2] dark:hover:border-[#A78BFA]/50 text-xs text-[#191919] dark:text-[#F2F0F7] flex items-center justify-between gap-2 cursor-pointer"
+                        >
+                          <span>{title}</span>
+                          <Copy className="w-3 h-3 text-[#6B6A65] dark:text-[#A3A0B0] shrink-0" />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {aiHashtags.length > 0 && (
+                  <div className="space-y-1.5">
+                    <div className="flex items-center justify-between">
+                      <span className="text-[11px] font-mono uppercase text-[#6B6A65] dark:text-[#A3A0B0]">Hashtags ({aiHashtags.length})</span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          navigator.clipboard.writeText(aiHashtags.join(" "));
+                          setNotification({ type: "success", text: "Copied all hashtags!" });
+                        }}
+                        className="text-[11px] text-[#2383E2] dark:text-[#A78BFA] hover:underline cursor-pointer"
+                      >
+                        Copy Hashtags
+                      </button>
+                    </div>
+                    <div className="flex flex-wrap gap-1.5">
+                      {aiHashtags.map((tag, i) => (
+                        <span
+                          key={i}
+                          className="px-2 py-0.5 rounded-md text-[11px] font-mono bg-white dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] text-[#2383E2] dark:text-[#A78BFA]"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+
+            {/* ── Role-Focused Toggle Bar for Teleprompter & Script Studio ── */}
+            <div className="flex items-center justify-between px-4 py-2.5 rounded-xl bg-[#EFEFED]/70 dark:bg-[#17171E] border border-black/[0.06] dark:border-white/[0.06]">
+              <span className="text-xs text-[#6B6A65] dark:text-[#A3A0B0]">
+                {showScriptStudio
+                  ? "Showing full Script & Teleprompter Studio."
+                  : "Focused view active — Script & Teleprompter hidden for this role/task."}
+              </span>
+              <button
+                type="button"
+                onClick={() => setShowFullWorkbench((v) => !v)}
+                className="text-xs font-semibold text-[#2383E2] dark:text-[#A78BFA] hover:underline cursor-pointer whitespace-nowrap ml-3"
+              >
+                {showScriptStudio ? "Hide Script Studio" : "Show Full Workbench"}
+              </button>
+            </div>
+
+            {/* ── TRACK 4: VIRAL TELEPROMPTER & SCRIPT PRECISION STUDIO ── */}
+            {showScriptStudio && (
+            <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-5 space-y-5 shadow-xs bg-white dark:bg-[#13131A]">
+              {/* Studio Header & Actions */}
+              <div className="flex flex-col gap-3.5 border-b border-black/[0.06] dark:border-white/[0.06] pb-4">
+                <div className="flex items-start gap-2.5">
+                  <div className="w-7 h-7 rounded-lg bg-[#2383E2]/10 dark:bg-[#A78BFA]/10 border border-[#2383E2]/30 dark:border-[#A78BFA]/30 flex items-center justify-center shrink-0 mt-0.5">
+                    <Mic className="w-3.5 h-3.5 text-[#2383E2] dark:text-[#A78BFA]" />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 className="text-sm font-heading font-bold text-[#191919] dark:text-[#F2F0F7] flex flex-wrap items-center gap-2">
+                      <span>Viral Teleprompter &amp; Script Studio</span>
+                      <span className="px-2 py-0.5 rounded-full text-[11px] font-mono font-bold whitespace-nowrap bg-[#2383E2]/10 text-[#2383E2] border border-[#2383E2]/30 dark:bg-[#A78BFA]/10 dark:text-[#A78BFA] dark:border-[#A78BFA]/30 uppercase">
+                        Precision Pacing
+                      </span>
+                    </h3>
+                    <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] mt-0.5">
+                      Structured scene beats, speaking duration pacing &amp; bi-directional Campaign Studio synchronization.
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between gap-2 flex-wrap">
+                  {/* Target Duration Selector */}
+                  <div className="flex items-center gap-1.5 bg-[#FBFBFA] dark:bg-[#20202A] px-2.5 py-1.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] text-xs font-mono text-[#191919] dark:text-[#F2F0F7]">
+                    <Timer className="w-3.5 h-3.5 text-[#6B6A65] dark:text-[#A3A0B0]" />
+                    <span className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0]">Target:</span>
+                    <select
+                      value={targetDuration}
+                      onChange={(e) => setTargetDuration(Number(e.target.value))}
+                      className="bg-transparent text-[#191919] dark:text-[#F2F0F7] font-bold text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 cursor-pointer"
+                    >
+                      <option value={15} className="bg-white dark:bg-[#20202A] text-[#191919] dark:text-[#F2F0F7]">15s (Flash)</option>
+                      <option value={30} className="bg-white dark:bg-[#20202A] text-[#191919] dark:text-[#F2F0F7]">30s (Standard)</option>
+                      <option value={45} className="bg-white dark:bg-[#20202A] text-[#191919] dark:text-[#F2F0F7]">45s (Extended)</option>
+                      <option value={60} className="bg-white dark:bg-[#20202A] text-[#191919] dark:text-[#F2F0F7]">60s (Long)</option>
+                    </select>
+                  </div>
+
+                  {/* Fullscreen Teleprompter Button */}
+                  <button
+                    onClick={() => {
+                      setTeleprompterPlaying(false);
+                      setTeleprompterModalOpen(true);
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#EFEFED] hover:bg-[#E5E5E2] text-[#191919] dark:bg-[#20202A] dark:hover:bg-[#2a2a38] dark:text-[#F2F0F7] text-xs font-semibold border border-black/[0.1] dark:border-white/[0.08] transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer shadow-xs"
+                    title="Open Fullscreen Teleprompter for Recording"
+                  >
+                    <Maximize2 className="w-3.5 h-3.5 text-[#191919] dark:text-[#A78BFA]" />
+                    <span>Teleprompter Mode</span>
+                  </button>
+
+                  {/* Sync to Campaign Studio */}
+                  <button
+                    onClick={handleSyncToStudio}
+                    disabled={syncingStudio}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#2383E2]/10 hover:bg-[#2383E2]/20 text-[#2383E2] border border-[#2383E2]/30 dark:bg-[#A78BFA]/10 dark:hover:bg-[#A78BFA]/20 dark:text-[#A78BFA] dark:border-[#A78BFA]/30 text-xs font-bold transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer disabled:opacity-50"
+                    title="Push updated script & hook back to Campaign Studio plan"
+                  >
+                    {syncingStudio ? (
+                      <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                    ) : (
+                      <Layers className="w-3.5 h-3.5" />
+                    )}
+                    <span>Sync to Studio</span>
+                  </button>
+
+                  {/* Copy Scenes to Submission Draft Form */}
+                  <button
+                    onClick={handleCopyScenesToSubmission}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#FBFBFA] hover:bg-[#F1F1EF] text-[#2383E2] border border-[#2383E2]/30 dark:bg-[#20202A] dark:hover:bg-[#2c2c3b] dark:text-[#69A9D8] dark:border-[#69A9D8]/30 text-xs font-semibold transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer shadow-xs"
+                    title="Populate submission draft form below with current teleprompter scenes"
+                  >
+                    <CornerDownLeft className="w-3.5 h-3.5" />
+                    <span>Copy to Draft</span>
+                  </button>
+
+                  {/* Save Script */}
+                  <button
+                    onClick={handleSaveScriptBlocks}
+                    disabled={savingScript}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#191919] hover:bg-[#2e2e2e] text-white dark:bg-[#A78BFA] dark:hover:bg-[#906fe7] dark:text-[#101014] text-xs font-bold transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 shadow-xs cursor-pointer disabled:opacity-50"
+                  >
+                    {savingScript ? (
+                      <RefreshCw className="w-3.5 h-3.5 animate-spin" />
+                    ) : (
+                      <Check className="w-3.5 h-3.5 stroke-[2.5]" />
+                    )}
+                    <span>Save Script</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* ── Live Speaking Duration & Word-Count Meter Bar ── */}
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                {/* Total Words & Speaking Speed */}
+                <div className="bg-[#FBFBFA] dark:bg-[#101014] border border-black/[0.06] dark:border-white/[0.06] rounded-xl p-3.5 space-y-1">
+                  <div className="flex items-center justify-between text-[#6B6A65] dark:text-[#A3A0B0] text-[11px] font-mono">
+                    <span>Word Count & Pacing</span>
+                    <span className="text-[#2383E2] dark:text-[#A78BFA] font-bold">~140 WPM</span>
+                  </div>
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-xl font-heading font-extrabold text-[#191919] dark:text-[#F2F0F7]">{liveTotalWords}</span>
+                    <span className="text-xs text-[#6B6A65] dark:text-[#A3A0B0]">spoken words</span>
+                  </div>
+                  <p className="text-[11px] text-[#9B9A97] dark:text-[#71717A] font-mono">
+                    Standard viral short-form pace: ~2.3 words/sec
+                  </p>
+                </div>
+
+                {/* Estimated Duration vs Target Gauge */}
+                <div className="bg-[#FBFBFA] dark:bg-[#101014] border border-black/[0.06] dark:border-white/[0.06] rounded-xl p-3.5 space-y-1.5">
+                  <div className="flex items-center justify-between text-[#6B6A65] dark:text-[#A3A0B0] text-[11px] font-mono">
+                    <span>Duration vs Target</span>
+                    <span className={`font-bold ${liveSpeakingSec > targetDuration ? "text-[#E16F7B]" : "text-[#45B88A]"}`}>
+                      {liveSpeakingSec}s / {targetDuration}s
+                    </span>
+                  </div>
+                  {/* Progress Bar */}
+                  <div className="w-full bg-black/[0.08] dark:bg-[#20202A] h-2 rounded-full overflow-hidden">
+                    <div
+                      className={`h-full transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-300 ${
+                        liveSpeakingSec > targetDuration
+                          ? "bg-[#E16F7B]"
+                          : liveSpeakingSec >= targetDuration * 0.8
+                          ? "bg-[#45B88A]"
+                          : "bg-[#2383E2]"
+                      }`}
+                      style={{ width: `${Math.min(100, targetDuration > 0 ? (liveSpeakingSec / targetDuration) * 100 : 0)}%` }}
+                    />
+                  </div>
+                  <div className="flex items-center justify-between text-[11px] font-mono">
+                    <span className="text-[#6B6A65] dark:text-[#A3A0B0]">{pacingLabel}</span>
+                    <span className="text-[#9B9A97] dark:text-[#71717A]">
+                      {targetDuration - liveSpeakingSec >= 0 ? `${targetDuration - liveSpeakingSec}s remaining` : `${liveSpeakingSec - targetDuration}s over target`}
+                    </span>
+                  </div>
+                </div>
+
+                {/* Hook Retention Score */}
+                <div className={`border rounded-xl p-3.5 space-y-1 ${
+                  liveHookWords > 15
+                    ? "bg-[#E16F7B]/10 border-[#E16F7B]/30"
+                    : liveHookWords >= 12
+                    ? "bg-[#E5AA58]/10 border-[#E5AA58]/30"
+                    : "bg-[#45B88A]/10 border-[#45B88A]/30"
+                }`}>
+                  <div className="flex items-center justify-between text-[11px] font-mono">
+                    <span className="font-semibold flex items-center gap-1">
+                      <Flame className={`w-3.5 h-3.5 ${liveHookWords > 15 ? "text-[#E16F7B]" : liveHookWords >= 12 ? "text-[#E5AA58]" : "text-[#45B88A]"}`} />
+                      <span>Hook Retention</span>
+                    </span>
+                    <span className={`font-bold ${liveHookWords > 15 ? "text-[#E16F7B]" : liveHookWords >= 12 ? "text-[#E5AA58]" : "text-[#45B88A]"}`}>
+                      {liveHookWords} words (Scene 1)
+                    </span>
+                  </div>
+                  <p className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] pt-0.5">
+                    {liveHookWords === 0
+                      ? "No hook written yet"
+                      : liveHookWords <= 12
+                      ? "✓ High 3s Retention (<12 words)"
+                      : liveHookWords <= 15
+                      ? "⚠ Borderline Retention (12–15 words)"
+                      : "🚨 High Drop-Off Risk (>15 words)"}
+                  </p>
+                  <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] leading-tight">
+                    {liveHookWords <= 12 ? "Viewers make stay/swipe decisions in 1.5s." : "Hooks over 15 words suffer ~40% viewer drop-off."}
+                  </p>
+                </div>
+              </div>
+
+              {/* Hook Warning Banner (Alert if exceeds 15 words) */}
+              {liveHookWarning && (
+                <div className={`p-3 rounded-xl border flex items-start gap-2.5 text-xs ${
+                  liveHookWords > 15
+                    ? "bg-[#E16F7B]/10 border-[#E16F7B]/30 text-[#E16F7B]"
+                    : "bg-[#E5AA58]/10 border-[#E5AA58]/30 text-[#E5AA58]"
+                }`}>
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                  <div className="space-y-0.5">
+                    <span className="font-bold block">Hook Length Warning (Viewer Retention Guardrail):</span>
+                    <p className="text-[#191919] dark:text-[#F2F0F7] leading-relaxed">{liveHookWarning}</p>
+                  </div>
+                </div>
+              )}
+
+              {/* ── Scene-by-Scene Structured Teleprompter Blocks ── */}
+              <div className="space-y-3 pt-1">
+                <div className="flex items-center justify-between">
+                  <span className="text-xs font-mono font-bold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider">
+                    Structured Scene Beats ({scriptBlocks.length} Scenes)
+                  </span>
+                  <button
+                    onClick={handleAddScene}
+                    className="inline-flex items-center gap-1 text-[11px] font-mono text-[#2383E2] hover:text-[#1D6FBF] dark:text-[#A78BFA] dark:hover:text-[#c4b5fd] transition-colors cursor-pointer"
+                  >
+                    <Plus className="w-3.5 h-3.5" /> Add Scene Take
+                  </button>
+                </div>
+
+                <div className="space-y-3">
+                  {scriptBlocks.map((block, idx) => {
+                    const sceneWords = block.spoken_words.trim().split(/\s+/).filter(Boolean).length;
+                    const sceneDuration = Math.max(2, Math.round((sceneWords / 140) * 60));
+
+                    return (
+                      <div
+                        key={block.id}
+                        className="bg-[#FBFBFA] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] hover:border-[#2383E2]/40 dark:hover:border-[#A78BFA]/30 rounded-xl p-4 space-y-3 transition-colors shadow-xs"
+                      >
+                        {/* Scene Header */}
+                        <div className="flex items-center justify-between gap-2 flex-wrap border-b border-black/[0.06] dark:border-white/[0.04] pb-2.5">
+                          <div className="flex items-center gap-2">
+                            <span className="w-6 h-6 rounded-md bg-white dark:bg-[#20202A] text-[#191919] dark:text-[#A78BFA] font-mono font-bold text-xs flex items-center justify-center border border-black/[0.08] dark:border-white/[0.06]">
+                              {idx + 1}
+                            </span>
+                            <input
+                              type="text"
+                              value={block.title}
+                              onChange={(e) => handleUpdateScene(block.id, "title", e.target.value)}
+                              className="bg-transparent text-xs font-bold text-[#191919] dark:text-[#F2F0F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 hover:border-b border-black/[0.2] dark:border-white/[0.2] py-0.5"
+                            />
+                          </div>
+
+                          <div className="flex items-center gap-2">
+                            <span className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] bg-white dark:bg-[#20202A] px-2 py-0.5 rounded-md border border-black/[0.08] dark:border-white/[0.06]">
+                              {sceneWords} words • ~{sceneDuration}s
+                            </span>
+                            {scriptBlocks.length > 1 && (
+                              <button
+                                onClick={() => handleDeleteScene(block.id)}
+                                className="p-1 rounded-md text-[#9B9A97] dark:text-[#71717A] hover:text-[#E16F7B] transition-colors cursor-pointer"
+                                title="Delete Scene"
+                              >
+                                <Trash2 className="w-3.5 h-3.5" />
+                              </button>
+                            )}
+                          </div>
+                        </div>
+
+                        {/* Scene Fields Grid */}
+                        <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
+                          {/* Spoken Dialogue (Col 7) */}
+                          <div className="md:col-span-7 space-y-1">
+                            <label className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase font-semibold flex items-center gap-1">
+                              <Mic className="w-3 h-3 text-[#2383E2] dark:text-[#A78BFA]" />
+                              <span>Spoken Words / Voiceover</span>
+                            </label>
+                            <textarea
+                              rows={3}
+                              value={block.spoken_words}
+                              onChange={(e) => handleUpdateScene(block.id, "spoken_words", e.target.value)}
+                              placeholder="What the creator / voiceover actually says word-for-word..."
+                              className="w-full bg-white dark:bg-[#0D0D12] text-xs text-[#191919] dark:text-[#F2F0F7] font-mono p-3 rounded-lg border border-black/[0.08] dark:border-white/[0.08] focus:border-[#2383E2] dark:focus:border-[#A78BFA] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 resize-y leading-relaxed placeholder-[#9B9A97] dark:placeholder-[#71717A]"
+                            />
+                          </div>
+
+                          {/* Visual Directive & Audio Notes (Col 5) */}
+                          <div className="md:col-span-5 space-y-2">
+                            <div className="space-y-1">
+                              <label className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase font-semibold flex items-center gap-1">
+                                <Film className="w-3 h-3 text-[#2383E2] dark:text-[#69A9D8]" />
+                                <span>Visual Cue & B-Roll</span>
+                              </label>
+                              <input
+                                type="text"
+                                value={block.visual_cue || ""}
+                                onChange={(e) => handleUpdateScene(block.id, "visual_cue", e.target.value)}
+                                placeholder="Camera angle, split screen, graphic overlay..."
+                                className="w-full bg-white dark:bg-[#0D0D12] text-[11px] text-[#191919] dark:text-[#F2F0F7] px-3 py-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] focus:border-[#2383E2] dark:focus:border-[#69A9D8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 placeholder-[#9B9A97]"
+                              />
+                            </div>
+
+                            <div className="space-y-1">
+                              <label className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase font-semibold flex items-center gap-1">
+                                <Sparkles className="w-3 h-3 text-[#E5AA58]" />
+                                <span>Audio & SFX Notes</span>
+                              </label>
+                              <input
+                                type="text"
+                                value={block.audio_notes || ""}
+                                onChange={(e) => handleUpdateScene(block.id, "audio_notes", e.target.value)}
+                                placeholder="Tension build, riser, chime, upbeat rhythm..."
+                                className="w-full bg-white dark:bg-[#0D0D12] text-[11px] text-[#191919] dark:text-[#F2F0F7] px-3 py-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] focus:border-[#E5AA58] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 placeholder-[#9B9A97]"
+                              />
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+            )}
+
+            {/* Version History & Submissions Accordion */}
+            <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-5 space-y-4 shadow-xs">
+              <div className="flex items-center justify-between border-b border-black/[0.06] dark:border-white/[0.06] pb-3">
+                <div className="flex items-center gap-2">
+                  <Layers className="w-3.5 h-3.5 text-[#A78BFA]" />
+                  <span className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] uppercase tracking-wider">
+                    Content Versions ({task.submissions.length})
+                  </span>
+                </div>
+                <span className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">Immutable Review Pipeline</span>
+              </div>
+
+              {task.submissions.length === 0 ? (
+                <div className="p-8 text-center border border-dashed border-black/[0.08] dark:border-white/[0.08] rounded-2xl space-y-2 bg-[#101014]/60">
+                  <FileText className="w-8 h-8 text-[#71717A] mx-auto" />
+                  <p className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7]">No versions submitted yet.</p>
+                  <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0]">
+                    Use the submission form below to deliver the first version.
+                  </p>
+                </div>
+              ) : (
+                <div className="space-y-3">
+                  {task.submissions.map((sub) => {
+                    const isApprovedVer = sub.approval_status === "approved";
+                    const isChangesReq = sub.approval_status === "changes_requested";
+
+                    return (
+                      <div
+                        key={sub.id}
+                        className="bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl p-4 space-y-3 transition-colors hover:border-[#A78BFA]/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
+                      >
+                        <div className="flex items-center justify-between gap-2 flex-wrap">
+                          <div className="flex items-center gap-2.5">
+                            <span className="w-7 h-7 rounded-lg bg-[#EFEFED] dark:bg-[#20202A] text-[#A78BFA] border border-black/[0.08] dark:border-white/[0.08] font-mono font-bold text-xs flex items-center justify-center">
+                              v{sub.version_number}
+                            </span>
+                            <div>
+                              <span className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] block">
+                                {sub.file_name}
+                              </span>
+                              <span className="text-[11px] font-mono text-[#71717A]">
+                                {new Date(sub.created_at).toLocaleString()} •{" "}
+                                {sub.file_size_bytes
+                                  ? `${Math.round(sub.file_size_bytes / 1024)} KB`
+                                  : "Asset"}
+                              </span>
+                            </div>
+                          </div>
+
+                          <div className="flex items-center gap-2">
+                            {isApprovedVer && (
+                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-[#45B88A]/10 text-[#45B88A] border border-[#45B88A]/30 uppercase">
+                                <CheckCircle2 className="w-3 h-3 text-[#45B88A]" /> Approved
+                              </span>
+                            )}
+                            {isChangesReq && (
+                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-[#E5AA58]/10 text-[#E5AA58] border border-[#E5AA58]/30 uppercase">
+                                <AlertTriangle className="w-3 h-3 text-[#E5AA58]" /> Revision Needed
+                              </span>
+                            )}
+
+                            <button
+                              onClick={() => openPreview(sub)}
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EFEFED] dark:bg-[#20202A] hover:bg-[#262630] text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] border border-black/[0.08] dark:border-white/[0.08] transition-colors cursor-pointer"
+                            >
+                              <Eye className="w-3.5 h-3.5 text-[#A78BFA]" />
+                              <span>Preview</span>
+                            </button>
+
+                            {sub.url && (
+                              <a
+                                href={sub.url.startsWith("http") ? sub.url : `${API_BASE}${sub.url}`}
+                                download
+                                className="p-1 rounded-lg bg-[#EFEFED] dark:bg-[#20202A] hover:bg-[#262630] text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#F2F0F7] border border-black/[0.08] dark:border-white/[0.08] transition-colors"
+                                title="Download Asset"
+                              >
+                                <Download className="w-3.5 h-3.5" />
+                              </a>
+                            )}
+                          </div>
+                        </div>
+
+                        {/* Approval / Feedback Note attached to version */}
+                        {sub.approval_notes && (
+                          <div className="bg-white dark:bg-[#17171E] p-3 rounded-lg border border-black/[0.08] dark:border-white/[0.08] text-xs text-[#191919] dark:text-[#F2F0F7]">
+                            <span className="font-semibold text-[#71717A] block text-[11px] uppercase font-mono">
+                              Reviewer Feedback:
+                            </span>
+                            <p className="mt-0.5 font-medium text-[#6B6A65] dark:text-[#A3A0B0] leading-relaxed">
+                              {sub.approval_notes}
+                            </p>
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+
+            {/* Interactive Preview Drawer */}
+            {activePreviewVersion && (
+              <div className="surface-card border border-[#A78BFA]/50 rounded-2xl p-5 space-y-3 shadow-md animate-in fade-in duration-150">
+                <div className="flex items-center justify-between border-b border-black/[0.06] dark:border-white/[0.06] pb-3">
+                  <div className="flex items-center gap-2">
+                    <Eye className="w-3.5 h-3.5 text-[#A78BFA]" />
+                    <span className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7]">
+                      Preview: {activePreviewVersion.file_name} (Version{" "}
+                      {activePreviewVersion.version_number})
+                    </span>
+                  </div>
+                  <button
+                    onClick={() => setActivePreviewVersion(null)}
+                    className="p-1 rounded-lg hover:bg-[#20202A] text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#F2F0F7] cursor-pointer transition-colors"
+                  >
+                    <X className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+
+                {previewLoading ? (
+                  <div className="py-8 text-center text-xs text-[#6B6A65] dark:text-[#A3A0B0] flex items-center justify-center gap-2 font-mono">
+                    <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#A78BFA]" /> Loading asset
+                    preview...
+                  </div>
+                ) : activePreviewVersion.file_type?.includes("video") ||
+                  activePreviewVersion.file_name.endsWith(".mp4") ||
+                  activePreviewVersion.file_name.endsWith(".mov") ? (
+                  <div className="space-y-2">
+                    <video
+                      src={
+                        activePreviewVersion.url?.startsWith("http")
+                          ? activePreviewVersion.url
+                          : `${API_BASE}${activePreviewVersion.url}`
+                      }
+                      controls
+                      className="w-full max-h-[380px] rounded-xl bg-black border border-black/[0.08] dark:border-white/[0.08]"
+                    />
+                  </div>
+                ) : previewContent ? (
+                  <div className="max-h-[320px] overflow-y-auto bg-[#F7F6F3] dark:bg-[#0D0D12] p-4 rounded-xl border border-black/[0.08] dark:border-white/[0.08] font-mono text-xs text-[#191919] dark:text-[#F2F0F7] whitespace-pre-wrap leading-relaxed select-text shadow-inner">
+                    {previewContent}
+                  </div>
+                ) : (
+                  <p className="text-xs text-[#A3A0B0]/60 italic py-3">
+                    Preview not available for this file type. Please download to inspect.
+                  </p>
+                )}
+              </div>
+            )}
 
             {/* ── Track 5: Task-Scoped Discussion & Revision Thread ── */}
             <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-5 space-y-4 shadow-xs">
