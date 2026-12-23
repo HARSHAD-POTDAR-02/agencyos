@@ -116,11 +116,13 @@ export function CopilotDrawer() {
     setLoading(true);
 
     try {
+      const clientMatch = pathname.match(/^\/clients\/([0-9a-f-]{36})/i);
       const res = await copilotApi.chat(
         effectiveAgencyId,
         {
           messages: nextHistory.map((m) => ({ role: m.role, content: m.content })),
           current_path: pathname,
+          client_id: clientMatch ? clientMatch[1] : undefined,
         },
         token
       );

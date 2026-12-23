@@ -46,6 +46,54 @@ MANAGER_ONLY_ACTIONS = {
 HIGH_RISK_ACTIONS = {"delete_task"}
 
 
+def _describe_current_page(path: str | None) -> str:
+    """Return a concise, accurate UI guide for the page the user is currently viewing."""
+    p = (path or "/dashboard").split("?")[0].rstrip("/") or "/dashboard"
+    if p == "/dashboard":
+        return "Dashboard (/dashboard): Overview of active clients, Production Pipeline tasks, and Deadlines Radar. Buttons: Sync (R), New Client (C), Plan with AI."
+    if p == "/clients":
+        return "Clients Directory (/clients): Filter clients by status (Active, Onboarding, Paused, Offboarded) or click 'Onboard Client' to add one."
+    if p.startswith("/clients/"):
+        return (
+            "Client Workspace Detail (/clients/{id}): Tabs left-to-right are "
+            "1) Brand Voice & Parameters (click 'Lock & Confirm Guidelines'), "
+            "2) Contracts & Limits (click 'Create Contract' or 'Edit' — checkboxes for platforms/deliverables, 30/60/90-day presets), "
+            "3) Campaign Sprints (click 'Open Campaign Plan'), "
+            "4) Reviewers (click 'Invite Reviewer' for client portal login), "
+            "5) Social & Publishing (click 'Connect via Meta' which opens a new tab, or Manual Configuration), "
+            "6) Performance Audit (monthly delivery report). Bottom 'Next Step' button guides forward to Campaign Studio."
+        )
+    if p == "/campaigns":
+        return "Campaign Studio (/campaigns): AI strategy & sprint generator chat. Pick client & sprint draft at top, chat to refine brief/platforms/formats, click 'Pitch Deck' to present, or 'Plans →' to open Campaign Plans."
+    if p == "/campaign-plans":
+        return "Campaign Plans (/campaign-plans): Switch between '30-Day Calendar' and 'Detailed List'. Click 'Deep Dive & Edit with AI' on a deliverable card, 'Pitch Deck' to present/PDF, or 'Push to Production' to create Kanban tasks."
+    if p == "/tasks":
+        return "Tasks Kanban (/tasks): Drag/update status, assign specialists, click 'Upload / Drive' to upload media or import from Google Drive, or click 'Workbench' to open full task detail."
+    if p.startswith("/tasks/"):
+        return (
+            "Task Detail Workbench (/tasks/{id}): Top card is 'Submit Deliverable Work' (upload files, Google Drive import, 'AI Titles & Hashtags'). "
+            "Timeline updates dynamically by task type. Scriptwriters see 'Viral Teleprompter & Script Studio' (others can click 'Show Full Workbench'). "
+            "During Internal Review, Managers see 'Approve Step & Unlock Next' and 'Request Revision'. Approved tasks show 'Undo Approval / Move Back'."
+        )
+    if p == "/approvals":
+        return "Approvals Queue (/approvals): Final client-facing deliverable lifecycle (Awaiting Client Review, Changes Requested, Ready to Publish, Scheduled, Published). Click 'Publish' on approved items or share magic review link."
+    if p == "/calendar":
+        return "Content Calendar (/calendar): Month/Week view of scheduled & published posts. Filter by client/platform, or click 'Generate Sprint' to start a campaign."
+    if p == "/engagement":
+        return "Community Inbox (/engagement): Sync live Meta comments/DMs, click an AI Suggested Reply to jump straight to the reply box, and send replies."
+    if p == "/reports":
+        return "Analytics & Reports (/reports): Select a client, click 'Sync Meta' to refresh insights, 'Share Report' for client link, or 'Export Executive PDF (⌘P)'."
+    if p == "/cortex":
+        return "Brand Memory (/cortex): Review learned brand facts, inspect Living Brand Vault rules, ingest knowledge documents, or query the Agency Brain."
+    if p == "/team":
+        return "Team (/team): Click 'Add Specialist (C)' to invite/register writers, editors, videographers, or designers for auto-routing."
+    if p == "/billing":
+        return "Billing & Credits (/billing): View AI credit balance and select a credit top-up pack."
+    if p == "/settings":
+        return "Settings (/settings): Agency defaults, currency (INR), AI creative preset, and click 'Save Settings'."
+    return f"Agency Page ({p}): Use the left sidebar or ⌘K search to navigate between Clients, Campaign Studio, Plans, Tasks, Approvals, Calendar, and Reports."
+
+
 def _is_manager(membership: Membership) -> bool:
     role_val = membership.role.value if hasattr(membership.role, "value") else str(membership.role)
     return role_val.lower() in MANAGER_ROLES
@@ -262,17 +310,21 @@ async def copilot_chat(
     )
 
     convo = "\n".join(f"{m.role.upper()}: {m.content}" for m in payload.messages[-8:])
+    page_guide = _describe_current_page(payload.current_path)
+    focus_context = f"\nCURRENTLY VIEWED CLIENT ID: {payload.client_id}" if payload.client_id else ""
     system_prompt = (
         "You are Breiva Copilot, a concise, practical AI operations assistant for a marketing agency.\n"
         "RULES:\n"
         "1. Answer questions directly using ONLY the live workspace snapshot JSON below. Never invent clients, tasks, or counts.\n"
         "2. For any mutation (create/assign/reschedule/status change/undo/delete/AI metadata), DO NOT say it is already done. "
         "Instead emit a `pending_actions` card so the human can click Confirm.\n"
-        "3. Mark `delete_task` as `tier: 'tier2'`. All other actions are `tier: 'tier1'`.\n"
-        "4. Respect the caller's role strictly. If a specialist requests a manager-only action (like creating a client or deleting a task), refuse politely.\n"
-        "5. Provide 0-3 accurate internal `links` (valid routes: /dashboard, /clients, /clients/{id}, /campaigns, /campaign-plans, /tasks, /tasks/{id}, /approvals, /calendar, /reports, /team, /settings).\n"
-        "6. Use exact UUIDs from the snapshot inside `payload`.\n\n"
-        f"CURRENT PAGE: {payload.current_path or '/dashboard'}\n"
+        "3. If the user asks how to do something that does NOT have an automated tool (e.g. connect Meta OAuth, edit a contract, upload from Google Drive, export Pitch Deck PDF), "
+        "give clear step-by-step clicks tailored to their CURRENT PAGE GUIDE below and include the right link.\n"
+        "4. Mark `delete_task` as `tier: 'tier2'`. All other actions are `tier: 'tier1'`.\n"
+        "5. Respect the caller's role strictly. If a specialist requests a manager-only action (like creating a client or deleting a task), refuse politely.\n"
+        "6. Provide 0-3 accurate internal `links` (valid routes: /dashboard, /clients, /clients/{id}, /campaigns, /campaign-plans, /tasks, /tasks/{id}, /approvals, /calendar, /reports, /team, /settings).\n"
+        "7. Use exact UUIDs from the snapshot inside `payload`.\n\n"
+        f"CURRENT PAGE GUIDE:\n{page_guide}{focus_context}\n\n"
         f"ALLOWED ACTIONS FOR CALLER ROLE ({snapshot['caller_role']}):\n{allowed_actions_doc}\n"
         f"LIVE WORKSPACE SNAPSHOT:\n{snapshot}\n\n"
         f"CONVERSATION:\n{convo}"

@@ -8,9 +8,17 @@ from app.routers.copilot import (
     CopilotExecuteRequest,
     HIGH_RISK_ACTIONS,
     MANAGER_ONLY_ACTIONS,
+    _describe_current_page,
     _is_manager,
     copilot_execute,
 )
+
+
+def test_describe_current_page_guides():
+    assert "Connect via Meta" in _describe_current_page("/clients/1234")
+    assert "AI Titles & Hashtags" in _describe_current_page("/tasks/abcd")
+    assert "30-Day Calendar" in _describe_current_page("/campaign-plans")
+    assert "Dashboard" in _describe_current_page("/dashboard")
 
 
 def _membership(role: str):
