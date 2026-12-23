@@ -555,6 +555,7 @@ async def delete_contract(
     contract = res.scalars().first()
     if not contract:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Contract not found.")
+    await db.execute(delete(ScopeItem).where(ScopeItem.contract_id == contract.id))
     await db.delete(contract)
     await db.commit()
 

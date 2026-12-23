@@ -54,7 +54,7 @@ class Contract(Base):
     # Relationships
     client: Mapped["Client"] = relationship("Client", back_populates="contracts")  # noqa: F821
     scope_items: Mapped[list["ScopeItem"]] = relationship(
-        "ScopeItem", back_populates="contract", lazy="selectin"
+        "ScopeItem", back_populates="contract", lazy="selectin", cascade="all, delete-orphan"
     )
 
 

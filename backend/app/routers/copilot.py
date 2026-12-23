@@ -1173,6 +1173,8 @@ async def copilot_execute(
         if not client or client.agency_id != agency_id:
             raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Access denied")
         cname = contract.name
+        from sqlalchemy import delete as sql_delete
+        await db.execute(sql_delete(ScopeItem).where(ScopeItem.contract_id == contract.id))
         await db.delete(contract)
         await db.commit()
         return CopilotExecuteResponse(
