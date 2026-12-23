@@ -3,7 +3,7 @@ from __future__ import annotations
 import logging
 import re
 import uuid
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from typing import Any, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, status
@@ -17,12 +17,14 @@ from app.core.database import get_db
 from app.dependencies import require_agency_member
 from app.core.llm import invoke_structured_llm
 from app.models.user import Membership, User
-from app.models.campaign import Campaign
+from app.models.brand_profile import BrandProfile
+from app.models.campaign import Campaign, CampaignStatus
 from app.models.client import Client, ClientStatus
-from app.models.contract import Contract
+from app.models.contract import Contract, ContractStatus, ScopeItem
 from app.models.copilot_memory import CopilotThread, CopilotThreadMessage
 from app.models.deliverable import Deliverable, DeliverableStatus
 from app.models.client_social_account import ClientSocialAccount
+from app.models.social_comment import EngagementStatus, SocialComment
 from app.models.task import Task, TaskPriority, TaskStatus
 
 logger = logging.getLogger(__name__)
@@ -34,19 +36,40 @@ ALLOWED_ACTION_TYPES = {
     "create_client",
     "create_task",
     "assign_task",
+    "bulk_assign_tasks",
     "reschedule_task",
     "update_task_status",
+    "approve_task_step",
+    "request_task_revision",
     "undo_task_approval",
     "delete_task",
     "generate_task_metadata",
+    "lock_brand_guidelines",
+    "create_contract",
+    "create_campaign_sprint",
+    "delete_campaign",
+    "schedule_deliverable",
+    "update_deliverable_status",
+    "mark_comment_status",
 }
 MANAGER_ONLY_ACTIONS = {
     "create_client",
-    "delete_task",
+    "create_task",
     "assign_task",
+    "bulk_assign_tasks",
+    "approve_task_step",
+    "request_task_revision",
     "undo_task_approval",
+    "delete_task",
+    "lock_brand_guidelines",
+    "create_contract",
+    "create_campaign_sprint",
+    "delete_campaign",
+    "schedule_deliverable",
+    "update_deliverable_status",
+    "mark_comment_status",
 }
-HIGH_RISK_ACTIONS = {"delete_task"}
+HIGH_RISK_ACTIONS = {"delete_task", "delete_campaign"}
 
 
 def _describe_current_page(path: str | None) -> str:
@@ -158,11 +181,21 @@ class CopilotPendingAction(BaseModel):
         "create_client",
         "create_task",
         "assign_task",
+        "bulk_assign_tasks",
         "reschedule_task",
         "update_task_status",
+        "approve_task_step",
+        "request_task_revision",
         "undo_task_approval",
         "delete_task",
         "generate_task_metadata",
+        "lock_brand_guidelines",
+        "create_contract",
+        "create_campaign_sprint",
+        "delete_campaign",
+        "schedule_deliverable",
+        "update_deliverable_status",
+        "mark_comment_status",
     ]
     payload: dict[str, Any] = Field(default_factory=dict)
 
@@ -260,9 +293,21 @@ async def _build_workspace_snapshot(
         )
         social_by_client = set(soc_res.scalars().all())
 
+    brand_confirmed_by_client: set[uuid.UUID] = set()
+    if client_ids:
+        bp_res = await db.execute(
+            select(BrandProfile.client_id).where(
+                BrandProfile.client_id.in_(client_ids),
+                BrandProfile.is_confirmed.is_(True),
+            )
+        )
+        brand_confirmed_by_client = set(bp_res.scalars().all())
+
     client_summaries = []
     for c in clients:
         missing = []
+        if c.id not in brand_confirmed_by_client:
+            missing.append("brand_guidelines")
         if c.id not in contracts_by_client:
             missing.append("contract")
         if c.id not in social_by_client:
@@ -273,12 +318,15 @@ async def _build_workspace_snapshot(
                 "name": c.business_name,
                 "industry": c.industry or "Unspecified",
                 "status": c.status.value if hasattr(c.status, "value") else str(c.status),
+                "brand_guidelines_locked": c.id in brand_confirmed_by_client,
+                "has_contract": c.id in contracts_by_client,
+                "has_meta_social": c.id in social_by_client,
                 "missing_setup": missing,
             }
         )
 
     # Tasks (specialists only see their own assigned tasks)
-    task_query = select(Task).where(Task.agency_id == agency_id).order_by(Task.created_at.desc()).limit(40)
+    task_query = select(Task).where(Task.agency_id == agency_id).order_by(Task.created_at.desc()).limit(80)
     if not is_mgr:
         task_query = task_query.where(Task.assignee_id == membership.user_id)
     tasks_res = await db.execute(task_query)
@@ -286,6 +334,7 @@ async def _build_workspace_snapshot(
 
     overdue_tasks = []
     unassigned_tasks = []
+    in_review_tasks = []
     active_tasks = []
     for t in tasks:
         st = t.status.value if hasattr(t.status, "value") else str(t.status)
@@ -302,29 +351,124 @@ async def _build_workspace_snapshot(
             overdue_tasks.append(item)
         if st not in ("approved", "done") and not t.assignee_id:
             unassigned_tasks.append(item)
+        if st == "internal_review":
+            in_review_tasks.append(item)
         if st not in ("done",):
             active_tasks.append(item)
 
-    # Deliverables awaiting client approval
+    # Campaigns, Deliverables, Performance Summary & Inbox (manager only)
+    campaigns_summary: list[dict[str, Any]] = []
     pending_approvals: list[dict[str, Any]] = []
+    ready_to_publish: list[dict[str, Any]] = []
+    performance_summary: dict[str, Any] = {}
+    inbox_pending: list[dict[str, Any]] = []
+
     if is_mgr and client_ids:
+        camp_res = await db.execute(
+            select(Campaign)
+            .where(Campaign.client_id.in_(client_ids))
+            .order_by(Campaign.updated_at.desc())
+            .limit(20)
+        )
+        for camp in camp_res.scalars().all():
+            campaigns_summary.append(
+                {
+                    "id": str(camp.id),
+                    "name": camp.name,
+                    "status": camp.status.value if hasattr(camp.status, "value") else str(camp.status),
+                    "client": client_map.get(str(camp.client_id), "Unknown"),
+                    "period": f"{camp.period_month}/{camp.period_year}" if camp.period_month and camp.period_year else None,
+                }
+            )
+
         deliv_res = await db.execute(
             select(Deliverable, Campaign.client_id)
             .join(Campaign, Deliverable.campaign_id == Campaign.id)
             .where(
                 Campaign.client_id.in_(client_ids),
-                Deliverable.status.in_([DeliverableStatus.client_review, DeliverableStatus.changes_requested]),
+                Deliverable.status.in_(
+                    [
+                        DeliverableStatus.client_review,
+                        DeliverableStatus.changes_requested,
+                        DeliverableStatus.approved,
+                        DeliverableStatus.scheduled,
+                    ]
+                ),
             )
-            .limit(20)
+            .limit(40)
         )
         for d, cid in deliv_res.all():
-            pending_approvals.append(
+            dst = d.status.value if hasattr(d.status, "value") else str(d.status)
+            entry = {
+                "id": str(d.id),
+                "title": d.title,
+                "status": dst,
+                "client": client_map.get(str(cid), "Unknown"),
+                "platform": d.platform,
+                "planned_date": d.planned_date.isoformat() if d.planned_date else None,
+                "scheduled_at": d.scheduled_at.isoformat() if d.scheduled_at else None,
+            }
+            if dst in ("client_review", "changes_requested"):
+                pending_approvals.append(entry)
+            else:
+                ready_to_publish.append(entry)
+
+        # Real aggregated metrics from published Deliverables
+        pub_res = await db.execute(
+            select(Deliverable, Campaign.client_id)
+            .join(Campaign, Deliverable.campaign_id == Campaign.id)
+            .where(
+                Campaign.client_id.in_(client_ids),
+                Deliverable.status == DeliverableStatus.published,
+            )
+            .order_by(Deliverable.published_at.desc().nullslast())
+            .limit(30)
+        )
+        pub_rows = pub_res.all()
+        if pub_rows:
+            total_views = sum(int(d.views_count or 0) for d, _ in pub_rows)
+            total_likes = sum(int(d.likes_count or 0) for d, _ in pub_rows)
+            total_comments = sum(int(d.comments_count or 0) for d, _ in pub_rows)
+            total_shares = sum(int(d.shares_count or 0) for d, _ in pub_rows)
+            performance_summary = {
+                "published_posts_counted": len(pub_rows),
+                "total_views": total_views,
+                "total_likes": total_likes,
+                "total_comments": total_comments,
+                "total_shares": total_shares,
+                "recent_published": [
+                    {
+                        "title": d.title,
+                        "client": client_map.get(str(cid), "Unknown"),
+                        "platform": d.platform,
+                        "views": int(d.views_count or 0),
+                        "likes": int(d.likes_count or 0),
+                    }
+                    for d, cid in pub_rows[:5]
+                ],
+            }
+
+        # Pending Community Inbox comments
+        cmt_res = await db.execute(
+            select(SocialComment)
+            .where(
+                SocialComment.agency_id == agency_id,
+                SocialComment.status == EngagementStatus.pending,
+            )
+            .order_by(SocialComment.commented_at.desc())
+            .limit(10)
+        )
+        for cm in cmt_res.scalars().all():
+            inbox_pending.append(
                 {
-                    "id": str(d.id),
-                    "title": d.title,
-                    "status": d.status.value if hasattr(d.status, "value") else str(d.status),
-                    "client": client_map.get(str(cid), "Unknown"),
-                    "platform": d.platform,
+                    "id": str(cm.id),
+                    "client": client_map.get(str(cm.client_id), "Unknown"),
+                    "platform": cm.platform,
+                    "author": cm.author_username,
+                    "text": (cm.comment_text or "")[:140],
+                    "sentiment": cm.sentiment.value if hasattr(cm.sentiment, "value") else str(cm.sentiment),
+                    "urgency": cm.urgency,
+                    "ai_suggested_reply": (cm.ai_suggested_reply or "")[:160] or None,
                 }
             )
 
@@ -347,10 +491,15 @@ async def _build_workspace_snapshot(
         "caller_role": role_val,
         "is_manager_or_owner": is_mgr,
         "clients": client_summaries,
-        "overdue_tasks": overdue_tasks[:15],
-        "unassigned_tasks": unassigned_tasks[:15],
-        "active_tasks": active_tasks[:20],
-        "pending_approvals": pending_approvals,
+        "overdue_tasks": overdue_tasks[:20],
+        "unassigned_tasks": unassigned_tasks[:20],
+        "in_review_tasks": in_review_tasks[:20],
+        "active_tasks": active_tasks[:30],
+        "campaigns": campaigns_summary,
+        "pending_approvals": pending_approvals[:20],
+        "ready_to_publish": ready_to_publish[:20],
+        "performance_summary": performance_summary,
+        "inbox_pending": inbox_pending,
         "team_members": team,
     }
 
@@ -456,12 +605,12 @@ async def _load_focused_entity(
                     {
                         "entity_type": "campaign",
                         "id": str(camp.id),
-                        "title": camp.title,
+                        "title": camp.name,
                         "status": camp.status.value if hasattr(camp.status, "value") else str(camp.status),
                         "client_id": str(cl.id),
                         "client_name": cl.business_name,
                     },
-                    CopilotActiveSubject(entity_type="campaign", entity_id=str(camp.id), label=camp.title),
+                    CopilotActiveSubject(entity_type="campaign", entity_id=str(camp.id), label=camp.name),
                 )
     # 4. Explicit page-level client_id
     if payload.client_id:
@@ -604,18 +753,28 @@ async def copilot_chat(
     persisted_history = list(reversed(hist_res.scalars().all()))
 
     allowed_actions_doc = (
-        "- create_client: payload {business_name, industry?, website?}\n"
-        "- create_task: payload {title, client_id?, task_type?, due_date? (YYYY-MM-DD), priority?, assignee_id?}\n"
-        "- assign_task: payload {task_id, assignee_id}\n"
-        "- reschedule_task: payload {task_id, due_date (YYYY-MM-DD)}\n"
-        "- update_task_status: payload {task_id, status (backlog|todo|in_progress|internal_review|changes_requested|approved|done)}\n"
-        "- undo_task_approval: payload {task_id}\n"
-        "- delete_task (tier2 high-risk): payload {task_id}\n"
-        "- generate_task_metadata: payload {task_id}\n"
+        "- create_client: {business_name, industry?, website?}\n"
+        "- lock_brand_guidelines: {client_id}\n"
+        "- create_contract: {client_id, name, start_date? (YYYY-MM-DD), duration_days? (30/60/90), monthly_fee_inr?, items?: [{deliverable_type, platform, monthly_quantity}]}\n"
+        "- create_campaign_sprint: {client_id, name, objective?, period_month?, period_year?}\n"
+        "- delete_campaign (tier2 high-risk): {campaign_id}\n"
+        "- create_task: {title, client_id?, task_type?, due_date? (YYYY-MM-DD), priority?, assignee_id?}\n"
+        "- assign_task: {task_id, assignee_id}\n"
+        "- bulk_assign_tasks: {task_ids: [uuid], assignee_id}\n"
+        "- reschedule_task: {task_id, due_date (YYYY-MM-DD)}\n"
+        "- update_task_status: {task_id, status (backlog|todo|in_progress|internal_review|changes_requested|approved|done)}\n"
+        "- approve_task_step: {task_id}\n"
+        "- request_task_revision: {task_id, feedback?}\n"
+        "- undo_task_approval: {task_id}\n"
+        "- delete_task (tier2 high-risk): {task_id}\n"
+        "- generate_task_metadata: {task_id}\n"
+        "- schedule_deliverable: {deliverable_id, scheduled_at (ISO datetime e.g. 2026-12-28T10:00:00Z)}\n"
+        "- update_deliverable_status: {deliverable_id, status (client_review|approved|changes_requested|cancelled)}\n"
+        "- mark_comment_status: {comment_id, status (resolved|ignored|hidden)}\n"
         if is_mgr
-        else "- reschedule_task: payload {task_id, due_date (YYYY-MM-DD)} (own tasks only)\n"
-        "- update_task_status: payload {task_id, status (in_progress|internal_review)} (own tasks only)\n"
-        "- generate_task_metadata: payload {task_id} (own tasks only)\n"
+        else "- reschedule_task: {task_id, due_date (YYYY-MM-DD)} (own tasks only)\n"
+        "- update_task_status: {task_id, status (in_progress|internal_review)} (own tasks only)\n"
+        "- generate_task_metadata: {task_id} (own tasks only)\n"
     )
 
     page_guide = _describe_current_page(payload.current_path)
@@ -829,6 +988,203 @@ async def copilot_execute(
             result={"task_id": str(task.id)},
         )
 
+    # 3. Bulk Assign Tasks
+    if action == "bulk_assign_tasks":
+        raw_ids = data.get("task_ids") or []
+        raw_assignee = data.get("assignee_id")
+        if not raw_ids or not raw_assignee:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="task_ids and assignee_id are required")
+        assignee_uuid = uuid.UUID(str(raw_assignee))
+        task_uuids = [uuid.UUID(str(tid)) for tid in raw_ids[:25]]
+        res = await db.execute(select(Task).where(Task.id.in_(task_uuids), Task.agency_id == agency_id))
+        updated = 0
+        for t in res.scalars().all():
+            t.assignee_id = assignee_uuid
+            updated += 1
+        await db.commit()
+        return CopilotExecuteResponse(
+            success=True,
+            message=f"Assigned {updated} task(s).",
+            navigate_to="/tasks",
+            result={"updated_count": updated},
+        )
+
+    # 4. Lock Brand Guidelines
+    if action == "lock_brand_guidelines":
+        raw_cid = data.get("client_id")
+        if not raw_cid:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="client_id is required")
+        client = await db.get(Client, uuid.UUID(str(raw_cid)))
+        if not client or client.agency_id != agency_id:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Client not found")
+        bp_res = await db.execute(
+            select(BrandProfile)
+            .where(BrandProfile.client_id == client.id)
+            .order_by(BrandProfile.version.desc())
+            .limit(1)
+        )
+        bp = bp_res.scalars().first()
+        if not bp:
+            raise HTTPException(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                detail="No Brand Profile found yet. Fill Brand Details first on the client page.",
+            )
+        bp.is_confirmed = True
+        bp.confirmed_by_id = membership.user_id
+        bp.confirmed_at = datetime.now(timezone.utc)
+        await db.commit()
+        return CopilotExecuteResponse(
+            success=True,
+            message=f"Locked & confirmed Brand Guidelines for '{client.business_name}'.",
+            navigate_to=f"/clients/{client.id}",
+        )
+
+    # 5. Create Contract
+    if action == "create_contract":
+        raw_cid = data.get("client_id")
+        name = str(data.get("name") or "").strip() or "Monthly Retainer"
+        if not raw_cid:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="client_id is required")
+        client = await db.get(Client, uuid.UUID(str(raw_cid)))
+        if not client or client.agency_id != agency_id:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Client not found")
+        start = date.fromisoformat(str(data["start_date"])) if data.get("start_date") else date.today()
+        duration = int(data.get("duration_days") or 30)
+        end = start + timedelta(days=max(1, duration))
+        fee = float(data["monthly_fee_inr"]) if data.get("monthly_fee_inr") is not None else None
+        contract = Contract(
+            client_id=client.id,
+            name=name,
+            start_date=start,
+            end_date=end,
+            monthly_fee_inr=fee,
+            status=ContractStatus.active,
+        )
+        db.add(contract)
+        await db.flush()
+        raw_items = data.get("items") or []
+        for it in raw_items[:12]:
+            if isinstance(it, dict) and it.get("deliverable_type"):
+                db.add(
+                    ScopeItem(
+                        contract_id=contract.id,
+                        deliverable_type=str(it["deliverable_type"]),
+                        platform=str(it.get("platform") or "instagram"),
+                        monthly_quantity=max(1, int(it.get("monthly_quantity") or 1)),
+                    )
+                )
+        await db.commit()
+        return CopilotExecuteResponse(
+            success=True,
+            message=f"Created active contract '{contract.name}' for '{client.business_name}' ({start.isoformat()} → {end.isoformat()}).",
+            navigate_to=f"/clients/{client.id}",
+            result={"contract_id": str(contract.id)},
+        )
+
+    # 6. Create Campaign Sprint
+    if action == "create_campaign_sprint":
+        raw_cid = data.get("client_id")
+        name = str(data.get("name") or "").strip()
+        if not raw_cid or not name:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="client_id and name are required")
+        client = await db.get(Client, uuid.UUID(str(raw_cid)))
+        if not client or client.agency_id != agency_id:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Client not found")
+        today_dt = date.today()
+        camp = Campaign(
+            client_id=client.id,
+            name=name,
+            objective=str(data.get("objective")).strip() if data.get("objective") else None,
+            period_month=int(data.get("period_month") or today_dt.month),
+            period_year=int(data.get("period_year") or today_dt.year),
+            status=CampaignStatus.draft,
+        )
+        db.add(camp)
+        await db.commit()
+        await db.refresh(camp)
+        return CopilotExecuteResponse(
+            success=True,
+            message=f"Created campaign sprint '{camp.name}' for '{client.business_name}'.",
+            navigate_to=f"/campaigns?client_id={client.id}&campaign_id={camp.id}",
+            result={"campaign_id": str(camp.id)},
+        )
+
+    # 7. Delete Campaign (Tier 2 high-risk)
+    if action == "delete_campaign":
+        raw_camp_id = data.get("campaign_id")
+        if not raw_camp_id:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="campaign_id is required")
+        camp = await db.get(Campaign, uuid.UUID(str(raw_camp_id)))
+        if not camp:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Campaign not found")
+        client = await db.get(Client, camp.client_id)
+        if not client or client.agency_id != agency_id:
+            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Access denied")
+        cname = camp.name
+        await db.delete(camp)
+        await db.commit()
+        return CopilotExecuteResponse(
+            success=True,
+            message=f"Deleted campaign '{cname}'.",
+            navigate_to="/campaigns",
+        )
+
+    # 8. Deliverable Scheduling & Lifecycle
+    if action in ("schedule_deliverable", "update_deliverable_status"):
+        raw_did = data.get("deliverable_id")
+        if not raw_did:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="deliverable_id is required")
+        deliv = await db.get(Deliverable, uuid.UUID(str(raw_did)))
+        if not deliv:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Deliverable not found")
+        camp = await db.get(Campaign, deliv.campaign_id)
+        client = await db.get(Client, camp.client_id) if camp else None
+        if not client or client.agency_id != agency_id:
+            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Access denied")
+        if action == "schedule_deliverable":
+            raw_at = data.get("scheduled_at")
+            if not raw_at:
+                raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="scheduled_at is required")
+            sched_dt = datetime.fromisoformat(str(raw_at).replace("Z", "+00:00"))
+            deliv.scheduled_at = sched_dt
+            deliv.status = DeliverableStatus.scheduled
+            await db.commit()
+            return CopilotExecuteResponse(
+                success=True,
+                message=f"Scheduled '{deliv.title}' for {sched_dt.strftime('%Y-%m-%d %H:%M UTC')}.",
+                navigate_to="/calendar",
+            )
+        new_dst = str(data.get("status") or "").lower().strip()
+        allowed_dst = {"client_review", "approved", "changes_requested", "cancelled"}
+        if new_dst not in allowed_dst:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=f"Unsupported status: {new_dst}")
+        deliv.status = DeliverableStatus(new_dst)
+        await db.commit()
+        return CopilotExecuteResponse(
+            success=True,
+            message=f"Moved deliverable '{deliv.title}' to {new_dst.replace('_', ' ')}.",
+            navigate_to="/approvals",
+        )
+
+    # 9. Community Inbox Comment Status
+    if action == "mark_comment_status":
+        raw_cm_id = data.get("comment_id")
+        new_cm_st = str(data.get("status") or "resolved").lower().strip()
+        if not raw_cm_id or new_cm_st not in ("resolved", "ignored", "hidden"):
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="comment_id and valid status are required")
+        cm = await db.get(SocialComment, uuid.UUID(str(raw_cm_id)))
+        if not cm or cm.agency_id != agency_id:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Comment not found")
+        cm.status = EngagementStatus(new_cm_st)
+        if new_cm_st == "hidden":
+            cm.is_hidden = True
+        await db.commit()
+        return CopilotExecuteResponse(
+            success=True,
+            message=f"Marked comment by @{cm.author_username} as {new_cm_st}.",
+            navigate_to="/engagement",
+        )
+
     # Actions requiring an existing task_id
     raw_task_id = data.get("task_id")
     if not raw_task_id:
@@ -880,6 +1236,27 @@ async def copilot_execute(
         return CopilotExecuteResponse(
             success=True,
             message=f"Moved '{task.title}' to {new_status.replace('_', ' ')}.",
+            navigate_to=f"/tasks/{task.id}",
+        )
+
+    if action == "approve_task_step":
+        task.status = TaskStatus.approved
+        await db.commit()
+        return CopilotExecuteResponse(
+            success=True,
+            message=f"Approved '{task.title}' and unlocked the next step.",
+            navigate_to=f"/tasks/{task.id}",
+        )
+
+    if action == "request_task_revision":
+        feedback = str(data.get("feedback") or "").strip()
+        task.status = TaskStatus.changes_requested
+        if feedback:
+            task.notes = f"{(task.notes or '').strip()}\n\n[Revision Requested]: {feedback}".strip()
+        await db.commit()
+        return CopilotExecuteResponse(
+            success=True,
+            message=f"Requested revision on '{task.title}'.",
             navigate_to=f"/tasks/{task.id}",
         )
 
