@@ -1180,7 +1180,7 @@ function TaskWorkspaceContent() {
       <main className="flex-1 flex items-center justify-center p-12">
         <div className="text-center space-y-3">
           <RefreshCw className="w-7 h-7 text-[#A78BFA] animate-spin mx-auto" />
-          <p className="text-xs font-mono text-[#A3A0B0]">Loading task execution workspace...</p>
+          <p className="text-xs font-mono text-[#6B6A65] dark:text-[#A3A0B0]">Loading task execution workspace...</p>
         </div>
       </main>
     );
@@ -1191,12 +1191,12 @@ function TaskWorkspaceContent() {
       <main className="flex-1 p-8 max-w-4xl mx-auto space-y-4">
         <Link
           href="/tasks"
-          className="inline-flex items-center gap-2 text-xs font-semibold text-[#A3A0B0] hover:text-[#A78BFA] transition-colors"
+          className="inline-flex items-center gap-2 text-xs font-semibold text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#A78BFA] transition-colors"
         >
           <ArrowLeft className="w-4 h-4" /> Back to Task Pipeline
         </Link>
         <div className="bg-[#E16F7B]/10 border border-[#E16F7B]/30 rounded-2xl p-6 text-[#E16F7B]">
-          <h2 className="text-base font-heading font-bold text-[#F2F0F7]">Task Error</h2>
+          <h2 className="text-base font-heading font-bold text-[#191919] dark:text-[#F2F0F7]">Task Error</h2>
           <p className="text-xs mt-1 text-[#E16F7B]">{error}</p>
         </div>
       </main>
@@ -1219,12 +1219,12 @@ function TaskWorkspaceContent() {
   );
 
   return (
-    <div className="min-h-full w-full bg-[#101014] text-[#F2F0F7] pb-16">
+    <div className="min-h-full w-full bg-[#F7F6F3] dark:bg-[#101014] text-[#191919] dark:text-[#F2F0F7] pb-16">
       <main className="max-w-7xl mx-auto p-6 lg:p-8 space-y-6">
         {/* ── Breadcrumb Navigation & Top Action Bar ── */}
-        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-white/[0.06]">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-black/[0.06] dark:border-white/[0.06]">
           <div className="space-y-1">
-            <div className="flex items-center gap-2 text-xs font-mono text-[#A3A0B0] flex-wrap">
+            <div className="flex items-center gap-2 text-xs font-mono text-[#6B6A65] dark:text-[#A3A0B0] flex-wrap">
               <Link
                 href="/tasks"
                 className="hover:text-[#A78BFA] flex items-center gap-1 text-[#A78BFA] transition-colors"
@@ -1236,14 +1236,14 @@ function TaskWorkspaceContent() {
                 <>
                   <Link
                     href={task.client_id ? `/clients/${task.client_id}` : "/clients"}
-                    className="hover:text-[#F2F0F7] text-[#A3A0B0] transition-colors"
+                    className="hover:text-[#F2F0F7] text-[#6B6A65] dark:text-[#A3A0B0] transition-colors"
                   >
                     {task.client_name}
                   </Link>
                   <span className="text-white/[0.2]">/</span>
                 </>
               )}
-              <span className="truncate max-w-[200px] text-[#A3A0B0]">{task.campaign_title || "Campaign"}</span>
+              <span className="truncate max-w-[200px] text-[#6B6A65] dark:text-[#A3A0B0]">{task.campaign_title || "Campaign"}</span>
             </div>
 
             <div className="flex items-center gap-3 pt-1 flex-wrap">
@@ -1274,7 +1274,7 @@ function TaskWorkspaceContent() {
                     ? "border-[#E16F7B]/40 text-[#E16F7B] bg-[#E16F7B]/10 font-bold"
                     : sla.tone === "urgent" || sla.tone === "warning"
                     ? "border-[#E5AA58]/40 text-[#E5AA58] bg-[#E5AA58]/10 font-medium"
-                    : "border-white/[0.08] text-[#A3A0B0]"
+                    : "border-black/[0.08] dark:border-white/[0.08] text-[#6B6A65] dark:text-[#A3A0B0]"
                 }`}
               >
                 <Calendar className="w-3.5 h-3.5" />
@@ -1312,7 +1312,7 @@ function TaskWorkspaceContent() {
 
             <Link
               href="/tasks"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#20202A] hover:bg-[#262630] border border-white/[0.08] text-xs font-medium text-[#F2F0F7] transition-colors shadow-xs"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#EFEFED] dark:bg-[#20202A] hover:bg-[#262630] border border-black/[0.08] dark:border-white/[0.08] text-xs font-medium text-[#191919] dark:text-[#F2F0F7] transition-colors shadow-xs"
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span>All Tasks</span>
@@ -1339,7 +1339,7 @@ function TaskWorkspaceContent() {
             </div>
             <button
               onClick={() => setNotification(null)}
-              className="text-[#A3A0B0] hover:text-[#F2F0F7] cursor-pointer"
+              className="text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#F2F0F7] cursor-pointer"
             >
               &times;
             </button>
@@ -1400,7 +1400,7 @@ function TaskWorkspaceContent() {
                 <ShieldCheck className="w-4 h-4 text-[#A78BFA]" />
                 <span>Internal Review Gate Required</span>
               </div>
-              <p className="text-xs text-[#A3A0B0] max-w-2xl leading-relaxed">
+              <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0] max-w-2xl leading-relaxed">
                 The assigned specialist has submitted a version for this task. Review the deliverables below and either approve to unlock the next production stage or request specific revisions.
               </p>
             </div>
@@ -1433,17 +1433,17 @@ function TaskWorkspaceContent() {
 
         {/* ── Revision Requested Notice (For specialist) ── */}
         {isRevisionRequested && (
-          <div className="bg-[#17171E] border border-[#E5AA58]/40 rounded-2xl p-5 space-y-3 text-[#E5AA58] shadow-sm">
+          <div className="bg-white dark:bg-[#17171E] border border-[#E5AA58]/40 rounded-2xl p-5 space-y-3 text-[#E5AA58] shadow-sm">
             <div className="flex items-center gap-2 text-[#E5AA58] font-heading font-bold text-sm">
               <AlertTriangle className="w-5 h-5 text-[#E5AA58]" />
               <span>Revisions Requested by Manager</span>
             </div>
-            <p className="text-xs text-[#A3A0B0] leading-relaxed">
+            <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0] leading-relaxed">
               Please review the feedback below, make the necessary modifications to your script or media asset, and submit a new version.
             </p>
             {task.review_comments.length > 0 && (
-              <div className="bg-[#101014] p-3.5 rounded-xl border border-white/[0.08] text-xs font-mono text-[#F2F0F7] leading-relaxed">
-                <span className="text-[#A3A0B0] block text-[10px] uppercase font-semibold mb-1">
+              <div className="bg-[#F7F6F3] dark:bg-[#101014] p-3.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] text-xs font-mono text-[#191919] dark:text-[#F2F0F7] leading-relaxed">
+                <span className="text-[#6B6A65] dark:text-[#A3A0B0] block text-[10px] uppercase font-semibold mb-1">
                   Manager Feedback:
                 </span>
                 {task.review_comments[task.review_comments.length - 1].message}
@@ -1457,11 +1457,11 @@ function TaskWorkspaceContent() {
           {/* ── Left Column (Main Workspace, 8 cols) ── */}
           <div className="lg:col-span-8 space-y-6">
             {/* Creative Brief Card */}
-            <div className="surface-card rounded-2xl border border-white/[0.08] p-5 space-y-4 shadow-xs">
-              <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
+            <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-5 space-y-4 shadow-xs">
+              <div className="flex items-center justify-between border-b border-black/[0.06] dark:border-white/[0.06] pb-3">
                 <div className="flex items-center gap-2">
                   <Sparkles className="w-3.5 h-3.5 text-[#A78BFA]" />
-                  <span className="text-xs font-semibold text-[#F2F0F7] uppercase tracking-wider">
+                  <span className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] uppercase tracking-wider">
                     Creative Brief & Context
                   </span>
                 </div>
@@ -1490,8 +1490,8 @@ function TaskWorkspaceContent() {
 
               <div className="space-y-3.5 text-xs">
                 <div>
-                  <span className="text-[#A3A0B0] block font-medium mb-1">Campaign Objective</span>
-                  <p className="text-[#F2F0F7] leading-relaxed bg-[#101014] p-3 rounded-xl border border-white/[0.06]">
+                  <span className="text-[#6B6A65] dark:text-[#A3A0B0] block font-medium mb-1">Campaign Objective</span>
+                  <p className="text-[#191919] dark:text-[#F2F0F7] leading-relaxed bg-[#F7F6F3] dark:bg-[#101014] p-3 rounded-xl border border-black/[0.06] dark:border-white/[0.06]">
                     {task.campaign_objective ||
                       "Promote campaign deliverables and drive target audience engagement."}
                   </p>
@@ -1499,10 +1499,10 @@ function TaskWorkspaceContent() {
 
                 {task.brand_voice && (
                   <div>
-                    <span className="text-[#A3A0B0] block font-medium mb-1">
+                    <span className="text-[#6B6A65] dark:text-[#A3A0B0] block font-medium mb-1">
                       Brand Voice & Guidelines
                     </span>
-                    <p className="text-[#F2F0F7] leading-relaxed bg-[#101014] p-3 rounded-xl border border-white/[0.06]">
+                    <p className="text-[#191919] dark:text-[#F2F0F7] leading-relaxed bg-[#F7F6F3] dark:bg-[#101014] p-3 rounded-xl border border-black/[0.06] dark:border-white/[0.06]">
                       {task.brand_voice}
                     </p>
                   </div>
@@ -1510,12 +1510,12 @@ function TaskWorkspaceContent() {
 
                 {task.target_audience && task.target_audience.length > 0 && (
                   <div>
-                    <span className="text-[#A3A0B0] block font-medium mb-1.5">Target Audience</span>
+                    <span className="text-[#6B6A65] dark:text-[#A3A0B0] block font-medium mb-1.5">Target Audience</span>
                     <div className="flex flex-wrap gap-1.5">
                       {task.target_audience.map((aud, idx) => (
                         <span
                           key={idx}
-                          className="px-2 py-0.5 rounded-md bg-[#20202A] border border-white/[0.06] text-[#A3A0B0] text-[11px] font-mono"
+                          className="px-2 py-0.5 rounded-md bg-[#EFEFED] dark:bg-[#20202A] border border-black/[0.06] dark:border-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0] text-[11px] font-mono"
                         >
                           {aud}
                         </span>
@@ -1861,18 +1861,18 @@ function TaskWorkspaceContent() {
             </div>
 
             {/* ── IN-TASK PRODUCTION CHECKLISTS / SUBTASKS ── */}
-            <div className="surface-card rounded-2xl border border-white/[0.08] p-5 space-y-4 shadow-xs">
+            <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-5 space-y-4 shadow-xs">
               {/* Checklist Header */}
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/[0.06] pb-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-black/[0.06] dark:border-white/[0.06] pb-3">
                 <div className="flex items-center gap-2">
                   <ListChecks className="w-4 h-4 text-[#A78BFA]" />
-                  <span className="text-xs font-semibold text-[#F2F0F7] uppercase tracking-wider">
+                  <span className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] uppercase tracking-wider">
                     Production Checklists & Quality Subtasks
                   </span>
                 </div>
 
                 {/* Filter Pills */}
-                <div className="flex items-center gap-1 bg-[#20202A] p-0.5 rounded-xl border border-white/[0.06] text-xs">
+                <div className="flex items-center gap-1 bg-[#EFEFED] dark:bg-[#20202A] p-0.5 rounded-xl border border-black/[0.06] dark:border-white/[0.06] text-xs">
                   {(["all", "scripting", "editing"] as const).map((stage) => (
                     <button
                       key={stage}
@@ -1880,7 +1880,7 @@ function TaskWorkspaceContent() {
                       className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 capitalize cursor-pointer ${
                         checklistFilter === stage
                           ? "bg-[#A78BFA] text-[#101014] font-bold shadow-xs"
-                          : "text-[#A3A0B0] hover:text-[#F2F0F7]"
+                          : "text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#F2F0F7]"
                       }`}
                     >
                       {stage === "all" ? "All Stages" : stage}
@@ -1893,14 +1893,14 @@ function TaskWorkspaceContent() {
               {checklists.length > 0 && (
                 <div className="space-y-1.5">
                   <div className="flex items-center justify-between text-xs font-mono">
-                    <span className="text-[#A3A0B0]">
+                    <span className="text-[#6B6A65] dark:text-[#A3A0B0]">
                       Completed: {checklists.filter((c) => c.completed).length} / {checklists.length} Subtasks
                     </span>
                     <span className="font-bold text-[#A78BFA]">
                       {Math.round((checklists.filter((c) => c.completed).length / checklists.length) * 100)}%
                     </span>
                   </div>
-                  <div className="w-full bg-[#20202A] h-2 rounded-full overflow-hidden">
+                  <div className="w-full bg-[#EFEFED] dark:bg-[#20202A] h-2 rounded-full overflow-hidden">
                     <div
                       className="bg-gradient-to-r from-[#A78BFA] to-[#45B88A] h-full transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-300"
                       style={{
@@ -1922,7 +1922,7 @@ function TaskWorkspaceContent() {
                       className={`flex items-center justify-between p-3 rounded-xl border transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer select-none ${
                         item.completed
                           ? "bg-[#101014]/60 border-white/[0.04] opacity-70"
-                          : "bg-[#101014] border-white/[0.08] hover:border-[#A78BFA]/40"
+                          : "bg-[#F7F6F3] dark:bg-[#101014] border-black/[0.08] dark:border-white/[0.08] hover:border-[#A78BFA]/40"
                       }`}
                     >
                       <div className="flex items-center gap-3">
@@ -1930,7 +1930,7 @@ function TaskWorkspaceContent() {
                           className={`w-5 h-5 rounded-md flex items-center justify-center transition-colors border ${
                             item.completed
                               ? "bg-[#45B88A] border-[#45B88A] text-[#101014]"
-                              : "bg-[#20202A] border-white/[0.12] text-transparent hover:border-[#A78BFA]"
+                              : "bg-[#EFEFED] dark:bg-[#20202A] border-white/[0.12] text-transparent hover:border-[#A78BFA]"
                           }`}
                         >
                           <Check className="w-3.5 h-3.5 stroke-[3]" />
@@ -1939,14 +1939,14 @@ function TaskWorkspaceContent() {
                           className={`text-xs ${
                             item.completed
                               ? "line-through text-[#71717A]"
-                              : "text-[#F2F0F7] font-medium"
+                              : "text-[#191919] dark:text-[#F2F0F7] font-medium"
                           }`}
                         >
                           {item.text}
                         </span>
                       </div>
 
-                      <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-md bg-[#20202A] text-[#A3A0B0] border border-white/[0.06]">
+                      <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-md bg-[#EFEFED] dark:bg-[#20202A] text-[#6B6A65] dark:text-[#A3A0B0] border border-black/[0.06] dark:border-white/[0.06]">
                         {item.stage}
                       </span>
                     </div>
@@ -1960,12 +1960,12 @@ function TaskWorkspaceContent() {
                   value={newChecklistText}
                   onChange={(e) => setNewChecklistText(e.target.value)}
                   placeholder="Add a new production subtask (e.g. Export 9:16 vertical crop)..."
-                  className="flex-1 bg-[#101014] text-xs text-[#F2F0F7] px-3.5 py-2 rounded-xl border border-white/[0.08] focus:border-[#A78BFA] focus:outline-none"
+                  className="flex-1 bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] px-3.5 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:border-[#A78BFA] focus:outline-none"
                 />
                 <select
                   value={newChecklistStage}
                   onChange={(e) => setNewChecklistStage(e.target.value as any)}
-                  className="bg-[#20202A] text-[#A3A0B0] text-xs font-mono px-3 py-2 rounded-xl border border-white/[0.08] focus:outline-none cursor-pointer"
+                  className="bg-[#EFEFED] dark:bg-[#20202A] text-[#6B6A65] dark:text-[#A3A0B0] text-xs font-mono px-3 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none cursor-pointer"
                 >
                   <option value="scripting">Scripting</option>
                   <option value="editing">Editing</option>
@@ -1973,7 +1973,7 @@ function TaskWorkspaceContent() {
                 </select>
                 <button
                   type="submit"
-                  className="px-3.5 py-2 rounded-xl bg-[#20202A] hover:bg-[#A78BFA] hover:text-[#101014] text-xs font-bold text-[#F2F0F7] border border-white/[0.08] transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer shrink-0"
+                  className="px-3.5 py-2 rounded-xl bg-[#EFEFED] dark:bg-[#20202A] hover:bg-[#A78BFA] hover:text-[#101014] text-xs font-bold text-[#191919] dark:text-[#F2F0F7] border border-black/[0.08] dark:border-white/[0.08] transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer shrink-0"
                 >
                   <Plus className="w-3.5 h-3.5" />
                 </button>
@@ -1981,22 +1981,22 @@ function TaskWorkspaceContent() {
             </div>
 
             {/* Version History & Submissions Accordion */}
-            <div className="surface-card rounded-2xl border border-white/[0.08] p-5 space-y-4 shadow-xs">
-              <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
+            <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-5 space-y-4 shadow-xs">
+              <div className="flex items-center justify-between border-b border-black/[0.06] dark:border-white/[0.06] pb-3">
                 <div className="flex items-center gap-2">
                   <Layers className="w-3.5 h-3.5 text-[#A78BFA]" />
-                  <span className="text-xs font-semibold text-[#F2F0F7] uppercase tracking-wider">
+                  <span className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] uppercase tracking-wider">
                     Content Versions ({task.submissions.length})
                   </span>
                 </div>
-                <span className="text-[10px] font-mono text-[#A3A0B0]">Immutable Review Pipeline</span>
+                <span className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">Immutable Review Pipeline</span>
               </div>
 
               {task.submissions.length === 0 ? (
-                <div className="p-8 text-center border border-dashed border-white/[0.08] rounded-2xl space-y-2 bg-[#101014]/60">
+                <div className="p-8 text-center border border-dashed border-black/[0.08] dark:border-white/[0.08] rounded-2xl space-y-2 bg-[#101014]/60">
                   <FileText className="w-8 h-8 text-[#71717A] mx-auto" />
-                  <p className="text-xs font-semibold text-[#F2F0F7]">No versions submitted yet.</p>
-                  <p className="text-[11px] text-[#A3A0B0]">
+                  <p className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7]">No versions submitted yet.</p>
+                  <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0]">
                     Use the submission form below to deliver the first version.
                   </p>
                 </div>
@@ -2009,15 +2009,15 @@ function TaskWorkspaceContent() {
                     return (
                       <div
                         key={sub.id}
-                        className="bg-[#101014] border border-white/[0.08] rounded-xl p-4 space-y-3 transition-colors hover:border-[#A78BFA]/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
+                        className="bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl p-4 space-y-3 transition-colors hover:border-[#A78BFA]/40 shadow-[inset_0_1px_0_rgba(255,255,255,0.04)]"
                       >
                         <div className="flex items-center justify-between gap-2 flex-wrap">
                           <div className="flex items-center gap-2.5">
-                            <span className="w-7 h-7 rounded-lg bg-[#20202A] text-[#A78BFA] border border-white/[0.08] font-mono font-bold text-xs flex items-center justify-center">
+                            <span className="w-7 h-7 rounded-lg bg-[#EFEFED] dark:bg-[#20202A] text-[#A78BFA] border border-black/[0.08] dark:border-white/[0.08] font-mono font-bold text-xs flex items-center justify-center">
                               v{sub.version_number}
                             </span>
                             <div>
-                              <span className="text-xs font-semibold text-[#F2F0F7] block">
+                              <span className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] block">
                                 {sub.file_name}
                               </span>
                               <span className="text-[10px] font-mono text-[#71717A]">
@@ -2043,7 +2043,7 @@ function TaskWorkspaceContent() {
 
                             <button
                               onClick={() => openPreview(sub)}
-                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#20202A] hover:bg-[#262630] text-xs font-semibold text-[#F2F0F7] border border-white/[0.08] transition-colors cursor-pointer"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#EFEFED] dark:bg-[#20202A] hover:bg-[#262630] text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] border border-black/[0.08] dark:border-white/[0.08] transition-colors cursor-pointer"
                             >
                               <Eye className="w-3.5 h-3.5 text-[#A78BFA]" />
                               <span>Preview</span>
@@ -2053,7 +2053,7 @@ function TaskWorkspaceContent() {
                               <a
                                 href={sub.url.startsWith("http") ? sub.url : `${API_BASE}${sub.url}`}
                                 download
-                                className="p-1 rounded-lg bg-[#20202A] hover:bg-[#262630] text-[#A3A0B0] hover:text-[#F2F0F7] border border-white/[0.08] transition-colors"
+                                className="p-1 rounded-lg bg-[#EFEFED] dark:bg-[#20202A] hover:bg-[#262630] text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#F2F0F7] border border-black/[0.08] dark:border-white/[0.08] transition-colors"
                                 title="Download Asset"
                               >
                                 <Download className="w-3.5 h-3.5" />
@@ -2064,11 +2064,11 @@ function TaskWorkspaceContent() {
 
                         {/* Approval / Feedback Note attached to version */}
                         {sub.approval_notes && (
-                          <div className="bg-[#17171E] p-3 rounded-lg border border-white/[0.08] text-xs text-[#F2F0F7]">
+                          <div className="bg-white dark:bg-[#17171E] p-3 rounded-lg border border-black/[0.08] dark:border-white/[0.08] text-xs text-[#191919] dark:text-[#F2F0F7]">
                             <span className="font-semibold text-[#71717A] block text-[10px] uppercase font-mono">
                               Reviewer Feedback:
                             </span>
-                            <p className="mt-0.5 font-medium text-[#A3A0B0] leading-relaxed">
+                            <p className="mt-0.5 font-medium text-[#6B6A65] dark:text-[#A3A0B0] leading-relaxed">
                               {sub.approval_notes}
                             </p>
                           </div>
@@ -2083,24 +2083,24 @@ function TaskWorkspaceContent() {
             {/* Interactive Preview Drawer */}
             {activePreviewVersion && (
               <div className="surface-card border border-[#A78BFA]/50 rounded-2xl p-5 space-y-3 shadow-md animate-in fade-in duration-150">
-                <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
+                <div className="flex items-center justify-between border-b border-black/[0.06] dark:border-white/[0.06] pb-3">
                   <div className="flex items-center gap-2">
                     <Eye className="w-3.5 h-3.5 text-[#A78BFA]" />
-                    <span className="text-xs font-semibold text-[#F2F0F7]">
+                    <span className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7]">
                       Preview: {activePreviewVersion.file_name} (Version{" "}
                       {activePreviewVersion.version_number})
                     </span>
                   </div>
                   <button
                     onClick={() => setActivePreviewVersion(null)}
-                    className="p-1 rounded-lg hover:bg-[#20202A] text-[#A3A0B0] hover:text-[#F2F0F7] cursor-pointer transition-colors"
+                    className="p-1 rounded-lg hover:bg-[#20202A] text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#F2F0F7] cursor-pointer transition-colors"
                   >
                     <X className="w-3.5 h-3.5" />
                   </button>
                 </div>
 
                 {previewLoading ? (
-                  <div className="py-8 text-center text-xs text-[#A3A0B0] flex items-center justify-center gap-2 font-mono">
+                  <div className="py-8 text-center text-xs text-[#6B6A65] dark:text-[#A3A0B0] flex items-center justify-center gap-2 font-mono">
                     <RefreshCw className="w-3.5 h-3.5 animate-spin text-[#A78BFA]" /> Loading asset
                     preview...
                   </div>
@@ -2115,7 +2115,7 @@ function TaskWorkspaceContent() {
                           : `${API_BASE}${activePreviewVersion.url}`
                       }
                       controls
-                      className="w-full max-h-[380px] rounded-xl bg-black border border-white/[0.08]"
+                      className="w-full max-h-[380px] rounded-xl bg-black border border-black/[0.08] dark:border-white/[0.08]"
                     />
                   </div>
                 ) : previewContent ? (
@@ -2131,9 +2131,9 @@ function TaskWorkspaceContent() {
             )}
 
             {/* Submission Action Workspace (For Employee / Specialist) */}
-            <div className="surface-card rounded-2xl border border-white/[0.08] p-5 space-y-4 shadow-xs">
-              <div className="flex items-center justify-between border-b border-white/[0.06] pb-3 flex-wrap gap-2">
-                <span className="text-xs font-semibold text-[#F2F0F7] uppercase tracking-wider flex items-center gap-2">
+            <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-5 space-y-4 shadow-xs">
+              <div className="flex items-center justify-between border-b border-black/[0.06] dark:border-white/[0.06] pb-3 flex-wrap gap-2">
+                <span className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] uppercase tracking-wider flex items-center gap-2">
                   <UploadCloud className="w-3.5 h-3.5 text-[#A78BFA]" /> Submit Deliverable Work
                 </span>
 
@@ -2144,7 +2144,7 @@ function TaskWorkspaceContent() {
                     className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-semibold border transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer ${
                       aiDrawerOpen
                         ? "bg-[#A78BFA]/20 text-[#A78BFA] border-[#A78BFA]/50 shadow-xs"
-                        : "bg-[#20202A] text-[#F2F0F7] border-white/[0.08] hover:border-[#A78BFA]/30"
+                        : "bg-[#EFEFED] dark:bg-[#20202A] text-[#191919] dark:text-[#F2F0F7] border-black/[0.08] dark:border-white/[0.08] hover:border-[#A78BFA]/30"
                     }`}
                   >
                     <Sparkles className="w-3.5 h-3.5 text-[#A78BFA]" />
@@ -2152,14 +2152,14 @@ function TaskWorkspaceContent() {
                   </button>
 
                   {/* Mode Toggle */}
-                  <div className="flex items-center gap-1 bg-[#101014] p-0.5 rounded-lg border border-white/[0.08] text-xs font-medium">
+                  <div className="flex items-center gap-1 bg-[#F7F6F3] dark:bg-[#101014] p-0.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] text-xs font-medium">
                     <button
                       type="button"
                       onClick={() => setSubmissionMode("script")}
                       className={`px-2.5 py-1 rounded-md text-[11px] transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer ${
                         submissionMode === "script"
                           ? "bg-white/[0.08] text-[#A78BFA] font-semibold shadow-xs"
-                          : "text-[#A3A0B0] hover:text-[#F2F0F7]"
+                          : "text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#F2F0F7]"
                       }`}
                     >
                       Text Script
@@ -2170,7 +2170,7 @@ function TaskWorkspaceContent() {
                       className={`px-2.5 py-1 rounded-md text-[11px] transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer ${
                         submissionMode === "media"
                           ? "bg-white/[0.08] text-[#A78BFA] font-semibold shadow-xs"
-                          : "text-[#A3A0B0] hover:text-[#F2F0F7]"
+                          : "text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#F2F0F7]"
                       }`}
                     >
                       Upload Custom
@@ -2196,13 +2196,13 @@ function TaskWorkspaceContent() {
               {/* AI Specialist Assistant Drawer */}
               {aiDrawerOpen && (
                 <div className="surface-card border border-[#A78BFA]/40 bg-[#121218] rounded-2xl p-4.5 space-y-4 shadow-sm animate-in fade-in duration-200">
-                  <div className="flex items-center justify-between border-b border-white/[0.06] pb-2.5">
+                  <div className="flex items-center justify-between border-b border-black/[0.06] dark:border-white/[0.06] pb-2.5">
                     <div className="flex items-center gap-2">
                       <div className="w-6 h-6 rounded-lg bg-[#A78BFA]/20 text-[#A78BFA] flex items-center justify-center border border-[#A78BFA]/30">
                         <Bot className="w-3.5 h-3.5" />
                       </div>
                       <div>
-                        <span className="text-xs font-bold text-[#F2F0F7] flex items-center gap-1.5">
+                        <span className="text-xs font-bold text-[#191919] dark:text-[#F2F0F7] flex items-center gap-1.5">
                           <span>In-Task AI Specialist</span>
                           <span className="px-1.5 py-0.2 rounded text-[9px] font-mono font-bold bg-[#A78BFA]/10 text-[#A78BFA] border border-[#A78BFA]/20 uppercase">
                             {aiResult?.agent_name || (task?.task_type?.toLowerCase().includes("video") || task?.task_type?.toLowerCase().includes("film") ? "Creative Director & Storyboard Lead" : "Lead Content Architect")}
@@ -2213,7 +2213,7 @@ function TaskWorkspaceContent() {
                     <button
                       type="button"
                       onClick={() => setAiDrawerOpen(false)}
-                      className="p-1 rounded-lg hover:bg-white/[0.06] text-[#A3A0B0] hover:text-[#F2F0F7] transition-colors cursor-pointer"
+                      className="p-1 rounded-lg hover:bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#F2F0F7] transition-colors cursor-pointer"
                       title="Close drawer"
                     >
                       <X className="w-3.5 h-3.5" />
@@ -2222,7 +2222,7 @@ function TaskWorkspaceContent() {
 
                   {/* Quick Action Chips */}
                   <div className="space-y-1.5">
-                    <span className="text-[10px] font-mono text-[#A3A0B0] uppercase block">
+                    <span className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase block">
                       Quick Action Prompts
                     </span>
                     <div className="flex flex-wrap gap-1.5">
@@ -2240,7 +2240,7 @@ function TaskWorkspaceContent() {
                             setAiInstruction(chip.prompt);
                             handleRunAIAssist(chip.prompt);
                           }}
-                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#1a1a24] hover:bg-[#252533] border border-white/[0.08] hover:border-[#A78BFA]/40 text-[11px] text-[#F2F0F7] font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer disabled:opacity-50"
+                          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#1a1a24] hover:bg-[#252533] border border-black/[0.08] dark:border-white/[0.08] hover:border-[#A78BFA]/40 text-[11px] text-[#191919] dark:text-[#F2F0F7] font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer disabled:opacity-50"
                         >
                           <span>{chip.icon}</span>
                           <span>{chip.label}</span>
@@ -2264,7 +2264,7 @@ function TaskWorkspaceContent() {
                           }
                         }}
                         disabled={aiLoading}
-                        className="flex-1 bg-[#101014] text-xs text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 px-3 py-2 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-sans"
+                        className="flex-1 bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 px-3 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-sans"
                       />
                       <button
                         type="button"
@@ -2289,20 +2289,20 @@ function TaskWorkspaceContent() {
 
                   {/* AI Results Section */}
                   {aiResult && (
-                    <div className="space-y-3 pt-2 border-t border-white/[0.06]">
+                    <div className="space-y-3 pt-2 border-t border-black/[0.06] dark:border-white/[0.06]">
                       {/* Critique */}
-                      <div className="bg-[#171720] p-3 rounded-xl border border-white/[0.08] space-y-1">
+                      <div className="bg-[#171720] p-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] space-y-1">
                         <span className="text-[10px] font-mono font-bold text-[#A78BFA] uppercase tracking-wider block">
                           Specialist Critique & Creative Direction
                         </span>
-                        <p className="text-xs text-[#F2F0F7] leading-relaxed">
+                        <p className="text-xs text-[#191919] dark:text-[#F2F0F7] leading-relaxed">
                           {aiResult.critique}
                         </p>
                       </div>
 
                       {/* Primary Recommended Hook */}
                       {aiResult.recommended_hook && (
-                        <div className="bg-[#101014] p-3 rounded-xl border border-white/[0.08] space-y-2">
+                        <div className="bg-[#F7F6F3] dark:bg-[#101014] p-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] space-y-2">
                           <div className="flex items-center justify-between">
                             <span className="text-[10px] font-mono font-bold text-[#45B88A] uppercase">
                               Recommended Primary Hook (0-3s)
@@ -2316,7 +2316,7 @@ function TaskWorkspaceContent() {
                               <span>Insert Hook</span>
                             </button>
                           </div>
-                          <p className="text-xs text-[#F2F0F7] font-medium italic">
+                          <p className="text-xs text-[#191919] dark:text-[#F2F0F7] font-medium italic">
                             "{aiResult.recommended_hook}"
                           </p>
                         </div>
@@ -2325,14 +2325,14 @@ function TaskWorkspaceContent() {
                       {/* Hook Variations */}
                       {aiResult.hook_variations && aiResult.hook_variations.length > 0 && (
                         <div className="space-y-1.5">
-                          <span className="text-[10px] font-mono text-[#A3A0B0] uppercase block">
+                          <span className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase block">
                             Alternative Hook Variations
                           </span>
                           <div className="space-y-1.5">
                             {aiResult.hook_variations.map((hVar, idx) => (
                               <div
                                 key={idx}
-                                className="flex items-center justify-between gap-2 bg-[#101014] px-3 py-2 rounded-xl border border-white/[0.06] text-xs text-[#F2F0F7]"
+                                className="flex items-center justify-between gap-2 bg-[#F7F6F3] dark:bg-[#101014] px-3 py-2 rounded-xl border border-black/[0.06] dark:border-white/[0.06] text-xs text-[#191919] dark:text-[#F2F0F7]"
                               >
                                 <span className="truncate flex-1 font-sans text-[11px]">
                                   {idx + 1}. "{hVar}"
@@ -2340,7 +2340,7 @@ function TaskWorkspaceContent() {
                                 <button
                                   type="button"
                                   onClick={() => handleApplyHook(hVar)}
-                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#20202A] hover:bg-[#2c2c3b] text-[#A78BFA] border border-white/[0.08] text-[10px] font-semibold transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer shrink-0"
+                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#EFEFED] dark:bg-[#20202A] hover:bg-[#2c2c3b] text-[#A78BFA] border border-black/[0.08] dark:border-white/[0.08] text-[10px] font-semibold transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer shrink-0"
                                 >
                                   <span>Use</span>
                                 </button>
@@ -2391,12 +2391,12 @@ function TaskWorkspaceContent() {
               )}
 
               {task.is_locked && (
-                <div className="surface-card border border-[#E5AA58]/40 bg-[#17171E] rounded-2xl p-4 space-y-2 text-[#E5AA58] shadow-sm mb-4">
+                <div className="surface-card border border-[#E5AA58]/40 bg-white dark:bg-[#17171E] rounded-2xl p-4 space-y-2 text-[#E5AA58] shadow-sm mb-4">
                   <div className="flex items-center gap-2 font-heading font-bold text-xs">
                     <Lock className="w-4 h-4 text-[#E5AA58] shrink-0" />
                     <span>Task Is Locked — Upstream Prerequisite Pending</span>
                   </div>
-                  <p className="text-[11px] text-[#A3A0B0] leading-relaxed">
+                  <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] leading-relaxed">
                     {task.locked_reason ||
                       "Upstream tasks for this deliverable must be completed and approved before work can be submitted for this stage."}
                   </p>
@@ -2408,13 +2408,13 @@ function TaskWorkspaceContent() {
                   /* Writer Script Submission Form */
                   <div className="space-y-3">
                     <div className="flex items-center justify-between pb-1 border-b border-white/[0.04]">
-                      <span className="text-[11px] font-mono text-[#A3A0B0]">
+                      <span className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">
                         Scriptwriter Review Submission Draft
                       </span>
                       <button
                         type="button"
                         onClick={handleSyncFromTeleprompter}
-                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#20202A] hover:bg-[#2c2c3b] text-[#A78BFA] border border-white/[0.08] text-[11px] font-semibold transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
+                        className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#EFEFED] dark:bg-[#20202A] hover:bg-[#2c2c3b] text-[#A78BFA] border border-black/[0.08] dark:border-white/[0.08] text-[11px] font-semibold transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
                         title="Pull latest dialogue from the Teleprompter Studio above"
                       >
                         <RefreshCw className="w-3 h-3" />
@@ -2423,7 +2423,7 @@ function TaskWorkspaceContent() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-medium text-[#A3A0B0] mb-1">
+                      <label className="block text-xs font-medium text-[#6B6A65] dark:text-[#A3A0B0] mb-1">
                         Script Draft Title
                       </label>
                       <input
@@ -2432,13 +2432,13 @@ function TaskWorkspaceContent() {
                         value={scriptTitle}
                         disabled={task.is_locked}
                         onChange={(e) => setScriptTitle(e.target.value)}
-                        className="w-full bg-[#101014] text-xs text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 px-3 py-2 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 px-3 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 font-medium disabled:opacity-50 disabled:cursor-not-allowed"
                       />
                     </div>
 
                     <div>
                       <div className="flex items-center justify-between mb-1">
-                        <label className="text-xs font-medium text-[#A3A0B0]">
+                        <label className="text-xs font-medium text-[#6B6A65] dark:text-[#A3A0B0]">
                           Hook / Opening Line (First 3 Seconds)
                         </label>
                         <button
@@ -2459,13 +2459,13 @@ function TaskWorkspaceContent() {
                         value={hook}
                         disabled={task.is_locked}
                         onChange={(e) => setHook(e.target.value)}
-                        className="w-full bg-[#101014] text-xs text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 px-3 py-2 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 px-3 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 font-medium disabled:opacity-50 disabled:cursor-not-allowed"
                       />
                     </div>
 
                     <div>
                       <div className="flex items-center justify-between mb-1">
-                        <label className="text-xs font-medium text-[#A3A0B0]">
+                        <label className="text-xs font-medium text-[#6B6A65] dark:text-[#A3A0B0]">
                           Scene Breakdown, Dialogue & Visual Directions
                         </label>
                         <button
@@ -2486,13 +2486,13 @@ function TaskWorkspaceContent() {
                         value={scriptBody}
                         disabled={task.is_locked}
                         onChange={(e) => setScriptBody(e.target.value)}
-                        className="w-full bg-[#101014] text-xs text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 p-3 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-mono transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 leading-relaxed disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 p-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-mono transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 leading-relaxed disabled:opacity-50 disabled:cursor-not-allowed"
                         required={!task.is_locked}
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-[#A3A0B0] mb-1">
+                      <label className="block text-xs font-semibold text-[#6B6A65] dark:text-[#A3A0B0] mb-1">
                         Suggested Caption & Hashtags
                       </label>
                       <textarea
@@ -2501,7 +2501,7 @@ function TaskWorkspaceContent() {
                         value={caption}
                         disabled={task.is_locked}
                         onChange={(e) => setCaption(e.target.value)}
-                        className="w-full bg-[#101014] text-xs text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 p-3 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 p-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 disabled:opacity-50 disabled:cursor-not-allowed"
                       />
                     </div>
                   </div>
@@ -2509,11 +2509,11 @@ function TaskWorkspaceContent() {
                   /* Video Editor / Designer File Upload Form */
                   <div className="space-y-3.5">
                     <div>
-                      <label className="block text-xs font-semibold text-[#A3A0B0] mb-1">
+                      <label className="block text-xs font-semibold text-[#6B6A65] dark:text-[#A3A0B0] mb-1">
                         Upload Media Asset (.mp4, .mov, .png, .jpg)
                       </label>
                       <div
-                        className={`border border-dashed border-white/[0.12] rounded-2xl p-6 text-center transition-colors bg-[#101014] group ${
+                        className={`border border-dashed border-white/[0.12] rounded-2xl p-6 text-center transition-colors bg-[#F7F6F3] dark:bg-[#101014] group ${
                           task.is_locked
                             ? "opacity-50 cursor-not-allowed"
                             : "hover:border-[#A78BFA] cursor-pointer"
@@ -2543,7 +2543,7 @@ function TaskWorkspaceContent() {
                               task.is_locked ? "text-[#71717A]" : "text-[#A78BFA] group-hover:scale-105"
                             }`}
                           />
-                          <span className="text-xs font-semibold text-[#F2F0F7] block">
+                          <span className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] block">
                             {task.is_locked
                               ? "Upload Disabled — Task is Locked"
                               : selectedFiles.length >= 2
@@ -2565,7 +2565,7 @@ function TaskWorkspaceContent() {
                             {selectedFiles.map((f, idx) => (
                               <span
                                 key={`${f.name}-${idx}`}
-                                className="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-[#20202A] border border-white/[0.1] text-[10px] font-mono text-[#F2F0F7]"
+                                className="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-[#EFEFED] dark:bg-[#20202A] border border-black/[0.1] dark:border-white/[0.1] text-[10px] font-mono text-[#191919] dark:text-[#F2F0F7]"
                               >
                                 <span className="text-[#A78BFA] font-bold">{idx + 1}.</span>
                                 <span className="max-w-[140px] truncate">{f.name}</span>
@@ -2575,7 +2575,7 @@ function TaskWorkspaceContent() {
                                     ev.preventDefault();
                                     setSelectedFiles((prev) => prev.filter((_, i) => i !== idx));
                                   }}
-                                  className="text-[#A3A0B0] hover:text-[#E16F7B] cursor-pointer"
+                                  className="text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#E16F7B] cursor-pointer"
                                   aria-label={`Remove ${f.name}`}
                                 >
                                   ×
@@ -2589,7 +2589,7 @@ function TaskWorkspaceContent() {
 
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-1.5">
-                        <label className="block text-xs font-semibold text-[#A3A0B0]">
+                        <label className="block text-xs font-semibold text-[#6B6A65] dark:text-[#A3A0B0]">
                           Or Import from Google Drive
                         </label>
                         <button
@@ -2606,7 +2606,7 @@ function TaskWorkspaceContent() {
                           {drivePickedFiles.map((df) => (
                             <div
                               key={df.id}
-                              className="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-[#A78BFA]/10 border border-[#A78BFA]/30 text-xs text-[#F2F0F7]"
+                              className="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-[#A78BFA]/10 border border-[#A78BFA]/30 text-xs text-[#191919] dark:text-[#F2F0F7]"
                             >
                               <span className="truncate">{df.name}</span>
                               <button
@@ -2628,12 +2628,12 @@ function TaskWorkspaceContent() {
                         value={driveLinks}
                         onChange={(e) => setDriveLinks(e.target.value)}
                         placeholder="Or paste shared Google Drive link(s), 1 per line..."
-                        className="w-full bg-[#101014] text-xs text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 px-3.5 py-2 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-mono disabled:opacity-50"
+                        className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 px-3.5 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-mono disabled:opacity-50"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-semibold text-[#A3A0B0] mb-1">
+                      <label className="block text-xs font-semibold text-[#6B6A65] dark:text-[#A3A0B0] mb-1">
                         Production Notes
                       </label>
                       <input
@@ -2642,7 +2642,7 @@ function TaskWorkspaceContent() {
                         value={notes}
                         disabled={task.is_locked}
                         onChange={(e) => setNotes(e.target.value)}
-                        className="w-full bg-[#101014] text-xs text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 px-3.5 py-2.5 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 px-3.5 py-2.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 disabled:opacity-50 disabled:cursor-not-allowed"
                       />
                     </div>
                   </div>
@@ -2749,7 +2749,7 @@ function TaskWorkspaceContent() {
                     </div>
 
                     {renderedAsset && (
-                      <div className="mt-3 rounded-2xl border border-emerald-500/35 bg-[#101014] p-4 space-y-3">
+                      <div className="mt-3 rounded-2xl border border-emerald-500/35 bg-[#F7F6F3] dark:bg-[#101014] p-4 space-y-3">
                         <div className="flex items-center justify-between text-xs font-mono">
                           <span className="text-emerald-400 font-semibold">
                             Generated Preview · v{renderedAsset.version_number} ({renderedAsset.width}×{renderedAsset.height})
@@ -2758,13 +2758,13 @@ function TaskWorkspaceContent() {
                             href={renderedAsset.media_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-[#A3A0B0] hover:text-white inline-flex items-center gap-1"
+                            className="text-[#6B6A65] dark:text-[#A3A0B0] hover:text-white inline-flex items-center gap-1"
                           >
                             <ExternalLink className="w-3 h-3" /> Open Full
                           </a>
                         </div>
 
-                        <div className="rounded-xl overflow-hidden border border-white/[0.08] bg-black/40 flex items-center justify-center max-h-[420px]">
+                        <div className="rounded-xl overflow-hidden border border-black/[0.08] dark:border-white/[0.08] bg-black/40 flex items-center justify-center max-h-[420px]">
                           <img
                             src={renderedAsset.media_url}
                             alt={`Generated visual v${renderedAsset.version_number}`}
@@ -2921,14 +2921,14 @@ function TaskWorkspaceContent() {
             </div>
 
             {/* ── Track 5: Task-Scoped Discussion & Revision Thread ── */}
-            <div className="surface-card rounded-2xl border border-white/[0.08] p-5 space-y-4 shadow-xs">
-              <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
+            <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-5 space-y-4 shadow-xs">
+              <div className="flex items-center justify-between border-b border-black/[0.06] dark:border-white/[0.06] pb-3">
                 <div className="flex items-center gap-2">
                   <div className="w-7 h-7 rounded-xl bg-[#A78BFA]/10 text-[#A78BFA] flex items-center justify-center border border-[#A78BFA]/30">
                     <MessageSquare className="w-4 h-4" />
                   </div>
                   <div>
-                    <h3 className="text-xs font-semibold text-[#F2F0F7] uppercase tracking-wider flex items-center gap-2">
+                    <h3 className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] uppercase tracking-wider flex items-center gap-2">
                       <span>Task-Scoped Discussion & Revision Notes</span>
                       <span className="px-2 py-0.2 rounded-full text-[10px] font-mono font-bold bg-[#A78BFA]/15 text-[#A78BFA] border border-[#A78BFA]/30">
                         {taskComments.length}
@@ -2944,8 +2944,8 @@ function TaskWorkspaceContent() {
               {/* Comments Thread List */}
               <div className="space-y-2.5 max-h-[380px] overflow-y-auto pr-1">
                 {taskComments.length === 0 ? (
-                  <div className="p-6 text-center rounded-xl bg-[#0F0F14] border border-dashed border-white/[0.08] space-y-1">
-                    <p className="text-xs font-medium text-[#A3A0B0]">No task-scoped discussion notes yet.</p>
+                  <div className="p-6 text-center rounded-xl bg-[#0F0F14] border border-dashed border-black/[0.08] dark:border-white/[0.08] space-y-1">
+                    <p className="text-xs font-medium text-[#6B6A65] dark:text-[#A3A0B0]">No task-scoped discussion notes yet.</p>
                     <p className="text-[10px] text-[#71717A]">
                       Direct revisions, director notes, and specialist feedback posted here are isolated strictly to this task.
                     </p>
@@ -2954,18 +2954,18 @@ function TaskWorkspaceContent() {
                   taskComments.map((c) => (
                     <div
                       key={c.id}
-                      className="p-3.5 rounded-xl bg-[#0F0F14] border border-white/[0.06] space-y-1.5 transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 hover:border-white/[0.1]"
+                      className="p-3.5 rounded-xl bg-[#0F0F14] border border-black/[0.06] dark:border-white/[0.06] space-y-1.5 transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 hover:border-white/[0.1]"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
-                          <span className="w-6 h-6 rounded-full bg-[#20202A] text-[#A78BFA] text-[10px] font-mono font-bold flex items-center justify-center border border-white/[0.08]">
+                          <span className="w-6 h-6 rounded-full bg-[#EFEFED] dark:bg-[#20202A] text-[#A78BFA] text-[10px] font-mono font-bold flex items-center justify-center border border-black/[0.08] dark:border-white/[0.08]">
                             {getMonogram(c.author_name)}
                           </span>
-                          <span className="text-xs font-semibold text-[#F2F0F7]">
+                          <span className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7]">
                             {c.author_name || "Specialist"}
                           </span>
                           {c.is_internal && (
-                            <span className="px-1.5 py-0.2 rounded text-[9px] font-mono bg-white/[0.06] text-[#A3A0B0] border border-white/[0.06]">
+                            <span className="px-1.5 py-0.2 rounded text-[9px] font-mono bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0] border border-black/[0.06] dark:border-white/[0.06]">
                               Internal Note
                             </span>
                           )}
@@ -2974,7 +2974,7 @@ function TaskWorkspaceContent() {
                           {new Date(c.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                         </span>
                       </div>
-                      <p className="text-xs text-[#A3A0B0] leading-relaxed whitespace-pre-wrap pl-8">
+                      <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0] leading-relaxed whitespace-pre-wrap pl-8">
                         {c.message}
                       </p>
                     </div>
@@ -2983,13 +2983,13 @@ function TaskWorkspaceContent() {
               </div>
 
               {/* Real-time Comment Input Form */}
-              <form onSubmit={handlePostComment} className="pt-2 border-t border-white/[0.06] flex items-center gap-2">
+              <form onSubmit={handlePostComment} className="pt-2 border-t border-black/[0.06] dark:border-white/[0.06] flex items-center gap-2">
                 <input
                   type="text"
                   placeholder="Post directive, revision request, or question for this task..."
                   value={newCommentMessage}
                   onChange={(e) => setNewCommentMessage(e.target.value)}
-                  className="flex-1 bg-[#101014] text-xs text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 px-3.5 py-2.5 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150"
+                  className="flex-1 bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 px-3.5 py-2.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150"
                 />
                 <button
                   type="submit"
@@ -3012,9 +3012,9 @@ function TaskWorkspaceContent() {
           {/* ── Right Column (Sticky Contextual Inspector, 4 cols) ── */}
           <div className="lg:col-span-4 space-y-4 lg:sticky lg:top-6">
             {/* Task Controls & Metadata Inspector */}
-            <div className="surface-card rounded-2xl border border-white/[0.08] p-5 space-y-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
-              <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
-                <span className="text-xs font-semibold text-[#F2F0F7] uppercase tracking-wider flex items-center gap-2">
+            <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-5 space-y-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+              <div className="flex items-center justify-between border-b border-black/[0.06] dark:border-white/[0.06] pb-3">
+                <span className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] uppercase tracking-wider flex items-center gap-2">
                   <ShieldCheck className="w-3.5 h-3.5 text-[#A78BFA]" />
                   <span>Task Inspector</span>
                 </span>
@@ -3026,14 +3026,14 @@ function TaskWorkspaceContent() {
               <div className="space-y-3.5 text-xs">
                 {/* Status Switcher */}
                 <div>
-                  <label className="text-[11px] font-mono text-[#A3A0B0] uppercase block mb-1.5">
+                  <label className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase block mb-1.5">
                     Lifecycle Status
                   </label>
                   <select
                     value={task.status}
                     disabled={updatingMetadata || task.is_locked}
                     onChange={(e) => handleUpdateStatus(e.target.value as TaskDetail["status"])}
-                    className={`w-full bg-[#101014] text-xs font-medium text-[#F2F0F7] px-3 py-2 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 transition-colors ${
+                    className={`w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs font-medium text-[#191919] dark:text-[#F2F0F7] px-3 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 transition-colors ${
                       task.is_locked ? "opacity-60 cursor-not-allowed" : "cursor-pointer"
                     }`}
                   >
@@ -3056,14 +3056,14 @@ function TaskWorkspaceContent() {
 
                 {/* Priority Switcher */}
                 <div>
-                  <label className="text-[11px] font-mono text-[#A3A0B0] uppercase block mb-1.5">
+                  <label className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase block mb-1.5">
                     Priority Tier
                   </label>
                   <select
                     value={task.priority}
                     disabled={updatingMetadata}
                     onChange={(e) => handleUpdatePriority(e.target.value as TaskDetail["priority"])}
-                    className="w-full bg-[#101014] text-xs font-medium text-[#F2F0F7] px-3 py-2 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 cursor-pointer transition-colors"
+                    className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs font-medium text-[#191919] dark:text-[#F2F0F7] px-3 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 cursor-pointer transition-colors"
                   >
                     <option value="low">Low Priority</option>
                     <option value="medium">Medium Priority</option>
@@ -3074,11 +3074,11 @@ function TaskWorkspaceContent() {
 
                 {/* Assignee Selector */}
                 <div>
-                  <label className="text-[11px] font-mono text-[#A3A0B0] uppercase block mb-1.5">
+                  <label className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase block mb-1.5">
                     Assigned Specialist
                   </label>
                   <div className="flex items-center gap-2">
-                    <span className="w-7 h-7 rounded-full bg-[#20202A] text-[#A78BFA] text-[10px] font-mono font-bold flex items-center justify-center border border-white/[0.08] shrink-0">
+                    <span className="w-7 h-7 rounded-full bg-[#EFEFED] dark:bg-[#20202A] text-[#A78BFA] text-[10px] font-mono font-bold flex items-center justify-center border border-black/[0.08] dark:border-white/[0.08] shrink-0">
                       {getMonogram(task.assignee_name, task.assignee_id)}
                     </span>
                     {isManagerOrOwner ? (
@@ -3086,7 +3086,7 @@ function TaskWorkspaceContent() {
                         value={task.assignee_id || ""}
                         disabled={updatingMetadata}
                         onChange={(e) => handleReassign(e.target.value || null)}
-                        className="w-full bg-[#101014] text-xs font-medium text-[#F2F0F7] px-3 py-2 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 cursor-pointer transition-colors"
+                        className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs font-medium text-[#191919] dark:text-[#F2F0F7] px-3 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 cursor-pointer transition-colors"
                       >
                         <option value="">Unassigned</option>
                         {members.map((m) => (
@@ -3096,7 +3096,7 @@ function TaskWorkspaceContent() {
                         ))}
                       </select>
                     ) : (
-                      <span className="font-medium text-[#F2F0F7] bg-[#101014] px-3 py-2 rounded-xl border border-white/[0.08] flex-1 truncate">
+                      <span className="font-medium text-[#191919] dark:text-[#F2F0F7] bg-[#F7F6F3] dark:bg-[#101014] px-3 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] flex-1 truncate">
                         {task.assignee_name || "Unassigned"}
                       </span>
                     )}
@@ -3105,13 +3105,13 @@ function TaskWorkspaceContent() {
 
                 {/* Deadline & SLA */}
                 <div>
-                  <label className="text-[11px] font-mono text-[#A3A0B0] uppercase block mb-1.5">
+                  <label className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase block mb-1.5">
                     Delivery Deadline
                   </label>
-                  <div className="bg-[#101014] p-3 rounded-xl border border-white/[0.08] flex items-center justify-between text-xs">
-                    <div className="flex items-center gap-2 text-[#A3A0B0]">
+                  <div className="bg-[#F7F6F3] dark:bg-[#101014] p-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] flex items-center justify-between text-xs">
+                    <div className="flex items-center gap-2 text-[#6B6A65] dark:text-[#A3A0B0]">
                       <Calendar className="w-3.5 h-3.5" />
-                      <span className="font-mono text-[#F2F0F7]">
+                      <span className="font-mono text-[#191919] dark:text-[#F2F0F7]">
                         {task.due_date || "No date set"}
                       </span>
                     </div>
@@ -3130,7 +3130,7 @@ function TaskWorkspaceContent() {
                 </div>
 
                 {isManagerOrOwner && (
-                  <div className="pt-3 border-t border-white/[0.06]">
+                  <div className="pt-3 border-t border-black/[0.06] dark:border-white/[0.06]">
                     <button
                       type="button"
                       onClick={() => setShowDeleteModal(true)}
@@ -3145,9 +3145,9 @@ function TaskWorkspaceContent() {
             </div>
 
             {/* Deliverable Association Card / Operational Task Card */}
-            <div className="surface-card rounded-2xl border border-white/[0.08] p-4 space-y-3 shadow-xs">
-              <div className="flex items-center justify-between border-b border-white/[0.06] pb-2.5">
-                <span className="text-[11px] font-mono uppercase text-[#A3A0B0] font-medium flex items-center gap-1.5">
+            <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-4 space-y-3 shadow-xs">
+              <div className="flex items-center justify-between border-b border-black/[0.06] dark:border-white/[0.06] pb-2.5">
+                <span className="text-[11px] font-mono uppercase text-[#6B6A65] dark:text-[#A3A0B0] font-medium flex items-center gap-1.5">
                   <Film className="w-3 h-3 text-[#A78BFA]" />
                   <span>{task.is_operational ? "Operational Workflow" : "Deliverable Output"}</span>
                 </span>
@@ -3157,11 +3157,11 @@ function TaskWorkspaceContent() {
               </div>
 
               <div className="space-y-2">
-                <h4 className="text-xs font-semibold text-[#F2F0F7] leading-snug">
+                <h4 className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] leading-snug">
                   {task.deliverable_title || "Standalone Operational Activity"}
                 </h4>
                 <div className="flex items-center justify-between pt-1">
-                  <span className="text-[10px] font-mono text-[#A3A0B0] bg-[#101014] px-2 py-0.5 rounded border border-white/[0.06]">
+                  <span className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] bg-[#F7F6F3] dark:bg-[#101014] px-2 py-0.5 rounded border border-black/[0.06] dark:border-white/[0.06]">
                     {task.deliverable_type || "Operational"}
                   </span>
                   {task.deliverable_id && (
@@ -3179,9 +3179,9 @@ function TaskWorkspaceContent() {
 
             {/* Client Account Card */}
             {task.client_name && (
-              <div className="surface-card rounded-2xl border border-white/[0.08] p-4 space-y-3 shadow-xs">
-                <div className="flex items-center justify-between border-b border-white/[0.06] pb-2.5">
-                  <span className="text-[11px] font-mono uppercase text-[#A3A0B0] font-medium flex items-center gap-1.5">
+              <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-4 space-y-3 shadow-xs">
+                <div className="flex items-center justify-between border-b border-black/[0.06] dark:border-white/[0.06] pb-2.5">
+                  <span className="text-[11px] font-mono uppercase text-[#6B6A65] dark:text-[#A3A0B0] font-medium flex items-center gap-1.5">
                     <Building2 className="w-3 h-3 text-[#A78BFA]" />
                     <span>Client Account</span>
                   </span>
@@ -3189,11 +3189,11 @@ function TaskWorkspaceContent() {
 
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-xl bg-[#20202A] text-[#A78BFA] font-mono font-bold text-xs flex items-center justify-center border border-white/[0.08]">
+                    <div className="w-8 h-8 rounded-xl bg-[#EFEFED] dark:bg-[#20202A] text-[#A78BFA] font-mono font-bold text-xs flex items-center justify-center border border-black/[0.08] dark:border-white/[0.08]">
                       {getMonogram(task.client_name)}
                     </div>
                     <div>
-                      <h4 className="text-xs font-semibold text-[#F2F0F7] leading-snug">
+                      <h4 className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] leading-snug">
                         {task.client_name}
                       </h4>
                       <span className="text-[10px] font-mono text-[#71717A]">Active Client</span>
@@ -3218,9 +3218,9 @@ function TaskWorkspaceContent() {
         {/* ── Raycast Manager Review Decision Modal ── */}
         {reviewModalOpen && (
           <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-            <div className="surface-card border border-white/[0.1] rounded-2xl p-5 max-w-lg w-full space-y-4 shadow-2xl animate-in fade-in zoom-in-95 duration-150">
-              <div className="flex items-center justify-between border-b border-white/[0.08] pb-3">
-                <h3 className="text-sm font-heading font-semibold text-[#F2F0F7] flex items-center gap-2">
+            <div className="surface-card border border-black/[0.1] dark:border-white/[0.1] rounded-2xl p-5 max-w-lg w-full space-y-4 shadow-2xl animate-in fade-in zoom-in-95 duration-150">
+              <div className="flex items-center justify-between border-b border-black/[0.08] dark:border-white/[0.08] pb-3">
+                <h3 className="text-sm font-heading font-semibold text-[#191919] dark:text-[#F2F0F7] flex items-center gap-2">
                   {reviewDecision === "approved" ? (
                     <>
                       <CheckCircle2 className="w-4 h-4 text-[#45B88A]" />
@@ -3235,20 +3235,20 @@ function TaskWorkspaceContent() {
                 </h3>
                 <button
                   onClick={() => setReviewModalOpen(false)}
-                  className="p-1 rounded-md text-[#A3A0B0] hover:text-[#F2F0F7] cursor-pointer transition-colors"
+                  className="p-1 rounded-md text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#F2F0F7] cursor-pointer transition-colors"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
 
-              <p className="text-xs text-[#A3A0B0] leading-relaxed">
+              <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0] leading-relaxed">
                 {reviewDecision === "approved"
                   ? "Approving this submission will advance the deliverable and automatically unlock the next production stage (e.g. video editing or client review)."
                   : "Specify what changes the specialist needs to make. The task will be marked as changes_requested and the feedback will appear in their workbench."}
               </p>
 
               <div>
-                <label className="block text-xs font-medium text-[#A3A0B0] mb-1">
+                <label className="block text-xs font-medium text-[#6B6A65] dark:text-[#A3A0B0] mb-1">
                   {reviewDecision === "approved"
                     ? "Approval Notes (Optional)"
                     : "Detailed Revision Instructions (Required)"}
@@ -3262,16 +3262,16 @@ function TaskWorkspaceContent() {
                   }
                   value={feedbackNotes}
                   onChange={(e) => setFeedbackNotes(e.target.value)}
-                  className="w-full bg-[#101014] text-xs text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 p-3 rounded-xl border border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 leading-relaxed"
+                  className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 p-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 leading-relaxed"
                   required={reviewDecision === "changes_requested"}
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-white/[0.06]">
+              <div className="flex items-center justify-end gap-2.5 pt-2 border-t border-black/[0.06] dark:border-white/[0.06]">
                 <button
                   type="button"
                   onClick={() => setReviewModalOpen(false)}
-                  className="px-3.5 py-1.5 rounded-lg bg-[#20202A] hover:bg-[#262630] text-xs font-medium text-[#A3A0B0] transition-colors cursor-pointer"
+                  className="px-3.5 py-1.5 rounded-lg bg-[#EFEFED] dark:bg-[#20202A] hover:bg-[#262630] text-xs font-medium text-[#6B6A65] dark:text-[#A3A0B0] transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -3307,19 +3307,19 @@ function TaskWorkspaceContent() {
                   <Trash2 className="w-5 h-5 text-[#E16F7B]" />
                 </div>
                 <div>
-                  <h3 className="text-sm font-heading font-bold text-[#F2F0F7]">Delete Task</h3>
-                  <p className="text-xs text-[#A3A0B0]">This action cannot be undone.</p>
+                  <h3 className="text-sm font-heading font-bold text-[#191919] dark:text-[#F2F0F7]">Delete Task</h3>
+                  <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0]">This action cannot be undone.</p>
                 </div>
               </div>
-              <p className="text-xs text-[#F2F0F7] leading-relaxed">
-                Are you sure you want to permanently delete <strong className="text-[#F2F0F7]">"{task?.title}"</strong>? Any associated submissions and review comments will also be removed.
+              <p className="text-xs text-[#191919] dark:text-[#F2F0F7] leading-relaxed">
+                Are you sure you want to permanently delete <strong className="text-[#191919] dark:text-[#F2F0F7]">"{task?.title}"</strong>? Any associated submissions and review comments will also be removed.
               </p>
               <div className="flex items-center justify-end gap-2.5 pt-2">
                 <button
                   type="button"
                   disabled={deleting}
                   onClick={() => setShowDeleteModal(false)}
-                  className="px-4 py-2 rounded-xl bg-[#20202A] hover:bg-[#2a2a38] text-xs font-medium text-[#A3A0B0] hover:text-[#F2F0F7] transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
+                  className="px-4 py-2 rounded-xl bg-[#EFEFED] dark:bg-[#20202A] hover:bg-[#2a2a38] text-xs font-medium text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#F2F0F7] transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
                 >
                   Cancel
                 </button>
