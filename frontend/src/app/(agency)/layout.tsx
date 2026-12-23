@@ -51,7 +51,9 @@ export default function AgencyLayout({
           </div>
         </div>
       </div>
-      <CopilotDrawer />
+      <Suspense fallback={null}>
+        <CopilotDrawer />
+      </Suspense>
     </WebSocketProvider>
   );
 }
