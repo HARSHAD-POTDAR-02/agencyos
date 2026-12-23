@@ -23,11 +23,13 @@ import {
   Layers,
   Cpu,
   Smartphone,
+  Sparkles,
 } from "lucide-react";
 import { Navbar } from "@/components/landing/Navbar";
 import { CommandPalette } from "@/components/landing/CommandPalette";
 import { InteractiveWorkspace, ClientKey } from "@/components/landing/InteractiveWorkspace";
 import { TeleprompterPreview } from "@/components/landing/TeleprompterPreview";
+import { CopilotShowcase } from "@/components/landing/CopilotShowcase";
 
 const STONE_GRAIN_STYLE: React.CSSProperties = {
   backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.025'/%3E%3C/svg%3E")`,
@@ -57,6 +59,14 @@ const FAQ_ITEMS = [
   {
     q: "Can my team collaborate inside Breiva?",
     a: "Yes. Breiva supports team-oriented agency workflows, including task assignments and campaign execution.",
+  },
+  {
+    q: "Does Breiva Copilot change client data without asking?",
+    a: "Never. Every edit, assignment, contract, schedule change, or deletion waits for your explicit Confirm click via a Tier 1 or Tier 2 warning card—and respects your team's role permissions.",
+  },
+  {
+    q: "Does Copilot remember what we were talking about?",
+    a: "Yes. Conversations persist across refreshes, and Copilot automatically sees which client, task, campaign, or deliverable is open on your screen so follow-ups like “move it to Friday” just work.",
   },
   {
     q: "How do client approvals work?",
@@ -208,14 +218,14 @@ export default function LandingPage() {
                 className="font-heading text-4xl sm:text-5xl lg:text-[56px] font-bold tracking-[-0.04em] text-[#111114] leading-[1.06] hero-enter"
                 style={{ "--enter-delay": "50ms" } as React.CSSProperties}
               >
-                Run campaigns. Manage clients. Grow your agency.
+                Run your agency. Or ask Breiva Copilot to do it.
               </h1>
 
               <p
                 className="text-base sm:text-lg text-[#6B6A65] max-w-xl leading-[1.6] font-sans hero-enter"
                 style={{ "--enter-delay": "95ms" } as React.CSSProperties}
               >
-                Plan campaigns, write on-brand content, coordinate your team, and collect client approvals—in one workspace.
+                Plan campaigns, enforce brand rules, coordinate tasks, and collect client approvals—with a built-in AI operator that asks permission before every change.
               </p>
 
               <div
@@ -231,10 +241,10 @@ export default function LandingPage() {
                 </Link>
 
                 <a
-                  href="#platform"
+                  href="#copilot"
                   className="min-h-[44px] px-6 py-3 rounded-full text-sm font-medium bg-[#FFFFFF] border border-[#EAE7DF] text-[#111114] hover:bg-[#F3F1EC] btn-press flex items-center gap-2 font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] focus-visible:ring-offset-2"
                 >
-                  <span>Explore the platform</span>
+                  <span>Try Copilot demo</span>
                   <ChevronRight className="w-4 h-4 text-[#8C8A84]" />
                 </a>
 
@@ -246,13 +256,6 @@ export default function LandingPage() {
                   <span>Index</span>
                 </button>
               </div>
-
-              <div className="pt-2 border-l-2 border-[#0F7B6C] pl-4">
-                <p className="text-base sm:text-lg font-heading font-bold text-[#111114]">
-                  Everything your agency needs to plan, create, manage and deliver campaigns.{" "}
-                  <span className="text-[#0F7B6C]">All in one place.</span>
-                </p>
-              </div>
             </div>
 
             {/* Right Column: Live Platform Stack Specimen */}
@@ -260,43 +263,54 @@ export default function LandingPage() {
               className="lg:col-span-6 space-y-3 hero-enter"
               style={{ "--enter-delay": "110ms" } as React.CSSProperties}
             >
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
                 <a
                   href="#brand-intelligence"
-                  className="p-3.5 bg-[#FFFFFF] border border-[#EAE7DF] hover:border-[#111114]/40 landing-card-lift btn-press flex items-start gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114]"
+                  className="p-3 bg-[#FFFFFF] border border-[#EAE7DF] hover:border-[#111114]/40 landing-card-lift btn-press flex items-start gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114]"
                 >
                   <span className="w-7 h-7 rounded bg-[#F3F1EC] flex items-center justify-center text-[#111114] shrink-0">
                     <Layers className="w-3.5 h-3.5" />
                   </span>
                   <div className="min-w-0">
-                    <p className="font-mono text-[10px] text-[#0F7B6C] font-semibold uppercase">
-                      Pillar 01 · Brand Intelligence
+                    <p className="font-mono text-[11px] text-[#0F7B6C] font-semibold uppercase">
+                      01 · Brand Vault
                     </p>
-                    <p className="font-heading font-semibold text-xs text-[#111114] mt-0.5">
-                      Brand Context &amp; Guardrails
-                    </p>
-                    <p className="text-[11px] text-[#6B6A65] mt-0.5 leading-snug">
-                      Voice, tone &amp; content restrictions built in
+                    <p className="font-heading font-semibold text-xs text-[#111114] mt-0.5 leading-snug">
+                      Voice &amp; guardrails
                     </p>
                   </div>
                 </a>
 
                 <a
                   href="#campaign-intelligence"
-                  className="p-3.5 bg-[#111114] text-white border border-[#111114] hover:bg-[#1D1D22] landing-card-lift btn-press flex items-start gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7B6C]"
+                  className="p-3 bg-[#FFFFFF] border border-[#EAE7DF] hover:border-[#111114]/40 landing-card-lift btn-press flex items-start gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114]"
                 >
-                  <span className="w-7 h-7 rounded bg-[#22222B] flex items-center justify-center text-emerald-400 shrink-0">
+                  <span className="w-7 h-7 rounded bg-[#F3F1EC] flex items-center justify-center text-[#111114] shrink-0">
                     <Cpu className="w-3.5 h-3.5" />
                   </span>
                   <div className="min-w-0">
-                    <p className="font-mono text-[10px] text-emerald-400 font-semibold uppercase">
-                      Pillar 02 · Campaign Intelligence
+                    <p className="font-mono text-[11px] text-[#0F7B6C] font-semibold uppercase">
+                      02 · Campaigns
                     </p>
-                    <p className="font-heading font-semibold text-xs text-white mt-0.5">
-                      Multi-Agent Campaign Engine
+                    <p className="font-heading font-semibold text-xs text-[#111114] mt-0.5 leading-snug">
+                      Strategy &amp; QA
                     </p>
-                    <p className="text-[11px] text-white/65 mt-0.5 leading-snug">
-                      Research, strategy, content &amp; QA grounded in brand rules
+                  </div>
+                </a>
+
+                <a
+                  href="#copilot"
+                  className="p-3 bg-[#111114] text-white border border-[#111114] hover:bg-[#1D1D22] landing-card-lift btn-press flex items-start gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0F7B6C]"
+                >
+                  <span className="w-7 h-7 rounded bg-[#22222B] flex items-center justify-center text-emerald-400 shrink-0">
+                    <Sparkles className="w-3.5 h-3.5" />
+                  </span>
+                  <div className="min-w-0">
+                    <p className="font-mono text-[11px] text-emerald-400 font-semibold uppercase">
+                      03 · Copilot ⌘J
+                    </p>
+                    <p className="font-heading font-semibold text-xs text-white mt-0.5 leading-snug">
+                      Ask &amp; confirm
                     </p>
                   </div>
                 </a>
@@ -308,7 +322,7 @@ export default function LandingPage() {
                 <span className="absolute -bottom-2 -left-2 font-mono text-[10px] text-[#8C8A84] select-none">└</span>
                 <span className="absolute -bottom-2 -right-2 font-mono text-[10px] text-[#8C8A84] select-none">┘</span>
 
-                <div className="px-4 py-3 border-b border-[#EAE7DF] bg-[#FAF9F6] flex items-center justify-between text-[10px] font-mono">
+                <div className="px-4 py-3 border-b border-[#EAE7DF] bg-[#FAF9F6] flex items-center justify-between text-[11px] font-mono">
                   <span className="text-[#111114] font-semibold uppercase tracking-wider">
                     Multi-Client Agency Workspace (3 Active Clients)
                   </span>
@@ -345,7 +359,7 @@ export default function LandingPage() {
                               <span className="font-heading font-semibold text-xs text-[#111114] truncate">
                                 {row.client}
                               </span>
-                              <span className="text-[9px] font-mono text-[#8C8A84] uppercase">
+                              <span className="text-[11px] font-mono text-[#8C8A84] uppercase">
                                 {row.vertical}
                               </span>
                             </div>
@@ -357,7 +371,7 @@ export default function LandingPage() {
 
                         <div className="text-right shrink-0 space-y-1">
                           <span
-                            className={`inline-block px-2 py-0.5 rounded text-[9px] font-mono font-semibold ${
+                            className={`inline-block px-2 py-0.5 rounded text-[11px] font-mono font-semibold ${
                               row.statusTone === "emerald"
                                 ? "bg-[#DDEDEA] text-[#0F7B6C]"
                                 : "bg-[#FBF3DB] text-[#9A6700]"
@@ -406,7 +420,7 @@ export default function LandingPage() {
 
           <div className="px-6 sm:px-10 lg:px-12 pt-16 pb-10 border-b border-[#EAE7DF] space-y-4">
             <span className="text-[11px] font-mono uppercase tracking-wider text-[#C93B2B] font-semibold">
-              03 // THE WAY AGENCIES WORK IS BROKEN
+              01 // THE WAY AGENCIES WORK IS BROKEN
             </span>
             <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111114] max-w-3xl">
               Your agency shouldn&apos;t run on ten different tools.
@@ -480,7 +494,7 @@ export default function LandingPage() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10">
             <div className="space-y-3 max-w-2xl">
               <span className="text-[11px] font-mono uppercase tracking-wider text-[#0F7B6C] font-semibold">
-                04 // INTRODUCING BREIVA
+                02 // INTRODUCING BREIVA
               </span>
               <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111114]">
                 One workspace. Your entire agency.
@@ -511,7 +525,35 @@ export default function LandingPage() {
         </section>
 
         {/* ═══════════════════════════════════════════════════════════════════════
-            05. PRODUCT PILLAR — BRAND INTELLIGENCE
+            03. MEET BREIVA COPILOT
+           ═══════════════════════════════════════════════════════════════════════ */}
+        <section
+          id="copilot"
+          style={STONE_GRAIN_STYLE}
+          className="py-20 px-6 sm:px-10 lg:px-12 bg-[#F3F1EC] border-b border-[#EAE7DF] relative"
+        >
+          <div className="absolute -top-2.5 -left-2.5 select-none font-mono text-xs text-[#8C8A84] pointer-events-none">+</div>
+          <div className="absolute -top-2.5 -right-2.5 select-none font-mono text-xs text-[#8C8A84] pointer-events-none">+</div>
+
+          <div className="space-y-8">
+            <div className="max-w-2xl space-y-3">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-[#0F7B6C] font-semibold">
+                03 // MEET BREIVA COPILOT
+              </span>
+              <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111114]">
+                Tell Breiva what to do. Approve with one click.
+              </h2>
+              <p className="text-sm sm:text-base text-[#6B6A65] leading-relaxed">
+                Press <kbd className="px-1.5 py-0.5 rounded bg-[#FFFFFF] border border-[#EAE7DF] text-[11px] font-mono text-[#111114]">⌘J</kbd> on any page to inspect overdue work, lock brand guidelines, create contracts, assign tasks, or schedule posts—with full conversation memory and zero silent edits.
+              </p>
+            </div>
+
+            <CopilotShowcase />
+          </div>
+        </section>
+
+        {/* ═══════════════════════════════════════════════════════════════════════
+            04. PRODUCT PILLAR — BRAND INTELLIGENCE
            ═══════════════════════════════════════════════════════════════════════ */}
         <section id="brand-intelligence" className="py-20 px-6 sm:px-10 lg:px-12 bg-[#FAF9F6] border-b border-[#EAE7DF] relative">
           <div className="absolute -top-2.5 -left-2.5 select-none font-mono text-xs text-[#8C8A84] pointer-events-none">+</div>
@@ -521,7 +563,7 @@ export default function LandingPage() {
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div className="space-y-3 max-w-2xl">
                 <span className="text-[11px] font-mono uppercase tracking-wider text-[#0F7B6C] font-semibold">
-                  05 // UNDERSTAND BEFORE YOU CREATE
+                  04 // UNDERSTAND BEFORE YOU CREATE
                 </span>
                 <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111114]">
                   Every great campaign starts with understanding the brand.
@@ -545,25 +587,6 @@ export default function LandingPage() {
                   {violationTriggered ? "Restore Clean Proof" : "Inject Rule Violation"}
                 </button>
               </div>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border border-[#EAE7DF] bg-[#FFFFFF] divide-y sm:divide-y-0 sm:divide-x divide-[#EAE7DF] rounded-2xl overflow-hidden">
-              {[
-                { num: "01", text: "Organize client brand information." },
-                { num: "02", text: "Define brand voice, tone and audience." },
-                { num: "03", text: "Maintain creative guidelines and content restrictions." },
-                { num: "04", text: "Bring relevant client context into campaign development." },
-              ].map((cap) => (
-                <div key={cap.num} className="p-6 space-y-2.5 hover:bg-[#FAF9F6] transition-colors">
-                  <div className="flex items-center justify-between">
-                    <span className="font-mono text-[11px] font-semibold text-[#0F7B6C]">{cap.num}</span>
-                    <Check className="w-4 h-4 text-[#0F7B6C] shrink-0" />
-                  </div>
-                  <p className="text-sm font-heading font-semibold text-[#111114] leading-snug">
-                    {cap.text}
-                  </p>
-                </div>
-              ))}
             </div>
 
             {/* Interactive Brand Context Proofreader */}
@@ -698,7 +721,7 @@ export default function LandingPage() {
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div className="space-y-3 max-w-2xl">
                 <span className="text-[11px] font-mono uppercase tracking-wider text-emerald-400 font-semibold">
-                  06 // THINK BEYOND THE PROMPT
+                  05 // THINK BEYOND THE PROMPT
                 </span>
                 <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.035em] text-white leading-[1.08]">
                   Turn market insights into campaign strategies.
@@ -709,10 +732,10 @@ export default function LandingPage() {
               </div>
 
               <a
-                href="#workflow"
+                href="#copilot"
                 className="min-h-[44px] px-5 py-2.5 rounded-full text-xs font-medium bg-white text-[#111114] hover:bg-neutral-200 btn-press inline-flex items-center gap-2 font-sans"
               >
-                <span>Explore Campaign Intelligence</span>
+                <span>See Copilot in Action</span>
                 <ArrowRight className="w-3.5 h-3.5" />
               </a>
             </div>
@@ -765,7 +788,7 @@ export default function LandingPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
             <div className="lg:col-span-6 space-y-6">
               <span className="text-[11px] font-mono uppercase tracking-wider text-[#0F7B6C] font-semibold">
-                07 // FROM STRATEGY TO CREATIVE DIRECTION
+                06 // FROM STRATEGY TO CREATIVE DIRECTION
               </span>
               <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111114]">
                 Turn campaign ideas into content your team can execute.
@@ -821,39 +844,13 @@ export default function LandingPage() {
           <div className="px-6 sm:px-10 lg:px-12 pt-18 pb-10 border-b border-[#EAE7DF] space-y-6">
             <div className="space-y-3 max-w-3xl">
               <span className="text-[11px] font-mono uppercase tracking-wider text-[#6B6A65]">
-                08 // KEEP THE WORK MOVING
+                07 // KEEP THE WORK MOVING
               </span>
               <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111114]">
                 Good campaigns need good operations.
               </h2>
               <p className="text-sm sm:text-base text-[#6B6A65] leading-relaxed">
-                Assign tasks, track production stages, and keep every client deliverable moving.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border border-[#EAE7DF] bg-[#FFFFFF] rounded-2xl overflow-hidden">
-              {[
-                { num: "01", text: "Manage multiple clients and projects." },
-                { num: "02", text: "Organize team responsibilities." },
-                { num: "03", text: "Create and assign tasks." },
-                { num: "04", text: "Track work across production stages." },
-                { num: "05", text: "Coordinate campaign execution." },
-                { num: "06", text: "Keep agency activities organized in one workspace." },
-              ].map((cap, idx) => (
-                <div
-                  key={cap.num}
-                  className={`p-5 sm:p-6 space-y-2 border-[#EAE7DF] ${idx >= 3 ? "lg:border-t" : ""} ${idx % 3 !== 0 ? "lg:border-l" : ""} ${idx > 0 ? "border-t lg:border-t-0" : ""}`}
-                >
-                  <span className="font-mono text-[11px] font-semibold text-[#0F7B6C]">{cap.num}</span>
-                  <p className="text-sm font-heading font-semibold text-[#111114] leading-snug">{cap.text}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="pt-2 border-l-2 border-[#0F7B6C] pl-4">
-              <p className="text-base sm:text-lg font-heading font-bold text-[#111114]">
-                Give every campaign a clear path{" "}
-                <span className="text-[#0F7B6C]">from planning to completion.</span>
+                Assign tasks with role-focused workbenches, import directly from Google Drive, track dynamic stage timelines, and reverse accidental sign-offs with one-click Undo Approval.
               </p>
             </div>
           </div>
@@ -1003,7 +1000,7 @@ export default function LandingPage() {
           <div id="signoff" className="space-y-8">
             <div className="max-w-3xl space-y-3">
               <span className="text-[11px] font-mono uppercase tracking-wider text-[#0F7B6C] font-semibold">
-                09 // COLLABORATION WITHOUT THE CHAOS
+                08 // COLLABORATION WITHOUT THE CHAOS
               </span>
               <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111114]">
                 Get work reviewed. Get feedback. Keep moving.
@@ -1204,84 +1201,36 @@ export default function LandingPage() {
         </section>
 
         {/* ═══════════════════════════════════════════════════════════════════════
-            11. CONNECTED CAMPAIGN WORKFLOW
+            09. BUILT FOR MARKETING AGENCIES
            ═══════════════════════════════════════════════════════════════════════ */}
-        <section
-          id="workflow"
-          style={STONE_GRAIN_STYLE}
-          className="py-20 px-6 sm:px-10 lg:px-12 bg-[#F3F1EC] border-b border-[#EAE7DF] relative"
-        >
+        <section id="solutions" className="py-16 px-6 sm:px-10 lg:px-12 bg-[#FFFFFF] border-b border-[#EAE7DF] relative">
           <div className="space-y-8">
-            <div className="max-w-3xl space-y-3">
+            <div className="max-w-3xl space-y-2">
               <span className="text-[11px] font-mono uppercase tracking-wider text-[#6B6A65]">
-                10 // FROM BRIEF TO DELIVERY
+                09 // BUILT FOR MARKETING AGENCIES
               </span>
-              <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111114]">
-                Every stage of the campaign connects.
-              </h2>
-              <p className="text-sm sm:text-base text-[#6B6A65] leading-relaxed">
-                Every stage from brief to delivery—connected in one continuous workflow.
-              </p>
-            </div>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-7 border border-[#EAE7DF] bg-[#FFFFFF] divide-y sm:divide-y-0 sm:divide-x divide-[#EAE7DF]">
-              {[
-                { num: "01", title: "Understand", desc: "Organize client information, brand guidelines and campaign objectives." },
-                { num: "02", title: "Research", desc: "Explore the market, competitors and campaign opportunities." },
-                { num: "03", title: "Strategize", desc: "Develop a structured campaign direction." },
-                { num: "04", title: "Create", desc: "Build content concepts, scripts, copy and storyboards." },
-                { num: "05", title: "Execute", desc: "Turn campaign deliverables into actionable team tasks." },
-                { num: "06", title: "Approve", desc: "Collect client feedback and approvals." },
-                { num: "07", title: "Deliver", desc: "Move approved work into supported publishing and delivery workflows." },
-              ].map((step) => (
-                <div key={step.num} className="p-5 space-y-2">
-                  <span className="font-mono text-[11px] text-[#0F7B6C] font-semibold">{step.num}</span>
-                  <h3 className="font-heading font-bold text-sm text-[#111114]">{step.title}</h3>
-                  <p className="text-xs text-[#6B6A65] leading-relaxed">{step.desc}</p>
-                </div>
-              ))}
-            </div>
-
-            <div className="pt-2 border-l-2 border-[#0F7B6C] pl-4">
-              <p className="text-base sm:text-xl font-heading font-bold text-[#111114] tracking-tight">
-                One connected workflow.{" "}
-                <span className="text-[#0F7B6C]">From the first idea to the final deliverable.</span>
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* ═══════════════════════════════════════════════════════════════════════
-            12. BUILT FOR MARKETING AGENCIES + 13. THE OUTCOME
-           ═══════════════════════════════════════════════════════════════════════ */}
-        <section id="solutions" className="py-20 px-6 sm:px-10 lg:px-12 bg-[#FFFFFF] border-b border-[#EAE7DF] relative">
-          <div className="space-y-12">
-            <div className="max-w-3xl space-y-3">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-[#6B6A65]">
-                12 // DESIGNED AROUND HOW AGENCIES WORK
-              </span>
-              <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111114]">
-                Whether you&apos;re building campaigns or managing a growing client roster, Breiva keeps your agency connected.
+              <h2 className="font-heading text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#111114]">
+                Spend less time coordinating the work. More time creating it.
               </h2>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border border-[#EAE7DF] divide-y md:divide-y-0 md:divide-x divide-[#EAE7DF] bg-[#FAF9F6]">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border border-[#EAE7DF] divide-y md:divide-y-0 md:divide-x divide-[#EAE7DF] bg-[#FAF9F6] rounded-2xl overflow-hidden">
               {[
                 {
-                  title: "Social Media Marketing Agencies",
-                  desc: "Plan social campaigns, develop creative content, coordinate production and manage client approvals.",
+                  title: "Social Media Agencies",
+                  desc: "Plan sprints, enforce quotas, collect client sign-off, and publish to Meta.",
                 },
                 {
-                  title: "Digital Marketing Agencies",
-                  desc: "Bring campaign planning, content workflows and client delivery into a shared operating environment.",
+                  title: "Digital Agencies",
+                  desc: "Bring strategy, client reviews, and reporting into one shared workspace.",
                 },
                 {
-                  title: "Creative & Content Agencies",
-                  desc: "Turn creative direction into structured deliverables and keep the production process organized.",
+                  title: "Creative & Content Teams",
+                  desc: "Turn briefs into teleprompter scripts, carousels, and clean task queues.",
                 },
                 {
-                  title: "Growing Marketing Teams",
-                  desc: "Coordinate clients, people and campaign work without relying on disconnected processes.",
+                  title: "Growing Rosters",
+                  desc: "Delegate routine ops to Breiva Copilot with role-safe permissions.",
                 },
               ].map((card) => (
                 <div key={card.title} className="p-6 space-y-2">
@@ -1290,39 +1239,11 @@ export default function LandingPage() {
                 </div>
               ))}
             </div>
-
-            {/* 13. THE OUTCOME */}
-            <div className="pt-12 border-t border-[#EAE7DF] grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-              <div className="lg:col-span-6 space-y-3">
-                <span className="text-[11px] font-mono uppercase tracking-wider text-[#0F7B6C] font-semibold">
-                  13 // BUILT FOR BETTER AGENCY OPERATIONS
-                </span>
-                <h2 className="font-heading text-3xl font-bold tracking-[-0.03em] text-[#111114]">
-                  Spend less time coordinating the work. More time creating it.
-                </h2>
-                <p className="text-sm text-[#6B6A65] leading-relaxed">
-                  Breiva brings the operational and creative sides of agency work together. Give your team a clearer picture of client work, campaign progress and production responsibilities. Build a more connected way of working as your agency grows.
-                </p>
-              </div>
-
-              <div className="lg:col-span-6 space-y-3">
-                {[
-                  "A clearer view of every client and campaign.",
-                  "A connected path from strategy to execution.",
-                  "A shared workspace for people, processes and delivery.",
-                ].map((benefit) => (
-                  <div key={benefit} className="p-4 rounded-xl bg-[#FAF9F6] border border-[#EAE7DF] flex items-center gap-3 text-sm font-medium text-[#111114]">
-                    <CheckCircle2 className="w-4 h-4 text-[#0F7B6C] shrink-0" />
-                    <span>{benefit}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
           </div>
         </section>
 
         {/* ═══════════════════════════════════════════════════════════════════════
-            14. PRICING INTRODUCTION
+            10. PRICING INTRODUCTION
            ═══════════════════════════════════════════════════════════════════════ */}
         <section
           id="pricing"
@@ -1332,7 +1253,7 @@ export default function LandingPage() {
           <div className="max-w-4xl space-y-8">
             <div className="space-y-3">
               <span className="text-[11px] font-mono uppercase tracking-wider text-[#6B6A65]">
-                14 // SIMPLE, TRANSPARENT PRICING
+                10 // SIMPLE, TRANSPARENT PRICING
               </span>
               <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111114]">
                 Everything your team needs. One workspace.
@@ -1342,34 +1263,35 @@ export default function LandingPage() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 border border-[#EAE7DF] bg-[#FFFFFF] divide-y md:divide-y-0 md:divide-x divide-[#EAE7DF]">
+            <div className="grid grid-cols-1 md:grid-cols-3 border border-[#EAE7DF] bg-[#FFFFFF] divide-y md:divide-y-0 md:divide-x divide-[#EAE7DF] rounded-2xl overflow-hidden">
               <div className="p-6 space-y-2">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#0F7B6C] font-semibold">
+                <span className="text-[11px] font-mono uppercase tracking-wider text-[#0F7B6C] font-semibold">
                   Workspace Coordination
                 </span>
                 <p className="text-2xl font-heading font-bold text-[#111114]">0 Credits</p>
                 <p className="text-xs text-[#6B6A65] leading-relaxed">
-                  Team collaboration, task management, client review links, manual edits and supported publishing do not consume AI credits.
+                  Team roles, contracts &amp; deliverable quotas, Google Drive import, client review links, and supported publishing cost zero AI credits.
                 </p>
               </div>
 
               <div className="p-6 space-y-2">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#9A6700] font-semibold">
+                <span className="text-[11px] font-mono uppercase tracking-wider text-[#9A6700] font-semibold">
                   AI Operations
                 </span>
                 <p className="text-2xl font-heading font-bold text-[#111114]">Usage-Based Credits</p>
                 <p className="text-xs text-[#6B6A65] leading-relaxed">
-                  AI campaign intelligence, strategy, and content generation consume credits according to active workspace usage rules.
+                  Campaign intelligence, strategy, content generation, and AI titles &amp; hashtags consume credits based on actual usage.
                 </p>
               </div>
 
               <div className="p-6 space-y-2">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#0F7B6C] font-semibold">
+                <span className="text-[11px] font-mono uppercase tracking-wider text-[#0F7B6C] font-semibold">
                   Agency Starter
                 </span>
-                <p className="text-2xl font-heading font-bold text-[#111114]">$50 / month</p>
+                <p className="text-2xl font-heading font-bold text-[#111114]">$50 / mo</p>
+                <p className="text-[11px] font-mono text-[#6B6A65]">Approx. ₹4,200 / month</p>
                 <p className="text-xs text-[#6B6A65] leading-relaxed">
-                  Unlimited team members, up to 5 client workspaces, 1,500 AI credits/mo, white-label portals &amp; reports, and direct Meta publishing.
+                  Unlimited team members, up to 5 client workspaces, Breiva Copilot (⌘J), 1,500 AI credits/mo, white-label portals, and Meta publishing.
                 </p>
               </div>
             </div>
@@ -1396,7 +1318,7 @@ export default function LandingPage() {
           <div className="max-w-3xl space-y-8">
             <div className="space-y-2">
               <span className="text-[11px] font-mono uppercase tracking-wider text-[#6B6A65]">
-                15 // FREQUENTLY ASKED QUESTIONS
+                11 // FREQUENTLY ASKED QUESTIONS
               </span>
               <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111114]">
                 Everything you need to know about Breiva.
