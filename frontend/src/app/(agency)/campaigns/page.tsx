@@ -2943,7 +2943,7 @@ function CampaignStudioContent() {
               <Sparkles className="w-5 h-5" />
             </div>
             <div>
-              <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#6B6A65] dark:text-[#A78BFA] block -mb-0.5">
+              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-[#6B6A65] dark:text-[#A78BFA] block -mb-0.5">
                 Multi-Agent Architect
               </span>
               <h1 className="text-xl sm:text-2xl font-heading font-bold text-[#191919] dark:text-[#F2F0F7] tracking-tight">
@@ -2957,7 +2957,7 @@ function CampaignStudioContent() {
             <select
               value={selectedClientId}
               onChange={(e) => setSelectedClientId(e.target.value)}
-              className="bg-transparent text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] focus:outline-none cursor-pointer max-w-[150px] sm:max-w-[210px] truncate"
+              className="bg-transparent text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 cursor-pointer max-w-[150px] sm:max-w-[210px] truncate"
             >
               {clients.map((c) => (
                 <option key={c.id} value={c.id} className="bg-white dark:bg-[#17171E] text-[#191919] dark:text-[#F2F0F7]">
@@ -2980,7 +2980,7 @@ function CampaignStudioContent() {
                   setActiveArtifactVersions([]);
                   setPersistedArtifacts([]);
                 }}
-                className="bg-transparent text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] focus:outline-none cursor-pointer max-w-[180px] sm:max-w-[280px] truncate"
+                className="bg-transparent text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 cursor-pointer max-w-[180px] sm:max-w-[280px] truncate"
                 title="Select active campaign sprint"
               >
                 {clientCampaigns.map((camp: any) => {
@@ -3016,20 +3016,20 @@ function CampaignStudioContent() {
               type="date"
               value={startDate}
               onChange={(e) => handleDateChange(e.target.value, endDate)}
-              className="bg-transparent text-[11px] font-mono text-[#191919] dark:text-[#F2F0F7] focus:outline-none cursor-pointer w-24"
+              className="bg-transparent text-[11px] font-mono text-[#191919] dark:text-[#F2F0F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 cursor-pointer w-24"
               title="Sprint Start Date"
             />
-            <span className="text-[#6B6A65] dark:text-[#A3A0B0] text-[10px]">→</span>
+            <span className="text-[#6B6A65] dark:text-[#A3A0B0] text-[11px]">→</span>
             <input
               type="date"
               value={endDate}
               min={startDate || undefined}
               onChange={(e) => handleDateChange(startDate, e.target.value)}
-              className="bg-transparent text-[11px] font-mono text-[#191919] dark:text-[#F2F0F7] focus:outline-none cursor-pointer w-24"
+              className="bg-transparent text-[11px] font-mono text-[#191919] dark:text-[#F2F0F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 cursor-pointer w-24"
               title="Sprint End Date"
             />
             {durationDays && durationDays > 0 && (
-              <span className="px-1.5 py-0.2 rounded text-[10px] font-mono font-bold bg-[#A78BFA]/15 text-[#A78BFA] border border-[#A78BFA]/20">
+              <span className="px-1.5 py-0.2 rounded text-[11px] font-mono font-bold bg-[#A78BFA]/15 text-[#A78BFA] border border-[#A78BFA]/20">
                 {durationDays}d
               </span>
             )}
@@ -3082,7 +3082,7 @@ function CampaignStudioContent() {
               title="Present Executive Strategy Pitch Deck (Fullscreen & Print PDF)"
             >
               <Presentation className="w-3.5 h-3.5 text-[#2383E2] dark:text-[#A78BFA]" />
-              <span className="hidden md:inline text-[11px]">Pitch Deck 🎬</span>
+              <span className="hidden md:inline text-[11px]">Pitch Deck</span>
             </button>
           )}
 
@@ -3104,7 +3104,7 @@ function CampaignStudioContent() {
           {/* ── DEDICATED ARTIFACTS & VERSIONS WORKSTATION BAR ── */}
           <div className="px-3.5 py-2.5 bg-[#F7F6F3] dark:bg-[#14141B] border-b border-black/[0.08] dark:border-white/[0.08] flex items-center justify-between gap-3 shrink-0 overflow-x-auto scrollbar-none">
             <div className="flex items-center gap-2 shrink-0">
-              <div className="flex items-center gap-1.5 px-2 py-1 rounded-md bg-[#EFEFED] dark:bg-white/[0.04] border border-black/[0.08] dark:border-white/[0.06] text-[10px] font-mono uppercase text-[#37352F] dark:text-[#A3A0B0] font-semibold shrink-0">
+              <div className="flex items-center gap-1.5 px-2 py-1 rounded-md bg-[#EFEFED] dark:bg-white/[0.04] border border-black/[0.08] dark:border-white/[0.06] text-[11px] font-mono uppercase text-[#37352F] dark:text-[#A3A0B0] font-semibold shrink-0">
                 <Layers2 className="w-3.5 h-3.5 text-[#2383E2] dark:text-[#A78BFA]" />
                 <span>Artifacts</span>
                 <span className="px-1.5 py-0.2 rounded bg-black/[0.06] dark:bg-[#A78BFA]/15 text-[#191919] dark:text-[#A78BFA] font-bold">
@@ -3165,7 +3165,7 @@ function CampaignStudioContent() {
                             : art.title || "Deliverable"}
                         </span>
                         <span
-                          className={`font-mono text-[10px] font-bold px-1.5 py-0.5 rounded border ${
+                          className={`font-mono text-[11px] font-bold px-1.5 py-0.5 rounded border ${
                             isActive
                               ? "bg-white/20 text-white border-white/30 dark:bg-[#A78BFA]/20 dark:text-[#A78BFA] dark:border-[#A78BFA]/30"
                               : "bg-black/[0.04] dark:bg-white/[0.04] text-[#6B6A65] dark:text-[#A3A0B0] border-black/[0.06] dark:border-white/[0.06] group-hover:text-[#191919] dark:group-hover:text-[#F2F0F7]"
@@ -3191,7 +3191,7 @@ function CampaignStudioContent() {
             {/* Version Switcher for Active Artifact */}
             {activeArtifact && activeArtifactVersions && activeArtifactVersions.length > 1 && (
               <div className="flex items-center gap-1.5 pl-3 border-l border-black/[0.08] dark:border-white/[0.08] shrink-0">
-                <span className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase font-semibold">
+                <span className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase font-semibold">
                   Versions:
                 </span>
                 <div className="flex items-center gap-1 bg-[#F1F1EF] dark:bg-[#101014] p-0.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08]">
@@ -3216,7 +3216,7 @@ function CampaignStudioContent() {
                             });
                           }
                         }}
-                        className={`px-2 py-0.5 rounded text-[10px] font-mono font-bold transition cursor-pointer ${
+                        className={`px-2 py-0.5 rounded text-[11px] font-mono font-bold transition cursor-pointer ${
                           isCur
                             ? "bg-[#2383E2] text-white shadow-xs"
                             : "text-[#6B6A65] hover:text-[#191919] hover:bg-black/[0.04] dark:text-[#A3A0B0] dark:hover:text-[#F2F0F7] dark:hover:bg-white/[0.04]"
@@ -3240,7 +3240,7 @@ function CampaignStudioContent() {
                 <div>
                   <h4 className="text-xs font-bold text-amber-950 dark:text-amber-100 flex items-center gap-2">
                     Creative Director Approval Required
-                    <span className="text-[10px] uppercase font-semibold px-2 py-0.2 rounded bg-amber-500/20 text-amber-900 dark:text-amber-300">
+                    <span className="text-[11px] uppercase font-semibold px-2 py-0.2 rounded bg-amber-500/20 text-amber-900 dark:text-amber-300">
                       Checkpoint 1
                     </span>
                   </h4>
@@ -3286,7 +3286,7 @@ function CampaignStudioContent() {
                 <div>
                   <h4 className="text-xs font-bold text-slate-950 dark:text-violet-100 flex items-center gap-2">
                     Client Approval Required
-                    <span className="text-[10px] uppercase font-semibold px-2 py-0.2 rounded bg-violet-500/20 text-violet-900 dark:text-violet-300">
+                    <span className="text-[11px] uppercase font-semibold px-2 py-0.2 rounded bg-violet-500/20 text-violet-900 dark:text-violet-300">
                       Checkpoint 2
                     </span>
                   </h4>
@@ -3311,7 +3311,7 @@ function CampaignStudioContent() {
               <div className="px-4 py-2 bg-[#F7F6F3] dark:bg-[#14141B] border-b border-black/[0.08] dark:border-white/[0.08] flex items-center justify-between shrink-0">
                 <span className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] flex items-center gap-2">
                   <span>Viewing Artifact: {activeArtifact.title}</span>
-                  <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-[#A78BFA]/15 text-[#A78BFA]">
+                  <span className="font-mono text-[11px] px-1.5 py-0.5 rounded bg-[#A78BFA]/15 text-[#A78BFA]">
                     v{activeArtifact.version}
                   </span>
                 </span>
@@ -3376,7 +3376,7 @@ function CampaignStudioContent() {
                       <span className="font-semibold text-[#191919] dark:text-[#F2F0F7] text-[11px] font-heading">Campaign Director</span>
                       <Link
                         href="/cortex"
-                        className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-[#EDF6ED] text-[#285E34] border border-[#CCE3CC] dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/20 flex items-center gap-0.5 hover:underline"
+                        className="text-[11px] font-mono px-1.5 py-0.2 rounded bg-[#EDF6ED] text-[#285E34] border border-[#CCE3CC] dark:bg-emerald-500/10 dark:text-emerald-400 dark:border-emerald-500/20 flex items-center gap-0.5 hover:underline"
                         title="Grounded with Mind Institutional Memory"
                       >
                         <Brain className="w-2.5 h-2.5 text-emerald-600 dark:text-emerald-400" />
@@ -3385,7 +3385,7 @@ function CampaignStudioContent() {
                       <button
                         type="button"
                         onClick={() => setIsChatHistoryOpen(true)}
-                        className="text-[9.5px] font-mono px-1.5 py-0.2 rounded bg-[#EFEFED] text-[#37352F] hover:bg-[#E5E5E2] dark:bg-violet-500/15 dark:text-violet-300 dark:hover:bg-violet-500/25 border border-black/[0.08] dark:border-violet-500/20 transition cursor-pointer"
+                        className="text-[11px] font-mono px-1.5 py-0.2 rounded bg-[#EFEFED] text-[#37352F] hover:bg-[#E5E5E2] dark:bg-violet-500/15 dark:text-violet-300 dark:hover:bg-violet-500/25 border border-black/[0.08] dark:border-violet-500/20 transition cursor-pointer"
                         title="View and switch conversations"
                       >
                         Chats ({chatSessions.length})
@@ -3393,7 +3393,7 @@ function CampaignStudioContent() {
                     </div>
                     <div
                       onClick={() => setIsChatHistoryOpen(true)}
-                      className="text-[9.5px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] truncate cursor-pointer hover:text-[#191919] dark:hover:text-violet-300 transition-colors"
+                      className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] truncate cursor-pointer hover:text-[#191919] dark:hover:text-violet-300 transition-colors"
                       title={chatSessions.find((s) => s.id === activeChatId)?.title || "Active Chat"}
                     >
                       💬 {chatSessions.find((s) => s.id === activeChatId)?.title || "Active Chat"}
@@ -3410,14 +3410,14 @@ function CampaignStudioContent() {
                     <Plus className="w-3.5 h-3.5" />
                   </button>
                   {isPipelineRunning ? (
-                    <span className="text-[9.5px] font-mono px-2 py-0.5 rounded bg-[#EFEFED] text-[#191919] dark:bg-violet-500/20 dark:text-violet-300 font-medium flex items-center gap-1">
+                    <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#EFEFED] text-[#191919] dark:bg-violet-500/20 dark:text-violet-300 font-medium flex items-center gap-1">
                       <Loader2 className="w-2.5 h-2.5 animate-spin" /> Engine Active
                     </span>
                   ) : (
                     <button
                       type="button"
                       onClick={() => setShowGenerateConfirmModal(true)}
-                      className="text-[10.5px] font-semibold px-2.5 py-1 rounded-lg bg-[#2383E2] hover:bg-[#1D6FBF] dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] text-white dark:text-[#101014] flex items-center gap-1 transition shadow-2xs cursor-pointer"
+                      className="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-[#2383E2] hover:bg-[#1D6FBF] dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] text-white dark:text-[#101014] flex items-center gap-1 transition shadow-2xs cursor-pointer"
                       title="Run the 14-task operational multi-agent DAG"
                     >
                       <Sparkles className="w-3 h-3" />
@@ -3432,7 +3432,7 @@ function CampaignStudioContent() {
                 <button
                   type="button"
                   onClick={() => setStudioMode("workflow")}
-                  className={`px-2.5 py-1 rounded-md text-[10.5px] font-medium transition cursor-pointer flex items-center gap-1 shrink-0 ${
+                  className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition cursor-pointer flex items-center gap-1 shrink-0 ${
                     studioMode === "workflow"
                       ? "bg-[#37352F] dark:bg-white/[0.12] text-white font-semibold shadow-2xs"
                       : "text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#191919] dark:hover:text-[#F2F0F7] hover:bg-black/[0.04] dark:hover:bg-white/[0.04]"
@@ -3445,7 +3445,7 @@ function CampaignStudioContent() {
                   type="button"
                   onClick={() => setExecutionMode((m) => (m === "copilot" ? "autopilot" : "copilot"))}
                   title="Toggle Co-Pilot (pause at Strategy Checkpoint) vs Autopilot (end-to-end execution)"
-                  className={`px-2 py-1 rounded-md text-[10px] font-mono font-semibold transition cursor-pointer shrink-0 border ${
+                  className={`px-2 py-1 rounded-md text-[11px] font-mono font-semibold transition cursor-pointer shrink-0 border ${
                     executionMode === "autopilot"
                       ? "bg-[#45B88A]/15 text-[#45B88A] border-[#45B88A]/35"
                       : "bg-[#A78BFA]/10 text-[#A78BFA] border-[#A78BFA]/30"
@@ -3461,7 +3461,7 @@ function CampaignStudioContent() {
                       setActiveSpecialistId(item.id);
                       setStudioMode("specialists");
                     }}
-                    className={`px-2.5 py-1 rounded-md text-[10.5px] font-medium transition cursor-pointer shrink-0 ${
+                    className={`px-2.5 py-1 rounded-md text-[11px] font-medium transition cursor-pointer shrink-0 ${
                       activeSpecialistId === item.id && studioMode === "specialists"
                         ? "bg-[#191919] dark:bg-white/[0.12] text-white dark:text-[#F2F0F7] font-semibold border border-transparent dark:border-white/[0.15]"
                         : "text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#191919] dark:hover:text-[#F2F0F7] hover:bg-black/[0.04] dark:hover:bg-white/[0.03]"
@@ -3500,7 +3500,7 @@ function CampaignStudioContent() {
                     <div className="max-w-[88%] space-y-1">
                       {!isUser && (
                         <div className="flex items-center gap-1.5 pl-1">
-                          <span className="text-[10px] font-bold text-[#2383E2] dark:text-[#A78BFA] tracking-tight">
+                          <span className="text-[11px] font-bold text-[#2383E2] dark:text-[#A78BFA] tracking-tight">
                             {msg.agent_name || agentInfo.name}
                           </span>
                         </div>
@@ -3534,7 +3534,7 @@ function CampaignStudioContent() {
                             <span>Gathering intelligence & synthesizing...</span>
                           </span>
                         ) : null}
-                        <span className={`block mt-1 text-[9px] font-mono ${isUser ? "text-white/60 dark:text-[#A3A0B0] text-right" : "text-[#6B6A65] dark:text-[#A3A0B0]"}`}>
+                        <span className={`block mt-1 text-[11px] font-mono ${isUser ? "text-white/60 dark:text-[#A3A0B0] text-right" : "text-[#6B6A65] dark:text-[#A3A0B0]"}`}>
                           {msg.timestamp}
                         </span>
                       </div>
@@ -3548,7 +3548,7 @@ function CampaignStudioContent() {
                             return (
                               <div
                                 key={i}
-                                className={`flex items-center gap-1.5 text-[10px] font-mono px-2 py-0.5 rounded-md border w-fit max-w-full truncate ${
+                                className={`flex items-center gap-1.5 text-[11px] font-mono px-2 py-0.5 rounded-md border w-fit max-w-full truncate ${
                                   isPending
                                     ? "bg-amber-500/10 border-amber-500/30 text-amber-700 dark:bg-[#E5AA58]/10 dark:border-[#E5AA58]/30 dark:text-[#E5AA58] animate-pulse"
                                     : "bg-[#EFEFED] text-[#6B6A65] border-black/[0.08] dark:bg-[#101014] dark:border-white/[0.06] dark:text-[#A3A0B0]"
@@ -3577,14 +3577,14 @@ function CampaignStudioContent() {
                           className="flex items-center justify-between w-full p-2.5 rounded-xl border text-xs cursor-pointer transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] surface-card surface-card-hover border-black/[0.06] dark:border-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#F2F0F7]"
                         >
                           <div className="flex items-center gap-2 truncate">
-                            <span className="font-mono text-[9px] font-bold px-1.5 py-0.5 rounded bg-white/[0.06] text-[#A78BFA] border border-black/[0.08] dark:border-white/[0.08]">
+                            <span className="font-mono text-[11px] font-bold px-1.5 py-0.5 rounded bg-white/[0.06] text-[#A78BFA] border border-black/[0.08] dark:border-white/[0.08]">
                               v{msg.artifact_summary.version}
                             </span>
                             <span className="font-medium text-[11px] truncate text-[#191919] dark:text-[#F2F0F7]">
                               {msg.artifact_summary.title}
                             </span>
                           </div>
-                          <span className="text-[10px] text-[#A78BFA] font-mono shrink-0 flex items-center gap-1 font-semibold">
+                          <span className="text-[11px] text-[#A78BFA] font-mono shrink-0 flex items-center gap-1 font-semibold">
                             Open Artifact →
                           </span>
                         </button>
@@ -3610,7 +3610,7 @@ function CampaignStudioContent() {
                                   : "Pipeline Error"}
                               </span>
                             </div>
-                            <span className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">
+                            <span className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">
                               {msg.agentPipeline.liveEvents && msg.agentPipeline.liveEvents.length > 0
                                 ? `${msg.agentPipeline.liveEvents.length} actions`
                                 : msg.agentPipeline.status === "in_progress"
@@ -3644,7 +3644,7 @@ function CampaignStudioContent() {
                                       <ChevronRight className="w-3 h-3 text-[#A78BFA] shrink-0 mt-0.5" />
                                     )}
                                     <div className="min-w-0 flex-1">
-                                      <span className="text-[10px] uppercase tracking-wider text-[#A78BFA] mr-1.5">
+                                      <span className="text-[11px] uppercase tracking-wider text-[#A78BFA] mr-1.5">
                                         [{evt.agent.replace(/_/g, " ")}]
                                       </span>
                                       <span className={isLatest ? "text-[#191919] dark:text-[#F2F0F7]" : "text-[#C8C5D4]"}>
@@ -3710,7 +3710,7 @@ function CampaignStudioContent() {
 
             {/* Prompt Starters */}
             <div className="p-2 border-t border-black/[0.08] dark:border-white/[0.06] bg-[#F7F6F3] dark:bg-[#101014]/60 flex items-center gap-1.5 overflow-x-auto scrollbar-none shrink-0">
-              <span className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] shrink-0 flex items-center gap-1 px-1">
+              <span className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] shrink-0 flex items-center gap-1 px-1">
                 <Flame className="w-3 h-3 text-[#E5AA58]" />
               </span>
               {currentAgent.starters.map((starter, i) => (
@@ -3809,7 +3809,7 @@ function CampaignStudioContent() {
                 />
 
                 <div className="absolute right-2 flex items-center gap-1.5">
-                  <span className="kbd-pill hidden sm:inline-flex text-[10px] bg-[#EFEFED] text-[#6B6A65] border border-black/[0.08] dark:bg-white/[0.06] dark:text-[#A3A0B0] dark:border-white/[0.08]">↵</span>
+                  <span className="kbd-pill hidden sm:inline-flex text-[11px] bg-[#EFEFED] text-[#6B6A65] border border-black/[0.08] dark:bg-white/[0.06] dark:text-[#A3A0B0] dark:border-white/[0.08]">↵</span>
                   <button
                     type="submit"
                     disabled={!chatInput.trim() || isChatLoading || isPipelineRunning}
@@ -3890,22 +3890,22 @@ function CampaignStudioContent() {
 
               <div className="p-3 bg-[#F7F6F3] dark:bg-[#0D0D11] rounded-xl border border-black/[0.08] dark:border-white/[0.08] space-y-2 font-mono">
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-[#6B6A65] dark:text-[#A3A0B0] block">Client</span>
+                  <span className="text-[11px] uppercase font-bold text-[#6B6A65] dark:text-[#A3A0B0] block">Client</span>
                   <span className="text-[#191919] dark:text-[#F2F0F7] font-semibold">{selectedClient?.business_name || "Active Client"}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-[#6B6A65] dark:text-[#A3A0B0] block">Objective / Theme</span>
+                  <span className="text-[11px] uppercase font-bold text-[#6B6A65] dark:text-[#A3A0B0] block">Objective / Theme</span>
                   <span className="text-violet-600 dark:text-[#A78BFA] font-medium">{suggestedObjective || suggestedCustomBrief || "Full Multi-Platform Sprint"}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-[#6B6A65] dark:text-[#A3A0B0] block">Sprint Timeline</span>
+                  <span className="text-[11px] uppercase font-bold text-[#6B6A65] dark:text-[#A3A0B0] block">Sprint Timeline</span>
                   <span className="text-[#191919] dark:text-[#F2F0F7]">
                     {durationDays ? `${durationDays} Days (${startDate || "Day 1"} → ${endDate || "Day " + durationDays})` : "Monthly Retainer Scope"}
                   </span>
                 </div>
                 <div className="space-y-2.5 pt-2 border-t border-black/[0.06] dark:border-white/[0.06]">
                   <div>
-                    <span className="text-[10px] uppercase font-bold text-[#6B6A65] dark:text-[#A3A0B0] block mb-1.5">
+                    <span className="text-[11px] uppercase font-bold text-[#6B6A65] dark:text-[#A3A0B0] block mb-1.5">
                       Platforms (click to toggle)
                     </span>
                     <div className="flex flex-wrap gap-1.5">
@@ -3934,7 +3934,7 @@ function CampaignStudioContent() {
                   </div>
                   <div className="grid grid-cols-2 gap-2">
                     <div>
-                      <span className="text-[10px] uppercase font-bold text-[#6B6A65] dark:text-[#A3A0B0] block mb-1">
+                      <span className="text-[11px] uppercase font-bold text-[#6B6A65] dark:text-[#A3A0B0] block mb-1">
                         Formats
                       </span>
                       <div className="flex flex-wrap gap-1">
@@ -3949,7 +3949,7 @@ function CampaignStudioContent() {
                                   prev.includes(fmt) ? prev.filter((f) => f !== fmt) : [...prev, fmt]
                                 )
                               }
-                              className={`px-2 py-0.5 rounded-md text-[10px] font-mono capitalize border transition cursor-pointer ${
+                              className={`px-2 py-0.5 rounded-md text-[11px] font-mono capitalize border transition cursor-pointer ${
                                 active
                                   ? "bg-violet-600/90 text-white border-violet-600 dark:bg-[#A78BFA]/25 dark:text-[#A78BFA] dark:border-[#A78BFA]/50 font-semibold"
                                   : "bg-white dark:bg-[#17171E] text-[#6B6A65] dark:text-[#A3A0B0] border-black/[0.1] dark:border-white/[0.1]"
@@ -3962,7 +3962,7 @@ function CampaignStudioContent() {
                       </div>
                     </div>
                     <div>
-                      <span className="text-[10px] uppercase font-bold text-[#6B6A65] dark:text-[#A3A0B0] block mb-1">
+                      <span className="text-[11px] uppercase font-bold text-[#6B6A65] dark:text-[#A3A0B0] block mb-1">
                         Deliverables Count
                       </span>
                       <input
@@ -3975,7 +3975,7 @@ function CampaignStudioContent() {
                           setDeliverableCount(Number.isFinite(val) && val > 0 ? val : null);
                         }}
                         placeholder="Auto"
-                        className="w-24 px-2 py-1 rounded-md text-xs font-mono bg-white dark:bg-[#17171E] border border-black/[0.1] dark:border-white/[0.1] text-[#191919] dark:text-[#F2F0F7] focus:outline-none focus:border-violet-500"
+                        className="w-24 px-2 py-1 rounded-md text-xs font-mono bg-white dark:bg-[#17171E] border border-black/[0.1] dark:border-white/[0.1] text-[#191919] dark:text-[#F2F0F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-violet-500"
                       />
                     </div>
                   </div>
@@ -4117,7 +4117,7 @@ function CampaignStudioContent() {
                               {session.title || "New Conversation"}
                             </h4>
                           </div>
-                          <div className="flex items-center gap-2 text-[10px] text-[#A3A0B0]/70 font-mono">
+                          <div className="flex items-center gap-2 text-[11px] text-[#A3A0B0]/70 font-mono">
                             <span>{new Date(session.updatedAt || session.createdAt).toLocaleDateString([], { month: "short", day: "numeric" })}</span>
                             <span>•</span>
                             <span>{session.messageCount} msgs</span>
@@ -4150,9 +4150,9 @@ function CampaignStudioContent() {
             </div>
 
             {/* Drawer Footer */}
-            <div className="p-3 border-t border-black/[0.06] dark:border-white/[0.06] bg-[#101014]/80 text-[10.5px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] flex items-center justify-between">
+            <div className="p-3 border-t border-black/[0.06] dark:border-white/[0.06] bg-[#101014]/80 text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] flex items-center justify-between">
               <span>{chatSessions.length} conversation{chatSessions.length === 1 ? "" : "s"}</span>
-              <span className="text-[10px] text-[#A3A0B0]/60">Isolated context &amp; artifacts per chat</span>
+              <span className="text-[11px] text-[#A3A0B0]/60">Isolated context &amp; artifacts per chat</span>
             </div>
           </div>
         </div>

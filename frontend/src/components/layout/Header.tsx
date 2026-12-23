@@ -405,28 +405,30 @@ export function Header() {
   ];
 
   return (
-    <header className="h-14 bg-[#17171E] border-b border-white/[0.08] px-4 sm:px-6 flex items-center justify-between gap-4 shrink-0 relative z-30">
-      {/* ── Left: Compact Breadcrumbs & Workspace Switcher (Arc / Linear Style) ── */}
+    <header className="h-14 bg-white dark:bg-[#17171E] border-b border-black/[0.08] dark:border-white/[0.08] px-4 sm:px-6 flex items-center justify-between gap-4 shrink-0 relative z-30">
+      {/* ── Left: Clean Page Title on Desktop, Mobile Workspace Switcher on Small Screens ── */}
       <div className="flex items-center gap-2 min-w-0 shrink-0">
-        <div ref={workspaceMenuRef} className="relative">
+        <span className="hidden md:inline font-heading text-sm font-semibold text-[#191919] dark:text-[#F2F0F7] truncate">
+          {currentPageTitle}
+        </span>
+        <div ref={workspaceMenuRef} className="relative md:hidden">
           <button
             onClick={() => setShowWorkspaceMenu((prev) => !prev)}
-            className="flex items-center gap-1.5 px-2 py-1 -ml-1 rounded-md text-xs font-mono text-[#F2F0F7] hover:bg-white/[0.04] transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-2 py-1 -ml-1 rounded-md text-xs font-mono text-[#191919] dark:text-[#F2F0F7] hover:bg-black/[0.04] dark:hover:bg-white/[0.04] transition-colors cursor-pointer"
             title="Switch Workspace"
           >
-            <span className="text-[#A3A0B0]/60 hidden md:inline">Workspace /</span>
-            <span className="font-semibold truncate max-w-[120px] sm:max-w-[170px]">
+            <span className="font-semibold truncate max-w-[140px]">
               {currentAgency?.agency_name || "Agency"}
             </span>
-            <ChevronsUpDown className="w-3 h-3 text-[#A3A0B0]/60 shrink-0" />
+            <ChevronsUpDown className="w-3 h-3 text-[#6B6A65] dark:text-[#A3A0B0]/60 shrink-0" />
           </button>
 
           {/* Quick Workspace Switcher Popover */}
           {showWorkspaceMenu && (
             <div className="absolute left-0 top-full mt-1.5 w-60 surface-card rounded-xl shadow-2xl border border-white/[0.1] p-1.5 z-50 origin-top-left animate-in fade-in zoom-in-95 duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]">
-              <div className="px-2 py-1 text-[10px] font-mono font-semibold uppercase tracking-wider text-[#A3A0B0]/60 flex items-center justify-between">
+              <div className="px-2 py-1 text-[11px] font-mono font-semibold uppercase tracking-wider text-[#A3A0B0]/60 flex items-center justify-between">
                 <span>Select Workspace</span>
-                <span className="text-[9px] font-mono text-[#A3A0B0]/40">{agencies.length} available</span>
+                <span className="text-[11px] font-mono text-[#A3A0B0]/40">{agencies.length} available</span>
               </div>
               <div className="space-y-0.5 mt-1 max-h-48 overflow-y-auto">
                 {agencies.map((agency) => {
@@ -446,7 +448,7 @@ export function Header() {
                       )}
                     >
                       <div className="flex items-center gap-2 min-w-0">
-                        <div className="w-5 h-5 rounded bg-[#20202A] border border-white/[0.08] flex items-center justify-center font-mono text-[10px] text-[#A78BFA] shrink-0">
+                        <div className="w-5 h-5 rounded bg-[#20202A] border border-white/[0.08] flex items-center justify-center font-mono text-[11px] text-[#A78BFA] shrink-0">
                           {agency.agency_name.charAt(0).toUpperCase()}
                         </div>
                         <span className="truncate">{agency.agency_name}</span>
@@ -479,7 +481,7 @@ export function Header() {
               Search or jump to...
             </span>
           </div>
-          <kbd className="kbd-pill text-[9px] shrink-0">⌘K</kbd>
+          <kbd className="kbd-pill text-[11px] shrink-0">⌘K</kbd>
         </button>
       </div>
 
@@ -513,7 +515,7 @@ export function Header() {
             <div className="absolute right-0 mt-2 w-80 surface-card rounded-2xl shadow-2xl border border-white/[0.1] p-4 z-50 origin-top-right animate-in fade-in zoom-in-95 duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]">
               <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
                 <span className="text-xs font-semibold text-[#F2F0F7]">Period & Reporting</span>
-                <span className="text-[10px] text-[#A3A0B0]/60 font-mono">Sprints & Delivery</span>
+                <span className="text-[11px] text-[#A3A0B0]/60 font-mono">Sprints & Delivery</span>
               </div>
 
               {/* Quick Presets */}
@@ -653,7 +655,7 @@ export function Header() {
           >
             <Bell className="w-4 h-4" />
             {unreadCount > 0 && (
-              <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#A78BFA] text-[#101014] font-bold text-[10px] flex items-center justify-center ring-2 ring-[#17171E] animate-in zoom-in-75 font-mono">
+              <span className="absolute -top-0.5 -right-0.5 min-w-[18px] h-[18px] px-1 rounded-full bg-[#A78BFA] text-[#101014] font-bold text-[11px] flex items-center justify-center ring-2 ring-[#17171E] animate-in zoom-in-75 font-mono">
                 {unreadCount > 9 ? "9+" : unreadCount}
               </span>
             )}
@@ -674,7 +676,7 @@ export function Header() {
                     />
                   </span>
                   {unreadCount > 0 && (
-                    <span className="text-[10px] font-semibold bg-[#A78BFA]/15 text-[#A78BFA] px-1.5 py-0.2 rounded font-mono">
+                    <span className="text-[11px] font-semibold bg-[#A78BFA]/15 text-[#A78BFA] px-1.5 py-0.2 rounded font-mono">
                       {unreadCount} new
                     </span>
                   )}
@@ -743,7 +745,7 @@ export function Header() {
                           <div className="flex items-center justify-between gap-1">
                             <p className="font-semibold text-[#F2F0F7] truncate text-xs">{notif.title}</p>
                             {notif.is_urgent && (
-                              <span className="text-[9px] font-semibold text-[#E16F7B] bg-[#E16F7B]/10 px-1.5 py-0.2 rounded border border-[#E16F7B]/30 shrink-0 font-mono">
+                              <span className="text-[11px] font-semibold text-[#E16F7B] bg-[#E16F7B]/10 px-1.5 py-0.2 rounded border border-[#E16F7B]/30 shrink-0 font-mono">
                                 Urgent
                               </span>
                             )}
@@ -751,7 +753,7 @@ export function Header() {
                           <p className="text-[11px] text-[#A3A0B0] mt-0.5 line-clamp-2 leading-relaxed">
                             {notif.description}
                           </p>
-                          <p className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0]/60 mt-1 flex items-center gap-1 font-mono">
+                          <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0]/60 mt-1 flex items-center gap-1 font-mono">
                             <Clock className="w-2.5 h-2.5" />
                             <span>{formatRelativeTime(notif.timestamp)}</span>
                           </p>
@@ -792,7 +794,7 @@ export function Header() {
             <p className="text-xs font-semibold text-[#F2F0F7] leading-none">
               {user?.full_name || "Harshad Potdar"}
             </p>
-            <p className="text-[10px] text-[#A3A0B0]/70 mt-1 leading-none font-mono">
+            <p className="text-[11px] text-[#A3A0B0]/70 mt-1 leading-none font-mono">
               Agency Owner
             </p>
           </div>
@@ -820,7 +822,7 @@ export function Header() {
                 onChange={(e) => setSearchQuery(e.target.value)}
                 onKeyDown={handleSearchKeyDown}
                 placeholder="Type a command, client, deliverable, or task..."
-                className="w-full bg-transparent text-sm text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#9B9A97] dark:placeholder:text-[#A3A0B0]/50 focus:outline-none"
+                className="w-full bg-transparent text-sm text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#9B9A97] dark:placeholder:text-[#A3A0B0]/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40"
                 autoFocus
               />
               <div className="flex items-center gap-1.5 shrink-0">
@@ -834,7 +836,7 @@ export function Header() {
                     <X className="w-3.5 h-3.5" />
                   </button>
                 )}
-                <kbd className="kbd-pill text-[9px] shrink-0">ESC</kbd>
+                <kbd className="kbd-pill text-[11px] shrink-0">ESC</kbd>
                 <button
                   type="button"
                   onClick={() => {
@@ -854,7 +856,7 @@ export function Header() {
             <div className="overflow-y-auto p-2 max-h-[50vh] scrollbar-none">
               {searchQuery.trim().length === 0 ? (
                 <div>
-                  <p className="px-3 py-1.5 text-[10px] font-mono font-semibold text-[#A3A0B0]/60 uppercase tracking-wider">
+                  <p className="px-3 py-1.5 text-[11px] font-mono font-semibold text-[#A3A0B0]/60 uppercase tracking-wider">
                     Quick Navigation
                   </p>
                   <div className="space-y-0.5 mt-1">
@@ -930,7 +932,7 @@ export function Header() {
 
                     return (
                       <div key={cat} className="py-2 first:pt-1 last:pb-1">
-                        <div className="px-3 py-1 flex items-center gap-1.5 text-[10px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0]/60 uppercase tracking-wider">
+                        <div className="px-3 py-1 flex items-center gap-1.5 text-[11px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0]/60 uppercase tracking-wider">
                           <Icon className="w-3 h-3" />
                           <span>{meta.label}</span>
                           <span className="text-black/30 dark:text-white/[0.2]">({items.length})</span>
@@ -957,11 +959,11 @@ export function Header() {
                                   </div>
                                   <div className="min-w-0">
                                     <p className="text-xs font-semibold truncate leading-snug">{item.title}</p>
-                                    <p className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]/70 truncate">{item.subtitle}</p>
+                                    <p className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]/70 truncate">{item.subtitle}</p>
                                   </div>
                                 </div>
                                 {item.badge && (
-                                  <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded shrink-0 ml-2 bg-black/[0.05] dark:bg-[#20202A] text-[#6B6A65] dark:text-[#A3A0B0] border border-black/[0.08] dark:border-white/[0.08]">
+                                  <span className="text-[11px] font-mono font-medium px-2 py-0.5 rounded shrink-0 ml-2 bg-black/[0.05] dark:bg-[#20202A] text-[#6B6A65] dark:text-[#A3A0B0] border border-black/[0.08] dark:border-white/[0.08]">
                                     {item.badge}
                                   </span>
                                 )}
@@ -985,14 +987,14 @@ export function Header() {
             </div>
 
             {/* Modal Keyboard Footer */}
-            <div className="px-4 py-2 bg-[#F7F6F3] dark:bg-[#121217] border-t border-black/[0.08] dark:border-white/[0.08] flex items-center justify-between text-[10px] text-[#6B6A65] dark:text-[#A3A0B0]/70 font-mono">
+            <div className="px-4 py-2 bg-[#F7F6F3] dark:bg-[#121217] border-t border-black/[0.08] dark:border-white/[0.08] flex items-center justify-between text-[11px] text-[#6B6A65] dark:text-[#A3A0B0]/70 font-mono">
               <div className="flex items-center gap-3">
                 <div className="flex items-center gap-1.5">
                   <div className="flex items-center gap-0.5">
                     <button
                       type="button"
                       onClick={handleNavigatePrev}
-                      className="kbd-pill text-[9px] hover:bg-black/[0.08] dark:hover:bg-white/[0.12] active:scale-95 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer px-1.5 py-0.5"
+                      className="kbd-pill text-[11px] hover:bg-black/[0.08] dark:hover:bg-white/[0.12] active:scale-95 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer px-1.5 py-0.5"
                       title="Previous item (↑)"
                       aria-label="Previous item"
                     >
@@ -1001,7 +1003,7 @@ export function Header() {
                     <button
                       type="button"
                       onClick={handleNavigateNext}
-                      className="kbd-pill text-[9px] hover:bg-black/[0.08] dark:hover:bg-white/[0.12] active:scale-95 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer px-1.5 py-0.5"
+                      className="kbd-pill text-[11px] hover:bg-black/[0.08] dark:hover:bg-white/[0.12] active:scale-95 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer px-1.5 py-0.5"
                       title="Next item (↓)"
                       aria-label="Next item"
                     >
@@ -1023,7 +1025,7 @@ export function Header() {
                   className="flex items-center gap-1 hover:text-[#191919] dark:hover:text-white transition-colors cursor-pointer"
                   title="Select highlighted item (↵)"
                 >
-                  <kbd className="kbd-pill text-[9px]">↵</kbd> Select
+                  <kbd className="kbd-pill text-[11px]">↵</kbd> Select
                 </button>
               </div>
               <button
@@ -1035,7 +1037,7 @@ export function Header() {
                 className="flex items-center gap-1 hover:text-[#191919] dark:hover:text-white transition-colors cursor-pointer"
                 title="Close modal (ESC)"
               >
-                <kbd className="kbd-pill text-[9px]">ESC</kbd> Close
+                <kbd className="kbd-pill text-[11px]">ESC</kbd> Close
               </button>
             </div>
           </div>

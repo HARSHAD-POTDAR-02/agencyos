@@ -681,7 +681,7 @@ function TasksContent() {
     switch ((type || "").toLowerCase()) {
       case "scripting":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider bg-[#A78BFA]/10 text-[#A78BFA] border border-[#A78BFA]/20">
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-mono font-bold uppercase tracking-wider bg-[#A78BFA]/10 text-[#A78BFA] border border-[#A78BFA]/20">
             <PenTool className="w-2.5 h-2.5 text-[#A78BFA]" />
             <span>Scripting</span>
           </span>
@@ -689,7 +689,7 @@ function TasksContent() {
       case "copywriting":
       case "copy":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider bg-[#F472B6]/10 text-[#F472B6] border border-[#F472B6]/20">
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-mono font-bold uppercase tracking-wider bg-[#F472B6]/10 text-[#F472B6] border border-[#F472B6]/20">
             <PenTool className="w-2.5 h-2.5 text-[#F472B6]" />
             <span>Copywriting</span>
           </span>
@@ -697,7 +697,7 @@ function TasksContent() {
       case "filming":
       case "shooting":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider bg-[#69A9D8]/10 text-[#69A9D8] border border-[#69A9D8]/20">
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-mono font-bold uppercase tracking-wider bg-[#69A9D8]/10 text-[#69A9D8] border border-[#69A9D8]/20">
             <Film className="w-2.5 h-2.5 text-[#69A9D8]" />
             <span>Shooting</span>
           </span>
@@ -706,14 +706,14 @@ function TasksContent() {
       case "graphic":
       case "graphics":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider bg-[#22D3EE]/10 text-[#22D3EE] border border-[#22D3EE]/20">
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-mono font-bold uppercase tracking-wider bg-[#22D3EE]/10 text-[#22D3EE] border border-[#22D3EE]/20">
             <Palette className="w-2.5 h-2.5 text-[#22D3EE]" />
             <span>Design</span>
           </span>
         );
       case "editing":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider bg-[#E5AA58]/10 text-[#E5AA58] border border-[#E5AA58]/20">
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-mono font-bold uppercase tracking-wider bg-[#E5AA58]/10 text-[#E5AA58] border border-[#E5AA58]/20">
             <Scissors className="w-2.5 h-2.5 text-[#E5AA58]" />
             <span>Editing</span>
           </span>
@@ -721,7 +721,7 @@ function TasksContent() {
       case "qa":
       case "quality":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider bg-[#C084FC]/10 text-[#C084FC] border border-[#C084FC]/20">
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-mono font-bold uppercase tracking-wider bg-[#C084FC]/10 text-[#C084FC] border border-[#C084FC]/20">
             <ShieldCheck className="w-2.5 h-2.5 text-[#C084FC]" />
             <span>QA</span>
           </span>
@@ -729,14 +729,14 @@ function TasksContent() {
       case "approval":
       case "review":
         return (
-          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider bg-[#45B88A]/10 text-[#45B88A] border border-[#45B88A]/20">
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-mono font-bold uppercase tracking-wider bg-[#45B88A]/10 text-[#45B88A] border border-[#45B88A]/20">
             <ShieldCheck className="w-2.5 h-2.5 text-[#45B88A]" />
             <span>Review</span>
           </span>
         );
       default:
         return (
-          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[10px] font-mono font-medium uppercase bg-[#EFEFED] dark:bg-[#20202A] text-[#6B6A65] dark:text-[#A3A0B0] border border-black/[0.08] dark:border-white/[0.08]">
+          <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-mono font-medium uppercase bg-[#EFEFED] dark:bg-[#20202A] text-[#6B6A65] dark:text-[#A3A0B0] border border-black/[0.08] dark:border-white/[0.08]">
             <Layers className="w-2.5 h-2.5 text-[#71717A]" />
             <span>{type || "General"}</span>
           </span>
@@ -748,27 +748,27 @@ function TasksContent() {
     switch (p) {
       case "urgent":
         return (
-          <span className="text-[10px] font-mono font-bold text-[#E16F7B] bg-[#E16F7B]/10 border border-[#E16F7B]/30 px-1.5 py-0.5 rounded flex items-center gap-1">
+          <span className="text-[11px] font-mono font-bold text-[#E16F7B] bg-[#E16F7B]/10 border border-[#E16F7B]/30 px-1.5 py-0.5 rounded flex items-center gap-1">
             <span className="w-1.5 h-1.5 rounded-full bg-[#E16F7B] animate-pulse" />
             <span>URGENT</span>
           </span>
         );
       case "high":
         return (
-          <span className="text-[10px] font-mono font-bold text-[#E5AA58] bg-[#E5AA58]/10 border border-[#E5AA58]/30 px-1.5 py-0.5 rounded flex items-center gap-1">
+          <span className="text-[11px] font-mono font-bold text-[#E5AA58] bg-[#E5AA58]/10 border border-[#E5AA58]/30 px-1.5 py-0.5 rounded flex items-center gap-1">
             <span className="w-1.5 h-1.5 rounded-full bg-[#E5AA58]" />
             <span>HIGH</span>
           </span>
         );
       case "medium":
         return (
-          <span className="text-[10px] font-mono font-medium text-[#6B6A65] dark:text-[#A3A0B0] bg-[#EFEFED] dark:bg-[#20202A] border border-black/[0.08] dark:border-white/[0.08] px-1.5 py-0.5 rounded">
+          <span className="text-[11px] font-mono font-medium text-[#6B6A65] dark:text-[#A3A0B0] bg-[#EFEFED] dark:bg-[#20202A] border border-black/[0.08] dark:border-white/[0.08] px-1.5 py-0.5 rounded">
             MED
           </span>
         );
       default:
         return (
-          <span className="text-[10px] font-mono font-medium text-[#71717A] bg-white dark:bg-[#17171E] border border-black/[0.06] dark:border-white/[0.06] px-1.5 py-0.5 rounded">
+          <span className="text-[11px] font-mono font-medium text-[#71717A] bg-white dark:bg-[#17171E] border border-black/[0.06] dark:border-white/[0.06] px-1.5 py-0.5 rounded">
             LOW
           </span>
         );
@@ -844,7 +844,7 @@ function TasksContent() {
                 <h2 className="text-sm font-heading font-semibold text-[#191919] dark:text-[#F2F0F7] tracking-tight">
                   Specialist Execution Mode
                 </h2>
-                <span className="text-[10px] uppercase font-mono font-bold px-2 py-0.5 rounded-full bg-[#A78BFA]/10 text-[#A78BFA] border border-[#A78BFA]/30">
+                <span className="text-[11px] uppercase font-mono font-bold px-2 py-0.5 rounded-full bg-[#A78BFA]/10 text-[#A78BFA] border border-[#A78BFA]/30">
                   {currentRole === "writer" ? "Scriptwriter" : currentRole === "editor" ? "Video Editor" : currentRole === "designer" ? "Designer" : currentRole}
                 </span>
               </div>
@@ -864,7 +864,7 @@ function TasksContent() {
             >
               <span>⚡ My Assigned Tasks</span>
               {user && (
-                <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-[#101014]/60 font-mono font-bold">
+                <span className="text-[11px] px-1.5 py-0.2 rounded-full bg-[#101014]/60 font-mono font-bold">
                   {tasks.filter((t) => t.assignee_id === user.id).length}
                 </span>
               )}
@@ -878,7 +878,7 @@ function TasksContent() {
               }`}
             >
               <span>👥 All Team Tasks</span>
-              <span className="text-[10px] px-1.5 py-0.2 rounded-full bg-[#F7F6F3] dark:bg-[#101014] text-[#6B6A65] dark:text-[#A3A0B0] font-mono font-bold">
+              <span className="text-[11px] px-1.5 py-0.2 rounded-full bg-[#F7F6F3] dark:bg-[#101014] text-[#6B6A65] dark:text-[#A3A0B0] font-mono font-bold">
                 {tasks.length}
               </span>
             </button>
@@ -892,11 +892,11 @@ function TasksContent() {
         <div className="flex flex-col justify-between pt-2 sm:pt-0 sm:px-3 first:px-0">
           <div className="flex items-center justify-between text-[#6B6A65] dark:text-[#A3A0B0] text-[11px] font-medium uppercase tracking-wider">
             <span>Remaining</span>
-            <span className="text-[10px] font-mono text-[#9B9A97] dark:text-[#A3A0B0]/60">{totalCount} total</span>
+            <span className="text-[11px] font-mono text-[#9B9A97] dark:text-[#A3A0B0]/60">{totalCount} total</span>
           </div>
           <div className="mt-2 flex items-baseline gap-2">
             <span className="text-2xl font-bold font-mono text-[#191919] dark:text-[#F2F0F7]">{remainingCount}</span>
-            <span className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] font-mono">in progress</span>
+            <span className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] font-mono">in progress</span>
           </div>
         </div>
 
@@ -908,7 +908,7 @@ function TasksContent() {
           </div>
           <div className="mt-2 flex items-baseline gap-2">
             <span className="text-2xl font-bold font-mono text-[#2383E2] dark:text-[#A78BFA]">{todoCount}</span>
-            <span className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] font-mono">stage: todo</span>
+            <span className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] font-mono">stage: todo</span>
           </div>
         </div>
 
@@ -920,7 +920,7 @@ function TasksContent() {
           </div>
           <div className="mt-2 flex items-baseline gap-2">
             <span className="text-2xl font-bold font-mono text-[#E5AA58]">{inProgressCount}</span>
-            <span className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] font-mono">cutting/editing</span>
+            <span className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] font-mono">cutting/editing</span>
           </div>
         </div>
 
@@ -932,7 +932,7 @@ function TasksContent() {
           </div>
           <div className="mt-2 flex items-baseline gap-2">
             <span className="text-2xl font-bold font-mono text-[#69A9D8]">{reviewCount}</span>
-            <span className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] font-mono">manager queue</span>
+            <span className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] font-mono">manager queue</span>
           </div>
         </div>
 
@@ -944,7 +944,7 @@ function TasksContent() {
           </div>
           <div className="mt-2 flex items-baseline gap-2">
             <span className="text-2xl font-bold font-mono text-[#45B88A]">{doneCount}</span>
-            <span className="text-[10px] text-[#45B88A] font-mono font-medium">ready to deliver</span>
+            <span className="text-[11px] text-[#45B88A] font-mono font-medium">ready to deliver</span>
           </div>
         </div>
       </div>
@@ -971,7 +971,7 @@ function TasksContent() {
                 <X className="w-3.5 h-3.5" />
               </button>
             ) : (
-              <kbd className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[9px] font-mono px-1 py-0.5 rounded bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0] border border-black/[0.08] dark:border-white/[0.08] pointer-events-none">
+              <kbd className="absolute right-2.5 top-1/2 -translate-y-1/2 text-[11px] font-mono px-1 py-0.5 rounded bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0] border border-black/[0.08] dark:border-white/[0.08] pointer-events-none">
                 /
               </kbd>
             )}
@@ -1007,7 +1007,7 @@ function TasksContent() {
           <select
             value={selectedPriority}
             onChange={(e) => setSelectedPriority(e.target.value)}
-            className="bg-[#F7F6F3] dark:bg-[#101014] text-xs font-medium text-[#191919] dark:text-[#F2F0F7] px-2.5 py-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 cursor-pointer"
+            className="bg-[#F7F6F3] dark:bg-[#101014] text-xs font-medium text-[#191919] dark:text-[#F2F0F7] px-2.5 py-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]/50 cursor-pointer"
           >
             <option value="all">All Priorities</option>
             <option value="urgent">Urgent</option>
@@ -1024,7 +1024,7 @@ function TasksContent() {
                 setSelectedClientId(e.target.value);
                 setSelectedCampaignId("all");
               }}
-              className="bg-[#F7F6F3] dark:bg-[#101014] text-xs font-medium text-[#191919] dark:text-[#F2F0F7] px-2.5 py-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 cursor-pointer"
+              className="bg-[#F7F6F3] dark:bg-[#101014] text-xs font-medium text-[#191919] dark:text-[#F2F0F7] px-2.5 py-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]/50 cursor-pointer"
             >
               <option value="all">All Clients ({clients.length})</option>
               {clients.map((c) => (
@@ -1040,7 +1040,7 @@ function TasksContent() {
             <select
               value={selectedCampaignId}
               onChange={(e) => setSelectedCampaignId(e.target.value)}
-              className="bg-[#F7F6F3] dark:bg-[#101014] text-xs font-medium text-[#191919] dark:text-[#F2F0F7] px-2.5 py-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 max-w-[220px] truncate cursor-pointer"
+              className="bg-[#F7F6F3] dark:bg-[#101014] text-xs font-medium text-[#191919] dark:text-[#F2F0F7] px-2.5 py-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]/50 max-w-[220px] truncate cursor-pointer"
             >
               <option value="all">All Campaigns ({campaignOptions.length})</option>
               {campaignOptions.map((camp) => (
@@ -1056,7 +1056,7 @@ function TasksContent() {
             <select
               value={selectedAssigneeId}
               onChange={(e) => setSelectedAssigneeId(e.target.value)}
-              className="bg-[#F7F6F3] dark:bg-[#101014] text-xs font-medium text-[#191919] dark:text-[#F2F0F7] px-2.5 py-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 cursor-pointer"
+              className="bg-[#F7F6F3] dark:bg-[#101014] text-xs font-medium text-[#191919] dark:text-[#F2F0F7] px-2.5 py-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]/50 cursor-pointer"
             >
               <option value="all">All Assignees ({members.length})</option>
               <option value="unassigned">Unassigned Only</option>
@@ -1073,7 +1073,7 @@ function TasksContent() {
 
         {/* View Switcher: Kanban (K) vs List (L) */}
         <div className="flex items-center gap-1">
-          <span className="text-[10px] font-mono text-[#71717A] mr-1 hidden sm:inline">
+          <span className="text-[11px] font-mono text-[#71717A] mr-1 hidden sm:inline">
             {filteredTasks.length} task{filteredTasks.length === 1 ? "" : "s"}
           </span>
           <div className="flex items-center bg-[#F7F6F3] dark:bg-[#101014] p-0.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08]">
@@ -1088,7 +1088,7 @@ function TasksContent() {
             >
               <Kanban className="w-3.5 h-3.5" />
               <span>Kanban</span>
-              <kbd className="text-[9px] font-mono px-1 rounded bg-black/40 text-[#71717A]">K</kbd>
+              <kbd className="text-[11px] font-mono px-1 rounded bg-black/40 text-[#71717A]">K</kbd>
             </button>
             <button
               onClick={() => setViewMode("list")}
@@ -1101,7 +1101,7 @@ function TasksContent() {
             >
               <List className="w-3.5 h-3.5" />
               <span>List Table</span>
-              <kbd className="text-[9px] font-mono px-1 rounded bg-black/40 text-[#71717A]">L</kbd>
+              <kbd className="text-[11px] font-mono px-1 rounded bg-black/40 text-[#71717A]">L</kbd>
             </button>
           </div>
         </div>
@@ -1186,7 +1186,7 @@ function TasksContent() {
                     <div className={`w-2 h-2 rounded-full ${col.dot}`} />
                     <h3 className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] tracking-tight">{col.title}</h3>
                   </div>
-                  <span className="text-[10px] font-mono font-medium text-[#37352F] dark:text-[#A3A0B0] bg-[#EFEFED] dark:bg-[#1a1a22] px-1.5 py-0.5 rounded border border-black/[0.08] dark:border-white/[0.06]">
+                  <span className="text-[11px] font-mono font-medium text-[#37352F] dark:text-[#A3A0B0] bg-[#EFEFED] dark:bg-[#1a1a22] px-1.5 py-0.5 rounded border border-black/[0.08] dark:border-white/[0.06]">
                     {colTasks.length}
                   </span>
                 </div>
@@ -1232,19 +1232,19 @@ function TasksContent() {
                               {t.is_locked && (
                                 <span
                                   title={t.locked_reason || "Upstream tasks pending"}
-                                  className="text-[9px] font-mono font-bold text-[#E5AA58] bg-[#E5AA58]/10 border border-[#E5AA58]/30 px-1.5 py-0.2 rounded uppercase flex items-center gap-1 shrink-0"
+                                  className="text-[11px] font-mono font-bold text-[#E5AA58] bg-[#E5AA58]/10 border border-[#E5AA58]/30 px-1.5 py-0.2 rounded uppercase flex items-center gap-1 shrink-0"
                                 >
                                   <Lock className="w-2.5 h-2.5 text-[#E5AA58]" />
                                   <span>Locked</span>
                                 </span>
                               )}
                               {isChangesReq && (
-                                <span className="text-[9px] font-mono font-bold text-[#E5AA58] bg-[#E5AA58]/10 border border-[#E5AA58]/30 px-1.5 py-0.2 rounded uppercase">
+                                <span className="text-[11px] font-mono font-bold text-[#E5AA58] bg-[#E5AA58]/10 border border-[#E5AA58]/30 px-1.5 py-0.2 rounded uppercase">
                                   Revision Needed
                                 </span>
                               )}
                               {isReview && (
-                                <span className="text-[9px] font-mono font-bold text-[#69A9D8] bg-[#69A9D8]/10 border border-[#69A9D8]/30 px-1.5 py-0.2 rounded uppercase">
+                                <span className="text-[11px] font-mono font-bold text-[#69A9D8] bg-[#69A9D8]/10 border border-[#69A9D8]/30 px-1.5 py-0.2 rounded uppercase">
                                   In Review
                                 </span>
                               )}
@@ -1256,7 +1256,7 @@ function TasksContent() {
                           {(t.client_name || t.campaign_title) && (
                             <div className="space-y-1">
                               {t.client_name && (
-                                <div className="flex items-center gap-1 text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] truncate">
+                                <div className="flex items-center gap-1 text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] truncate">
                                   <Building2 className="w-2.5 h-2.5 text-[#71717A] shrink-0" />
                                   <span className="truncate">{t.client_name}</span>
                                 </div>
@@ -1266,7 +1266,7 @@ function TasksContent() {
                                   href={`/campaign-plans?campaignId=${t.campaign_id}`}
                                   onClick={(e) => e.stopPropagation()}
                                   title={`Campaign Plan: ${t.campaign_title}`}
-                                  className="inline-flex items-center gap-1 max-w-full px-1.5 py-0.5 rounded bg-[#A78BFA]/10 border border-[#A78BFA]/25 text-[10px] font-mono text-[#C4B5FD] hover:bg-[#A78BFA]/20 transition-colors"
+                                  className="inline-flex items-center gap-1 max-w-full px-1.5 py-0.5 rounded bg-[#A78BFA]/10 border border-[#A78BFA]/25 text-[11px] font-mono text-[#C4B5FD] hover:bg-[#A78BFA]/20 transition-colors"
                                 >
                                   <Layers className="w-2.5 h-2.5 shrink-0 text-[#A78BFA]" />
                                   <span className="truncate">{t.campaign_title}</span>
@@ -1284,10 +1284,10 @@ function TasksContent() {
                           </Link>
 
                           {/* SLA / Due Date & Quick Links */}
-                          <div className="flex items-center justify-between text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] pt-0.5">
+                          <div className="flex items-center justify-between text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] pt-0.5">
                             {sla ? (
                               <span
-                                className={`font-mono text-[10px] flex items-center gap-1 ${
+                                className={`font-mono text-[11px] flex items-center gap-1 ${
                                   sla.tone === "critical"
                                     ? "text-[#E16F7B] font-bold"
                                     : sla.tone === "urgent" || sla.tone === "warning"
@@ -1299,7 +1299,7 @@ function TasksContent() {
                                 <span>{sla.text}</span>
                               </span>
                             ) : (
-                              <span className="text-[#71717A] font-mono text-[9px]">No deadline</span>
+                              <span className="text-[#71717A] font-mono text-[11px]">No deadline</span>
                             )}
 
                             <div className="flex items-center gap-2">
@@ -1361,7 +1361,7 @@ function TasksContent() {
                           <div className="pt-2 border-t border-black/[0.06] dark:border-white/[0.06] space-y-1.5">
                             {/* Assignee Row */}
                             <div className="flex items-center justify-between gap-1">
-                              <span className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] flex items-center gap-1 shrink-0">
+                              <span className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] flex items-center gap-1 shrink-0">
                                 <span className="w-4 h-4 rounded-full bg-[#EFEFED] dark:bg-[#20202A] text-[#A78BFA] text-[8px] font-mono font-bold flex items-center justify-center border border-black/[0.08] dark:border-white/[0.08]">
                                   {getMonogram(t.assignee_name, t.assignee_id)}
                                 </span>
@@ -1371,7 +1371,7 @@ function TasksContent() {
                                 value={t.assignee_id || ""}
                                 disabled={updatingTaskId === t.id}
                                 onChange={(e) => handleUpdateAssignee(t.id, e.target.value || null)}
-                                className="text-[10px] font-medium bg-[#F7F6F3] dark:bg-[#101014] text-[#191919] dark:text-[#F2F0F7] px-1.5 py-0.5 rounded border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 max-w-[125px] truncate cursor-pointer transition-colors"
+                                className="text-[11px] font-medium bg-[#F7F6F3] dark:bg-[#101014] text-[#191919] dark:text-[#F2F0F7] px-1.5 py-0.5 rounded border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]/50 max-w-[125px] truncate cursor-pointer transition-colors"
                               >
                                 <option value="">Unassigned</option>
                                 {members.map((m) => (
@@ -1384,12 +1384,12 @@ function TasksContent() {
 
                             {/* Move Stage Row */}
                             <div className="flex items-center justify-between gap-1">
-                              <span className="text-[10px] text-[#71717A]">Move:</span>
+                              <span className="text-[11px] text-[#71717A]">Move:</span>
                               <select
                                 value={t.status}
                                 disabled={updatingTaskId === t.id || t.is_locked}
                                 onChange={(e) => handleUpdateStatus(t.id, e.target.value as Task["status"])}
-                                className={`text-[10px] font-medium bg-[#F7F6F3] dark:bg-[#101014] text-[#191919] dark:text-[#F2F0F7] px-1.5 py-0.5 rounded border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 max-w-[125px] transition-colors ${
+                                className={`text-[11px] font-medium bg-[#F7F6F3] dark:bg-[#101014] text-[#191919] dark:text-[#F2F0F7] px-1.5 py-0.5 rounded border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]/50 max-w-[125px] transition-colors ${
                                   t.is_locked ? "opacity-50 cursor-not-allowed" : "cursor-pointer"
                                 }`}
                               >
@@ -1416,7 +1416,7 @@ function TasksContent() {
         /* ── LIST TABLE VIEW (Linear Density 38-40px rows) ── */
         <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] overflow-hidden shadow-xs">
           <table className="w-full text-left text-xs">
-            <thead className="bg-[#121217] text-[#6B6A65] dark:text-[#A3A0B0] font-mono text-[10px] uppercase tracking-wider border-b border-black/[0.08] dark:border-white/[0.08]">
+            <thead className="bg-[#121217] text-[#6B6A65] dark:text-[#A3A0B0] font-mono text-[11px] uppercase tracking-wider border-b border-black/[0.08] dark:border-white/[0.08]">
               <tr>
                 <th className="py-2.5 px-4 font-medium">Task & Deliverable</th>
                 <th className="py-2.5 px-4 font-medium">Stage</th>
@@ -1435,14 +1435,14 @@ function TasksContent() {
                     <td className="py-2.5 px-4">
                       <div className="flex items-center gap-2">
                         {t.client_name && (
-                          <span className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] bg-[#1a1a22] px-1.5 py-0.5 rounded border border-black/[0.06] dark:border-white/[0.06] shrink-0">
+                          <span className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] bg-[#1a1a22] px-1.5 py-0.5 rounded border border-black/[0.06] dark:border-white/[0.06] shrink-0">
                             {t.client_name}
                           </span>
                         )}
                         {t.is_locked && (
                           <span
                             title={t.locked_reason || "Upstream tasks pending"}
-                            className="text-[9px] font-mono font-bold text-[#E5AA58] bg-[#E5AA58]/10 border border-[#E5AA58]/30 px-1.5 py-0.2 rounded uppercase inline-flex items-center gap-1 shrink-0"
+                            className="text-[11px] font-mono font-bold text-[#E5AA58] bg-[#E5AA58]/10 border border-[#E5AA58]/30 px-1.5 py-0.2 rounded uppercase inline-flex items-center gap-1 shrink-0"
                           >
                             <Lock className="w-2.5 h-2.5 text-[#E5AA58]" />
                             <span>Locked</span>
@@ -1455,7 +1455,7 @@ function TasksContent() {
                           {t.title}
                         </Link>
                       </div>
-                      <div className="flex flex-wrap items-center gap-2 mt-1 text-[10px] text-[#71717A]">
+                      <div className="flex flex-wrap items-center gap-2 mt-1 text-[11px] text-[#71717A]">
                         {t.campaign_title && (
                           <Link
                             href={`/campaign-plans?campaignId=${t.campaign_id}`}
@@ -1501,14 +1501,14 @@ function TasksContent() {
                     <td className="py-2.5 px-4">{getPriorityBadge(t.priority)}</td>
                     <td className="py-2.5 px-4">
                       <div className="flex items-center gap-1.5">
-                        <span className="w-5 h-5 rounded-full bg-[#EFEFED] dark:bg-[#20202A] text-[#A78BFA] text-[9px] font-mono font-bold flex items-center justify-center border border-black/[0.08] dark:border-white/[0.08] shrink-0">
+                        <span className="w-5 h-5 rounded-full bg-[#EFEFED] dark:bg-[#20202A] text-[#A78BFA] text-[11px] font-mono font-bold flex items-center justify-center border border-black/[0.08] dark:border-white/[0.08] shrink-0">
                           {getMonogram(t.assignee_name, t.assignee_id)}
                         </span>
                         <select
                           value={t.assignee_id || ""}
                           disabled={updatingTaskId === t.id}
                           onChange={(e) => handleUpdateAssignee(t.id, e.target.value || null)}
-                          className="text-[11px] font-medium bg-[#F7F6F3] dark:bg-[#101014] text-[#191919] dark:text-[#F2F0F7] px-2 py-1 rounded-lg border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 max-w-[140px] truncate cursor-pointer transition-colors"
+                          className="text-[11px] font-medium bg-[#F7F6F3] dark:bg-[#101014] text-[#191919] dark:text-[#F2F0F7] px-2 py-1 rounded-lg border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]/50 max-w-[140px] truncate cursor-pointer transition-colors"
                         >
                           <option value="">Unassigned</option>
                           {members.map((m) => (
@@ -1563,7 +1563,7 @@ function TasksContent() {
                           value={t.status}
                           disabled={updatingTaskId === t.id || t.is_locked}
                           onChange={(e) => handleUpdateStatus(t.id, e.target.value as Task["status"])}
-                          className={`text-[11px] font-medium bg-[#F7F6F3] dark:bg-[#101014] text-[#191919] dark:text-[#F2F0F7] px-2 py-1 rounded-lg border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 transition-colors ${
+                          className={`text-[11px] font-medium bg-[#F7F6F3] dark:bg-[#101014] text-[#191919] dark:text-[#F2F0F7] px-2 py-1 rounded-lg border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]/50 transition-colors ${
                             t.is_locked ? "opacity-50 cursor-not-allowed" : "cursor-pointer"
                           }`}
                         >
@@ -1631,7 +1631,7 @@ function TasksContent() {
                   placeholder="e.g. Dynamic Sound Sync & Beat Cutting"
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
-                  className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#6B6A65] dark:placeholder:text-[#A3A0B0]/50 px-3.5 py-2.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#2383E2] dark:focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]"
+                  className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#6B6A65] dark:placeholder:text-[#A3A0B0]/50 px-3.5 py-2.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#2383E2] dark:focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]"
                 />
               </div>
 
@@ -1643,7 +1643,7 @@ function TasksContent() {
                   required
                   value={newDeliverableId}
                   onChange={(e) => setNewDeliverableId(e.target.value)}
-                  className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] px-3.5 py-2.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#2383E2] dark:focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer"
+                  className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] px-3.5 py-2.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#2383E2] dark:focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer"
                 >
                   <option value="">Select Target Deliverable...</option>
                   {deliverables.map((d) => (
@@ -1653,7 +1653,7 @@ function TasksContent() {
                   ))}
                 </select>
                 {deliverables.length === 0 && (
-                  <p className="text-[10px] text-[#E5AA58] mt-1 font-mono">
+                  <p className="text-[11px] text-[#E5AA58] mt-1 font-mono">
                     No deliverables found. Create a campaign plan first to associate tasks.
                   </p>
                 )}
@@ -1667,7 +1667,7 @@ function TasksContent() {
                   <select
                     value={newTaskType}
                     onChange={(e) => setNewTaskType(e.target.value)}
-                    className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] px-3 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer"
+                    className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] px-3 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer"
                   >
                     <option value="scripting">Scripting / Concept</option>
                     <option value="copywriting">Copywriting</option>
@@ -1685,7 +1685,7 @@ function TasksContent() {
                   <select
                     value={newPriority}
                     onChange={(e) => setNewPriority(e.target.value as any)}
-                    className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] px-3 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer"
+                    className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] px-3 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer"
                   >
                     <option value="low">Low Priority</option>
                     <option value="medium">Medium Priority</option>
@@ -1703,7 +1703,7 @@ function TasksContent() {
                   <select
                     value={newAssigneeId}
                     onChange={(e) => setNewAssigneeId(e.target.value)}
-                    className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] px-3 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer"
+                    className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] px-3 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer"
                   >
                     <option value="">Unassigned</option>
                     {members.map((m) => (
@@ -1720,7 +1720,7 @@ function TasksContent() {
                   <select
                     value={newStatus}
                     onChange={(e) => setNewStatus(e.target.value as any)}
-                    className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] px-3 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer"
+                    className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] px-3 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer"
                   >
                     <option value="todo">To Do (Ready to start)</option>
                     <option value="backlog">Backlog (Queued)</option>
@@ -1737,7 +1737,7 @@ function TasksContent() {
                   type="date"
                   value={newDueDate}
                   onChange={(e) => setNewDueDate(e.target.value)}
-                  className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] px-3 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-mono transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]"
+                  className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] px-3 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]/50 font-mono transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]"
                 />
               </div>
 
@@ -1750,7 +1750,7 @@ function TasksContent() {
                   placeholder="Guidelines, references, audio sync directions..."
                   value={newNotes}
                   onChange={(e) => setNewNotes(e.target.value)}
-                  className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#6B6A65] dark:placeholder:text-[#A3A0B0]/50 p-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#2383E2] dark:focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] leading-relaxed"
+                  className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#6B6A65] dark:placeholder:text-[#A3A0B0]/50 p-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#2383E2] dark:focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] leading-relaxed"
                 />
               </div>
 
@@ -1907,7 +1907,7 @@ function TasksContent() {
                   value={quickDriveLinks}
                   onChange={(e) => setQuickDriveLinks(e.target.value)}
                   placeholder="Or paste shared Google Drive link(s), 1 per line..."
-                  className="w-full text-xs text-[#191919] dark:text-[#F2F0F7] bg-[#F7F6F3] dark:bg-[#101014] border border-[#30303D] rounded-xl p-2.5 focus:outline-none focus:border-[#A78BFA] font-mono"
+                  className="w-full text-xs text-[#191919] dark:text-[#F2F0F7] bg-[#F7F6F3] dark:bg-[#101014] border border-[#30303D] rounded-xl p-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA] font-mono"
                 />
               </div>
 

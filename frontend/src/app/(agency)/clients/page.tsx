@@ -228,7 +228,7 @@ export default function ClientsPage() {
     };
     const c = configs[status] || configs.active;
     return (
-      <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[10.5px] font-medium border ${c.bg}`}>
+      <span className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[11px] font-medium border ${c.bg}`}>
         <span className={`w-1.5 h-1.5 rounded-full ${c.dot}`} />
         <span>{c.label}</span>
       </span>
@@ -257,7 +257,7 @@ export default function ClientsPage() {
           <h1 className="text-2xl font-heading font-bold text-[#191919] dark:text-[#F2F0F7] tracking-tight flex items-center gap-2.5">
             <Building2 className="w-6 h-6 text-[#191919] dark:text-white" />
             <span>Client Workspaces</span>
-            <span className="px-2 py-0.5 text-[10px] font-mono font-semibold rounded-md bg-[rgba(167,139,250,0.12)] text-[#A78BFA] border border-[#A78BFA]/25 shadow-xs">
+            <span className="px-2 py-0.5 text-[11px] font-mono font-semibold rounded-md bg-[rgba(167,139,250,0.12)] text-[#A78BFA] border border-[#A78BFA]/25 shadow-xs">
               {statusFilter === "offboarded" ? `${offboardedClientsCount} Archived` : `${activeClientsCount} Active`}
             </span>
           </h1>
@@ -272,7 +272,7 @@ export default function ClientsPage() {
         >
           <Plus className="w-3.5 h-3.5 text-white dark:text-[#101014]" />
           <span>Onboard Client</span>
-          <span className="kbd-pill text-[9px] bg-white/20 text-white dark:bg-[#101014]/20 dark:text-[#101014] border-white/20 dark:border-black/20 hidden sm:inline-flex">C</span>
+          <span className="kbd-pill text-[11px] bg-white/20 text-white dark:bg-[#101014]/20 dark:text-[#101014] border-white/20 dark:border-black/20 hidden sm:inline-flex">C</span>
         </button>
       </div>
 
@@ -326,7 +326,7 @@ export default function ClientsPage() {
                 }`}
               >
                 <span>{tab.label}</span>
-                <span className={`px-1 py-0.2 rounded font-mono text-[9.5px] ${
+                <span className={`px-1 py-0.2 rounded font-mono text-[11px] ${
                   statusFilter === tab.id 
                     ? "bg-white/[0.1] text-[#191919] dark:text-[#F2F0F7]" 
                     : "bg-white/[0.04] text-[#6B6A65] dark:text-[#A3A0B0]"
@@ -394,7 +394,7 @@ export default function ClientsPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse text-xs">
               <thead>
-                <tr className="border-b border-black/[0.08] dark:border-white/[0.08] bg-[#121217]/90 text-[#6B6A65] dark:text-[#A3A0B0] text-[10.5px] font-mono uppercase tracking-wider">
+                <tr className="border-b border-black/[0.08] dark:border-white/[0.08] bg-[#121217]/90 text-[#6B6A65] dark:text-[#A3A0B0] text-[11px] font-mono uppercase tracking-wider">
                   <th className="py-3 px-4 font-semibold">Client Workspace</th>
                   <th className="py-3 px-4 font-semibold">Industry & Location</th>
                   <th className="py-3 px-4 font-semibold">Status</th>
@@ -425,12 +425,12 @@ export default function ClientsPage() {
                               {client.business_name}
                             </Link>
                             {client.website ? (
-                              <p className="text-[10.5px] text-[#6B6A65] dark:text-[#A3A0B0] truncate max-w-[180px] font-mono flex items-center gap-1 mt-0.5">
+                              <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] truncate max-w-[180px] font-mono flex items-center gap-1 mt-0.5">
                                 <Globe className="w-2.5 h-2.5 text-[#A3A0B0]/60 shrink-0" />
                                 <span>{client.website.replace(/^https?:\/\//, "")}</span>
                               </p>
                             ) : (
-                              <p className="text-[10px] text-[#A3A0B0]/50 font-mono mt-0.5">Workspace Active</p>
+                              <p className="text-[11px] text-[#A3A0B0]/50 font-mono mt-0.5">Workspace Active</p>
                             )}
                           </div>
                         </div>
@@ -439,7 +439,7 @@ export default function ClientsPage() {
                       {/* Industry / Location */}
                       <td className="py-3 px-4 text-[#6B6A65] dark:text-[#A3A0B0]">
                         <div className="font-medium text-[#37352F] dark:text-[#F2F0F7]/90 text-xs">{client.industry || "General Industry"}</div>
-                        <div className="text-[10.5px] text-[#6B6A65] dark:text-[#A3A0B0] flex items-center gap-1 mt-0.5">
+                        <div className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] flex items-center gap-1 mt-0.5">
                           <MapPin className="w-2.5 h-2.5 text-[#6B6A65] dark:text-[#A3A0B0]/60 shrink-0" />
                           <span>{client.location || "Location unassigned"}</span>
                         </div>
@@ -455,7 +455,7 @@ export default function ClientsPage() {
                         <div className="font-medium text-[#191919] dark:text-[#F2F0F7] text-xs">
                           {client.scope_progress?.monthly_scope_text || "No active scope"}
                         </div>
-                        <div className="text-[10.5px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] mt-0.5">
+                        <div className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] mt-0.5">
                           {client.scope_progress?.contracts_count ?? 0} active contract(s)
                         </div>
                       </td>
@@ -463,7 +463,7 @@ export default function ClientsPage() {
                       {/* Progress Bar */}
                       <td className="py-3 px-4">
                         <div className="space-y-1.5">
-                          <div className="flex items-center justify-between text-[10.5px] font-mono">
+                          <div className="flex items-center justify-between text-[11px] font-mono">
                             <span className="text-[#6B6A65] dark:text-[#A3A0B0]">
                               {client.scope_progress?.total_completed ?? 0} / {client.scope_progress?.total_contracted ?? 0} Done
                             </span>
@@ -519,7 +519,7 @@ export default function ClientsPage() {
               Showing {filteredClients.length} of {clients.length} workspaces
             </span>
             <span className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0]">
-              Press <span className="kbd-pill font-mono text-[9px]">C</span> to onboard new client
+              Press <span className="kbd-pill font-mono text-[11px]">C</span> to onboard new client
             </span>
           </div>
         </div>
@@ -560,7 +560,7 @@ export default function ClientsPage() {
                       {client.scope_progress?.monthly_scope_text || "No active scope"}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between text-[10.5px] font-mono">
+                  <div className="flex items-center justify-between text-[11px] font-mono">
                     <span className="text-[#A3A0B0]/70">Delivery Progress</span>
                     <span className="text-[#45B88A] font-semibold">
                       {client.scope_progress?.total_completed ?? 0} / {client.scope_progress?.total_contracted ?? 0} Done
@@ -662,7 +662,7 @@ export default function ClientsPage() {
 
             <form onSubmit={handleCreateClient} className="space-y-4">
               <div>
-                <label className="block text-[10.5px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider mb-1.5">
+                <label className="block text-[11px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider mb-1.5">
                   Business Name *
                 </label>
                 <input
@@ -671,19 +671,19 @@ export default function ClientsPage() {
                   value={businessName}
                   onChange={(e) => setBusinessName(e.target.value)}
                   placeholder="e.g. Acme Corporation"
-                  className="w-full px-3 py-2 bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#A3A0B0]/50 focus:outline-none focus:border-[#A78BFA] shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)] transition-colors"
+                  className="w-full px-3 py-2 bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#A3A0B0]/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA] shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)] transition-colors"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block text-[10.5px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider mb-1.5">
+                  <label className="block text-[11px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider mb-1.5">
                     Industry
                   </label>
                   <select
                     value={industry}
                     onChange={(e) => setIndustry(e.target.value)}
-                    className="w-full px-3 py-2 bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl text-xs text-[#191919] dark:text-[#F2F0F7] focus:outline-none focus:border-[#A78BFA] shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)] transition-colors cursor-pointer"
+                    className="w-full px-3 py-2 bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl text-xs text-[#191919] dark:text-[#F2F0F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA] shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)] transition-colors cursor-pointer"
                   >
                     <option value="">Select industry...</option>
                     <option value="Restaurant & Hospitality">Restaurant &amp; Hospitality</option>
@@ -705,7 +705,7 @@ export default function ClientsPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-[10.5px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider mb-1.5">
+                  <label className="block text-[11px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider mb-1.5">
                     Website URL
                   </label>
                   <input
@@ -713,13 +713,13 @@ export default function ClientsPage() {
                     value={website}
                     onChange={(e) => setWebsite(e.target.value)}
                     placeholder="https://brand.com"
-                    className="w-full px-3 py-2 bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#A3A0B0]/50 focus:outline-none focus:border-[#A78BFA] shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)] transition-colors"
+                    className="w-full px-3 py-2 bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#A3A0B0]/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA] shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)] transition-colors"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-[10.5px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider mb-1.5">
+                <label className="block text-[11px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider mb-1.5">
                   Location / Territory
                 </label>
                 <input
@@ -727,7 +727,7 @@ export default function ClientsPage() {
                   value={location}
                   onChange={(e) => setLocation(e.target.value)}
                   placeholder="e.g. Bandra West, Mumbai"
-                  className="w-full px-3 py-2 bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#A3A0B0]/50 focus:outline-none focus:border-[#A78BFA] shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)] transition-colors"
+                  className="w-full px-3 py-2 bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#A3A0B0]/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA] shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)] transition-colors"
                 />
               </div>
 
@@ -739,7 +739,7 @@ export default function ClientsPage() {
                     value={contactPerson}
                     onChange={(e) => setContactPerson(e.target.value)}
                     placeholder="Key contact name (e.g. Rahul Sharma)"
-                    className="w-full px-3 py-2 bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#A3A0B0]/50 focus:outline-none focus:border-[#A78BFA] shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)] transition-colors"
+                    className="w-full px-3 py-2 bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#A3A0B0]/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA] shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)] transition-colors"
                   />
                   <div className="grid grid-cols-2 gap-3">
                     <input
@@ -747,14 +747,14 @@ export default function ClientsPage() {
                       value={contactEmail}
                       onChange={(e) => setContactEmail(e.target.value)}
                       placeholder="reviewer@brand.com"
-                      className="w-full px-3 py-2 bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#A3A0B0]/50 focus:outline-none focus:border-[#A78BFA] shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)] transition-colors"
+                      className="w-full px-3 py-2 bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#A3A0B0]/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA] shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)] transition-colors"
                     />
                     <input
                       type="tel"
                       value={contactPhone}
                       onChange={(e) => setContactPhone(e.target.value)}
                       placeholder="+91 98200..."
-                      className="w-full px-3 py-2 bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#A3A0B0]/50 focus:outline-none focus:border-[#A78BFA] shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)] transition-colors"
+                      className="w-full px-3 py-2 bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#A3A0B0]/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA] shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)] transition-colors"
                     />
                   </div>
                 </div>

@@ -261,7 +261,7 @@ export default function DashboardPage() {
               <Users className="w-3.5 h-3.5 text-[#2383E2] dark:text-[#A78BFA]" />
               Active Retainers
             </span>
-            <span className="text-[9px] font-mono text-emerald-700 bg-emerald-500/10 border border-emerald-500/25 dark:text-[#45B88A] dark:bg-[rgba(69,184,138,0.12)] px-1.5 py-0.5 rounded font-semibold">
+            <span className="text-[11px] font-mono text-emerald-700 bg-emerald-500/10 border border-emerald-500/25 dark:text-[#45B88A] dark:bg-[rgba(69,184,138,0.12)] px-1.5 py-0.5 rounded font-semibold">
               100% SLA
             </span>
           </div>
@@ -286,7 +286,7 @@ export default function DashboardPage() {
               <CheckCircle2 className="w-3.5 h-3.5 text-[#0B6E99] dark:text-[#69A9D8]" />
               Production Pipeline
             </span>
-            <span className={`text-[9px] font-mono px-1.5 py-0.5 rounded font-semibold border ${
+            <span className={`text-[11px] font-mono px-1.5 py-0.5 rounded font-semibold border ${
               (stats?.tasks_high_priority ?? 0) > 0 
                 ? "text-rose-700 bg-rose-500/10 border-rose-500/30 dark:text-[#E16F7B] dark:bg-[rgba(225,111,123,0.12)]" 
                 : "text-emerald-700 bg-emerald-500/10 border-emerald-500/25 dark:text-[#45B88A] dark:bg-[rgba(69,184,138,0.12)]"
@@ -315,7 +315,7 @@ export default function DashboardPage() {
               <FileCheck className="w-3.5 h-3.5 text-[#D97706] dark:text-[#E5AA58]" />
               Review Queue
             </span>
-            <span className="text-[9px] font-mono text-[#191919] bg-black/[0.06] border border-black/[0.08] dark:text-[#A78BFA] dark:bg-[rgba(167,139,250,0.12)] dark:border-[#A78BFA]/25 px-1.5 py-0.5 rounded font-semibold">
+            <span className="text-[11px] font-mono text-[#191919] bg-black/[0.06] border border-black/[0.08] dark:text-[#A78BFA] dark:bg-[rgba(167,139,250,0.12)] dark:border-[#A78BFA]/25 px-1.5 py-0.5 rounded font-semibold">
               Quality Gate
             </span>
           </div>
@@ -340,7 +340,7 @@ export default function DashboardPage() {
               <TrendingUp className="w-3.5 h-3.5 text-[#0F7B6C] dark:text-[#45B88A]" />
               Monthly Delivery
             </span>
-            <span className="text-[9px] font-mono text-emerald-700 bg-emerald-500/10 border border-emerald-500/25 dark:text-[#45B88A] dark:bg-[rgba(69,184,138,0.12)] px-1.5 py-0.5 rounded font-semibold">
+            <span className="text-[11px] font-mono text-emerald-700 bg-emerald-500/10 border border-emerald-500/25 dark:text-[#45B88A] dark:bg-[rgba(69,184,138,0.12)] px-1.5 py-0.5 rounded font-semibold">
               {deliverablePercent}% Target
             </span>
           </div>
@@ -372,7 +372,7 @@ export default function DashboardPage() {
                   <h2 className="font-heading text-sm font-semibold text-[#F2F0F7] tracking-tight">
                     Production Pipeline
                   </h2>
-                  <span className="px-2 py-0.5 text-[10px] font-mono rounded-md bg-white/[0.04] text-[#A78BFA] border border-white/[0.08] inline-flex items-center gap-1">
+                  <span className="px-2 py-0.5 text-[11px] font-mono rounded-md bg-white/[0.04] text-[#A78BFA] border border-white/[0.08] inline-flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#A78BFA] animate-pulse" />
                     Live Flow
                   </span>
@@ -394,7 +394,7 @@ export default function DashboardPage() {
                   }`}
                 >
                   <span>All</span>
-                  <span className="font-mono text-[10px] text-[#A3A0B0]">{allTasksCount}</span>
+                  <span className="font-mono text-[11px] text-[#A3A0B0]">{allTasksCount}</span>
                 </button>
                 <button
                   type="button"
@@ -406,7 +406,7 @@ export default function DashboardPage() {
                   }`}
                 >
                   <span>Review</span>
-                  <span className="font-mono text-[10px] text-[#E5AA58]">{reviewTasksCount}</span>
+                  <span className="font-mono text-[11px] text-[#E5AA58]">{reviewTasksCount}</span>
                 </button>
                 <button
                   type="button"
@@ -418,7 +418,7 @@ export default function DashboardPage() {
                   }`}
                 >
                   <span>Active</span>
-                  <span className="font-mono text-[10px] text-[#69A9D8]">{inProgressTasksCount}</span>
+                  <span className="font-mono text-[11px] text-[#69A9D8]">{inProgressTasksCount}</span>
                 </button>
                 <button
                   type="button"
@@ -430,7 +430,7 @@ export default function DashboardPage() {
                   }`}
                 >
                   <span>Done</span>
-                  <span className="font-mono text-[10px] text-[#45B88A]">{doneTasksCount}</span>
+                  <span className="font-mono text-[11px] text-[#45B88A]">{doneTasksCount}</span>
                 </button>
               </div>
             </div>
@@ -453,7 +453,7 @@ export default function DashboardPage() {
               <div className="overflow-x-auto">
                 <table className="w-full text-left border-collapse text-xs">
                   <thead>
-                    <tr className="border-b border-black/[0.08] dark:border-white/[0.08] bg-[#F7F6F3] dark:bg-[#121217]/90 text-[#6B6A65] dark:text-[#A3A0B0] text-[10.5px] font-mono uppercase tracking-wider">
+                    <tr className="border-b border-black/[0.08] dark:border-white/[0.08] bg-[#F7F6F3] dark:bg-[#121217]/90 text-[#6B6A65] dark:text-[#A3A0B0] text-[11px] font-mono uppercase tracking-wider">
                       <th className="py-2.5 px-4 font-semibold">Deliverable / Task</th>
                       <th className="py-2.5 px-4 font-semibold">Client</th>
                       <th className="py-2.5 px-4 font-semibold">Assignee</th>
@@ -494,7 +494,7 @@ export default function DashboardPage() {
                           {/* Client */}
                           <td className="py-2.5 px-4 text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] truncate max-w-[120px]">
                             <span className="inline-flex items-center gap-1.5 truncate">
-                              <span className="w-3.5 h-3.5 rounded bg-black/[0.06] dark:bg-white/[0.06] text-[9px] font-mono font-semibold flex items-center justify-center shrink-0 text-[#191919] dark:text-[#F2F0F7]">
+                              <span className="w-3.5 h-3.5 rounded bg-black/[0.06] dark:bg-white/[0.06] text-[11px] font-mono font-semibold flex items-center justify-center shrink-0 text-[#191919] dark:text-[#F2F0F7]">
                                 {(clientsMap[t.client_id] || "C").charAt(0).toUpperCase()}
                               </span>
                               <span className="truncate">{clientsMap[t.client_id] || "Client Account"}</span>
@@ -504,7 +504,7 @@ export default function DashboardPage() {
                           {/* Assignee */}
                           <td className="py-2.5 px-4">
                             <div className="flex items-center gap-1.5">
-                              <span className="w-5 h-5 rounded-full bg-gradient-to-br from-[#262630] to-[#17171E] border border-white/[0.1] text-[#F2F0F7] font-mono text-[9px] font-semibold flex items-center justify-center shrink-0 shadow-inner">
+                              <span className="w-5 h-5 rounded-full bg-gradient-to-br from-[#262630] to-[#17171E] border border-white/[0.1] text-[#F2F0F7] font-mono text-[11px] font-semibold flex items-center justify-center shrink-0 shadow-inner">
                                 {t.assignee_id ? (membersMap[t.assignee_id]?.charAt(0).toUpperCase() || "S") : "—"}
                               </span>
                               <span className="text-[11px] text-[#A3A0B0] truncate max-w-[80px]">
@@ -533,7 +533,7 @@ export default function DashboardPage() {
 
                           {/* Priority */}
                           <td className="py-2.5 px-4">
-                            <span className={`px-1.5 py-0.5 rounded text-[9.5px] font-mono uppercase font-semibold border ${
+                            <span className={`px-1.5 py-0.5 rounded text-[11px] font-mono uppercase font-semibold border ${
                               t.priority === "urgent"
                                 ? "bg-[rgba(225,111,123,0.12)] text-[#E16F7B] border-[#E16F7B]/30"
                                 : t.priority === "high"
@@ -632,13 +632,13 @@ export default function DashboardPage() {
                         <span className="text-xs font-medium text-[#F2F0F7] truncate group-hover:text-[#A78BFA] transition-colors">
                           {deadline.title}
                         </span>
-                        <span className={`px-1.5 py-0.5 text-[9px] font-mono rounded border uppercase shrink-0 font-semibold ${badgeClass}`}>
+                        <span className={`px-1.5 py-0.5 text-[11px] font-mono rounded border uppercase shrink-0 font-semibold ${badgeClass}`}>
                           {badgeText}
                         </span>
                       </div>
                       <div className="flex items-center justify-between text-[11px] text-[#A3A0B0]">
                         <span className="truncate">{deadline.client_name}</span>
-                        <span className="text-[10px] font-mono text-[#A3A0B0] shrink-0">
+                        <span className="text-[11px] font-mono text-[#A3A0B0] shrink-0">
                           {deadline.task_type || "Task"}
                         </span>
                       </div>
@@ -711,12 +711,12 @@ export default function DashboardPage() {
                         <p className="text-xs font-medium text-[#F2F0F7] truncate group-hover:text-[#A78BFA] transition-colors">
                           {item.title}
                         </p>
-                        <p className="text-[10px] text-[#A3A0B0] truncate">
+                        <p className="text-[11px] text-[#A3A0B0] truncate">
                           {item.subtitle}
                         </p>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
-                        <span className="text-[10px] font-mono text-[#A3A0B0]">
+                        <span className="text-[11px] font-mono text-[#A3A0B0]">
                           {formatRelativeTime(item.timestamp)}
                         </span>
                       </div>

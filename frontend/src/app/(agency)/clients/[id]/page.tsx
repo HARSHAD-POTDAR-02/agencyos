@@ -839,7 +839,7 @@ function ClientWorkspaceContent() {
                   value={client.status}
                   disabled={updatingStatus}
                   onChange={(e) => handleUpdateStatus(e.target.value as Client["status"])}
-                  className="text-[10.5px] font-mono font-semibold uppercase tracking-wider px-2.5 py-1 rounded-lg border cursor-pointer focus:outline-none bg-[#F7F6F3] dark:bg-[#101014] text-[#191919] dark:text-[#F2F0F7] border-black/[0.1] dark:border-white/[0.1] shadow-xs"
+                  className="text-[11px] font-mono font-semibold uppercase tracking-wider px-2.5 py-1 rounded-lg border cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 bg-[#F7F6F3] dark:bg-[#101014] text-[#191919] dark:text-[#F2F0F7] border-black/[0.1] dark:border-white/[0.1] shadow-xs"
                   title="Change client status"
                 >
                   <option value="onboarding">🔵 Onboarding</option>
@@ -849,7 +849,7 @@ function ClientWorkspaceContent() {
                 </select>
 
                 {isConfirmed && (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10.5px] font-mono font-semibold bg-[rgba(69,184,138,0.12)] text-[#45B88A] border border-[#45B88A]/25">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold bg-[rgba(69,184,138,0.12)] text-[#45B88A] border border-[#45B88A]/25">
                     <ShieldCheck className="w-3.5 h-3.5" />
                     <span>Brand Locked</span>
                   </span>
@@ -857,7 +857,7 @@ function ClientWorkspaceContent() {
 
                 {/* Retainer Fee Badge in Tabular JetBrains Mono */}
                 {monthlyRetainerFee != null && (
-                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[10.5px] font-mono font-semibold bg-white/[0.04] text-[#A78BFA] border border-black/[0.08] dark:border-white/[0.08] shadow-xs">
+                  <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-mono font-semibold bg-white/[0.04] text-[#A78BFA] border border-black/[0.08] dark:border-white/[0.08] shadow-xs">
                     <span className="text-[#6B6A65] dark:text-[#A3A0B0]">Retainer:</span>
                     <span className="text-[#191919] dark:text-[#F2F0F7] tabular-nums">₹{monthlyRetainerFee.toLocaleString("en-IN")}/mo</span>
                   </span>
@@ -1009,7 +1009,7 @@ function ClientWorkspaceContent() {
           >
             <Layers className="w-3.5 h-3.5 text-[#69A9D8]" />
             <span>Contracts &amp; Limits</span>
-            <span className="px-1.5 py-0.2 rounded font-mono text-[9.5px] bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0]">
+            <span className="px-1.5 py-0.2 rounded font-mono text-[11px] bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0]">
               {contracts.length}
             </span>
           </button>
@@ -1023,7 +1023,7 @@ function ClientWorkspaceContent() {
           >
             <Calendar className="w-3.5 h-3.5 text-[#E5AA58]" />
             <span>Campaign Sprints</span>
-            <span className="px-1.5 py-0.2 rounded font-mono text-[9.5px] bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0]">
+            <span className="px-1.5 py-0.2 rounded font-mono text-[11px] bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0]">
               {campaigns.length}
             </span>
           </button>
@@ -1037,7 +1037,7 @@ function ClientWorkspaceContent() {
           >
             <UserCheck className="w-3.5 h-3.5 text-[#45B88A]" />
             <span>Reviewers</span>
-            <span className="px-1.5 py-0.2 rounded font-mono text-[9.5px] bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0]">
+            <span className="px-1.5 py-0.2 rounded font-mono text-[11px] bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0]">
               {reviewers.length}
             </span>
           </button>
@@ -1051,7 +1051,7 @@ function ClientWorkspaceContent() {
           >
             <Share2 className="w-3.5 h-3.5 text-[#A78BFA]" />
             <span>Social & Publishing</span>
-            <span className="px-1.5 py-0.2 rounded font-mono text-[9.5px] bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0]">
+            <span className="px-1.5 py-0.2 rounded font-mono text-[11px] bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0]">
               {socialAccounts.length}
             </span>
           </button>
@@ -1112,7 +1112,7 @@ function ClientWorkspaceContent() {
                     <h4 className="font-heading text-xs font-semibold text-[#191919] dark:text-[#F2F0F7]">
                       Autonomous Brand Intelligence Crawler
                     </h4>
-                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#45B88A]/10 text-[#45B88A] border border-[#45B88A]/20 font-semibold">
+                    <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-[#45B88A]/10 text-[#45B88A] border border-[#45B88A]/20 font-semibold">
                       Live Grounding
                     </span>
                   </div>
@@ -1124,7 +1124,7 @@ function ClientWorkspaceContent() {
 
               {lastCrawlInfo && (
                 <div className="text-right shrink-0">
-                  <span className="inline-flex items-center gap-1.5 text-[10.5px] font-mono text-[#45B88A] bg-[#45B88A]/10 px-2.5 py-1 rounded-lg border border-[#45B88A]/20">
+                  <span className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[#45B88A] bg-[#45B88A]/10 px-2.5 py-1 rounded-lg border border-[#45B88A]/20">
                     <CheckCircle2 className="w-3 h-3" />
                     <span>Grounding cached ({lastCrawlInfo.pages} page{lastCrawlInfo.pages > 1 ? "s" : ""})</span>
                   </span>
@@ -1141,7 +1141,7 @@ function ClientWorkspaceContent() {
                   value={crawlUrlInput}
                   onChange={(e) => setCrawlUrlInput(e.target.value)}
                   placeholder="https://example.com"
-                  className="w-full pl-9 pr-3.5 py-2 text-xs bg-[#FBFBFA] dark:bg-[#101014] text-[#191919] dark:text-[#F2F0F7] placeholder-[#9B9A97] dark:placeholder-[#A3A0B0]/40 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#2383E2] dark:focus:border-[#A78BFA] transition-colors"
+                  className="w-full pl-9 pr-3.5 py-2 text-xs bg-[#FBFBFA] dark:bg-[#101014] text-[#191919] dark:text-[#F2F0F7] placeholder-[#9B9A97] dark:placeholder-[#A3A0B0]/40 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#2383E2] dark:focus:border-[#A78BFA] transition-colors"
                 />
               </div>
 
@@ -1182,11 +1182,11 @@ function ClientWorkspaceContent() {
             {/* Brand Voice */}
             <div>
               <div className="flex items-center justify-between mb-1.5">
-                <label className="text-[10.5px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider flex items-center gap-1.5">
+                <label className="text-[11px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider flex items-center gap-1.5">
                   <Quote className="w-3 h-3 text-[#2383E2] dark:text-[#A78BFA]" />
                   <span>Brand Voice & Core Persona *</span>
                 </label>
-                <span className="text-[10px] text-[#9B9A97] dark:text-[#A3A0B0]/60 font-mono">System Prompt Core</span>
+                <span className="text-[11px] text-[#9B9A97] dark:text-[#A3A0B0]/60 font-mono">System Prompt Core</span>
               </div>
               <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] mb-2">
                 Describe how the brand communicates with its audience (e.g. &quot;Authoritative yet approachable, relatable Hinglish blend, witty hook-driven&quot;).
@@ -1196,13 +1196,13 @@ function ClientWorkspaceContent() {
                 value={brandVoice}
                 onChange={(e) => setBrandVoice(e.target.value)}
                 placeholder="e.g. Confident, modern conversational tone with smart humor and zero corporate jargon."
-                className="w-full bg-[#FBFBFA] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#9B9A97] dark:placeholder-[#A3A0B0]/40 p-3.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#2383E2] dark:focus:border-[#A78BFA] transition-colors"
+                className="w-full bg-[#FBFBFA] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#9B9A97] dark:placeholder-[#A3A0B0]/40 p-3.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#2383E2] dark:focus:border-[#A78BFA] transition-colors"
               />
             </div>
 
             {/* Tone Examples */}
             <div>
-              <label className="text-[10.5px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider block mb-1.5">
+              <label className="text-[11px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider block mb-1.5">
                 Tone & Copy Benchmarks (1 per line)
               </label>
               <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] mb-2">
@@ -1213,14 +1213,14 @@ function ClientWorkspaceContent() {
                 value={toneExamplesText}
                 onChange={(e) => setToneExamplesText(e.target.value)}
                 placeholder={"\"Excellence isn't a goal, it's our standard operating procedure.\"\n\"No superficial shortcuts, only verified tangible impact.\""}
-                className="w-full bg-[#FBFBFA] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#9B9A97] dark:placeholder-[#A3A0B0]/40 p-3.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#2383E2] dark:focus:border-[#A78BFA] transition-colors font-mono"
+                className="w-full bg-[#FBFBFA] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#9B9A97] dark:placeholder-[#A3A0B0]/40 p-3.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#2383E2] dark:focus:border-[#A78BFA] transition-colors font-mono"
               />
             </div>
 
             {/* 2-Column Grid: Content Pillars & Target Audience */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               <div>
-                <label className="text-[10.5px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider block mb-1.5 flex items-center gap-1.5">
+                <label className="text-[11px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider block mb-1.5 flex items-center gap-1.5">
                   <SlidersHorizontal className="w-3 h-3 text-[#2383E2]" />
                   <span>Content Pillars (1 per line)</span>
                 </label>
@@ -1232,12 +1232,12 @@ function ClientWorkspaceContent() {
                   value={contentPillarsText}
                   onChange={(e) => setContentPillarsText(e.target.value)}
                   placeholder={"Industry Insights & Busting Myths\nRelatable Work Humor & Trends\nBehind The Scenes\nCustomer Transformation Stories\nQuick Tips & Frameworks"}
-                  className="w-full bg-[#FBFBFA] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#9B9A97] dark:placeholder-[#A3A0B0]/40 p-3.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#2383E2] dark:focus:border-[#A78BFA] transition-colors"
+                  className="w-full bg-[#FBFBFA] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#9B9A97] dark:placeholder-[#A3A0B0]/40 p-3.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#2383E2] dark:focus:border-[#A78BFA] transition-colors"
                 />
               </div>
 
               <div>
-                <label className="text-[10.5px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider block mb-1.5 flex items-center gap-1.5">
+                <label className="text-[11px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider block mb-1.5 flex items-center gap-1.5">
                   <Target className="w-3 h-3 text-[#E5AA58]" />
                   <span>Target Audience & Demographic</span>
                 </label>
@@ -1249,7 +1249,7 @@ function ClientWorkspaceContent() {
                   value={targetAudienceText}
                   onChange={(e) => setTargetAudienceText(e.target.value)}
                   placeholder={"Core target demographic, geographic regions, and customer pain points\nKey interests, buying behavior, and motivations\nActive social platforms and preferred content formats"}
-                  className="w-full bg-[#FBFBFA] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#9B9A97] dark:placeholder-[#A3A0B0]/40 p-3.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#2383E2] dark:focus:border-[#A78BFA] transition-colors"
+                  className="w-full bg-[#FBFBFA] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#9B9A97] dark:placeholder-[#A3A0B0]/40 p-3.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#2383E2] dark:focus:border-[#A78BFA] transition-colors"
                 />
               </div>
             </div>
@@ -1269,7 +1269,7 @@ function ClientWorkspaceContent() {
                   value={prohibitedClaimsText}
                   onChange={(e) => setProhibitedClaimsText(e.target.value)}
                   placeholder={"100% guaranteed results\nCheapest in market\nInstant guaranteed outcome\nUnverified performance claims"}
-                  className="w-full bg-[#FBFBFA] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#9B9A97] dark:placeholder-[#A3A0B0]/40 p-3 rounded-xl border border-[#E16F7B]/30 focus:outline-none focus:border-[#E16F7B] transition-colors"
+                  className="w-full bg-[#FBFBFA] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#9B9A97] dark:placeholder-[#A3A0B0]/40 p-3 rounded-xl border border-[#E16F7B]/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#E16F7B] transition-colors"
                 />
               </div>
 
@@ -1286,7 +1286,7 @@ function ClientWorkspaceContent() {
                   value={approvedPhrasesText}
                   onChange={(e) => setApprovedPhrasesText(e.target.value)}
                   placeholder={"Engineered for Excellence\nAvailable exclusively at official channels\nT&C Apply"}
-                  className="w-full bg-[#FBFBFA] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#9B9A97] dark:placeholder-[#A3A0B0]/40 p-3 rounded-xl border border-[#45B88A]/30 focus:outline-none focus:border-[#45B88A] transition-colors"
+                  className="w-full bg-[#FBFBFA] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#9B9A97] dark:placeholder-[#A3A0B0]/40 p-3 rounded-xl border border-[#45B88A]/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#45B88A] transition-colors"
                 />
               </div>
             </div>
@@ -1305,7 +1305,7 @@ function ClientWorkspaceContent() {
                 value={verifiedOffersText}
                 onChange={(e) => setVerifiedOffersText(e.target.value)}
                 placeholder={"Red and White Quinoa Salad\nChicken Keema Cornetto\nSpiced Mango Martini\nWeekend Chef Tasting Menu"}
-                className="w-full bg-[#FBFBFA] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#9B9A97] dark:placeholder-[#A3A0B0]/40 p-3 rounded-xl border border-[#A78BFA]/30 focus:outline-none focus:border-[#A78BFA] transition-colors"
+                className="w-full bg-[#FBFBFA] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#9B9A97] dark:placeholder-[#A3A0B0]/40 p-3 rounded-xl border border-[#A78BFA]/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA] transition-colors"
               />
             </div>
 
@@ -1384,7 +1384,7 @@ function ClientWorkspaceContent() {
                     <h3 className="font-heading text-sm font-semibold text-[#191919] dark:text-[#F2F0F7]">
                       Mind Continuous Brand Memory (Taste Capture)
                     </h3>
-                    <span className="inline-flex items-center gap-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#A78BFA]/10 text-[#A78BFA] border border-[#A78BFA]/30">
+                    <span className="inline-flex items-center gap-1 text-[11px] font-mono font-bold px-2 py-0.5 rounded-full bg-[#A78BFA]/10 text-[#A78BFA] border border-[#A78BFA]/30">
                       <Sparkles className="w-3 h-3 text-[#A78BFA]" />
                       Breiva AI Memory Active
                     </span>
@@ -1445,7 +1445,7 @@ function ClientWorkspaceContent() {
                       >
                         <div className="space-y-1.5 min-w-0">
                           <div className="flex items-center gap-2 flex-wrap">
-                            <span className={`px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase tracking-wider border ${badgeStyles}`}>
+                            <span className={`px-2 py-0.5 rounded-md text-[11px] font-mono font-bold uppercase tracking-wider border ${badgeStyles}`}>
                               {cat === "dont" ? "Don't" : cat}
                             </span>
                             <span className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] leading-snug">
@@ -1457,7 +1457,7 @@ function ClientWorkspaceContent() {
                               {rule.reason}
                             </p>
                           )}
-                          <div className="flex items-center gap-3 text-[10px] font-mono text-[#A3A0B0]/60 pl-1">
+                          <div className="flex items-center gap-3 text-[11px] font-mono text-[#A3A0B0]/60 pl-1">
                             <span>Source: {rule.source ? rule.source.replace("_", " ") : "Manual"}</span>
                             {rule.created_at && (
                               <span>&bull; {new Date(rule.created_at).toLocaleDateString()}</span>
@@ -1534,7 +1534,7 @@ function ClientWorkspaceContent() {
                     <div>
                       <div className="flex items-center gap-2.5">
                         <h4 className="font-heading text-sm font-semibold text-[#191919] dark:text-[#F2F0F7]">{ct.name}</h4>
-                        <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono font-semibold uppercase bg-[rgba(69,184,138,0.12)] text-[#45B88A] border border-[#45B88A]/25">
+                        <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-semibold uppercase bg-[rgba(69,184,138,0.12)] text-[#45B88A] border border-[#45B88A]/25">
                           {ct.status}
                         </span>
                       </div>
@@ -1564,7 +1564,7 @@ function ClientWorkspaceContent() {
 
                   {/* Scope Items Breakdown */}
                   <div className="pt-4">
-                    <h5 className="text-[10.5px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider mb-3">
+                    <h5 className="text-[11px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider mb-3">
                       Contracted Deliverables & Quota Cap
                     </h5>
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
@@ -1575,11 +1575,11 @@ function ClientWorkspaceContent() {
                               <div className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] capitalize">
                                 {item.deliverable_type}s
                               </div>
-                              <div className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase mt-0.5">{item.platform}</div>
+                              <div className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase mt-0.5">{item.platform}</div>
                             </div>
                             <div className="text-right">
                               <span className="text-lg font-bold text-[#A78BFA] tabular-nums font-mono">{item.monthly_quantity}</span>
-                              <span className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] block">/ month</span>
+                              <span className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] block">/ month</span>
                             </div>
                           </div>
                         ))
@@ -1649,10 +1649,10 @@ function ClientWorkspaceContent() {
                 <div key={camp.id} className="surface-card surface-card-hover rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-5 flex flex-col justify-between shadow-[0_4px_24px_rgba(0,0,0,0.4)]">
                   <div>
                     <div className="flex items-center justify-between mb-2.5">
-                      <span className="text-[10px] font-mono font-semibold text-[#A78BFA] uppercase tracking-wider bg-[rgba(167,139,250,0.1)] px-2 py-0.5 rounded border border-[#A78BFA]/20">
+                      <span className="text-[11px] font-mono font-semibold text-[#A78BFA] uppercase tracking-wider bg-[rgba(167,139,250,0.1)] px-2 py-0.5 rounded border border-[#A78BFA]/20">
                         {camp.period_month && camp.period_year ? `${camp.period_month}/${camp.period_year}` : "Sprint"}
                       </span>
-                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono font-semibold uppercase bg-[#EFEFED] dark:bg-[#20202A] text-[#6B6A65] dark:text-[#A3A0B0] border border-black/[0.08] dark:border-white/[0.08]">
+                      <span className="inline-flex items-center px-2 py-0.5 rounded text-[11px] font-mono font-semibold uppercase bg-[#EFEFED] dark:bg-[#20202A] text-[#6B6A65] dark:text-[#A3A0B0] border border-black/[0.08] dark:border-white/[0.08]">
                         {camp.status}
                       </span>
                     </div>
@@ -1660,7 +1660,7 @@ function ClientWorkspaceContent() {
                     <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0] line-clamp-2 leading-relaxed">{camp.objective || "Standard monthly content sprint."}</p>
                   </div>
                   <div className="pt-3.5 mt-4 border-t border-black/[0.06] dark:border-white/[0.06] flex items-center justify-between">
-                    <span className="text-[10.5px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">Created {new Date(camp.created_at).toLocaleDateString()}</span>
+                    <span className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">Created {new Date(camp.created_at).toLocaleDateString()}</span>
                     <Link
                       href={`/campaigns?campaignId=${camp.id}`}
                       className="text-xs font-medium text-[#A78BFA] hover:text-[#B69BFF] flex items-center gap-1 transition-colors"
@@ -1730,7 +1730,7 @@ function ClientWorkspaceContent() {
                       </div>
                     </div>
                     <div className="flex items-center gap-2.5">
-                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-medium bg-[rgba(167,139,250,0.12)] text-[#A78BFA] border border-[#A78BFA]/20">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[11px] font-medium bg-[rgba(167,139,250,0.12)] text-[#A78BFA] border border-[#A78BFA]/20">
                         <UserCheck className="w-3 h-3" />
                         <span>Client Reviewer</span>
                       </span>
@@ -1911,7 +1911,7 @@ function ClientWorkspaceContent() {
                               {account.account_handle || account.account_name || "Connected Profile"}
                               {!isExpired && <CheckCircle2 className="w-3.5 h-3.5 text-emerald-500" />}
                             </h4>
-                            <p className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] capitalize font-mono">
+                            <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] capitalize font-mono">
                               {account.platform} Business Account
                             </p>
                           </div>
@@ -1919,17 +1919,17 @@ function ClientWorkspaceContent() {
 
                         {/* Token Health Badge */}
                         {isExpired ? (
-                          <span className="text-[9.5px] font-mono font-bold text-rose-600 dark:text-rose-400 bg-rose-500/10 border border-rose-500/30 px-2 py-0.5 rounded uppercase flex items-center gap-1">
+                          <span className="text-[11px] font-mono font-bold text-rose-600 dark:text-rose-400 bg-rose-500/10 border border-rose-500/30 px-2 py-0.5 rounded uppercase flex items-center gap-1">
                             <AlertCircle className="w-3 h-3" />
                             <span>Expired</span>
                           </span>
                         ) : isExpiringSoon ? (
-                          <span className="text-[9.5px] font-mono font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded uppercase flex items-center gap-1">
+                          <span className="text-[11px] font-mono font-bold text-amber-600 dark:text-amber-400 bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded uppercase flex items-center gap-1">
                             <Clock className="w-3 h-3" />
                             <span>{account.days_remaining}d Left</span>
                           </span>
                         ) : (
-                          <span className="text-[9.5px] font-mono font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded uppercase flex items-center gap-1">
+                          <span className="text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-2 py-0.5 rounded uppercase flex items-center gap-1">
                             <CheckCircle2 className="w-3 h-3" />
                             <span>Active ({account.days_remaining ?? 60}d)</span>
                           </span>
@@ -1979,7 +1979,7 @@ function ClientWorkspaceContent() {
                           <span>{isExpired ? "Reconnect Account" : "Renew Authorization"}</span>
                         </button>
                       ) : (
-                        <span className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">
+                        <span className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">
                           Meta OAuth 2.0 Secure
                         </span>
                       )}
@@ -2032,7 +2032,7 @@ function ClientWorkspaceContent() {
                   setReportMonth(m);
                   fetchMonthlyReport(m, reportYear);
                 }}
-                className="text-xs font-medium text-[#191919] dark:text-[#F2F0F7] bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl px-3 py-1.5 cursor-pointer focus:outline-none"
+                className="text-xs font-medium text-[#191919] dark:text-[#F2F0F7] bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl px-3 py-1.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40"
               >
                 {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
                   <option key={m} value={m}>
@@ -2048,7 +2048,7 @@ function ClientWorkspaceContent() {
                   setReportYear(y);
                   fetchMonthlyReport(reportMonth, y);
                 }}
-                className="text-xs font-medium text-[#191919] dark:text-[#F2F0F7] bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl px-3 py-1.5 cursor-pointer focus:outline-none"
+                className="text-xs font-medium text-[#191919] dark:text-[#F2F0F7] bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl px-3 py-1.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40"
               >
                 <option value={2026}>2026</option>
                 <option value={2025}>2025</option>
@@ -2074,41 +2074,41 @@ function ClientWorkspaceContent() {
               {/* 4 Metric Summary Cards */}
               <div className="grid grid-cols-2 lg:grid-cols-4 gap-3">
                 <div className="surface-card p-4.5 rounded-2xl border border-black/[0.08] dark:border-white/[0.08] shadow-[0_4px_24px_rgba(0,0,0,0.4)]">
-                  <span className="text-[10px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider">Contract Quota</span>
+                  <span className="text-[11px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider">Contract Quota</span>
                   <div className="text-xl md:text-2xl font-bold text-[#191919] dark:text-[#F2F0F7] mt-1 tabular-nums font-mono">
                     {monthlyReport.deliverables_delivered} / {monthlyReport.total_scope_quota}
                   </div>
-                  <span className="text-[10.5px] text-[#45B88A] font-medium mt-1 inline-block font-mono">
+                  <span className="text-[11px] text-[#45B88A] font-medium mt-1 inline-block font-mono">
                     {monthlyReport.quota_fulfillment_rate}% fulfilled
                   </span>
                 </div>
 
                 <div className="surface-card p-4.5 rounded-2xl border border-black/[0.08] dark:border-white/[0.08] shadow-[0_4px_24px_rgba(0,0,0,0.4)]">
-                  <span className="text-[10px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider">Published Live</span>
+                  <span className="text-[11px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider">Published Live</span>
                   <div className="text-xl md:text-2xl font-bold text-[#A78BFA] mt-1 tabular-nums font-mono">
                     {monthlyReport.deliverables_published}
                   </div>
-                  <span className="text-[10.5px] text-[#6B6A65] dark:text-[#A3A0B0] mt-1 inline-block">
+                  <span className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] mt-1 inline-block">
                     With verified public links
                   </span>
                 </div>
 
                 <div className="surface-card p-4.5 rounded-2xl border border-black/[0.08] dark:border-white/[0.08] shadow-[0_4px_24px_rgba(0,0,0,0.4)]">
-                  <span className="text-[10px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider">Total Impressions</span>
+                  <span className="text-[11px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider">Total Impressions</span>
                   <div className="text-xl md:text-2xl font-bold text-[#191919] dark:text-[#F2F0F7] mt-1 tabular-nums font-mono">
                     {monthlyReport.total_views > 0 ? monthlyReport.total_views.toLocaleString("en-IN") : "—"}
                   </div>
-                  <span className="text-[10.5px] text-[#6B6A65] dark:text-[#A3A0B0] mt-1 inline-block font-mono">
+                  <span className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] mt-1 inline-block font-mono">
                     {monthlyReport.total_likes.toLocaleString("en-IN")} total likes
                   </span>
                 </div>
 
                 <div className="surface-card p-4.5 rounded-2xl border border-black/[0.08] dark:border-white/[0.08] shadow-[0_4px_24px_rgba(0,0,0,0.4)]">
-                  <span className="text-[10px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider">Engagement Rate</span>
+                  <span className="text-[11px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider">Engagement Rate</span>
                   <div className="text-xl md:text-2xl font-bold text-[#45B88A] mt-1 tabular-nums font-mono">
                     {monthlyReport.avg_engagement_rate}%
                   </div>
-                  <span className="text-[10.5px] text-[#6B6A65] dark:text-[#A3A0B0] mt-1 inline-block">
+                  <span className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] mt-1 inline-block">
                     Likes & comments ratio
                   </span>
                 </div>
@@ -2118,7 +2118,7 @@ function ClientWorkspaceContent() {
               <div className="surface-card border border-black/[0.08] dark:border-white/[0.08] p-5 rounded-2xl shadow-[0_4px_24px_rgba(0,0,0,0.4)]">
                 <div className="flex items-center gap-2 mb-2">
                   <Sparkles className="w-3.5 h-3.5 text-[#A78BFA]" />
-                  <h4 className="text-[10.5px] font-mono font-semibold text-[#A78BFA] uppercase tracking-wider">
+                  <h4 className="text-[11px] font-mono font-semibold text-[#A78BFA] uppercase tracking-wider">
                     Executive Delivery Wrap-Up
                   </h4>
                 </div>
@@ -2138,7 +2138,7 @@ function ClientWorkspaceContent() {
                       <div key={item.id} className="py-2.5 flex items-center justify-between gap-4">
                         <div className="min-w-0">
                           <p className="text-xs font-medium text-[#191919] dark:text-[#F2F0F7] truncate">{item.title}</p>
-                          <p className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] capitalize">
+                          <p className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] capitalize">
                             {item.deliverable_type} &bull; {item.platform}
                           </p>
                         </div>
@@ -2157,7 +2157,7 @@ function ClientWorkspaceContent() {
                               <ExternalLink className="w-3 h-3" />
                             </a>
                           ) : (
-                            <span className="text-[#45B88A] text-[10.5px] font-medium">Approved</span>
+                            <span className="text-[#45B88A] text-[11px] font-medium">Approved</span>
                           )}
                         </div>
                       </div>
@@ -2190,11 +2190,11 @@ function ClientWorkspaceContent() {
 
             <form onSubmit={handleConnectSocial} className="space-y-4">
               <div>
-                <label className="block text-[10.5px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider mb-1.5">Platform</label>
+                <label className="block text-[11px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider mb-1.5">Platform</label>
                 <select
                   value={socialPlatform}
                   onChange={(e) => setSocialPlatform(e.target.value as "instagram" | "facebook")}
-                  className="w-full text-xs text-[#191919] dark:text-[#F2F0F7] bg-[#FBFBFA] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl p-2.5 cursor-pointer focus:outline-none focus:border-[#A78BFA]"
+                  className="w-full text-xs text-[#191919] dark:text-[#F2F0F7] bg-[#FBFBFA] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl p-2.5 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]"
                 >
                   <option value="instagram">Instagram Professional / Business</option>
                   <option value="facebook">Facebook Page</option>
@@ -2202,19 +2202,19 @@ function ClientWorkspaceContent() {
               </div>
 
               <div>
-                <label className="block text-[10.5px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider mb-1.5">Account Handle / Name</label>
+                <label className="block text-[11px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider mb-1.5">Account Handle / Name</label>
                 <input
                   type="text"
                   value={socialHandle}
                   onChange={(e) => setSocialHandle(e.target.value)}
                   placeholder="@hotelshauryawada"
-                  className="w-full text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#6B6A65]/40 dark:placeholder-[#A3A0B0]/40 bg-[#FBFBFA] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl p-2.5 focus:outline-none focus:border-[#A78BFA]"
+                  className="w-full text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#6B6A65]/40 dark:placeholder-[#A3A0B0]/40 bg-[#FBFBFA] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl p-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]"
                 />
               </div>
 
               {socialPlatform === "instagram" ? (
                 <div>
-                  <label className="block text-[10.5px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider mb-1.5">
+                  <label className="block text-[11px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider mb-1.5">
                     Instagram Business Account ID *
                   </label>
                   <input
@@ -2223,13 +2223,13 @@ function ClientWorkspaceContent() {
                     value={igBusinessId}
                     onChange={(e) => setIgBusinessId(e.target.value)}
                     placeholder="e.g. 17841400012345"
-                    className="w-full text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#6B6A65]/40 dark:placeholder-[#A3A0B0]/40 bg-[#FBFBFA] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl p-2.5 focus:outline-none focus:border-[#A78BFA] font-mono"
+                    className="w-full text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#6B6A65]/40 dark:placeholder-[#A3A0B0]/40 bg-[#FBFBFA] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl p-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA] font-mono"
                   />
-                  <p className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] mt-1">Found in your Meta App Dashboard or Graph API Explorer.</p>
+                  <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] mt-1">Found in your Meta App Dashboard or Graph API Explorer.</p>
                 </div>
               ) : (
                 <div>
-                  <label className="block text-[10.5px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider mb-1.5">
+                  <label className="block text-[11px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider mb-1.5">
                     Facebook Page ID *
                   </label>
                   <input
@@ -2238,14 +2238,14 @@ function ClientWorkspaceContent() {
                     value={fbPageId}
                     onChange={(e) => setFbPageId(e.target.value)}
                     placeholder="e.g. 1052300012345"
-                    className="w-full text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#6B6A65]/40 dark:placeholder-[#A3A0B0]/40 bg-[#FBFBFA] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl p-2.5 focus:outline-none focus:border-[#A78BFA] font-mono"
+                    className="w-full text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#6B6A65]/40 dark:placeholder-[#A3A0B0]/40 bg-[#FBFBFA] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl p-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA] font-mono"
                   />
                 </div>
               )}
 
               <div>
                 <div className="flex items-center justify-between mb-1.5">
-                  <label className="text-[10.5px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider">Access Token (User or Page) *</label>
+                  <label className="text-[11px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider">Access Token (User or Page) *</label>
                   <button
                     type="button"
                     onClick={() => setShowTokenHelper(!showTokenHelper)}
@@ -2260,7 +2260,7 @@ function ClientWorkspaceContent() {
                   value={socialAccessToken}
                   onChange={(e) => setSocialAccessToken(e.target.value)}
                   placeholder="Paste Meta Access Token (EAAG...)"
-                  className="w-full text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#6B6A65]/40 dark:placeholder-[#A3A0B0]/40 bg-[#FBFBFA] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl p-2.5 focus:outline-none focus:border-[#A78BFA] font-mono resize-none"
+                  className="w-full text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#6B6A65]/40 dark:placeholder-[#A3A0B0]/40 bg-[#FBFBFA] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl p-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA] font-mono resize-none"
                 />
               </div>
 
@@ -2350,36 +2350,36 @@ function ClientWorkspaceContent() {
 
             <form onSubmit={handleInviteReviewer} className="space-y-4">
               <div>
-                <label className="block text-[10.5px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider mb-1.5">Reviewer Email *</label>
+                <label className="block text-[11px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider mb-1.5">Reviewer Email *</label>
                 <input
                   type="email"
                   required
                   value={inviteEmail}
                   onChange={(e) => setInviteEmail(e.target.value)}
                   placeholder="raj@clientbrand.com"
-                  className="w-full text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#A3A0B0]/40 bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl p-2.5 focus:outline-none focus:border-[#A78BFA] shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)]"
+                  className="w-full text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#A3A0B0]/40 bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl p-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA] shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)]"
                 />
               </div>
 
               <div>
-                <label className="block text-[10.5px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider mb-1.5">Full Name (optional)</label>
+                <label className="block text-[11px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider mb-1.5">Full Name (optional)</label>
                 <input
                   type="text"
                   value={inviteFullName}
                   onChange={(e) => setInviteFullName(e.target.value)}
                   placeholder="Raj Mehta"
-                  className="w-full text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#A3A0B0]/40 bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl p-2.5 focus:outline-none focus:border-[#A78BFA] shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)]"
+                  className="w-full text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#A3A0B0]/40 bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl p-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA] shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)]"
                 />
               </div>
 
               <div>
-                <label className="block text-[10.5px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider mb-1.5">Temporary Password</label>
+                <label className="block text-[11px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider mb-1.5">Temporary Password</label>
                 <input
                   type="text"
                   value={invitePassword}
                   onChange={(e) => setInvitePassword(e.target.value)}
                   placeholder="Temporary password"
-                  className="w-full text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#A3A0B0]/40 bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl p-2.5 focus:outline-none focus:border-[#A78BFA] shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)]"
+                  className="w-full text-xs text-[#191919] dark:text-[#F2F0F7] placeholder-[#A3A0B0]/40 bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl p-2.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA] shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)]"
                 />
                 <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] mt-1">Share this with your client. They will use it to log into the review portal.</p>
               </div>
@@ -2424,30 +2424,30 @@ function ClientWorkspaceContent() {
             <form onSubmit={handleSaveContract} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-[10.5px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider mb-1.5">Contract Name</label>
+                  <label className="block text-[11px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider mb-1.5">Contract Name</label>
                   <input
                     type="text"
                     required
                     value={contractName}
                     onChange={(e) => setContractName(e.target.value)}
-                    className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] p-2.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA] shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)]"
+                    className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] p-2.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA] shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)]"
                   />
                 </div>
                 <div>
-                  <label className="block text-[10.5px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider mb-1.5">Monthly Fee (₹ INR)</label>
+                  <label className="block text-[11px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider mb-1.5">Monthly Fee (₹ INR)</label>
                   <input
                     type="number"
                     required
                     value={monthlyFee}
                     onChange={(e) => setMonthlyFee(e.target.value)}
-                    className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] p-2.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA] shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)]"
+                    className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] p-2.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA] shadow-[inset_0_1px_2px_rgba(0,0,0,0.5)]"
                   />
                 </div>
               </div>
 
               {/* Duration Presets + Dates */}
               <div className="space-y-2">
-                <label className="block text-[10.5px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider">Contract Duration</label>
+                <label className="block text-[11px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider">Contract Duration</label>
                 <div className="flex flex-wrap gap-2">
                   {(["30", "60", "90", "custom"] as const).map((preset) => (
                     <button
@@ -2471,7 +2471,7 @@ function ClientWorkspaceContent() {
                 </div>
                 <div className="grid grid-cols-2 gap-3 pt-1">
                   <div>
-                    <label className="block text-[10px] font-medium text-[#6B6A65] dark:text-[#A3A0B0] mb-1">From Date</label>
+                    <label className="block text-[11px] font-medium text-[#6B6A65] dark:text-[#A3A0B0] mb-1">From Date</label>
                     <input
                       type="date"
                       required
@@ -2483,11 +2483,11 @@ function ClientWorkspaceContent() {
                           setEndDate(computeEndDate(next, parseInt(durationPreset, 10)));
                         }
                       }}
-                      className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] p-2.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]"
+                      className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] p-2.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]"
                     />
                   </div>
                   <div>
-                    <label className="block text-[10px] font-medium text-[#6B6A65] dark:text-[#A3A0B0] mb-1">To Date</label>
+                    <label className="block text-[11px] font-medium text-[#6B6A65] dark:text-[#A3A0B0] mb-1">To Date</label>
                     <input
                       type="date"
                       required
@@ -2496,7 +2496,7 @@ function ClientWorkspaceContent() {
                         setDurationPreset("custom");
                         setEndDate(e.target.value);
                       }}
-                      className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] p-2.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]"
+                      className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] p-2.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]"
                     />
                   </div>
                 </div>
@@ -2504,7 +2504,7 @@ function ClientWorkspaceContent() {
 
               {/* Platforms Multi-Select Checkboxes */}
               <div className="bg-[#F7F6F3] dark:bg-[#101014] p-3.5 rounded-xl border border-black/[0.06] dark:border-white/[0.06] space-y-2 shadow-inner">
-                <span className="text-[10px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider block">Platforms (Select all that apply)</span>
+                <span className="text-[11px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider block">Platforms (Select all that apply)</span>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   {[
                     { id: "instagram", label: "Instagram" },
@@ -2543,7 +2543,7 @@ function ClientWorkspaceContent() {
 
               {/* Deliverable Types Multi-Select Checkboxes + Per-Type Quantity */}
               <div className="bg-[#F7F6F3] dark:bg-[#101014] p-3.5 rounded-xl border border-black/[0.06] dark:border-white/[0.06] space-y-2.5 shadow-inner">
-                <span className="text-[10px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider block">Deliverables &amp; Monthly Quantities</span>
+                <span className="text-[11px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider block">Deliverables &amp; Monthly Quantities</span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {[
                     { id: "reel", label: "Reels" },
@@ -2591,7 +2591,7 @@ function ClientWorkspaceContent() {
                               }
                               className="w-16 bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] px-2 py-1 rounded-md border border-white/[0.12] text-right font-mono"
                             />
-                            <span className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0]">/mo</span>
+                            <span className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0]">/mo</span>
                           </div>
                         )}
                       </div>
@@ -2680,13 +2680,13 @@ function ClientWorkspaceContent() {
 
             <form onSubmit={handleAddTasteRule} className="space-y-4">
               <div>
-                <label className="block text-[10.5px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider mb-1.5">
+                <label className="block text-[11px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider mb-1.5">
                   Category
                 </label>
                 <select
                   value={newTasteCategory}
                   onChange={(e) => setNewTasteCategory(e.target.value as any)}
-                  className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] p-2.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]"
+                  className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] p-2.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]"
                 >
                   <option value="dont">Don&apos;t (Forbidden style, trope, or pace)</option>
                   <option value="do">Do (Required creative aesthetic or element)</option>
@@ -2697,7 +2697,7 @@ function ClientWorkspaceContent() {
               </div>
 
               <div>
-                <label className="block text-[10.5px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider mb-1.5">
+                <label className="block text-[11px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider mb-1.5">
                   Actionable Rule *
                 </label>
                 <textarea
@@ -2706,12 +2706,12 @@ function ClientWorkspaceContent() {
                   value={newTasteRule}
                   onChange={(e) => setNewTasteRule(e.target.value)}
                   placeholder="e.g. Never use robotic intro hooks like 'In today's fast-paced world...'"
-                  className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] p-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]"
+                  className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] p-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]"
                 />
               </div>
 
               <div>
-                <label className="block text-[10.5px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider mb-1.5">
+                <label className="block text-[11px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider mb-1.5">
                   Reason / Creative Context (Optional)
                 </label>
                 <input
@@ -2719,7 +2719,7 @@ function ClientWorkspaceContent() {
                   value={newTasteReason}
                   onChange={(e) => setNewTasteReason(e.target.value)}
                   placeholder="e.g. Client founders hate generic corporate tropes and prefer conversational cold hooks"
-                  className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] p-2.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]"
+                  className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] p-2.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]"
                 />
               </div>
 

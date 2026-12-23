@@ -1251,7 +1251,7 @@ function TaskWorkspaceContent() {
                 {task.title}
               </h1>
               <span
-                className={`px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold uppercase tracking-wider ${
+                className={`px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider ${
                   task.status === "changes_requested"
                     ? "bg-[#E5AA58]/10 text-[#E5AA58] border border-[#E5AA58]/30"
                     : task.status === "internal_review"
@@ -1357,7 +1357,7 @@ function TaskWorkspaceContent() {
                 <div key={st.id} className="flex items-center gap-2 flex-1 min-w-[120px]">
                   <div className="flex items-center gap-2.5">
                     <div
-                      className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-mono font-bold transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 ${
+                      className={`w-6 h-6 rounded-full flex items-center justify-center text-[11px] font-mono font-bold transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 ${
                         isPast
                           ? "bg-[#45B88A] text-white"
                           : isCurrent
@@ -1443,7 +1443,7 @@ function TaskWorkspaceContent() {
             </p>
             {task.review_comments.length > 0 && (
               <div className="bg-[#F7F6F3] dark:bg-[#101014] p-3.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] text-xs font-mono text-[#191919] dark:text-[#F2F0F7] leading-relaxed">
-                <span className="text-[#6B6A65] dark:text-[#A3A0B0] block text-[10px] uppercase font-semibold mb-1">
+                <span className="text-[#6B6A65] dark:text-[#A3A0B0] block text-[11px] uppercase font-semibold mb-1">
                   Manager Feedback:
                 </span>
                 {task.review_comments[task.review_comments.length - 1].message}
@@ -1466,7 +1466,7 @@ function TaskWorkspaceContent() {
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-mono font-medium px-2 py-0.5 rounded-md bg-[#A78BFA]/10 text-[#A78BFA] border border-[#A78BFA]/30 uppercase">
+                  <span className="text-[11px] font-mono font-medium px-2 py-0.5 rounded-md bg-[#A78BFA]/10 text-[#A78BFA] border border-[#A78BFA]/30 uppercase">
                     {task.platform} • {task.deliverable_type}
                   </span>
                   <button
@@ -1536,7 +1536,7 @@ function TaskWorkspaceContent() {
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">Architect Specs</span>
+                  <span className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">Architect Specs</span>
                   {task.storyboard_text && (
                     <button
                       onClick={() => copyToClipboard(task.storyboard_text || "", "storyboard")}
@@ -1577,7 +1577,7 @@ function TaskWorkspaceContent() {
                   <div className="min-w-0">
                     <h3 className="text-sm font-heading font-bold text-[#191919] dark:text-[#F2F0F7] flex flex-wrap items-center gap-2">
                       <span>Viral Teleprompter &amp; Script Studio</span>
-                      <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold whitespace-nowrap bg-[#2383E2]/10 text-[#2383E2] border border-[#2383E2]/30 dark:bg-[#A78BFA]/10 dark:text-[#A78BFA] dark:border-[#A78BFA]/30 uppercase">
+                      <span className="px-2 py-0.5 rounded-full text-[11px] font-mono font-bold whitespace-nowrap bg-[#2383E2]/10 text-[#2383E2] border border-[#2383E2]/30 dark:bg-[#A78BFA]/10 dark:text-[#A78BFA] dark:border-[#A78BFA]/30 uppercase">
                         Precision Pacing
                       </span>
                     </h3>
@@ -1595,7 +1595,7 @@ function TaskWorkspaceContent() {
                     <select
                       value={targetDuration}
                       onChange={(e) => setTargetDuration(Number(e.target.value))}
-                      className="bg-transparent text-[#191919] dark:text-[#F2F0F7] font-bold text-xs focus:outline-none cursor-pointer"
+                      className="bg-transparent text-[#191919] dark:text-[#F2F0F7] font-bold text-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 cursor-pointer"
                     >
                       <option value={15} className="bg-white dark:bg-[#20202A] text-[#191919] dark:text-[#F2F0F7]">15s (Flash)</option>
                       <option value={30} className="bg-white dark:bg-[#20202A] text-[#191919] dark:text-[#F2F0F7]">30s (Standard)</option>
@@ -1670,7 +1670,7 @@ function TaskWorkspaceContent() {
                     <span className="text-xl font-heading font-extrabold text-[#191919] dark:text-[#F2F0F7]">{liveTotalWords}</span>
                     <span className="text-xs text-[#6B6A65] dark:text-[#A3A0B0]">spoken words</span>
                   </div>
-                  <p className="text-[10px] text-[#9B9A97] dark:text-[#71717A] font-mono">
+                  <p className="text-[11px] text-[#9B9A97] dark:text-[#71717A] font-mono">
                     Standard viral short-form pace: ~2.3 words/sec
                   </p>
                 </div>
@@ -1696,7 +1696,7 @@ function TaskWorkspaceContent() {
                       style={{ width: `${Math.min(100, targetDuration > 0 ? (liveSpeakingSec / targetDuration) * 100 : 0)}%` }}
                     />
                   </div>
-                  <div className="flex items-center justify-between text-[10px] font-mono">
+                  <div className="flex items-center justify-between text-[11px] font-mono">
                     <span className="text-[#6B6A65] dark:text-[#A3A0B0]">{pacingLabel}</span>
                     <span className="text-[#9B9A97] dark:text-[#71717A]">
                       {targetDuration - liveSpeakingSec >= 0 ? `${targetDuration - liveSpeakingSec}s remaining` : `${liveSpeakingSec - targetDuration}s over target`}
@@ -1730,7 +1730,7 @@ function TaskWorkspaceContent() {
                       ? "⚠ Borderline Retention (12–15 words)"
                       : "🚨 High Drop-Off Risk (>15 words)"}
                   </p>
-                  <p className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] leading-tight">
+                  <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] leading-tight">
                     {liveHookWords <= 12 ? "Viewers make stay/swipe decisions in 1.5s." : "Hooks over 15 words suffer ~40% viewer drop-off."}
                   </p>
                 </div>
@@ -1785,12 +1785,12 @@ function TaskWorkspaceContent() {
                               type="text"
                               value={block.title}
                               onChange={(e) => handleUpdateScene(block.id, "title", e.target.value)}
-                              className="bg-transparent text-xs font-bold text-[#191919] dark:text-[#F2F0F7] focus:outline-none hover:border-b border-black/[0.2] dark:border-white/[0.2] py-0.5"
+                              className="bg-transparent text-xs font-bold text-[#191919] dark:text-[#F2F0F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 hover:border-b border-black/[0.2] dark:border-white/[0.2] py-0.5"
                             />
                           </div>
 
                           <div className="flex items-center gap-2">
-                            <span className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] bg-white dark:bg-[#20202A] px-2 py-0.5 rounded-md border border-black/[0.08] dark:border-white/[0.06]">
+                            <span className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] bg-white dark:bg-[#20202A] px-2 py-0.5 rounded-md border border-black/[0.08] dark:border-white/[0.06]">
                               {sceneWords} words • ~{sceneDuration}s
                             </span>
                             {scriptBlocks.length > 1 && (
@@ -1809,7 +1809,7 @@ function TaskWorkspaceContent() {
                         <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
                           {/* Spoken Dialogue (Col 7) */}
                           <div className="md:col-span-7 space-y-1">
-                            <label className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase font-semibold flex items-center gap-1">
+                            <label className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase font-semibold flex items-center gap-1">
                               <Mic className="w-3 h-3 text-[#2383E2] dark:text-[#A78BFA]" />
                               <span>Spoken Words / Voiceover</span>
                             </label>
@@ -1818,14 +1818,14 @@ function TaskWorkspaceContent() {
                               value={block.spoken_words}
                               onChange={(e) => handleUpdateScene(block.id, "spoken_words", e.target.value)}
                               placeholder="What the creator / voiceover actually says word-for-word..."
-                              className="w-full bg-white dark:bg-[#0D0D12] text-xs text-[#191919] dark:text-[#F2F0F7] font-mono p-3 rounded-lg border border-black/[0.08] dark:border-white/[0.08] focus:border-[#2383E2] dark:focus:border-[#A78BFA] focus:outline-none resize-y leading-relaxed placeholder-[#9B9A97] dark:placeholder-[#71717A]"
+                              className="w-full bg-white dark:bg-[#0D0D12] text-xs text-[#191919] dark:text-[#F2F0F7] font-mono p-3 rounded-lg border border-black/[0.08] dark:border-white/[0.08] focus:border-[#2383E2] dark:focus:border-[#A78BFA] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 resize-y leading-relaxed placeholder-[#9B9A97] dark:placeholder-[#71717A]"
                             />
                           </div>
 
                           {/* Visual Directive & Audio Notes (Col 5) */}
                           <div className="md:col-span-5 space-y-2">
                             <div className="space-y-1">
-                              <label className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase font-semibold flex items-center gap-1">
+                              <label className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase font-semibold flex items-center gap-1">
                                 <Film className="w-3 h-3 text-[#2383E2] dark:text-[#69A9D8]" />
                                 <span>Visual Cue & B-Roll</span>
                               </label>
@@ -1834,12 +1834,12 @@ function TaskWorkspaceContent() {
                                 value={block.visual_cue || ""}
                                 onChange={(e) => handleUpdateScene(block.id, "visual_cue", e.target.value)}
                                 placeholder="Camera angle, split screen, graphic overlay..."
-                                className="w-full bg-white dark:bg-[#0D0D12] text-[11px] text-[#191919] dark:text-[#F2F0F7] px-3 py-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] focus:border-[#2383E2] dark:focus:border-[#69A9D8] focus:outline-none placeholder-[#9B9A97]"
+                                className="w-full bg-white dark:bg-[#0D0D12] text-[11px] text-[#191919] dark:text-[#F2F0F7] px-3 py-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] focus:border-[#2383E2] dark:focus:border-[#69A9D8] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 placeholder-[#9B9A97]"
                               />
                             </div>
 
                             <div className="space-y-1">
-                              <label className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase font-semibold flex items-center gap-1">
+                              <label className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase font-semibold flex items-center gap-1">
                                 <Sparkles className="w-3 h-3 text-[#E5AA58]" />
                                 <span>Audio & SFX Notes</span>
                               </label>
@@ -1848,7 +1848,7 @@ function TaskWorkspaceContent() {
                                 value={block.audio_notes || ""}
                                 onChange={(e) => handleUpdateScene(block.id, "audio_notes", e.target.value)}
                                 placeholder="Tension build, riser, chime, upbeat rhythm..."
-                                className="w-full bg-white dark:bg-[#0D0D12] text-[11px] text-[#191919] dark:text-[#F2F0F7] px-3 py-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] focus:border-[#E5AA58] focus:outline-none placeholder-[#9B9A97]"
+                                className="w-full bg-white dark:bg-[#0D0D12] text-[11px] text-[#191919] dark:text-[#F2F0F7] px-3 py-1.5 rounded-lg border border-black/[0.08] dark:border-white/[0.08] focus:border-[#E5AA58] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 placeholder-[#9B9A97]"
                               />
                             </div>
                           </div>
@@ -1946,7 +1946,7 @@ function TaskWorkspaceContent() {
                         </span>
                       </div>
 
-                      <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded-md bg-[#EFEFED] dark:bg-[#20202A] text-[#6B6A65] dark:text-[#A3A0B0] border border-black/[0.06] dark:border-white/[0.06]">
+                      <span className="text-[11px] font-mono uppercase px-2 py-0.5 rounded-md bg-[#EFEFED] dark:bg-[#20202A] text-[#6B6A65] dark:text-[#A3A0B0] border border-black/[0.06] dark:border-white/[0.06]">
                         {item.stage}
                       </span>
                     </div>
@@ -1960,12 +1960,12 @@ function TaskWorkspaceContent() {
                   value={newChecklistText}
                   onChange={(e) => setNewChecklistText(e.target.value)}
                   placeholder="Add a new production subtask (e.g. Export 9:16 vertical crop)..."
-                  className="flex-1 bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] px-3.5 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:border-[#A78BFA] focus:outline-none"
+                  className="flex-1 bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] px-3.5 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:border-[#A78BFA] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40"
                 />
                 <select
                   value={newChecklistStage}
                   onChange={(e) => setNewChecklistStage(e.target.value as any)}
-                  className="bg-[#EFEFED] dark:bg-[#20202A] text-[#6B6A65] dark:text-[#A3A0B0] text-xs font-mono px-3 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none cursor-pointer"
+                  className="bg-[#EFEFED] dark:bg-[#20202A] text-[#6B6A65] dark:text-[#A3A0B0] text-xs font-mono px-3 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 cursor-pointer"
                 >
                   <option value="scripting">Scripting</option>
                   <option value="editing">Editing</option>
@@ -1973,6 +1973,7 @@ function TaskWorkspaceContent() {
                 </select>
                 <button
                   type="submit"
+                  aria-label="Add subtask"
                   className="px-3.5 py-2 rounded-xl bg-[#EFEFED] dark:bg-[#20202A] hover:bg-[#A78BFA] hover:text-[#101014] text-xs font-bold text-[#191919] dark:text-[#F2F0F7] border border-black/[0.08] dark:border-white/[0.08] transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer shrink-0"
                 >
                   <Plus className="w-3.5 h-3.5" />
@@ -1989,7 +1990,7 @@ function TaskWorkspaceContent() {
                     Content Versions ({task.submissions.length})
                   </span>
                 </div>
-                <span className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">Immutable Review Pipeline</span>
+                <span className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">Immutable Review Pipeline</span>
               </div>
 
               {task.submissions.length === 0 ? (
@@ -2020,7 +2021,7 @@ function TaskWorkspaceContent() {
                               <span className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] block">
                                 {sub.file_name}
                               </span>
-                              <span className="text-[10px] font-mono text-[#71717A]">
+                              <span className="text-[11px] font-mono text-[#71717A]">
                                 {new Date(sub.created_at).toLocaleString()} •{" "}
                                 {sub.file_size_bytes
                                   ? `${Math.round(sub.file_size_bytes / 1024)} KB`
@@ -2031,12 +2032,12 @@ function TaskWorkspaceContent() {
 
                           <div className="flex items-center gap-2">
                             {isApprovedVer && (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#45B88A]/10 text-[#45B88A] border border-[#45B88A]/30 uppercase">
+                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-[#45B88A]/10 text-[#45B88A] border border-[#45B88A]/30 uppercase">
                                 <CheckCircle2 className="w-3 h-3 text-[#45B88A]" /> Approved
                               </span>
                             )}
                             {isChangesReq && (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#E5AA58]/10 text-[#E5AA58] border border-[#E5AA58]/30 uppercase">
+                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-[#E5AA58]/10 text-[#E5AA58] border border-[#E5AA58]/30 uppercase">
                                 <AlertTriangle className="w-3 h-3 text-[#E5AA58]" /> Revision Needed
                               </span>
                             )}
@@ -2065,7 +2066,7 @@ function TaskWorkspaceContent() {
                         {/* Approval / Feedback Note attached to version */}
                         {sub.approval_notes && (
                           <div className="bg-white dark:bg-[#17171E] p-3 rounded-lg border border-black/[0.08] dark:border-white/[0.08] text-xs text-[#191919] dark:text-[#F2F0F7]">
-                            <span className="font-semibold text-[#71717A] block text-[10px] uppercase font-mono">
+                            <span className="font-semibold text-[#71717A] block text-[11px] uppercase font-mono">
                               Reviewer Feedback:
                             </span>
                             <p className="mt-0.5 font-medium text-[#6B6A65] dark:text-[#A3A0B0] leading-relaxed">
@@ -2204,7 +2205,7 @@ function TaskWorkspaceContent() {
                       <div>
                         <span className="text-xs font-bold text-[#191919] dark:text-[#F2F0F7] flex items-center gap-1.5">
                           <span>In-Task AI Specialist</span>
-                          <span className="px-1.5 py-0.2 rounded text-[9px] font-mono font-bold bg-[#A78BFA]/10 text-[#A78BFA] border border-[#A78BFA]/20 uppercase">
+                          <span className="px-1.5 py-0.2 rounded text-[11px] font-mono font-bold bg-[#A78BFA]/10 text-[#A78BFA] border border-[#A78BFA]/20 uppercase">
                             {aiResult?.agent_name || (task?.task_type?.toLowerCase().includes("video") || task?.task_type?.toLowerCase().includes("film") ? "Creative Director & Storyboard Lead" : "Lead Content Architect")}
                           </span>
                         </span>
@@ -2222,7 +2223,7 @@ function TaskWorkspaceContent() {
 
                   {/* Quick Action Chips */}
                   <div className="space-y-1.5">
-                    <span className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase block">
+                    <span className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase block">
                       Quick Action Prompts
                     </span>
                     <div className="flex flex-wrap gap-1.5">
@@ -2264,7 +2265,7 @@ function TaskWorkspaceContent() {
                           }
                         }}
                         disabled={aiLoading}
-                        className="flex-1 bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 px-3 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-sans"
+                        className="flex-1 bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 px-3 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]/50 font-sans"
                       />
                       <button
                         type="button"
@@ -2292,7 +2293,7 @@ function TaskWorkspaceContent() {
                     <div className="space-y-3 pt-2 border-t border-black/[0.06] dark:border-white/[0.06]">
                       {/* Critique */}
                       <div className="bg-[#171720] p-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] space-y-1">
-                        <span className="text-[10px] font-mono font-bold text-[#A78BFA] uppercase tracking-wider block">
+                        <span className="text-[11px] font-mono font-bold text-[#A78BFA] uppercase tracking-wider block">
                           Specialist Critique & Creative Direction
                         </span>
                         <p className="text-xs text-[#191919] dark:text-[#F2F0F7] leading-relaxed">
@@ -2304,7 +2305,7 @@ function TaskWorkspaceContent() {
                       {aiResult.recommended_hook && (
                         <div className="bg-[#F7F6F3] dark:bg-[#101014] p-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] space-y-2">
                           <div className="flex items-center justify-between">
-                            <span className="text-[10px] font-mono font-bold text-[#45B88A] uppercase">
+                            <span className="text-[11px] font-mono font-bold text-[#45B88A] uppercase">
                               Recommended Primary Hook (0-3s)
                             </span>
                             <button
@@ -2325,7 +2326,7 @@ function TaskWorkspaceContent() {
                       {/* Hook Variations */}
                       {aiResult.hook_variations && aiResult.hook_variations.length > 0 && (
                         <div className="space-y-1.5">
-                          <span className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase block">
+                          <span className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase block">
                             Alternative Hook Variations
                           </span>
                           <div className="space-y-1.5">
@@ -2340,7 +2341,7 @@ function TaskWorkspaceContent() {
                                 <button
                                   type="button"
                                   onClick={() => handleApplyHook(hVar)}
-                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#EFEFED] dark:bg-[#20202A] hover:bg-[#2c2c3b] text-[#A78BFA] border border-black/[0.08] dark:border-white/[0.08] text-[10px] font-semibold transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer shrink-0"
+                                  className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#EFEFED] dark:bg-[#20202A] hover:bg-[#2c2c3b] text-[#A78BFA] border border-black/[0.08] dark:border-white/[0.08] text-[11px] font-semibold transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer shrink-0"
                                 >
                                   <span>Use</span>
                                 </button>
@@ -2354,7 +2355,7 @@ function TaskWorkspaceContent() {
                       {aiResult.recommended_script && (
                         <div className="bg-[#F7F6F3] dark:bg-[#101014] p-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] space-y-2">
                           <div className="flex items-center justify-between">
-                            <span className="text-[10px] font-mono font-bold text-[#2383E2] dark:text-[#69A9D8] uppercase">
+                            <span className="text-[11px] font-mono font-bold text-[#2383E2] dark:text-[#69A9D8] uppercase">
                               Recommended Dialogue &amp; Scene Breakdown
                             </span>
                             <button
@@ -2432,7 +2433,7 @@ function TaskWorkspaceContent() {
                         value={scriptTitle}
                         disabled={task.is_locked}
                         onChange={(e) => setScriptTitle(e.target.value)}
-                        className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 px-3 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 px-3 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]/50 transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 font-medium disabled:opacity-50 disabled:cursor-not-allowed"
                       />
                     </div>
 
@@ -2459,7 +2460,7 @@ function TaskWorkspaceContent() {
                         value={hook}
                         disabled={task.is_locked}
                         onChange={(e) => setHook(e.target.value)}
-                        className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 px-3 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 font-medium disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 px-3 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]/50 transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 font-medium disabled:opacity-50 disabled:cursor-not-allowed"
                       />
                     </div>
 
@@ -2486,7 +2487,7 @@ function TaskWorkspaceContent() {
                         value={scriptBody}
                         disabled={task.is_locked}
                         onChange={(e) => setScriptBody(e.target.value)}
-                        className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 p-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-mono transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 leading-relaxed disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 p-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]/50 font-mono transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 leading-relaxed disabled:opacity-50 disabled:cursor-not-allowed"
                         required={!task.is_locked}
                       />
                     </div>
@@ -2501,7 +2502,7 @@ function TaskWorkspaceContent() {
                         value={caption}
                         disabled={task.is_locked}
                         onChange={(e) => setCaption(e.target.value)}
-                        className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 p-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 p-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 disabled:opacity-50 disabled:cursor-not-allowed"
                       />
                     </div>
                   </div>
@@ -2552,7 +2553,7 @@ function TaskWorkspaceContent() {
                               ? `${selectedFiles[0].name} — click to add more slides for a carousel`
                               : "Click to select 1 file or 2–10 carousel slides (images/videos)"}
                           </span>
-                          <span className="text-[10px] text-[#71717A] block font-mono">
+                          <span className="text-[11px] text-[#71717A] block font-mono">
                             {task.is_locked
                               ? "Complete upstream deliverables to unlock this stage"
                               : selectedFiles.length > 0
@@ -2565,7 +2566,7 @@ function TaskWorkspaceContent() {
                             {selectedFiles.map((f, idx) => (
                               <span
                                 key={`${f.name}-${idx}`}
-                                className="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-[#EFEFED] dark:bg-[#20202A] border border-black/[0.1] dark:border-white/[0.1] text-[10px] font-mono text-[#191919] dark:text-[#F2F0F7]"
+                                className="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg bg-[#EFEFED] dark:bg-[#20202A] border border-black/[0.1] dark:border-white/[0.1] text-[11px] font-mono text-[#191919] dark:text-[#F2F0F7]"
                               >
                                 <span className="text-[#A78BFA] font-bold">{idx + 1}.</span>
                                 <span className="max-w-[140px] truncate">{f.name}</span>
@@ -2628,7 +2629,7 @@ function TaskWorkspaceContent() {
                         value={driveLinks}
                         onChange={(e) => setDriveLinks(e.target.value)}
                         placeholder="Or paste shared Google Drive link(s), 1 per line..."
-                        className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 px-3.5 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-mono disabled:opacity-50"
+                        className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 px-3.5 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]/50 font-mono disabled:opacity-50"
                       />
                     </div>
 
@@ -2642,7 +2643,7 @@ function TaskWorkspaceContent() {
                         value={notes}
                         disabled={task.is_locked}
                         onChange={(e) => setNotes(e.target.value)}
-                        className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 px-3.5 py-2.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 disabled:opacity-50 disabled:cursor-not-allowed"
+                        className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 px-3.5 py-2.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 disabled:opacity-50 disabled:cursor-not-allowed"
                       />
                     </div>
                   </div>
@@ -2656,7 +2657,7 @@ function TaskWorkspaceContent() {
                           <Sparkles className="w-3.5 h-3.5" />
                           <span>Generate Visual Asset (Flux-3-Image-Klein)</span>
                         </p>
-                        <p className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">
+                        <p className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">
                           Uploads straight to S3/B2 · 5 AI Credits deducted only on success
                         </p>
                       </div>
@@ -2700,8 +2701,8 @@ function TaskWorkspaceContent() {
                             }`}
                           >
                             <p className="text-xs font-semibold">{opt.label}</p>
-                            <p className="text-[10px] font-mono opacity-80">{opt.dims}</p>
-                            <p className="text-[10px] opacity-65">{opt.sub}</p>
+                            <p className="text-[11px] font-mono opacity-80">{opt.dims}</p>
+                            <p className="text-[11px] opacity-65">{opt.sub}</p>
                           </button>
                         ))}
                       </div>
@@ -2716,7 +2717,7 @@ function TaskWorkspaceContent() {
                         value={visualPrompt}
                         onChange={(e) => setVisualPrompt(e.target.value)}
                         placeholder={`Describe the scene for "${task.deliverable_title || task.title}". Text, logos, and watermarks are automatically suppressed.`}
-                        className="w-full bg-white dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#6B6A65]/60 p-3 rounded-xl border border-black/[0.1] dark:border-white/[0.1] focus:outline-none focus:border-emerald-500"
+                        className="w-full bg-white dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#6B6A65]/60 p-3 rounded-xl border border-black/[0.1] dark:border-white/[0.1] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-emerald-500"
                       />
                     </div>
 
@@ -2855,7 +2856,7 @@ function TaskWorkspaceContent() {
                                 : `${complianceResult.violations?.length || 0} Compliance Violation${(complianceResult.violations?.length || 0) > 1 ? "s" : ""} Flagged`}
                             </span>
                           </div>
-                          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded uppercase font-bold">
+                          <span className="text-[11px] font-mono px-1.5 py-0.5 rounded uppercase font-bold">
                             Score: {score}%
                           </span>
                         </div>
@@ -2865,7 +2866,7 @@ function TaskWorkspaceContent() {
                           {complianceResult.violations.map((violation: any, idx: number) => (
                             <div key={idx} className="p-2 rounded-lg bg-white/70 dark:bg-black/30 border border-black/[0.06] dark:border-white/[0.06] space-y-1">
                               <div className="flex items-center gap-1.5 text-[11px] font-semibold">
-                                <span className={`px-1.5 py-0.2 rounded text-[9.5px] uppercase font-mono ${
+                                <span className={`px-1.5 py-0.2 rounded text-[11px] uppercase font-mono ${
                                   violation.severity === "block"
                                     ? "bg-rose-500 text-white"
                                     : "bg-amber-500 text-white"
@@ -2874,9 +2875,9 @@ function TaskWorkspaceContent() {
                                 </span>
                                 <span className="truncate">{violation.rule_statement}</span>
                               </div>
-                              <p className="text-[10.5px] opacity-90">{violation.violation_explanation}</p>
+                              <p className="text-[11px] opacity-90">{violation.violation_explanation}</p>
                               {violation.suggested_fix && (
-                                <p className="text-[10px] text-[#2383E2] dark:text-[#A78BFA] font-medium">
+                                <p className="text-[11px] text-[#2383E2] dark:text-[#A78BFA] font-medium">
                                   💡 Fix: {violation.suggested_fix}
                                 </p>
                               )}
@@ -2930,13 +2931,13 @@ function TaskWorkspaceContent() {
                   <div>
                     <h3 className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] uppercase tracking-wider flex items-center gap-2">
                       <span>Task-Scoped Discussion & Revision Notes</span>
-                      <span className="px-2 py-0.2 rounded-full text-[10px] font-mono font-bold bg-[#A78BFA]/15 text-[#A78BFA] border border-[#A78BFA]/30">
+                      <span className="px-2 py-0.2 rounded-full text-[11px] font-mono font-bold bg-[#A78BFA]/15 text-[#A78BFA] border border-[#A78BFA]/30">
                         {taskComments.length}
                       </span>
                     </h3>
                   </div>
                 </div>
-                <span className="text-[10px] font-mono text-[#A3A0B0]/70 hidden sm:inline-block">
+                <span className="text-[11px] font-mono text-[#A3A0B0]/70 hidden sm:inline-block">
                   Scoped to #{task.id.slice(0, 8)}
                 </span>
               </div>
@@ -2946,7 +2947,7 @@ function TaskWorkspaceContent() {
                 {taskComments.length === 0 ? (
                   <div className="p-6 text-center rounded-xl bg-[#0F0F14] border border-dashed border-black/[0.08] dark:border-white/[0.08] space-y-1">
                     <p className="text-xs font-medium text-[#6B6A65] dark:text-[#A3A0B0]">No task-scoped discussion notes yet.</p>
-                    <p className="text-[10px] text-[#71717A]">
+                    <p className="text-[11px] text-[#71717A]">
                       Direct revisions, director notes, and specialist feedback posted here are isolated strictly to this task.
                     </p>
                   </div>
@@ -2958,19 +2959,19 @@ function TaskWorkspaceContent() {
                     >
                       <div className="flex items-center justify-between gap-2">
                         <div className="flex items-center gap-2">
-                          <span className="w-6 h-6 rounded-full bg-[#EFEFED] dark:bg-[#20202A] text-[#A78BFA] text-[10px] font-mono font-bold flex items-center justify-center border border-black/[0.08] dark:border-white/[0.08]">
+                          <span className="w-6 h-6 rounded-full bg-[#EFEFED] dark:bg-[#20202A] text-[#A78BFA] text-[11px] font-mono font-bold flex items-center justify-center border border-black/[0.08] dark:border-white/[0.08]">
                             {getMonogram(c.author_name)}
                           </span>
                           <span className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7]">
                             {c.author_name || "Specialist"}
                           </span>
                           {c.is_internal && (
-                            <span className="px-1.5 py-0.2 rounded text-[9px] font-mono bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0] border border-black/[0.06] dark:border-white/[0.06]">
+                            <span className="px-1.5 py-0.2 rounded text-[11px] font-mono bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0] border border-black/[0.06] dark:border-white/[0.06]">
                               Internal Note
                             </span>
                           )}
                         </div>
-                        <span className="text-[10px] font-mono text-[#71717A]">
+                        <span className="text-[11px] font-mono text-[#71717A]">
                           {new Date(c.created_at).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
                         </span>
                       </div>
@@ -2989,7 +2990,7 @@ function TaskWorkspaceContent() {
                   placeholder="Post directive, revision request, or question for this task..."
                   value={newCommentMessage}
                   onChange={(e) => setNewCommentMessage(e.target.value)}
-                  className="flex-1 bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 px-3.5 py-2.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150"
+                  className="flex-1 bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 px-3.5 py-2.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150"
                 />
                 <button
                   type="submit"
@@ -3033,7 +3034,7 @@ function TaskWorkspaceContent() {
                     value={task.status}
                     disabled={updatingMetadata || task.is_locked}
                     onChange={(e) => handleUpdateStatus(e.target.value as TaskDetail["status"])}
-                    className={`w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs font-medium text-[#191919] dark:text-[#F2F0F7] px-3 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 transition-colors ${
+                    className={`w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs font-medium text-[#191919] dark:text-[#F2F0F7] px-3 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]/50 transition-colors ${
                       task.is_locked ? "opacity-60 cursor-not-allowed" : "cursor-pointer"
                     }`}
                   >
@@ -3047,7 +3048,7 @@ function TaskWorkspaceContent() {
                     <option value="done">Done / Published</option>
                   </select>
                   {task.is_locked && (
-                    <p className="text-[10px] text-[#E5AA58] mt-1.5 flex items-center gap-1 font-mono">
+                    <p className="text-[11px] text-[#E5AA58] mt-1.5 flex items-center gap-1 font-mono">
                       <Lock className="w-3 h-3 shrink-0" />
                       <span>Locked until upstream tasks are approved</span>
                     </p>
@@ -3063,7 +3064,7 @@ function TaskWorkspaceContent() {
                     value={task.priority}
                     disabled={updatingMetadata}
                     onChange={(e) => handleUpdatePriority(e.target.value as TaskDetail["priority"])}
-                    className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs font-medium text-[#191919] dark:text-[#F2F0F7] px-3 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 cursor-pointer transition-colors"
+                    className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs font-medium text-[#191919] dark:text-[#F2F0F7] px-3 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]/50 cursor-pointer transition-colors"
                   >
                     <option value="low">Low Priority</option>
                     <option value="medium">Medium Priority</option>
@@ -3078,7 +3079,7 @@ function TaskWorkspaceContent() {
                     Assigned Specialist
                   </label>
                   <div className="flex items-center gap-2">
-                    <span className="w-7 h-7 rounded-full bg-[#EFEFED] dark:bg-[#20202A] text-[#A78BFA] text-[10px] font-mono font-bold flex items-center justify-center border border-black/[0.08] dark:border-white/[0.08] shrink-0">
+                    <span className="w-7 h-7 rounded-full bg-[#EFEFED] dark:bg-[#20202A] text-[#A78BFA] text-[11px] font-mono font-bold flex items-center justify-center border border-black/[0.08] dark:border-white/[0.08] shrink-0">
                       {getMonogram(task.assignee_name, task.assignee_id)}
                     </span>
                     {isManagerOrOwner ? (
@@ -3086,7 +3087,7 @@ function TaskWorkspaceContent() {
                         value={task.assignee_id || ""}
                         disabled={updatingMetadata}
                         onChange={(e) => handleReassign(e.target.value || null)}
-                        className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs font-medium text-[#191919] dark:text-[#F2F0F7] px-3 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 cursor-pointer transition-colors"
+                        className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs font-medium text-[#191919] dark:text-[#F2F0F7] px-3 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]/50 cursor-pointer transition-colors"
                       >
                         <option value="">Unassigned</option>
                         {members.map((m) => (
@@ -3117,7 +3118,7 @@ function TaskWorkspaceContent() {
                     </div>
                     {sla && (
                       <span
-                        className={`text-[10px] font-mono font-bold px-2 py-0.5 rounded-full ${
+                        className={`text-[11px] font-mono font-bold px-2 py-0.5 rounded-full ${
                           sla.tone === "critical"
                             ? "bg-[#E16F7B]/10 text-[#E16F7B] border border-[#E16F7B]/30"
                             : "bg-[#E5AA58]/10 text-[#E5AA58] border border-[#E5AA58]/30"
@@ -3151,7 +3152,7 @@ function TaskWorkspaceContent() {
                   <Film className="w-3 h-3 text-[#A78BFA]" />
                   <span>{task.is_operational ? "Operational Workflow" : "Deliverable Output"}</span>
                 </span>
-                <span className="text-[10px] font-mono text-[#71717A] uppercase">
+                <span className="text-[11px] font-mono text-[#71717A] uppercase">
                   {task.is_operational ? "General Agency Ops" : task.platform || "Deliverable"}
                 </span>
               </div>
@@ -3161,7 +3162,7 @@ function TaskWorkspaceContent() {
                   {task.deliverable_title || "Standalone Operational Activity"}
                 </h4>
                 <div className="flex items-center justify-between pt-1">
-                  <span className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] bg-[#F7F6F3] dark:bg-[#101014] px-2 py-0.5 rounded border border-black/[0.06] dark:border-white/[0.06]">
+                  <span className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] bg-[#F7F6F3] dark:bg-[#101014] px-2 py-0.5 rounded border border-black/[0.06] dark:border-white/[0.06]">
                     {task.deliverable_type || "Operational"}
                   </span>
                   {task.deliverable_id && (
@@ -3196,7 +3197,7 @@ function TaskWorkspaceContent() {
                       <h4 className="text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] leading-snug">
                         {task.client_name}
                       </h4>
-                      <span className="text-[10px] font-mono text-[#71717A]">Active Client</span>
+                      <span className="text-[11px] font-mono text-[#71717A]">Active Client</span>
                     </div>
                   </div>
 
@@ -3262,7 +3263,7 @@ function TaskWorkspaceContent() {
                   }
                   value={feedbackNotes}
                   onChange={(e) => setFeedbackNotes(e.target.value)}
-                  className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 p-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 leading-relaxed"
+                  className="w-full bg-[#F7F6F3] dark:bg-[#101014] text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#A3A0B0]/50 p-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]/50 font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 leading-relaxed"
                   required={reviewDecision === "changes_requested"}
                 />
               </div>

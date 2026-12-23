@@ -483,7 +483,7 @@ function CampaignPlansContent() {
             <select
               value={selectedClientId}
               onChange={(e) => setSelectedClientId(e.target.value)}
-              className="bg-transparent text-xs font-medium text-[#191919] dark:text-[#F2F0F7] focus:outline-none cursor-pointer"
+              className="bg-transparent text-xs font-medium text-[#191919] dark:text-[#F2F0F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 cursor-pointer"
             >
               {clients.map((c) => (
                 <option key={c.id} value={c.id} className="bg-white dark:bg-[#17171E] text-[#191919] dark:text-[#F2F0F7]">
@@ -502,7 +502,7 @@ function CampaignPlansContent() {
                   const match = campaigns.find((c) => c.id === e.target.value);
                   if (match) setSelectedCampaign(match);
                 }}
-                className="bg-transparent text-xs font-medium text-[#191919] dark:text-[#F2F0F7] focus:outline-none cursor-pointer max-w-[280px] md:max-w-[380px] truncate font-sans"
+                className="bg-transparent text-xs font-medium text-[#191919] dark:text-[#F2F0F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 cursor-pointer max-w-[280px] md:max-w-[380px] truncate font-sans"
               >
                 {campaigns.map((c) => {
                   const delivCount = c.ai_plan_draft?.deliverables?.length || 0;
@@ -554,7 +554,7 @@ function CampaignPlansContent() {
                 <div className="flex items-center gap-2.5 flex-wrap">
                   <h2 className="text-lg font-heading font-bold text-[#191919] dark:text-[#F2F0F7]">{selectedCampaign.name}</h2>
                   <span
-                    className={`px-2.5 py-0.5 text-[10px] font-mono font-bold uppercase rounded-md border ${
+                    className={`px-2.5 py-0.5 text-[11px] font-mono font-bold uppercase rounded-md border ${
                       selectedCampaign.status === "in_production"
                         ? "bg-[#45B88A]/10 text-[#45B88A] border-[#45B88A]/30"
                         : "bg-amber-100 text-amber-900 border-amber-300 dark:bg-[#E5AA58]/10 dark:text-[#E5AA58] dark:border-[#E5AA58]/30"
@@ -564,41 +564,41 @@ function CampaignPlansContent() {
                   </span>
 
                   {inProductionCount > 0 && (
-                    <span className="px-2.5 py-0.5 text-[10px] font-mono font-bold rounded-md bg-[#45B88A]/10 text-[#45B88A] border border-[#45B88A]/30">
+                    <span className="px-2.5 py-0.5 text-[11px] font-mono font-bold rounded-md bg-[#45B88A]/10 text-[#45B88A] border border-[#45B88A]/30">
                       ✓ {inProductionCount} in Production
                     </span>
                   )}
 
                   {rejectedCount > 0 && (
-                    <span className="px-2.5 py-0.5 text-[10px] font-mono font-bold rounded-md bg-[#E16F7B]/10 text-[#E16F7B] border border-[#E16F7B]/30">
+                    <span className="px-2.5 py-0.5 text-[11px] font-mono font-bold rounded-md bg-[#E16F7B]/10 text-[#E16F7B] border border-[#E16F7B]/30">
                       ✕ {rejectedCount} Rejected
                     </span>
                   )}
 
                   {quality && (
                     <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="px-2.5 py-0.5 text-[10px] font-mono font-bold rounded-md bg-[#A78BFA]/10 text-[#A78BFA] border border-[#A78BFA]/30">
+                      <span className="px-2.5 py-0.5 text-[11px] font-mono font-bold rounded-md bg-[#A78BFA]/10 text-[#A78BFA] border border-[#A78BFA]/30">
                         🛡️ {typeof quality.compliance_score === "number" && !isNaN(quality.compliance_score)
                           ? (quality.compliance_score <= 1 ? Math.round(quality.compliance_score * 100) : Math.round(quality.compliance_score))
                           : 95}% Overall Ready
                       </span>
                       {typeof quality.brand_compliance_score === "number" && (
-                        <span className="px-2 py-0.5 text-[10px] font-mono rounded-md bg-white/[0.04] text-[#6B6A65] dark:text-[#A3A0B0] border border-black/[0.08] dark:border-white/[0.08]">
+                        <span className="px-2 py-0.5 text-[11px] font-mono rounded-md bg-white/[0.04] text-[#6B6A65] dark:text-[#A3A0B0] border border-black/[0.08] dark:border-white/[0.08]">
                           Brand {Math.round(quality.brand_compliance_score * 100)}%
                         </span>
                       )}
                       {typeof quality.completeness_score === "number" && (
-                        <span className="px-2 py-0.5 text-[10px] font-mono rounded-md bg-white/[0.04] text-[#6B6A65] dark:text-[#A3A0B0] border border-black/[0.08] dark:border-white/[0.08]">
+                        <span className="px-2 py-0.5 text-[11px] font-mono rounded-md bg-white/[0.04] text-[#6B6A65] dark:text-[#A3A0B0] border border-black/[0.08] dark:border-white/[0.08]">
                           Complete {Math.round(quality.completeness_score * 100)}%
                         </span>
                       )}
                       {typeof quality.marketing_effectiveness_score === "number" && (
-                        <span className="px-2 py-0.5 text-[10px] font-mono rounded-md bg-white/[0.04] text-[#6B6A65] dark:text-[#A3A0B0] border border-black/[0.08] dark:border-white/[0.08]">
+                        <span className="px-2 py-0.5 text-[11px] font-mono rounded-md bg-white/[0.04] text-[#6B6A65] dark:text-[#A3A0B0] border border-black/[0.08] dark:border-white/[0.08]">
                           Impact {Math.round(quality.marketing_effectiveness_score * 100)}%
                         </span>
                       )}
                       {Array.isArray(quality.hard_gates) && quality.hard_gates.length > 0 && (
-                        <span className="px-2 py-0.5 text-[10px] font-mono rounded-md bg-[#E16F7B]/10 text-[#E16F7B] border border-[#E16F7B]/30">
+                        <span className="px-2 py-0.5 text-[11px] font-mono rounded-md bg-[#E16F7B]/10 text-[#E16F7B] border border-[#E16F7B]/30">
                           {quality.hard_gates.length} Gate{quality.hard_gates.length === 1 ? "" : "s"}
                         </span>
                       )}
@@ -607,7 +607,7 @@ function CampaignPlansContent() {
                           title={quality.soft_signals
                             .map((s) => (typeof s === "string" ? s : s.message || s.signal || JSON.stringify(s)))
                             .join(" | ")}
-                          className="px-2 py-0.5 text-[10px] font-mono rounded-md bg-[#E5AA58]/10 text-[#E5AA58] border border-[#E5AA58]/30 cursor-help"
+                          className="px-2 py-0.5 text-[11px] font-mono rounded-md bg-[#E5AA58]/10 text-[#E5AA58] border border-[#E5AA58]/30 cursor-help"
                         >
                           {quality.soft_signals.length} Advisory
                         </span>
@@ -643,7 +643,7 @@ function CampaignPlansContent() {
                   title="Present Executive Strategy Pitch Deck (Fullscreen & Print PDF)"
                 >
                   <Presentation className="w-3.5 h-3.5 text-[#A78BFA]" />
-                  <span>Pitch Deck 🎬</span>
+                  <span>Pitch Deck</span>
                 </button>
 
                 {/* Save Post-Campaign Learnings to Cortex */}
@@ -704,7 +704,7 @@ function CampaignPlansContent() {
                     ) : (
                       <>
                         <Rocket className="w-3.5 h-3.5" />
-                        <span>Push {pendingPushCount} to Production 🚀</span>
+                        <span>Push {pendingPushCount} to Production</span>
                       </>
                     )}
                   </button>
@@ -784,7 +784,7 @@ function CampaignPlansContent() {
             <div className="flex items-center gap-2.5">
               <h3 className="text-sm font-heading font-bold text-[#191919] dark:text-[#F2F0F7] flex items-center gap-2">
                 <span>Planned Deliverables</span>
-                <span className="px-2 py-0.2 rounded-full bg-white/[0.06] text-[10px] font-mono font-bold text-[#A78BFA]">
+                <span className="px-2 py-0.2 rounded-full bg-white/[0.06] text-[11px] font-mono font-bold text-[#A78BFA]">
                   {filteredDeliverables.length}
                 </span>
               </h3>
@@ -793,7 +793,7 @@ function CampaignPlansContent() {
               <select
                 value={selectedPillarFilter}
                 onChange={(e) => setSelectedPillarFilter(e.target.value)}
-                className="text-xs font-mono font-medium bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-lg px-2.5 py-1 text-[#191919] dark:text-[#F2F0F7] cursor-pointer shadow-xs focus:outline-none focus:border-[#A78BFA]/50"
+                className="text-xs font-mono font-medium bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-lg px-2.5 py-1 text-[#191919] dark:text-[#F2F0F7] cursor-pointer shadow-xs focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]/50"
               >
                 <option value="all">All Content Pillars</option>
                 {pillars.map((p, i) => (
@@ -863,12 +863,12 @@ function CampaignPlansContent() {
                             <span className="font-heading font-bold text-[#191919] dark:text-[#F2F0F7] text-xs">
                               Deliverable {idx + 1}
                             </span>
-                            <span className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">
+                            <span className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">
                               · Day {item.planned_day || item.day_number}
                             </span>
                           </div>
                           {item.date_label && (
-                            <span className="text-[10px] text-[#A78BFA] font-mono font-semibold truncate">
+                            <span className="text-[11px] text-[#A78BFA] font-mono font-semibold truncate">
                               {item.date_label}
                             </span>
                           )}
@@ -885,7 +885,7 @@ function CampaignPlansContent() {
                             <Sparkles className="w-3.5 h-3.5 text-[#A78BFA]" />
                           </button>
                           <span
-                            className={`px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase border ${
+                            className={`px-1.5 py-0.5 rounded-md text-[11px] font-mono font-bold uppercase border ${
                               isReel
                                 ? "bg-[#A78BFA]/10 text-[#A78BFA] border-[#A78BFA]/30"
                                 : isCarousel
@@ -896,11 +896,11 @@ function CampaignPlansContent() {
                             {item.deliverable_type}
                           </span>
                           {isInProduction ? (
-                            <span className="px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold bg-[#45B88A]/10 text-[#45B88A] border border-[#45B88A]/30">
+                            <span className="px-1.5 py-0.5 rounded-md text-[11px] font-mono font-bold bg-[#45B88A]/10 text-[#45B88A] border border-[#45B88A]/30">
                               PROD
                             </span>
                           ) : isRejected ? (
-                            <span className="px-1.5 py-0.5 rounded-md text-[10px] font-mono font-bold bg-[#E16F7B]/10 text-[#E16F7B] border border-[#E16F7B]/30">
+                            <span className="px-1.5 py-0.5 rounded-md text-[11px] font-mono font-bold bg-[#E16F7B]/10 text-[#E16F7B] border border-[#E16F7B]/30">
                               REJECTED
                             </span>
                           ) : null}
@@ -910,7 +910,7 @@ function CampaignPlansContent() {
                       {/* Hero Entity Badge */}
                       {item.hero_entity && (
                         <div className="mt-2">
-                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-900 border border-amber-300 dark:bg-amber-500/10 dark:text-amber-300 dark:border-amber-500/30 truncate max-w-full">
+                          <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-900 border border-amber-300 dark:bg-amber-500/10 dark:text-amber-300 dark:border-amber-500/30 truncate max-w-full">
                             <span>⭐</span>
                             <span className="truncate">{item.hero_entity}</span>
                           </span>
@@ -924,7 +924,7 @@ function CampaignPlansContent() {
                             {item.title}
                           </p>
                         )}
-                        <span className="text-[10px] font-mono font-medium text-[#6B6A65] dark:text-[#A3A0B0] block truncate">
+                        <span className="text-[11px] font-mono font-medium text-[#6B6A65] dark:text-[#A3A0B0] block truncate">
                           🎯 {item.pillar}
                         </span>
                         <p className="font-semibold text-[#191919] dark:text-[#F2F0F7] text-xs leading-snug line-clamp-2">
@@ -955,7 +955,7 @@ function CampaignPlansContent() {
                           {/* Deep Dive & Edit with Scriptwriter AI Button */}
                           <button
                             onClick={() => setEditingDeliverable(item)}
-                            className="w-full mt-2.5 flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-xl bg-[#A78BFA]/15 hover:bg-[#A78BFA]/25 text-[#A78BFA] border border-[#A78BFA]/30 text-[10px] font-bold cursor-pointer transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-xs"
+                            className="w-full mt-2.5 flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-xl bg-[#A78BFA]/15 hover:bg-[#A78BFA]/25 text-[#A78BFA] border border-[#A78BFA]/30 text-[11px] font-bold cursor-pointer transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] shadow-xs"
                           >
                             <Sparkles className="w-3.5 h-3.5 text-[#A78BFA] shrink-0" />
                             <span>Deep Dive & Edit with Scriptwriter AI</span>
@@ -970,7 +970,7 @@ function CampaignPlansContent() {
                                     isReelExpanded ? null : cardKey
                                   )
                                 }
-                                className="w-full mt-2 flex items-center justify-center gap-1 py-1 rounded-lg bg-[#A78BFA]/10 hover:bg-[#A78BFA]/20 text-[#A78BFA] text-[10px] font-semibold cursor-pointer border border-[#A78BFA]/20"
+                                className="w-full mt-2 flex items-center justify-center gap-1 py-1 rounded-lg bg-[#A78BFA]/10 hover:bg-[#A78BFA]/20 text-[#A78BFA] text-[11px] font-semibold cursor-pointer border border-[#A78BFA]/20"
                               >
                                 <Video className="w-3 h-3" />
                                 <span>{isReelExpanded ? "Hide Scene Script" : `View ${item.reel_scenes.length} Scene Beats`}</span>
@@ -978,14 +978,14 @@ function CampaignPlansContent() {
                               {isReelExpanded && (
                                 <div className="mt-2 space-y-1.5 max-h-48 overflow-y-auto pr-1">
                                   {item.reel_scenes.map((s, sIdx) => (
-                                    <div key={`${cardKey}-s-${s.scene_number}-${sIdx}`} className="p-2 rounded-lg bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.06] dark:border-white/[0.06] text-[10px]">
+                                    <div key={`${cardKey}-s-${s.scene_number}-${sIdx}`} className="p-2 rounded-lg bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.06] dark:border-white/[0.06] text-[11px]">
                                       <div className="flex items-center justify-between font-mono text-[#A78BFA] font-bold">
                                         <span>S{s.scene_number}</span>
                                         <span className="text-[#6B6A65] dark:text-[#A3A0B0]">{s.timestamp_range}</span>
                                       </div>
                                       <p className="text-[#191919] dark:text-[#F2F0F7] line-clamp-2 mt-0.5">{s.visual_action}</p>
                                       {s.hero_focus && s.hero_focus.length > 0 && (
-                                        <span className="inline-block mt-1 px-1.5 py-0.5 rounded text-[9px] font-semibold bg-amber-100 text-amber-900 border border-amber-300 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30">
+                                        <span className="inline-block mt-1 px-1.5 py-0.5 rounded text-[11px] font-semibold bg-amber-100 text-amber-900 border border-amber-300 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30">
                                           ⭐ {s.hero_focus.join(", ")}
                                         </span>
                                       )}
@@ -1005,7 +1005,7 @@ function CampaignPlansContent() {
                                     isCarouselExpanded ? null : cardKey
                                   )
                                 }
-                                className="w-full mt-2 flex items-center justify-center gap-1 py-1 rounded-lg bg-[#69A9D8]/10 hover:bg-[#69A9D8]/20 text-[#69A9D8] text-[10px] font-semibold cursor-pointer border border-[#69A9D8]/20"
+                                className="w-full mt-2 flex items-center justify-center gap-1 py-1 rounded-lg bg-[#69A9D8]/10 hover:bg-[#69A9D8]/20 text-[#69A9D8] text-[11px] font-semibold cursor-pointer border border-[#69A9D8]/20"
                               >
                                 <Layers2 className="w-3 h-3" />
                                 <span>{isCarouselExpanded ? "Hide Slides" : `View ${item.carousel_slides.length} Slide Deck`}</span>
@@ -1013,7 +1013,7 @@ function CampaignPlansContent() {
                               {isCarouselExpanded && (
                                 <div className="mt-2 space-y-1.5 max-h-48 overflow-y-auto pr-1">
                                   {item.carousel_slides.map((cs, csIdx) => (
-                                    <div key={`${cardKey}-cs-${cs.slide_number}-${csIdx}`} className="p-2 rounded-lg bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.06] dark:border-white/[0.06] text-[10px]">
+                                    <div key={`${cardKey}-cs-${cs.slide_number}-${csIdx}`} className="p-2 rounded-lg bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.06] dark:border-white/[0.06] text-[11px]">
                                       <div className="flex items-center justify-between font-mono text-[#69A9D8] font-bold">
                                         <span>Slide {cs.slide_number} ({cs.slide_type})</span>
                                       </div>
@@ -1033,7 +1033,7 @@ function CampaignPlansContent() {
                     <div className="mt-3 pt-2.5 border-t border-black/[0.06] dark:border-white/[0.06] flex items-center justify-between gap-1.5 flex-wrap">
                       {/* Left: Rejection & Single Push Controls */}
                       {isInProduction ? (
-                        <span className="text-[10px] text-[#45B88A] font-mono font-semibold flex items-center gap-1">
+                        <span className="text-[11px] text-[#45B88A] font-mono font-semibold flex items-center gap-1">
                           <CheckCircle2 className="w-3 h-3 text-[#45B88A]" />
                           <span>In Production</span>
                         </span>
@@ -1044,7 +1044,7 @@ function CampaignPlansContent() {
                             e.stopPropagation();
                             handleToggleReject(item);
                           }}
-                          className="text-[10px] font-semibold text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#F2F0F7] bg-white/[0.05] hover:bg-white/[0.1] px-2 py-0.5 rounded-md border border-black/[0.08] dark:border-white/[0.08] transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer flex items-center gap-1"
+                          className="text-[11px] font-semibold text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#F2F0F7] bg-white/[0.05] hover:bg-white/[0.1] px-2 py-0.5 rounded-md border border-black/[0.08] dark:border-white/[0.08] transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer flex items-center gap-1"
                           title="Restore this deliverable into active sprint"
                         >
                           <RotateCcw className="w-2.5 h-2.5" />
@@ -1058,7 +1058,7 @@ function CampaignPlansContent() {
                               e.stopPropagation();
                               handleToggleReject(item);
                             }}
-                            className="text-[10px] font-semibold text-[#E16F7B] hover:bg-[#E16F7B]/20 bg-[#E16F7B]/10 px-2 py-0.5 rounded-md border border-[#E16F7B]/20 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer flex items-center gap-1"
+                            className="text-[11px] font-semibold text-[#E16F7B] hover:bg-[#E16F7B]/20 bg-[#E16F7B]/10 px-2 py-0.5 rounded-md border border-[#E16F7B]/20 transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer flex items-center gap-1"
                             title="Reject this idea and exclude from production"
                           >
                             <XCircle className="w-2.5 h-2.5" />
@@ -1072,7 +1072,7 @@ function CampaignPlansContent() {
                               handlePushSingleDeliverable(item);
                             }}
                             disabled={pushingDay === item.day_number}
-                            className="text-[10px] font-bold text-[#101014] bg-[#A78BFA] hover:bg-[#B69BFF] px-2 py-0.5 rounded-md transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer flex items-center gap-1 shadow-xs disabled:opacity-50"
+                            className="text-[11px] font-bold text-[#101014] bg-[#A78BFA] hover:bg-[#B69BFF] px-2 py-0.5 rounded-md transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer flex items-center gap-1 shadow-xs disabled:opacity-50"
                             title="Send this single deliverable to production Kanban"
                           >
                             {pushingDay === item.day_number ? (
@@ -1090,7 +1090,7 @@ function CampaignPlansContent() {
                         <button
                           type="button"
                           onClick={() => copyToClipboard(item.hook || "", item.day_number)}
-                          className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#F2F0F7] flex items-center gap-1 cursor-pointer font-mono"
+                          className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#F2F0F7] flex items-center gap-1 cursor-pointer font-mono"
                           title="Copy Hook Text"
                         >
                           {copiedHookDay === item.day_number ? (
@@ -1104,7 +1104,7 @@ function CampaignPlansContent() {
                         <button
                           type="button"
                           onClick={() => setExpandedDay(isExpanded ? null : cardKey)}
-                          className="text-[10px] font-medium text-[#A78BFA] hover:underline cursor-pointer flex items-center gap-0.5"
+                          className="text-[11px] font-medium text-[#A78BFA] hover:underline cursor-pointer flex items-center gap-0.5"
                         >
                           <span>{isExpanded ? "Less" : "More"}</span>
                           {isExpanded ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
@@ -1142,26 +1142,26 @@ function CampaignPlansContent() {
                             <span className="font-heading font-bold text-sm text-[#191919] dark:text-[#F2F0F7]">
                               {item.title || (item.hook ? `Day ${item.day_number}: ${item.hook.slice(0, 45)}...` : `Day ${item.day_number}`)}
                             </span>
-                            <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase bg-[#F7F6F3] dark:bg-[#101014] text-[#6B6A65] dark:text-[#A3A0B0] border border-black/[0.08] dark:border-white/[0.08]">
+                            <span className="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold uppercase bg-[#F7F6F3] dark:bg-[#101014] text-[#6B6A65] dark:text-[#A3A0B0] border border-black/[0.08] dark:border-white/[0.08]">
                               {item.platform} • {item.deliverable_type}
                             </span>
                             {isInProduction ? (
-                              <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase bg-[#45B88A]/10 text-[#45B88A] border border-[#45B88A]/30">
+                              <span className="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold uppercase bg-[#45B88A]/10 text-[#45B88A] border border-[#45B88A]/30">
                                 In Production
                               </span>
                             ) : isRejected ? (
-                              <span className="px-2 py-0.5 rounded-md text-[10px] font-mono font-bold uppercase bg-[#E16F7B]/10 text-[#E16F7B] border border-[#E16F7B]/30">
+                              <span className="px-2 py-0.5 rounded-md text-[11px] font-mono font-bold uppercase bg-[#E16F7B]/10 text-[#E16F7B] border border-[#E16F7B]/30">
                                 Rejected
                               </span>
                             ) : null}
                             {item.hero_entity && (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-900 border border-amber-300 dark:bg-amber-500/10 dark:text-amber-300 dark:border-amber-500/30">
+                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-900 border border-amber-300 dark:bg-amber-500/10 dark:text-amber-300 dark:border-amber-500/30">
                                 <span>⭐ Hero:</span>
                                 <span>{item.hero_entity}</span>
                               </span>
                             )}
                             {(item as any).artifact_status === "stale" && (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-mono font-semibold bg-amber-100 text-amber-900 border border-amber-300 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/40">
+                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-amber-100 text-amber-900 border border-amber-300 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/40">
                                 Stale • Blueprint Updated
                               </span>
                             )}
@@ -1251,7 +1251,7 @@ function CampaignPlansContent() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
                       <div>
-                        <span className="font-mono uppercase text-[10px] tracking-wider text-[#6B6A65] dark:text-[#A3A0B0] block mb-1">
+                        <span className="font-mono uppercase text-[11px] tracking-wider text-[#6B6A65] dark:text-[#A3A0B0] block mb-1">
                           Hook & Opening Angle
                         </span>
                         <p className="font-semibold text-[#191919] dark:text-[#F2F0F7] text-sm">&ldquo;{item.hook}&rdquo;</p>
@@ -1262,7 +1262,7 @@ function CampaignPlansContent() {
 
                       <div>
                         <div className="flex items-center justify-between mb-1">
-                          <span className="font-mono uppercase text-[10px] tracking-wider text-[#6B6A65] dark:text-[#A3A0B0] block">
+                          <span className="font-mono uppercase text-[11px] tracking-wider text-[#6B6A65] dark:text-[#A3A0B0] block">
                             Caption & CTA
                           </span>
                           {(item.caption || (item.hashtags && item.hashtags.length > 0)) && (
@@ -1275,7 +1275,7 @@ function CampaignPlansContent() {
                                 const fullText = [item.caption, tags].filter(Boolean).join("\n\n");
                                 navigator.clipboard?.writeText(fullText);
                               }}
-                              className="inline-flex items-center gap-1 text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#F2F0F7] cursor-pointer"
+                              className="inline-flex items-center gap-1 text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#F2F0F7] cursor-pointer"
                             >
                               <Copy className="w-3 h-3" /> Copy Caption
                             </button>
@@ -1289,7 +1289,7 @@ function CampaignPlansContent() {
                             {item.hashtags.map((tag, tIdx) => (
                               <span
                                 key={tIdx}
-                                className="px-2 py-0.5 rounded-md bg-[#A78BFA]/10 border border-[#A78BFA]/20 text-[#A78BFA] font-mono text-[10px]"
+                                className="px-2 py-0.5 rounded-md bg-[#A78BFA]/10 border border-[#A78BFA]/20 text-[#A78BFA] font-mono text-[11px]"
                               >
                                 {tag.startsWith("#") ? tag : `#${tag}`}
                               </span>
@@ -1328,7 +1328,7 @@ function CampaignPlansContent() {
                             >
                               <div className="flex items-center justify-between font-bold text-[#191919] dark:text-[#F2F0F7]">
                                 <span className="font-mono text-xs">Scene {scene.scene_number}</span>
-                                <span className="font-mono text-[#6B6A65] dark:text-[#A3A0B0] text-[10px]">{scene.timestamp_range}</span>
+                                <span className="font-mono text-[#6B6A65] dark:text-[#A3A0B0] text-[11px]">{scene.timestamp_range}</span>
                               </div>
                               <p className="text-[#191919] dark:text-[#F2F0F7]">
                                 <strong className="text-[#6B6A65] dark:text-[#A3A0B0]">Visual:</strong> {scene.visual_action}
@@ -1344,7 +1344,7 @@ function CampaignPlansContent() {
                               {scene.hero_focus && scene.hero_focus.length > 0 && (
                                 <div className="flex flex-wrap gap-1 pt-1 border-t border-white/[0.04]">
                                   {scene.hero_focus.map((hf, hfIdx) => (
-                                    <span key={hfIdx} className="px-1.5 py-0.5 rounded text-[9px] font-semibold bg-amber-100 text-amber-900 border border-amber-300 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30">
+                                    <span key={hfIdx} className="px-1.5 py-0.5 rounded text-[11px] font-semibold bg-amber-100 text-amber-900 border border-amber-300 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30">
                                       ⭐ {hf}
                                     </span>
                                   ))}
@@ -1371,13 +1371,13 @@ function CampaignPlansContent() {
                             >
                               <div className="flex items-center justify-between font-bold text-[#191919] dark:text-[#F2F0F7]">
                                 <span className="font-mono text-xs">Slide {slide.slide_number}</span>
-                                <span className="text-[10px] uppercase px-1.5 py-0.5 rounded bg-[#EFEFED] dark:bg-[#20202A] text-[#6B6A65] dark:text-[#A3A0B0] border border-black/[0.08] dark:border-white/[0.08] font-mono font-semibold">
+                                <span className="text-[11px] uppercase px-1.5 py-0.5 rounded bg-[#EFEFED] dark:bg-[#20202A] text-[#6B6A65] dark:text-[#A3A0B0] border border-black/[0.08] dark:border-white/[0.08] font-mono font-semibold">
                                   {slide.slide_type}
                                 </span>
                               </div>
                               <p className="font-bold text-[#191919] dark:text-[#F2F0F7]">&ldquo;{slide.headline}&rdquo;</p>
                               <p className="text-[#6B6A65] dark:text-[#A3A0B0] leading-normal">{slide.body_copy}</p>
-                              <p className="text-[#69A9D8] text-[10px] font-mono">
+                              <p className="text-[#69A9D8] text-[11px] font-mono">
                                 <strong>Layout:</strong> {slide.visual_layout}
                               </p>
                             </div>

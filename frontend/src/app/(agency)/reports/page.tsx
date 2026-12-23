@@ -172,7 +172,7 @@ function EngagementTrendChart({ posts }: { posts: LiveMetaPostItem[] }) {
             Audience Engagement Velocity Over Time
           </h3>
         </div>
-        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-violet-500/10 text-violet-700 dark:text-[#A78BFA] border border-violet-500/25 dark:border-[#A78BFA]/30 font-bold">
+        <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-violet-500/10 text-violet-700 dark:text-[#A78BFA] border border-violet-500/25 dark:border-[#A78BFA]/30 font-bold">
           {dailyData.length} Active Days Tracked
         </span>
       </div>
@@ -256,12 +256,12 @@ function EngagementTrendChart({ posts }: { posts: LiveMetaPostItem[] }) {
               transform: "translate(-50%, -100%)",
             }}
           >
-            <div className="text-[10px] text-[#A78BFA] font-bold">{hoveredPoint.date}</div>
+            <div className="text-[11px] text-[#A78BFA] font-bold">{hoveredPoint.date}</div>
             <div className="text-[#191919] dark:text-[#F2F0F7] text-[11px] font-bold mt-0.5">
               ♥ {hoveredPoint.likes} Likes &bull; 💬 {hoveredPoint.comments} Comments
             </div>
             {hoveredPoint.sampleCaption && (
-              <div className="text-[9px] text-[#6B6A65] dark:text-[#A3A0B0] line-clamp-1 max-w-[160px] mt-0.5">
+              <div className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] line-clamp-1 max-w-[160px] mt-0.5">
                 &ldquo;{hoveredPoint.sampleCaption}&rdquo;
               </div>
             )}
@@ -295,7 +295,7 @@ function EngagementDonutChart({ likes, comments, shares }: { likes: number; comm
           <PieChart className="w-4 h-4 text-[#E16F7B]" />
           Interaction Mix
         </span>
-        <span className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] bg-[#F7F6F3] dark:bg-[#101014] px-2 py-0.5 rounded border border-black/[0.06] dark:border-white/[0.06]">
+        <span className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] bg-[#F7F6F3] dark:bg-[#101014] px-2 py-0.5 rounded border border-black/[0.06] dark:border-white/[0.06]">
           {likes + comments + shares} Total
         </span>
       </div>
@@ -399,7 +399,7 @@ function DayOfWeekEngagementChart({ posts }: { posts: LiveMetaPostItem[] }) {
           <CalendarDays className="w-4 h-4 text-[#E5AA58]" />
           Best Day to Publish
         </span>
-        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#E5AA58]/10 text-[#E5AA58] border border-[#E5AA58]/30 font-bold">
+        <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#E5AA58]/10 text-[#E5AA58] border border-[#E5AA58]/30 font-bold">
           {dayStats.peakDay
             ? `⭐ Peak: ${dayStats.peakDay} (${dayStats.peakCount} interactions)`
             : "No interactions yet"}
@@ -414,7 +414,7 @@ function DayOfWeekEngagementChart({ posts }: { posts: LiveMetaPostItem[] }) {
 
           return (
             <div key={day} className="flex flex-col items-center justify-end h-28 space-y-1.5 group">
-              <span className="text-[10px] font-bold text-[#6B6A65] dark:text-[#A3A0B0] group-hover:text-[#F2F0F7]">{count}</span>
+              <span className="text-[11px] font-bold text-[#6B6A65] dark:text-[#A3A0B0] group-hover:text-[#F2F0F7]">{count}</span>
               <div className="w-full bg-[#F7F6F3] dark:bg-[#101014] rounded-lg h-20 flex items-end p-1 border border-white/[0.04]">
                 <div
                   className={`w-full rounded transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-300 ${
@@ -427,7 +427,7 @@ function DayOfWeekEngagementChart({ posts }: { posts: LiveMetaPostItem[] }) {
                   style={{ height: `${heightPct}%` }}
                 />
               </div>
-              <span className={`text-[10px] ${isPeak ? "text-[#45B88A] font-bold" : "text-[#6B6A65] dark:text-[#A3A0B0]"}`}>{day}</span>
+              <span className={`text-[11px] ${isPeak ? "text-[#45B88A] font-bold" : "text-[#6B6A65] dark:text-[#A3A0B0]"}`}>{day}</span>
             </div>
           );
         })}
@@ -497,7 +497,7 @@ function FormatPerformanceComparison({ posts }: { posts: LiveMetaPostItem[] }) {
           <BarChart3 className="w-4 h-4 text-[#A78BFA]" />
           <span>Content Format Effectiveness</span>
         </h3>
-        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-[#45B88A]/10 text-[#45B88A] border border-[#45B88A]/30 font-bold">
+        <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#45B88A]/10 text-[#45B88A] border border-[#45B88A]/30 font-bold">
           Average Engagement / Post
         </span>
       </div>
@@ -507,15 +507,15 @@ function FormatPerformanceComparison({ posts }: { posts: LiveMetaPostItem[] }) {
           <div key={s.name} className="p-3.5 rounded-xl bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-[#191919] dark:text-[#F2F0F7]">{s.name}</span>
-              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0]">
+              <span className="text-[11px] font-mono px-1.5 py-0.2 rounded bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0]">
                 {s.count} posts
               </span>
             </div>
             <div className="flex items-baseline gap-1.5 font-mono">
               <span className="text-2xl font-bold text-[#191919] dark:text-[#F2F0F7]">{s.avg}</span>
-              <span className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0]">avg interactions</span>
+              <span className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0]">avg interactions</span>
             </div>
-            <div className="flex items-center gap-2 text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] pt-1 border-t border-white/[0.04]">
+            <div className="flex items-center gap-2 text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] pt-1 border-t border-white/[0.04]">
               <span className="text-[#E16F7B]">♥ {s.likes} likes</span>
               <span>&bull;</span>
               <span className="text-[#69A9D8]">💬 {s.comments} cmts</span>
@@ -573,7 +573,7 @@ function ItemizedFinancialReceipt({ report }: { report: MonthlyReport }) {
       <div className="overflow-x-auto">
         <table className="w-full text-left text-xs font-mono">
           <thead>
-            <tr className="border-b border-black/[0.06] dark:border-white/[0.06] text-[10px] uppercase tracking-wider text-[#6B6A65] dark:text-[#A3A0B0]">
+            <tr className="border-b border-black/[0.06] dark:border-white/[0.06] text-[11px] uppercase tracking-wider text-[#6B6A65] dark:text-[#A3A0B0]">
               <th className="pb-2">Value Component</th>
               <th className="pb-2">Source / Evidence</th>
               <th className="pb-2">Benchmark Valuation Rate</th>
@@ -634,22 +634,22 @@ function ItemizedFinancialReceipt({ report }: { report: MonthlyReport }) {
       {/* Agency Cost-to-Serve & Net Margin Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-black/[0.06] dark:border-white/[0.06] text-xs font-mono">
         <div className="p-3 rounded-xl bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.06] dark:border-white/[0.06]">
-          <span className="text-[10px] uppercase tracking-wider text-[#6B6A65] dark:text-[#A3A0B0] block">AI Production Cost (Period)</span>
+          <span className="text-[11px] uppercase tracking-wider text-[#6B6A65] dark:text-[#A3A0B0] block">AI Production Cost (Period)</span>
           <span className="text-sm font-bold text-[#191919] dark:text-[#F2F0F7] mt-0.5 block">
             {formatCurrency(roi.ai_production_cost_inr ?? 0, roi.currency)}
-            <span className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] font-normal ml-1.5">
+            <span className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] font-normal ml-1.5">
               (${(roi.ai_production_cost_usd ?? 0).toFixed(4)} · {(roi.ai_tokens_used ?? 0).toLocaleString()} tok)
             </span>
           </span>
         </div>
         <div className="p-3 rounded-xl bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.06] dark:border-white/[0.06]">
-          <span className="text-[10px] uppercase tracking-wider text-[#6B6A65] dark:text-[#A3A0B0] block">Cost Per Approved Asset</span>
+          <span className="text-[11px] uppercase tracking-wider text-[#6B6A65] dark:text-[#A3A0B0] block">Cost Per Approved Asset</span>
           <span className="text-sm font-bold text-[#191919] dark:text-[#F2F0F7] mt-0.5 block">
             {hasRetainer ? formatCurrency(roi.cost_per_approved_asset, roi.currency) : "—"}
           </span>
         </div>
         <div className="p-3 rounded-xl bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.06] dark:border-white/[0.06]">
-          <span className="text-[10px] uppercase tracking-wider text-[#6B6A65] dark:text-[#A3A0B0] block">Net Agency Margin (Retainer - AI)</span>
+          <span className="text-[11px] uppercase tracking-wider text-[#6B6A65] dark:text-[#A3A0B0] block">Net Agency Margin (Retainer - AI)</span>
           <span className="text-sm font-bold text-emerald-600 dark:text-[#45B88A] mt-0.5 block">
             {hasRetainer ? formatCurrency(roi.net_agency_margin_inr ?? roi.monthly_retainer_fee, roi.currency) : "—"}
           </span>
@@ -976,7 +976,7 @@ function ReportsContent() {
             <span className="text-white/[0.2]">/</span>
             <span className="text-[#A78BFA] font-medium">Performance & ROI Reports</span>
             <span className="text-white/[0.2]">/</span>
-            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#45B88A]/10 text-[#45B88A] border border-[#45B88A]/30 text-[10px] font-bold">
+            <span className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-[#45B88A]/10 text-[#45B88A] border border-[#45B88A]/30 text-[11px] font-bold">
               <span className="w-1.5 h-1.5 rounded-full bg-[#45B88A] animate-pulse" />
               Meta Live Graph API v22.0
             </span>
@@ -999,7 +999,7 @@ function ReportsContent() {
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loadingReport ? "animate-spin text-[#A78BFA]" : "text-[#6B6A65] dark:text-[#A3A0B0]"}`} />
             <span>Sync Meta</span>
-            <kbd className="hidden sm:inline-block px-1.5 py-0.2 rounded bg-white/[0.06] border border-black/[0.08] dark:border-white/[0.08] text-[9px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">R</kbd>
+            <kbd className="hidden sm:inline-block px-1.5 py-0.2 rounded bg-white/[0.06] border border-black/[0.08] dark:border-white/[0.08] text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">R</kbd>
           </button>
 
           <button
@@ -1024,7 +1024,7 @@ function ReportsContent() {
           >
             <Printer className="w-3.5 h-3.5" />
             <span>Export Executive PDF</span>
-            <kbd className="hidden sm:inline-block px-1.5 py-0.2 rounded bg-[#101014]/20 text-[9px] font-mono text-[#101014]">⌘P</kbd>
+            <kbd className="hidden sm:inline-block px-1.5 py-0.2 rounded bg-[#101014]/20 text-[11px] font-mono text-[#101014]">⌘P</kbd>
           </button>
         </div>
       </div>
@@ -1041,19 +1041,19 @@ function ReportsContent() {
             </div>
             <div className="grid grid-cols-4 gap-2.5">
               <div className="rounded-xl bg-black/[0.03] dark:bg-white/[0.03] p-2.5">
-                <div className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase">Published</div>
+                <div className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase">Published</div>
                 <div className="text-lg font-bold mt-0.5">{overview.execution.published_count}</div>
               </div>
               <div className="rounded-xl bg-black/[0.03] dark:bg-white/[0.03] p-2.5">
-                <div className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase">On-Time</div>
+                <div className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase">On-Time</div>
                 <div className="text-lg font-bold mt-0.5 text-[#45B88A]">{overview.execution.on_time_rate}%</div>
               </div>
               <div className="rounded-xl bg-black/[0.03] dark:bg-white/[0.03] p-2.5">
-                <div className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase">Revision</div>
+                <div className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase">Revision</div>
                 <div className="text-lg font-bold mt-0.5">{overview.execution.revision_rate}%</div>
               </div>
               <div className="rounded-xl bg-black/[0.03] dark:bg-white/[0.03] p-2.5">
-                <div className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase">Approval</div>
+                <div className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] uppercase">Approval</div>
                 <div className="text-lg font-bold mt-0.5">
                   {overview.execution.avg_approval_hours !== null ? `${overview.execution.avg_approval_hours}h` : "—"}
                 </div>
@@ -1111,7 +1111,7 @@ function ReportsContent() {
               <select
                 value={selectedClientId}
                 onChange={(e) => setSelectedClientId(e.target.value)}
-                className="text-xs font-medium text-[#191919] dark:text-[#F2F0F7] bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-violet-500/50 cursor-pointer transition-colors"
+                className="text-xs font-medium text-[#191919] dark:text-[#F2F0F7] bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-lg px-2.5 py-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-violet-500/50 cursor-pointer transition-colors"
               >
                 {clients.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -1133,7 +1133,7 @@ function ReportsContent() {
             <select
               value={selectedMonth}
               onChange={(e) => setSelectedMonth(parseInt(e.target.value))}
-              className="text-xs font-medium text-[#191919] dark:text-[#F2F0F7] bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-violet-500/50 cursor-pointer transition-colors"
+              className="text-xs font-medium text-[#191919] dark:text-[#F2F0F7] bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-lg px-2.5 py-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-violet-500/50 cursor-pointer transition-colors"
             >
               {MONTHS.map((m) => (
                 <option key={m.value} value={m.value}>
@@ -1146,7 +1146,7 @@ function ReportsContent() {
             <select
               value={selectedYear}
               onChange={(e) => setSelectedYear(parseInt(e.target.value))}
-              className="text-xs font-medium text-[#191919] dark:text-[#F2F0F7] bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-lg px-2.5 py-1.5 focus:outline-none focus:border-violet-500/50 cursor-pointer transition-colors"
+              className="text-xs font-medium text-[#191919] dark:text-[#F2F0F7] bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-lg px-2.5 py-1.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-violet-500/50 cursor-pointer transition-colors"
             >
               {years.map((y) => (
                 <option key={y} value={y}>
@@ -1165,7 +1165,7 @@ function ReportsContent() {
               href={`/clients/${selectedClientId}`}
               className="font-medium text-[#191919] dark:text-[#F2F0F7] hover:text-[#A78BFA] bg-[#F7F6F3] dark:bg-[#101014] hover:bg-[#20202A] px-2.5 py-1 rounded-lg border border-black/[0.08] dark:border-white/[0.08] inline-flex items-center gap-2 transition-colors group shadow-xs"
             >
-              <div className="w-5 h-5 rounded-md bg-[#A78BFA]/20 border border-[#A78BFA]/40 flex items-center justify-center text-[10px] font-mono font-bold text-[#A78BFA]">
+              <div className="w-5 h-5 rounded-md bg-[#A78BFA]/20 border border-[#A78BFA]/40 flex items-center justify-center text-[11px] font-mono font-bold text-[#A78BFA]">
                 {getClientInitials(selectedClient.business_name)}
               </div>
               <span className="font-semibold text-xs">{selectedClient.business_name}</span>
@@ -1282,7 +1282,7 @@ function ReportsContent() {
                   <div>
                     <h3 className="text-sm font-heading font-bold text-[#191919] dark:text-[#F2F0F7] tracking-tight flex items-center gap-2">
                       <span>Live Meta Social Accounts & Audience Telemetry</span>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded-md bg-[#45B88A]/10 text-[#45B88A] border border-[#45B88A]/30 font-bold">
+                      <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-[#45B88A]/10 text-[#45B88A] border border-[#45B88A]/30 font-bold">
                         Verified Graph API v22.0
                       </span>
                     </h3>
@@ -1346,15 +1346,15 @@ function ReportsContent() {
 
                     <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/[0.04] text-center font-mono">
                       <div className="p-2 rounded-lg bg-white dark:bg-[#17171E] border border-white/[0.04]">
-                        <span className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] block uppercase tracking-wider">Followers</span>
+                        <span className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] block uppercase tracking-wider">Followers</span>
                         <strong className="text-sm text-[#191919] dark:text-[#F2F0F7] mt-0.5 block">{report.instagram_profile.followers_count.toLocaleString()}</strong>
                       </div>
                       <div className="p-2 rounded-lg bg-white dark:bg-[#17171E] border border-white/[0.04]">
-                        <span className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] block uppercase tracking-wider">Following</span>
+                        <span className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] block uppercase tracking-wider">Following</span>
                         <strong className="text-sm text-[#191919] dark:text-[#F2F0F7] mt-0.5 block">{report.instagram_profile.follows_count.toLocaleString()}</strong>
                       </div>
                       <div className="p-2 rounded-lg bg-white dark:bg-[#17171E] border border-white/[0.04]">
-                        <span className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] block uppercase tracking-wider">Media</span>
+                        <span className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] block uppercase tracking-wider">Media</span>
                         <strong className="text-sm text-[#191919] dark:text-[#F2F0F7] mt-0.5 block">{report.instagram_profile.media_count.toLocaleString()}</strong>
                       </div>
                     </div>
@@ -1390,7 +1390,7 @@ function ReportsContent() {
                             <span className="w-1.5 h-1.5 rounded-full bg-[#45B88A] inline-block" />
                           </div>
                           <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0]">Facebook Official Page</p>
-                          <p className="text-[10px] font-mono text-[#A3A0B0]/80 mt-0.5">
+                          <p className="text-[11px] font-mono text-[#A3A0B0]/80 mt-0.5">
                             ID: {report.facebook_profile.id || "Connected"}
                           </p>
                         </div>
@@ -1411,15 +1411,15 @@ function ReportsContent() {
 
                     <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/[0.04] text-center font-mono">
                       <div className="p-2 rounded-lg bg-white dark:bg-[#17171E] border border-white/[0.04]">
-                        <span className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] block uppercase tracking-wider">Followers</span>
+                        <span className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] block uppercase tracking-wider">Followers</span>
                         <strong className="text-sm text-[#191919] dark:text-[#F2F0F7] mt-0.5 block">{report.facebook_profile.followers_count.toLocaleString()}</strong>
                       </div>
                       <div className="p-2 rounded-lg bg-white dark:bg-[#17171E] border border-white/[0.04]">
-                        <span className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] block uppercase tracking-wider">Page Fans</span>
+                        <span className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] block uppercase tracking-wider">Page Fans</span>
                         <strong className="text-sm text-[#191919] dark:text-[#F2F0F7] mt-0.5 block">{report.facebook_profile.fan_count.toLocaleString()}</strong>
                       </div>
                       <div className="p-2 rounded-lg bg-white dark:bg-[#17171E] border border-white/[0.04]">
-                        <span className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] block uppercase tracking-wider">Talking About</span>
+                        <span className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] block uppercase tracking-wider">Talking About</span>
                         <strong className="text-sm text-[#191919] dark:text-[#F2F0F7] mt-0.5 block">{report.facebook_profile.talking_about_count.toLocaleString()}</strong>
                       </div>
                     </div>
@@ -1550,7 +1550,7 @@ function ReportsContent() {
                 </p>
               </div>
 
-              <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold text-sky-600 dark:text-[#69A9D8] bg-[#69A9D8]/10 border border-[#69A9D8]/30 px-2.5 py-0.5 rounded-md w-fit">
+              <div className="flex items-center gap-1.5 text-[11px] font-mono font-bold text-sky-600 dark:text-[#69A9D8] bg-[#69A9D8]/10 border border-[#69A9D8]/30 px-2.5 py-0.5 rounded-md w-fit">
                 <TrendingUp className="w-3 h-3" />
                 <span>
                   {report.engagement_rate_metrics?.is_live_insights_verified
@@ -1593,7 +1593,7 @@ function ReportsContent() {
                 </div>
               </div>
 
-              <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold text-rose-600 dark:text-[#E16F7B] bg-[#E16F7B]/10 border border-[#E16F7B]/30 px-2.5 py-0.5 rounded-md w-fit">
+              <div className="flex items-center gap-1.5 text-[11px] font-mono font-bold text-rose-600 dark:text-[#E16F7B] bg-[#E16F7B]/10 border border-[#E16F7B]/30 px-2.5 py-0.5 rounded-md w-fit">
                 <Share2 className="w-3 h-3" />
                 <span>Verified Interactions</span>
               </div>
@@ -1620,12 +1620,12 @@ function ReportsContent() {
                 <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] mt-0.5 font-mono">
                   (Total Engagements &divide; Reach) &times; 100
                 </p>
-                <div className="text-[10px] font-mono text-[#6B6A65] dark:text-white/50 mt-0.5">
+                <div className="text-[11px] font-mono text-[#6B6A65] dark:text-white/50 mt-0.5">
                   ({report.engagement_rate_metrics?.total_engagements ?? (report.total_likes + report.total_comments)} &divide; {(report.engagement_rate_metrics?.total_reach ?? report.total_views).toLocaleString()} reach) &times; 100
                 </div>
               </div>
 
-              <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold text-emerald-600 dark:text-[#10B981] bg-[#10B981]/10 border border-[#10B981]/30 px-2.5 py-0.5 rounded-md w-fit">
+              <div className="flex items-center gap-1.5 text-[11px] font-mono font-bold text-emerald-600 dark:text-[#10B981] bg-[#10B981]/10 border border-[#10B981]/30 px-2.5 py-0.5 rounded-md w-fit">
                 <ArrowUpRight className="w-3 h-3" />
                 <span>
                   {report.engagement_rate_metrics?.is_live_insights_verified
@@ -1634,7 +1634,7 @@ function ReportsContent() {
                 </span>
               </div>
 
-              <div className="pt-2 border-t border-black/[0.06] dark:border-white/[0.06] grid grid-cols-2 gap-2 text-[10px] font-mono">
+              <div className="pt-2 border-t border-black/[0.06] dark:border-white/[0.06] grid grid-cols-2 gap-2 text-[11px] font-mono">
                 <div>
                   <span className="text-[#6B6A65] dark:text-[#A3A0B0] block">By Followers (ERF):</span>
                   <span className="text-[#191919] dark:text-[#F2F0F7] font-semibold">{report.engagement_rate_metrics?.erf_rate ?? 0}%</span>
@@ -1672,7 +1672,7 @@ function ReportsContent() {
                     }`}
                   >
                     <span>Live Meta Social Feed</span>
-                    <span className="px-1.5 py-0.2 rounded-full bg-[#45B88A]/20 text-[#45B88A] text-[10px] font-mono">
+                    <span className="px-1.5 py-0.2 rounded-full bg-[#45B88A]/20 text-[#45B88A] text-[11px] font-mono">
                       {report.live_meta_posts?.length || 0}
                     </span>
                   </button>
@@ -1688,7 +1688,7 @@ function ReportsContent() {
                     <Sparkles className="w-3.5 h-3.5 text-[#A78BFA]" />
                     <span>Historical Benchmarks &amp; Outliers</span>
                     {benchmarks && benchmarks.total_posts_analyzed > 0 && (
-                      <span className="px-1.5 py-0.2 rounded-full bg-[#A78BFA]/20 text-[#A78BFA] text-[10px] font-mono font-bold">
+                      <span className="px-1.5 py-0.2 rounded-full bg-[#A78BFA]/20 text-[#A78BFA] text-[11px] font-mono font-bold">
                         {benchmarks.total_posts_analyzed} Posts
                       </span>
                     )}
@@ -1769,7 +1769,7 @@ function ReportsContent() {
                     <select
                       value={sortBy}
                       onChange={(e) => setSortBy(e.target.value as any)}
-                      className="bg-transparent text-xs text-[#191919] dark:text-[#F2F0F7] font-mono focus:outline-none cursor-pointer"
+                      className="bg-transparent text-xs text-[#191919] dark:text-[#F2F0F7] font-mono focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 cursor-pointer"
                     >
                       <option value="views" className="bg-white dark:bg-[#17171E] text-[#191919] dark:text-white">By Views</option>
                       <option value="likes" className="bg-white dark:bg-[#17171E] text-[#191919] dark:text-white">By Likes</option>
@@ -1844,7 +1844,7 @@ function ReportsContent() {
                             </Link>
                             <div className="flex flex-wrap items-center gap-2 pt-1 text-[11px]">
                               <span
-                                className={`font-mono font-bold uppercase text-[10px] tracking-wider px-2 py-0.5 rounded-md border ${
+                                className={`font-mono font-bold uppercase text-[11px] tracking-wider px-2 py-0.5 rounded-md border ${
                                   isInstagram
                                     ? "bg-[#E16F7B]/10 text-[#E16F7B] border-[#E16F7B]/30"
                                     : isFacebook
@@ -1854,10 +1854,10 @@ function ReportsContent() {
                               >
                                 {item.platform}
                               </span>
-                              <span className="capitalize text-[#37352F] font-medium bg-[#EFEFED] border border-black/[0.08] dark:text-[#A3A0B0] dark:bg-[#101014] dark:border-white/[0.08] px-2 py-0.5 rounded-md font-mono text-[10px]">
+                              <span className="capitalize text-[#37352F] font-medium bg-[#EFEFED] border border-black/[0.08] dark:text-[#A3A0B0] dark:bg-[#101014] dark:border-white/[0.08] px-2 py-0.5 rounded-md font-mono text-[11px]">
                                 {item.deliverable_type}
                               </span>
-                              <span className="text-[#6B6A65] dark:text-[#A3A0B0] font-mono text-[10px]">
+                              <span className="text-[#6B6A65] dark:text-[#A3A0B0] font-mono text-[11px]">
                                 Engagement: <strong className="text-[#2383E2] dark:text-[#A78BFA]">{postEngagementRate}%</strong>
                               </span>
                             </div>
@@ -1871,7 +1871,7 @@ function ReportsContent() {
                               <Eye className="w-3.5 h-3.5 text-[#0B6E99] dark:text-[#69A9D8]" />
                               <span>{item.views_count.toLocaleString()}</span>
                             </div>
-                            <span className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] font-medium">Views</span>
+                            <span className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] font-medium">Views</span>
                           </div>
 
                           <div className="text-right">
@@ -1879,7 +1879,7 @@ function ReportsContent() {
                               <Heart className="w-3.5 h-3.5 text-[#E16F7B]" />
                               <span>{item.likes_count.toLocaleString()}</span>
                             </div>
-                            <span className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] font-medium">Likes</span>
+                            <span className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] font-medium">Likes</span>
                           </div>
 
                           <div className="text-right">
@@ -1887,7 +1887,7 @@ function ReportsContent() {
                               <MessageCircle className="w-3.5 h-3.5 text-[#0B6E99] dark:text-[#69A9D8]" />
                               <span>{item.comments_count.toLocaleString()}</span>
                             </div>
-                            <span className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] font-medium">Comments</span>
+                            <span className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] font-medium">Comments</span>
                           </div>
 
                           {/* Action buttons */}
@@ -1962,7 +1962,7 @@ function ReportsContent() {
                               ) : (
                                 <ImageIcon className="w-8 h-8 text-[#69A9D8] mx-auto opacity-40" />
                               )}
-                              <span className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] block mt-1">
+                              <span className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] block mt-1">
                                 {post.media_type || "Post"}
                               </span>
                             </div>
@@ -1971,7 +1971,7 @@ function ReportsContent() {
                           {/* Platform badge */}
                           <div className="absolute top-2.5 left-2.5">
                             <span
-                              className={`text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border ${
+                              className={`text-[11px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-md border ${
                                 isInstagram
                                   ? "bg-[#E16F7B] text-white border-[#E16F7B]/50 shadow-xs"
                                   : isFacebook
@@ -1986,7 +1986,7 @@ function ReportsContent() {
                           {/* Match badge */}
                           {post.is_deliverable_match && (
                             <div className="absolute top-2.5 right-2.5">
-                              <span className="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-[#45B88A] text-[#101014] shadow-xs inline-flex items-center gap-1">
+                              <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-md bg-[#45B88A] text-[#101014] shadow-xs inline-flex items-center gap-1">
                                 <CheckCheck className="w-3 h-3" />
                                 Breiva Asset
                               </span>
@@ -2062,7 +2062,7 @@ function ReportsContent() {
                     <div className="text-xl font-bold font-heading text-[#191919] dark:text-[#F2F0F7] mt-1">
                       {benchmarks?.total_posts_analyzed || 0}
                     </div>
-                    <div className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] mt-0.5">
+                    <div className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] mt-0.5">
                       {benchmarks?.date_range_days ? `${benchmarks.date_range_days}-day historical depth` : "Lifetime connected feed"}
                     </div>
                   </div>
@@ -2072,7 +2072,7 @@ function ReportsContent() {
                     <div className="text-xl font-bold font-heading text-[#45B88A] mt-1">
                       {benchmarks?.baseline_engagement_rate ? `${benchmarks.baseline_engagement_rate}%` : "0.0%"}
                     </div>
-                    <div className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] mt-0.5">Average across all past posts</div>
+                    <div className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] mt-0.5">Average across all past posts</div>
                   </div>
 
                   <div className="p-4 rounded-xl bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08]">
@@ -2080,7 +2080,7 @@ function ReportsContent() {
                     <div className="text-xl font-bold font-heading text-[#A78BFA] mt-1">
                       {benchmarks?.dominant_winning_format || "REEL"}
                     </div>
-                    <div className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] mt-0.5">Highest engagement delivery</div>
+                    <div className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] mt-0.5">Highest engagement delivery</div>
                   </div>
 
                   <div className="p-4 rounded-xl bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08]">
@@ -2088,7 +2088,7 @@ function ReportsContent() {
                     <div className="text-xl font-bold font-heading text-[#E5AA58] mt-1">
                       {benchmarks?.outlier_multiplier_ceiling ? `${benchmarks.outlier_multiplier_ceiling}x` : "1.0x"}
                     </div>
-                    <div className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0] mt-0.5">Above baseline performance</div>
+                    <div className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] mt-0.5">Above baseline performance</div>
                   </div>
                 </div>
 
@@ -2123,21 +2123,21 @@ function ReportsContent() {
                           <div className="space-y-2.5">
                             <div className="flex items-center justify-between gap-2">
                               <div className="flex items-center gap-2">
-                                <span className="px-2 py-0.5 rounded text-[10px] font-mono uppercase font-bold bg-[#A78BFA]/15 text-[#A78BFA] border border-[#A78BFA]/30">
+                                <span className="px-2 py-0.5 rounded text-[11px] font-mono uppercase font-bold bg-[#A78BFA]/15 text-[#A78BFA] border border-[#A78BFA]/30">
                                   {outlier.deliverable_format}
                                 </span>
-                                <span className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] capitalize">
+                                <span className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] capitalize">
                                   {outlier.platform}
                                 </span>
                               </div>
-                              <span className="px-2 py-0.5 rounded-full text-[10px] font-bold font-mono bg-[#E5AA58]/20 text-[#E5AA58] border border-[#E5AA58]/40 shadow-xs">
+                              <span className="px-2 py-0.5 rounded-full text-[11px] font-bold font-mono bg-[#E5AA58]/20 text-[#E5AA58] border border-[#E5AA58]/40 shadow-xs">
                                 🔥 {outlier.outlier_multiplier}x Baseline
                               </span>
                             </div>
 
                             {/* Hook & Archetype Badge */}
                             <div className="p-3 rounded-lg bg-white dark:bg-[#17171E] border border-black/[0.06] dark:border-white/[0.06] space-y-1.5">
-                              <div className="flex items-center gap-1.5 text-[10px] font-mono text-[#A78BFA]">
+                              <div className="flex items-center gap-1.5 text-[11px] font-mono text-[#A78BFA]">
                                 <Sparkles className="w-3 h-3 text-[#A78BFA]" />
                                 <span className="font-semibold">{outlier.hook_archetype}</span>
                               </div>
@@ -2178,7 +2178,7 @@ function ReportsContent() {
                                 href={outlier.permalink}
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                className="text-[10px] text-[#A78BFA] hover:underline flex items-center gap-1"
+                                className="text-[11px] text-[#A78BFA] hover:underline flex items-center gap-1"
                               >
                                 View Post <ExternalLink className="w-2.5 h-2.5" />
                               </a>
@@ -2199,7 +2199,7 @@ function ReportsContent() {
                     </h4>
                     <div className="overflow-x-auto rounded-xl border border-black/[0.08] dark:border-white/[0.08] bg-[#F7F6F3] dark:bg-[#101014]">
                       <table className="w-full text-left text-xs font-mono">
-                        <thead className="bg-white dark:bg-[#17171E] border-b border-black/[0.08] dark:border-white/[0.08] text-[#6B6A65] dark:text-[#A3A0B0] uppercase text-[10px]">
+                        <thead className="bg-white dark:bg-[#17171E] border-b border-black/[0.08] dark:border-white/[0.08] text-[#6B6A65] dark:text-[#A3A0B0] uppercase text-[11px]">
                           <tr>
                             <th className="p-3">Format</th>
                             <th className="p-3">Sample Volume</th>
@@ -2215,7 +2215,7 @@ function ReportsContent() {
                               <td className="p-3 font-bold text-[#191919] dark:text-[#F2F0F7] flex items-center gap-2">
                                 <span className="uppercase">{fmt.deliverable_format}</span>
                                 {fmt.is_dominant_format && (
-                                  <span className="px-1.5 py-0.2 bg-[#A78BFA]/20 text-[#A78BFA] text-[9px] rounded font-mono font-bold">
+                                  <span className="px-1.5 py-0.2 bg-[#A78BFA]/20 text-[#A78BFA] text-[11px] rounded font-mono font-bold">
                                     Winning Format
                                   </span>
                                 )}
