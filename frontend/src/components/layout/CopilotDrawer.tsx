@@ -258,7 +258,7 @@ export function CopilotDrawer() {
           <span className="absolute -top-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-400 ring-2 ring-[#191919] dark:ring-[#A78BFA]" />
         </span>
         <span className="hidden sm:inline">Ask Copilot</span>
-        <kbd className="hidden md:inline-block px-1.5 py-0.2 rounded text-[11px] font-mono bg-white/20 text-white border border-white/25 dark:bg-[#101014]/20 dark:text-[#101014] dark:border-[#101014]/25">⌘J</kbd>
+        <kbd className="hidden md:inline-block px-1.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-white text-[#111114] border border-black/15 dark:bg-[#101014] dark:text-[#F2F0F7] dark:border-white/20">⌘J</kbd>
       </button>
     );
   }

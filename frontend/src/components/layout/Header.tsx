@@ -512,7 +512,7 @@ export function Header() {
         >
           <Sparkles className="w-3.5 h-3.5 text-[#A78BFA] dark:text-[#101014]" />
           <span className="hidden sm:inline">Ask Copilot</span>
-          <kbd className="hidden xl:inline-block px-1 py-0.2 rounded text-[11px] font-mono bg-white/20 text-white border border-white/25 dark:bg-[#101014]/20 dark:text-[#101014] dark:border-[#101014]/25">⌘J</kbd>
+          <kbd className="hidden xl:inline-block px-1.5 py-0.5 rounded text-[11px] font-mono font-semibold bg-white text-[#111114] border border-black/15 dark:bg-[#101014] dark:text-[#F2F0F7] dark:border-white/20">⌘J</kbd>
         </button>
         {/* Period Selector ("This Month") */}
         <div ref={periodRef} className="relative">

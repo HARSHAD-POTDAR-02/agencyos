@@ -354,7 +354,7 @@ export default function TeamManagementPage() {
           >
             <UserPlus className="w-3.5 h-3.5" />
             <span>Add Specialist</span>
-            <kbd className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-white/20 text-white border border-white/25 dark:bg-[#101014]/15 dark:text-[#101014] dark:border-[#101014]/25">C</kbd>
+            <kbd className="text-[11px] font-mono font-semibold px-1.5 py-0.5 rounded bg-white text-[#111114] border border-black/15 dark:bg-[#101014] dark:text-[#F2F0F7] dark:border-white/20">C</kbd>
           </button>
         )}
       </div>
