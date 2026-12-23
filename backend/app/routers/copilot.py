@@ -20,6 +20,7 @@ from app.models.user import Membership, User
 from app.models.campaign import Campaign
 from app.models.client import Client, ClientStatus
 from app.models.contract import Contract
+from app.models.copilot_memory import CopilotThread, CopilotThreadMessage
 from app.models.deliverable import Deliverable, DeliverableStatus
 from app.models.client_social_account import ClientSocialAccount
 from app.models.task import Task, TaskPriority, TaskStatus
@@ -166,13 +167,40 @@ class CopilotPendingAction(BaseModel):
     payload: dict[str, Any] = Field(default_factory=dict)
 
 
+class CopilotActiveSubject(BaseModel):
+    entity_type: Literal["client", "task", "campaign", "deliverable"]
+    entity_id: str
+    label: str
+
+
+class CopilotThreadMessageOut(BaseModel):
+    id: str
+    role: Literal["user", "assistant"]
+    content: str
+    links: list[CopilotLink] = Field(default_factory=list)
+    pending_actions: list[CopilotPendingAction] = Field(default_factory=list)
+    created_at: str | None = None
+
+
+class CopilotThreadResponse(BaseModel):
+    thread_id: str | None = None
+    active_subject: CopilotActiveSubject | None = None
+    messages: list[CopilotThreadMessageOut] = Field(default_factory=list)
+
+
 class CopilotChatRequest(BaseModel):
     messages: list[CopilotMessage] = Field(min_length=1)
+    thread_id: uuid.UUID | None = None
     current_path: str | None = None
     client_id: uuid.UUID | None = None
+    task_id: uuid.UUID | None = None
+    campaign_id: uuid.UUID | None = None
+    deliverable_id: uuid.UUID | None = None
 
 
 class CopilotChatResponse(BaseModel):
+    thread_id: str | None = None
+    active_subject: CopilotActiveSubject | None = None
     reply: str
     links: list[CopilotLink] = Field(default_factory=list)
     pending_actions: list[CopilotPendingAction] = Field(default_factory=list)
@@ -184,6 +212,10 @@ class CopilotLLMOutput(BaseModel):
     pending_actions: list[CopilotPendingAction] = Field(
         default_factory=list,
         description="Structured mutation cards awaiting explicit human confirmation. Never pretend they already ran.",
+    )
+    active_subject: CopilotActiveSubject | None = Field(
+        default=None,
+        description="The specific client, task, campaign, or deliverable this turn is focused on (for follow-up memory).",
     )
 
 
@@ -323,6 +355,220 @@ async def _build_workspace_snapshot(
     }
 
 
+async def _get_or_create_active_thread(
+    agency_id: uuid.UUID,
+    user_id: uuid.UUID,
+    db: AsyncSession,
+    requested_thread_id: uuid.UUID | None = None,
+) -> CopilotThread:
+    thread: CopilotThread | None = None
+    if requested_thread_id is not None:
+        candidate = await db.get(CopilotThread, requested_thread_id)
+        if candidate and candidate.agency_id == agency_id and candidate.user_id == user_id and candidate.is_active:
+            thread = candidate
+    if thread is None:
+        res = await db.execute(
+            select(CopilotThread)
+            .where(
+                CopilotThread.agency_id == agency_id,
+                CopilotThread.user_id == user_id,
+                CopilotThread.is_active.is_(True),
+            )
+            .order_by(CopilotThread.updated_at.desc())
+            .limit(1)
+        )
+        thread = res.scalars().first()
+    if thread is None:
+        thread = CopilotThread(agency_id=agency_id, user_id=user_id, is_active=True)
+        db.add(thread)
+        await db.flush()
+    return thread
+
+
+def _subject_from_thread(thread: CopilotThread | None) -> CopilotActiveSubject | None:
+    if not thread or not thread.active_entity_type or not thread.active_entity_id:
+        return None
+    if thread.active_entity_type not in ("client", "task", "campaign", "deliverable"):
+        return None
+    return CopilotActiveSubject(
+        entity_type=thread.active_entity_type,  # type: ignore[arg-type]
+        entity_id=thread.active_entity_id,
+        label=thread.active_entity_label or thread.active_entity_id,
+    )
+
+
+async def _load_focused_entity(
+    agency_id: uuid.UUID,
+    membership: Membership,
+    db: AsyncSession,
+    payload: CopilotChatRequest,
+    thread: CopilotThread | None,
+) -> tuple[dict[str, Any] | None, CopilotActiveSubject | None]:
+    """Load exact DB details for the item currently open on screen or remembered from the previous turn."""
+    is_mgr = _is_manager(membership)
+    # 1. Explicit page-level task_id
+    if payload.task_id:
+        task = await db.get(Task, payload.task_id)
+        if task and task.agency_id == agency_id and (is_mgr or task.assignee_id == membership.user_id):
+            return (
+                {
+                    "entity_type": "task",
+                    "id": str(task.id),
+                    "title": task.title,
+                    "status": task.status.value if hasattr(task.status, "value") else str(task.status),
+                    "priority": task.priority.value if hasattr(task.priority, "value") else str(task.priority),
+                    "task_type": task.task_type or "general",
+                    "due_date": task.due_date.isoformat() if task.due_date else None,
+                    "assignee_id": str(task.assignee_id) if task.assignee_id else None,
+                    "client_id": str(task.client_id) if task.client_id else None,
+                    "notes": (task.notes or "")[:500] or None,
+                },
+                CopilotActiveSubject(entity_type="task", entity_id=str(task.id), label=task.title),
+            )
+    # 2. Explicit page-level deliverable_id
+    if payload.deliverable_id and is_mgr:
+        d = await db.get(Deliverable, payload.deliverable_id)
+        if d:
+            camp = await db.get(Campaign, d.campaign_id)
+            if camp:
+                cl = await db.get(Client, camp.client_id)
+                if cl and cl.agency_id == agency_id:
+                    return (
+                        {
+                            "entity_type": "deliverable",
+                            "id": str(d.id),
+                            "title": d.title,
+                            "status": d.status.value if hasattr(d.status, "value") else str(d.status),
+                            "platform": d.platform,
+                            "campaign_id": str(camp.id),
+                            "client_id": str(cl.id),
+                            "client_name": cl.business_name,
+                        },
+                        CopilotActiveSubject(entity_type="deliverable", entity_id=str(d.id), label=d.title),
+                    )
+    # 3. Explicit page-level campaign_id
+    if payload.campaign_id and is_mgr:
+        camp = await db.get(Campaign, payload.campaign_id)
+        if camp:
+            cl = await db.get(Client, camp.client_id)
+            if cl and cl.agency_id == agency_id:
+                return (
+                    {
+                        "entity_type": "campaign",
+                        "id": str(camp.id),
+                        "title": camp.title,
+                        "status": camp.status.value if hasattr(camp.status, "value") else str(camp.status),
+                        "client_id": str(cl.id),
+                        "client_name": cl.business_name,
+                    },
+                    CopilotActiveSubject(entity_type="campaign", entity_id=str(camp.id), label=camp.title),
+                )
+    # 4. Explicit page-level client_id
+    if payload.client_id:
+        cl = await db.get(Client, payload.client_id)
+        if cl and cl.agency_id == agency_id:
+            ct_res = await db.execute(select(Contract).where(Contract.client_id == cl.id).limit(1))
+            has_contract = ct_res.scalars().first() is not None
+            soc_res = await db.execute(
+                select(ClientSocialAccount).where(ClientSocialAccount.client_id == cl.id).limit(1)
+            )
+            has_social = soc_res.scalars().first() is not None
+            return (
+                {
+                    "entity_type": "client",
+                    "id": str(cl.id),
+                    "name": cl.business_name,
+                    "industry": cl.industry or "Unspecified",
+                    "status": cl.status.value if hasattr(cl.status, "value") else str(cl.status),
+                    "has_contract": has_contract,
+                    "has_meta_social": has_social,
+                },
+                CopilotActiveSubject(entity_type="client", entity_id=str(cl.id), label=cl.business_name),
+            )
+    # 5. Fall back to the thread's remembered active subject across turns
+    remembered = _subject_from_thread(thread)
+    if remembered:
+        return (
+            {
+                "entity_type": remembered.entity_type,
+                "id": remembered.entity_id,
+                "label": remembered.label,
+                "source": "remembered_from_previous_turn",
+            },
+            remembered,
+        )
+    return None, None
+
+
+@router.get("/thread", response_model=CopilotThreadResponse)
+async def get_copilot_thread(
+    agency_id: uuid.UUID,
+    membership: Membership = Depends(require_agency_member),
+    db: AsyncSession = Depends(get_db),
+) -> CopilotThreadResponse:
+    """Return the caller's active persistent Copilot thread and recent messages."""
+    res = await db.execute(
+        select(CopilotThread)
+        .where(
+            CopilotThread.agency_id == agency_id,
+            CopilotThread.user_id == membership.user_id,
+            CopilotThread.is_active.is_(True),
+        )
+        .order_by(CopilotThread.updated_at.desc())
+        .limit(1)
+    )
+    thread = res.scalars().first()
+    if not thread:
+        return CopilotThreadResponse()
+
+    msg_res = await db.execute(
+        select(CopilotThreadMessage)
+        .where(CopilotThreadMessage.thread_id == thread.id)
+        .order_by(CopilotThreadMessage.created_at.desc())
+        .limit(40)
+    )
+    msgs = list(reversed(msg_res.scalars().all()))
+    return CopilotThreadResponse(
+        thread_id=str(thread.id),
+        active_subject=_subject_from_thread(thread),
+        messages=[
+            CopilotThreadMessageOut(
+                id=str(m.id),
+                role="user" if m.role == "user" else "assistant",
+                content=m.content,
+                links=[CopilotLink(**lnk) for lnk in (m.links_json or []) if isinstance(lnk, dict)],
+                pending_actions=[
+                    CopilotPendingAction(**act)
+                    for act in (m.pending_actions_json or [])
+                    if isinstance(act, dict)
+                ],
+                created_at=m.created_at.isoformat() if m.created_at else None,
+            )
+            for m in msgs
+        ],
+    )
+
+
+@router.delete("/thread")
+async def reset_copilot_thread(
+    agency_id: uuid.UUID,
+    membership: Membership = Depends(require_agency_member),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, bool]:
+    """Archive the caller's active Copilot thread so the next message starts fresh."""
+    res = await db.execute(
+        select(CopilotThread).where(
+            CopilotThread.agency_id == agency_id,
+            CopilotThread.user_id == membership.user_id,
+            CopilotThread.is_active.is_(True),
+        )
+    )
+    for t in res.scalars().all():
+        t.is_active = False
+    await db.commit()
+    return {"reset": True}
+
+
 @router.post("/chat", response_model=CopilotChatResponse)
 async def copilot_chat(
     agency_id: uuid.UUID,
@@ -330,9 +576,32 @@ async def copilot_chat(
     membership: Membership = Depends(require_agency_member),
     db: AsyncSession = Depends(get_db),
 ) -> CopilotChatResponse:
-    """Read workspace snapshot and propose safe, RBAC-scoped answers & confirmation cards."""
+    """Read workspace snapshot + persistent memory + focused entity and propose safe confirmation cards."""
     snapshot = await _build_workspace_snapshot(agency_id, membership, db)
     is_mgr = bool(snapshot["is_manager_or_owner"])
+
+    thread = await _get_or_create_active_thread(
+        agency_id=agency_id,
+        user_id=membership.user_id,
+        db=db,
+        requested_thread_id=payload.thread_id,
+    )
+    focused_entity, active_subject = await _load_focused_entity(
+        agency_id=agency_id,
+        membership=membership,
+        db=db,
+        payload=payload,
+        thread=thread,
+    )
+
+    # Load prior persisted messages for real cross-refresh memory
+    hist_res = await db.execute(
+        select(CopilotThreadMessage)
+        .where(CopilotThreadMessage.thread_id == thread.id)
+        .order_by(CopilotThreadMessage.created_at.desc())
+        .limit(8)
+    )
+    persisted_history = list(reversed(hist_res.scalars().all()))
 
     allowed_actions_doc = (
         "- create_client: payload {business_name, industry?, website?}\n"
@@ -350,7 +619,11 @@ async def copilot_chat(
     )
 
     page_guide = _describe_current_page(payload.current_path)
-    focus_context = f"\nCURRENTLY VIEWED CLIENT ID: {payload.client_id}" if payload.client_id else ""
+    focus_context = (
+        f"\nFOCUSED ENTITY (what 'this'/'it' refers to right now):\n{focused_entity}"
+        if focused_entity
+        else ""
+    )
     date_ref = snapshot["date_reference"]
     latest_user_text = ""
     for msg in reversed(payload.messages):
@@ -361,20 +634,22 @@ async def copilot_chat(
     system_prompt = (
         "You are Breiva Copilot, a concise, practical AI operations assistant for a marketing agency.\n"
         "RULES:\n"
-        "1. Answer ONLY the LATEST user message directly using ONLY the live workspace snapshot JSON below. "
+        "1. Answer ONLY the LATEST user message directly using ONLY the live workspace snapshot JSON and focused entity below. "
         "Earlier messages are context only — NEVER repeat an answer to a previous question.\n"
-        "2. Never invent clients, tasks, counts, or analytics metrics (e.g., Instagram views, reach, engagement). "
+        "2. MEMORY & PRONOUNS: If the user says 'this', 'it', 'that task', or 'that client', resolve it using FOCUSED ENTITY below "
+        "or the most recently discussed entity in conversation history. Set `active_subject` to the entity you are working on.\n"
+        "3. Never invent clients, tasks, counts, or analytics metrics (e.g., Instagram views, reach, engagement). "
         "If asked for unavailable metrics or publishing, state clearly that Copilot cannot read/run that yet and link to `/reports` or `/approvals`.\n"
-        "3. DATES: Always copy exact YYYY-MM-DD dates from `date_reference` in the snapshot "
+        "4. DATES: Always copy exact YYYY-MM-DD dates from `date_reference` in the snapshot "
         f"(today={date_ref['today']} [{date_ref['today_weekday']}], tomorrow={date_ref['tomorrow']}, "
         f"next_monday={date_ref['next_monday']}, next_friday={date_ref['next_friday']}). Never guess weekday math.\n"
-        "4. FORMAT CLEANLY using real Markdown:\n"
+        "5. FORMAT CLEANLY using real Markdown:\n"
         "   - Use a brief bold heading (e.g. `**Pending Approvals (2)**`)\n"
         "   - Put each item on its own line starting with `- ` (never merge bullets into one paragraph)\n"
         "   - For step-by-step instructions, put each step on its own line (`1. ...`, `2. ...`)\n"
         "   - Add a blank line between sections\n"
         "   - Do NOT write raw `Link: /tasks` inside `reply`; put routes inside the `links` array instead.\n"
-        "5. MUTATIONS & PERMISSIONS:\n"
+        "6. MUTATIONS & PERMISSIONS:\n"
         "   - For ANY requested mutation (create_client, create_task, assign_task, reschedule_task, update_task_status, undo_task_approval, delete_task, generate_task_metadata), "
         "ALWAYS emit a `pending_actions` card so the human can click **Confirm** or **Cancel**.\n"
         "   - NEVER say the action already ran (do NOT start with 'Created', 'Rescheduled', 'Deleted', 'Updated', 'Assigned', 'Generated'). "
@@ -382,10 +657,10 @@ async def copilot_chat(
         "   - Owners and Managers ARE fully authorized to emit ALL 8 allowed actions — NEVER refuse `create_client`, `delete_task`, or `generate_task_metadata` for an Owner or Manager.\n"
         "   - Mark `delete_task` as `tier: 'tier2'`. All other actions are `tier: 'tier1'`.\n"
         "   - If the caller is a specialist (non-manager), politely refuse manager-only actions.\n"
-        "6. NON-AUTOMATED FLOWS: For flows without a tool (Meta OAuth, editing a contract, uploading from Google Drive, exporting Pitch Deck PDF), "
+        "7. NON-AUTOMATED FLOWS: For flows without a tool (Meta OAuth, editing a contract, uploading from Google Drive, exporting Pitch Deck PDF), "
         "give clear numbered steps tailored to the CURRENT PAGE GUIDE below and include the right link.\n"
-        "7. Provide 0-3 accurate internal `links` (valid routes: /dashboard, /clients, /clients/{id}, /campaigns, /campaign-plans, /tasks, /tasks/{id}, /approvals, /calendar, /reports, /team, /settings).\n"
-        "8. Use exact UUIDs from the snapshot inside `payload`.\n\n"
+        "8. Provide 0-3 accurate internal `links` (valid routes: /dashboard, /clients, /clients/{id}, /campaigns, /campaign-plans, /tasks, /tasks/{id}, /approvals, /calendar, /reports, /team, /settings).\n"
+        "9. Use exact UUIDs from the snapshot inside `payload`.\n\n"
         f"CURRENT PAGE GUIDE:\n{page_guide}{focus_context}\n\n"
         f"ALLOWED ACTIONS FOR CALLER ROLE ({snapshot['caller_role']}):\n{allowed_actions_doc}\n"
         f"LIVE WORKSPACE SNAPSHOT:\n{snapshot}\n\n"
@@ -393,11 +668,20 @@ async def copilot_chat(
     )
 
     llm_messages: list[Any] = [SystemMessage(content=system_prompt)]
-    for m in payload.messages[-6:]:
-        if m.role == "user":
-            llm_messages.append(HumanMessage(content=m.content))
-        else:
-            llm_messages.append(AIMessage(content=m.content))
+    if persisted_history:
+        for hm in persisted_history[-6:]:
+            if hm.role == "user":
+                llm_messages.append(HumanMessage(content=hm.content))
+            else:
+                llm_messages.append(AIMessage(content=hm.content))
+        if latest_user_text:
+            llm_messages.append(HumanMessage(content=latest_user_text))
+    else:
+        for m in payload.messages[-6:]:
+            if m.role == "user":
+                llm_messages.append(HumanMessage(content=m.content))
+            else:
+                llm_messages.append(AIMessage(content=m.content))
 
     try:
         output = await invoke_structured_llm(
@@ -423,10 +707,53 @@ async def copilot_chat(
         act.tier = "tier2" if act.action_type in HIGH_RISK_ACTIONS else "tier1"
         safe_actions.append(act)
 
+    clean_reply = _sanitize_copilot_reply(output.reply, has_pending_actions=bool(safe_actions))
+    clean_links = (output.links or [])[:3]
+    final_actions = safe_actions[:4]
+
+    # Resolve & persist active subject for next turn
+    next_subject = output.active_subject or active_subject
+    if not next_subject and final_actions:
+        p0 = final_actions[0].payload or {}
+        if p0.get("task_id"):
+            next_subject = CopilotActiveSubject(
+                entity_type="task",
+                entity_id=str(p0["task_id"]),
+                label=final_actions[0].title,
+            )
+        elif p0.get("client_id"):
+            next_subject = CopilotActiveSubject(
+                entity_type="client",
+                entity_id=str(p0["client_id"]),
+                label=final_actions[0].title,
+            )
+
+    if next_subject:
+        thread.active_entity_type = next_subject.entity_type
+        thread.active_entity_id = next_subject.entity_id
+        thread.active_entity_label = next_subject.label[:255]
+    if not thread.title and latest_user_text:
+        thread.title = latest_user_text[:120]
+
+    if latest_user_text:
+        db.add(CopilotThreadMessage(thread_id=thread.id, role="user", content=latest_user_text))
+    db.add(
+        CopilotThreadMessage(
+            thread_id=thread.id,
+            role="assistant",
+            content=clean_reply,
+            links_json=[lnk.model_dump() for lnk in clean_links],
+            pending_actions_json=[act.model_dump() for act in final_actions],
+        )
+    )
+    await db.commit()
+
     return CopilotChatResponse(
-        reply=_sanitize_copilot_reply(output.reply, has_pending_actions=bool(safe_actions)),
-        links=(output.links or [])[:3],
-        pending_actions=safe_actions[:4],
+        thread_id=str(thread.id),
+        active_subject=next_subject,
+        reply=clean_reply,
+        links=clean_links,
+        pending_actions=final_actions,
     )
 
 

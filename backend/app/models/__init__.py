@@ -68,3 +68,4 @@ from app.models.cortex import (  # noqa: F401
     SourceTypeEnum,
 )
 from app.models.campaign_discussion import CampaignDiscussionMessage  # noqa: F401
+from app.models.copilot_memory import CopilotThread, CopilotThreadMessage  # noqa: F401

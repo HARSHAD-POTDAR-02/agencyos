@@ -14,7 +14,7 @@ import {
   RotateCcw,
 } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
-import { copilotApi, CopilotLink, CopilotPendingAction } from "@/lib/api";
+import { copilotApi, CopilotActiveSubject, CopilotLink, CopilotPendingAction } from "@/lib/api";
 import { MarkdownRenderer } from "@/components/common/MarkdownRenderer";
 
 interface ChatEntry {
@@ -64,6 +64,9 @@ export function CopilotDrawer() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [messages, setMessages] = useState<ChatEntry[]>([]);
+  const [threadId, setThreadId] = useState<string | null>(null);
+  const [activeSubject, setActiveSubject] = useState<CopilotActiveSubject | null>(null);
+  const [hydratedAgencyId, setHydratedAgencyId] = useState<string | null>(null);
   const [executingId, setExecutingId] = useState<string | null>(null);
   const [actionStatus, setActionStatus] = useState<Record<string, { state: "done" | "cancelled" | "error"; text: string; href?: string }>>({});
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -98,6 +101,54 @@ export function CopilotDrawer() {
     endRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages, loading, actionStatus]);
 
+  // Reset & hydrate persistent thread memory per agency
+  useEffect(() => {
+    if (!isOpen || !token || !effectiveAgencyId || hydratedAgencyId === effectiveAgencyId) {
+      return;
+    }
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await copilotApi.getThread(effectiveAgencyId, token);
+        if (cancelled) return;
+        setThreadId(res.thread_id || null);
+        setActiveSubject(res.active_subject || null);
+        setMessages(
+          (res.messages || []).map((m) => ({
+            id: m.id,
+            role: m.role,
+            content: m.content,
+            links: m.links || [],
+            pending_actions: m.pending_actions || [],
+          }))
+        );
+      } catch {
+        // Keep drawer usable even if thread hydration fails
+      } finally {
+        if (!cancelled) setHydratedAgencyId(effectiveAgencyId);
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen, token, effectiveAgencyId, hydratedAgencyId]);
+
+  const extractEntityContext = () => {
+    const clientMatch = pathname.match(/^\/clients\/([0-9a-f-]{36})/i);
+    const taskMatch = pathname.match(/^\/tasks\/([0-9a-f-]{36})/i);
+    const uuidRe = /^[0-9a-f-]{36}$/i;
+    const params = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
+    const qClient = params?.get("client_id") || params?.get("client");
+    const qCampaign = params?.get("campaign_id") || params?.get("campaign");
+    const qDeliverable = params?.get("deliverable_id") || params?.get("deliverable");
+    return {
+      client_id: clientMatch ? clientMatch[1] : qClient && uuidRe.test(qClient) ? qClient : undefined,
+      task_id: taskMatch ? taskMatch[1] : undefined,
+      campaign_id: qCampaign && uuidRe.test(qCampaign) ? qCampaign : undefined,
+      deliverable_id: qDeliverable && uuidRe.test(qDeliverable) ? qDeliverable : undefined,
+    };
+  };
+
   if (!token || !effectiveAgencyId || user?.is_client) {
     return null;
   }
@@ -117,16 +168,19 @@ export function CopilotDrawer() {
     setLoading(true);
 
     try {
-      const clientMatch = pathname.match(/^\/clients\/([0-9a-f-]{36})/i);
+      const entityCtx = extractEntityContext();
       const res = await copilotApi.chat(
         effectiveAgencyId,
         {
           messages: nextHistory.map((m) => ({ role: m.role, content: m.content })),
+          thread_id: threadId,
           current_path: pathname,
-          client_id: clientMatch ? clientMatch[1] : undefined,
+          ...entityCtx,
         },
         token
       );
+      if (res.thread_id) setThreadId(res.thread_id);
+      if (res.active_subject !== undefined) setActiveSubject(res.active_subject || null);
       setMessages((prev) => [
         ...prev,
         {
@@ -240,9 +294,16 @@ export function CopilotDrawer() {
             {messages.length > 0 && (
               <button
                 type="button"
-                onClick={() => {
+                onClick={async () => {
                   setMessages([]);
                   setActionStatus({});
+                  setThreadId(null);
+                  setActiveSubject(null);
+                  try {
+                    await copilotApi.resetThread(effectiveAgencyId, token);
+                  } catch {
+                    // Local clear still succeeded
+                  }
                 }}
                 aria-label="Reset conversation"
                 title="New conversation"
@@ -261,6 +322,18 @@ export function CopilotDrawer() {
             </button>
           </div>
         </div>
+
+        {/* Active Context Pill */}
+        {activeSubject && (
+          <div className="px-4 py-1.5 border-b border-black/[0.06] dark:border-white/[0.06] bg-[#F7F6F3] dark:bg-[#101014]/60 flex items-center gap-1.5 text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] shrink-0">
+            <span className="uppercase tracking-wider text-[10px] font-semibold text-[#2383E2] dark:text-[#A78BFA]">
+              Focus ({activeSubject.entity_type}):
+            </span>
+            <span className="truncate font-medium text-[#191919] dark:text-[#F2F0F7]">
+              {activeSubject.label}
+            </span>
+          </div>
+        )}
 
         {/* Messages */}
         <div className="flex-1 overflow-y-auto p-4 space-y-4">

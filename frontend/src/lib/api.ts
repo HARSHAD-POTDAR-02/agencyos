@@ -820,17 +820,52 @@ export interface CopilotPendingAction {
   payload: Record<string, unknown>;
 }
 
+export interface CopilotActiveSubject {
+  entity_type: "client" | "task" | "campaign" | "deliverable";
+  entity_id: string;
+  label: string;
+}
+
 export const copilotApi = {
+  getThread: (agencyId: string, token: string) =>
+    apiFetch<{
+      thread_id: string | null;
+      active_subject: CopilotActiveSubject | null;
+      messages: Array<{
+        id: string;
+        role: "user" | "assistant";
+        content: string;
+        links: CopilotLink[];
+        pending_actions: CopilotPendingAction[];
+        created_at?: string | null;
+      }>;
+    }>(`/agencies/${agencyId}/copilot/thread`, {
+      method: "GET",
+      token,
+    }),
+
+  resetThread: (agencyId: string, token: string) =>
+    apiFetch<{ reset: boolean }>(`/agencies/${agencyId}/copilot/thread`, {
+      method: "DELETE",
+      token,
+    }),
+
   chat: (
     agencyId: string,
     data: {
       messages: Array<{ role: "user" | "assistant"; content: string }>;
+      thread_id?: string | null;
       current_path?: string;
       client_id?: string | null;
+      task_id?: string | null;
+      campaign_id?: string | null;
+      deliverable_id?: string | null;
     },
     token: string
   ) =>
     apiFetch<{
+      thread_id?: string | null;
+      active_subject?: CopilotActiveSubject | null;
       reply: string;
       links: CopilotLink[];
       pending_actions: CopilotPendingAction[];
