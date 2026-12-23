@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/lib/auth-context";
 import { copilotApi, CopilotLink, CopilotPendingAction } from "@/lib/api";
+import { MarkdownRenderer } from "@/components/common/MarkdownRenderer";
 
 interface ChatEntry {
   id: string;
@@ -294,10 +295,14 @@ export function CopilotDrawer() {
                   className={
                     m.role === "user"
                       ? "max-w-[85%] rounded-2xl rounded-br-sm px-3.5 py-2 text-xs bg-[#191919] text-white dark:bg-[#A78BFA] dark:text-[#101014] leading-relaxed"
-                      : "rounded-2xl rounded-bl-sm px-3.5 py-2.5 text-xs bg-[#F7F6F3] dark:bg-[#101014] text-[#191919] dark:text-[#F2F0F7] border border-black/[0.06] dark:border-white/[0.06] whitespace-pre-wrap leading-relaxed"
+                      : "rounded-2xl rounded-bl-sm px-3.5 py-2.5 text-xs bg-[#F7F6F3] dark:bg-[#101014] text-[#191919] dark:text-[#F2F0F7] border border-black/[0.06] dark:border-white/[0.06] leading-relaxed"
                   }
                 >
-                  {m.content}
+                  {m.role === "assistant" ? (
+                    <MarkdownRenderer content={m.content} />
+                  ) : (
+                    m.content
+                  )}
                 </div>
 
                 {/* Clickable Navigation Links */}
