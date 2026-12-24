@@ -1386,7 +1386,7 @@ function ClientWorkspaceContent() {
                 <button
                   type="button"
                   onClick={() => setActiveTab("contracts")}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] bg-black/[0.04] hover:bg-black/[0.08] dark:bg-white/[0.06] dark:hover:bg-white/[0.12] border border-black/[0.08] dark:border-white/[0.1] rounded-xl cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#191919] hover:bg-[#2F2E2B] dark:bg-[#F2F0F7] dark:hover:bg-white dark:text-[#101014] rounded-xl cursor-pointer transition-colors shadow-xs"
                 >
                   <span>Next Step: Contracts</span>
                   <ArrowLeft className="w-3.5 h-3.5 rotate-180" />
@@ -1637,7 +1637,7 @@ function ClientWorkspaceContent() {
             <button
               type="button"
               onClick={() => setActiveTab("social")}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] bg-black/[0.04] hover:bg-black/[0.08] dark:bg-white/[0.06] dark:hover:bg-white/[0.12] border border-black/[0.08] dark:border-white/[0.1] rounded-xl cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#191919] hover:bg-[#2F2E2B] dark:bg-[#F2F0F7] dark:hover:bg-white dark:text-[#101014] rounded-xl cursor-pointer transition-colors shadow-xs"
             >
               <span>Next Step: Social &amp; Publishing</span>
               <ArrowLeft className="w-3.5 h-3.5 rotate-180" />
@@ -1793,7 +1793,7 @@ function ClientWorkspaceContent() {
             <button
               type="button"
               onClick={() => setActiveTab("social")}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] bg-black/[0.04] hover:bg-black/[0.08] dark:bg-white/[0.06] dark:hover:bg-white/[0.12] border border-black/[0.08] dark:border-white/[0.1] rounded-xl cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#191919] hover:bg-[#2F2E2B] dark:bg-[#F2F0F7] dark:hover:bg-white dark:text-[#101014] rounded-xl cursor-pointer transition-colors shadow-xs"
             >
               <span>Next Step: Social &amp; Publishing</span>
               <ArrowLeft className="w-3.5 h-3.5 rotate-180" />
