@@ -327,16 +327,64 @@ function DeliverableDetailContent() {
 
   const handleUnpublish = async () => {
     if (!effectiveAgencyId || !token || !id || !deliverable) return;
-    const ok = window.confirm(
-      `Remove "${deliverable.title}" from Published Live? This deliverable will be moved back to Ready to Publish.`
-    );
+    const rawExtId = (deliverable.external_post_id || "").trim();
+    const platformLower = `${deliverable.publishing_platform || ""} ${deliverable.platform || ""}`.toLowerCase();
+    const hasFb = rawExtId.includes("fb:") || (!rawExtId.includes("ig:") && Boolean(rawExtId) && platformLower.includes("facebook"));
+    const hasIg = rawExtId.includes("ig:") || (!rawExtId.includes("fb:") && Boolean(rawExtId) && platformLower.includes("instagram"));
+
+    const warningLines = [
+      `Unpublish "${deliverable.title}"?`,
+      "",
+      "• In Breiva: This deliverable will move back to Ready to Publish.",
+    ];
+    if (hasFb) {
+      warningLines.push("• On Facebook: Breiva will attempt to delete the live Page post.");
+    }
+    if (hasIg) {
+      warningLines.push("• On Instagram: Meta's API does NOT allow deleting posts or stories automatically — you must delete it manually in the Instagram app.");
+    }
+
+    const ok = window.confirm(warningLines.join("\n"));
     if (!ok) return;
     try {
-      await publishingApi.unpublish(effectiveAgencyId, id, token);
+      const res = await publishingApi.unpublish(effectiveAgencyId, id, token);
       await fetchDeliverable();
       window.dispatchEvent(new CustomEvent("agencyos:badge-refresh"));
+      if (res?.message) {
+        alert(res.message);
+      }
     } catch (err: unknown) {
       alert(err instanceof Error ? err.message : "Failed to unpublish deliverable");
+    }
+  };
+
+  const handleDeleteDeliverable = async () => {
+    if (!effectiveAgencyId || !token || !id || !deliverable) return;
+    const rawExtId = (deliverable.external_post_id || "").trim();
+    const platformLower = `${deliverable.publishing_platform || ""} ${deliverable.platform || ""}`.toLowerCase();
+    const hasFb = rawExtId.includes("fb:") || (!rawExtId.includes("ig:") && Boolean(rawExtId) && platformLower.includes("facebook"));
+    const hasIg = rawExtId.includes("ig:") || (!rawExtId.includes("fb:") && Boolean(rawExtId) && platformLower.includes("instagram"));
+
+    const warningLines = [
+      `Permanently delete "${deliverable.title}"?`,
+      "",
+      "This will permanently remove the deliverable, its tasks, uploaded versions, comments, and review links from Breiva. This cannot be undone.",
+    ];
+    if (hasFb) {
+      warningLines.push("", "• On Facebook: Breiva will also attempt to delete the live Page post.");
+    }
+    if (hasIg) {
+      warningLines.push("", "• On Instagram: Meta's API does NOT allow deleting posts or stories automatically — you must delete it manually in the Instagram app.");
+    }
+
+    const ok = window.confirm(warningLines.join("\n"));
+    if (!ok) return;
+    try {
+      await deliverableApi.delete(effectiveAgencyId, id, token, hasFb);
+      window.dispatchEvent(new CustomEvent("agencyos:badge-refresh"));
+      router.push("/approvals");
+    } catch (err: unknown) {
+      alert(err instanceof Error ? err.message : "Failed to delete deliverable");
     }
   };
 
@@ -933,6 +981,16 @@ function DeliverableDetailContent() {
           >
             <Upload className="w-3.5 h-3.5" />
             <span>Upload Custom</span>
+          </button>
+
+          {/* Delete Deliverable Button */}
+          <button
+            onClick={handleDeleteDeliverable}
+            title="Permanently delete this deliverable"
+            className="inline-flex items-center gap-1.5 bg-rose-50 hover:bg-rose-100 dark:bg-rose-500/10 dark:hover:bg-rose-500/20 text-rose-700 dark:text-rose-300 border border-rose-300 dark:border-rose-500/30 text-xs font-semibold px-3 py-1.5 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
+          >
+            <Trash2 className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
+            <span>Delete</span>
           </button>
         </div>
       </div>

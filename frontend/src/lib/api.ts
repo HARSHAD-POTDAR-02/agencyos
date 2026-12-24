@@ -1030,6 +1030,15 @@ export const deliverableApi = {
       token,
     }),
 
+  delete: (agencyId: string, deliverableId: string, token: string, deleteFromFacebook = false) =>
+    apiFetch<void>(
+      `/agencies/${agencyId}/deliverables/${deliverableId}${deleteFromFacebook ? "?delete_from_facebook=true" : ""}`,
+      {
+        method: "DELETE",
+        token,
+      }
+    ),
+
   deleteVersion: (agencyId: string, deliverableId: string, versionId: string, token: string) =>
     apiFetch(`/agencies/${agencyId}/deliverables/${deliverableId}/versions/${versionId}`, {
       method: "DELETE",
@@ -1480,6 +1489,9 @@ export const publishingApi = {
       deliverable_id: string;
       status: string;
       unpublish: boolean;
+      facebook_deleted?: boolean;
+      facebook_delete_error?: string | null;
+      instagram_manual_delete_required?: boolean;
       message: string;
     }>(`/agencies/${agencyId}/deliverables/${deliverableId}/unpublish`, {
       method: "POST",

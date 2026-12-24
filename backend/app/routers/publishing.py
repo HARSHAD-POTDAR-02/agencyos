@@ -49,6 +49,7 @@ from app.services.scheduler_coordinator import global_wakeup_signal
 from app.services.meta_publisher import (
     MetaPublishingError,
     MetaPostNotFoundError,
+    delete_facebook_page_post,
     fetch_live_meta_telemetry,
     publish_facebook_carousel,
     publish_facebook_page_post,
@@ -969,8 +970,61 @@ async def unpublish_deliverable(
     """
     Unpublish a deliverable, removing it from Published Live and returning it
     to Ready to Publish (approved).
+
+    - For Facebook Page posts: attempts to delete the live post via Meta Graph API.
+    - For Instagram posts/Reels/Stories: Meta's Graph API does not support deleting
+      published media, so the response flags `instagram_manual_delete_required=True`.
     """
     deliverable = await assert_deliverable_belongs_to_agency(deliverable_id, agency_id, db)
+
+    raw_ext_id = (deliverable.external_post_id or "").strip()
+    ig_post_id: str | None = None
+    fb_post_id: str | None = None
+
+    if "ig:" in raw_ext_id or "fb:" in raw_ext_id:
+        for part in raw_ext_id.split(","):
+            part = part.strip()
+            if part.startswith("ig:"):
+                ig_post_id = part.replace("ig:", "").strip()
+            elif part.startswith("fb:"):
+                fb_post_id = part.replace("fb:", "").strip()
+    elif raw_ext_id:
+        platform_lower = (deliverable.publishing_platform or deliverable.platform or "").lower()
+        if "facebook" in platform_lower:
+            fb_post_id = raw_ext_id
+        elif "instagram" in platform_lower:
+            ig_post_id = raw_ext_id
+
+    facebook_deleted = False
+    facebook_delete_error: str | None = None
+    instagram_manual_delete_required = bool(ig_post_id)
+
+    if fb_post_id:
+        campaign_res = await db.execute(select(Campaign).where(Campaign.id == deliverable.campaign_id))
+        campaign = campaign_res.scalar_one_or_none()
+        fb_account = None
+        if campaign:
+            acc_res = await db.execute(
+                select(ClientSocialAccount).where(
+                    ClientSocialAccount.client_id == campaign.client_id,
+                    ClientSocialAccount.platform == "facebook",
+                    ClientSocialAccount.is_active.is_(True),
+                )
+            )
+            fb_account = acc_res.scalar_one_or_none()
+
+        if fb_account and fb_account.access_token:
+            try:
+                facebook_deleted = await delete_facebook_page_post(
+                    access_token=fb_account.access_token,
+                    post_id=fb_post_id,
+                )
+            except Exception as exc:
+                facebook_delete_error = str(exc)
+                logger.warning(f"Failed to delete Facebook post {fb_post_id} during unpublish: {exc}")
+        else:
+            facebook_delete_error = "No active Facebook account connected to delete the live post."
+
     deliverable.status = DeliverableStatus.approved
     deliverable.published_at = None
     deliverable.live_post_url = None
@@ -990,11 +1044,22 @@ async def unpublish_deliverable(
     await db.commit()
     await db.refresh(deliverable)
 
+    notes: list[str] = ["Moved back to Ready to Publish in Breiva."]
+    if facebook_deleted:
+        notes.append("Deleted the live post from Facebook.")
+    elif facebook_delete_error:
+        notes.append(f"Could not delete the Facebook post automatically ({facebook_delete_error}).")
+    if instagram_manual_delete_required:
+        notes.append("Instagram does not allow deleting posts or stories via API — please delete it manually in the Instagram app.")
+
     return {
         "deliverable_id": deliverable.id,
         "status": "approved",
         "unpublish": True,
-        "message": "Deliverable has been removed from Published Live and moved back to Ready to Publish.",
+        "facebook_deleted": facebook_deleted,
+        "facebook_delete_error": facebook_delete_error,
+        "instagram_manual_delete_required": instagram_manual_delete_required,
+        "message": " ".join(notes),
     }
 
 

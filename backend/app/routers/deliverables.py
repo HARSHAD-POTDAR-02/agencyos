@@ -19,7 +19,7 @@ import uuid
 
 logger = logging.getLogger(__name__)
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, UploadFile, status
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Query, Response, UploadFile, status
 from pydantic import BaseModel, Field
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -725,4 +725,76 @@ async def create_deliverable_comment(
         is_internal=comment.is_internal,
         created_at=comment.created_at,
     )
+
+
+@router.delete(
+    "/agencies/{agency_id}/deliverables/{deliverable_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+    response_class=Response,
+)
+async def delete_deliverable(
+    agency_id: uuid.UUID,
+    deliverable_id: uuid.UUID,
+    delete_from_facebook: bool = Query(default=False),
+    _: Membership = Depends(require_agency_member),
+    db: AsyncSession = Depends(get_db),
+) -> Response:
+    """
+    Permanently delete a deliverable and its cascaded child records (tasks, versions,
+    comments, publication jobs, review tokens) from Breiva.
+
+    If `delete_from_facebook=true` and the deliverable has a linked Facebook Page post,
+    attempts to delete that post via Meta Graph API first.
+    """
+    deliverable = await _get_deliverable_or_404(deliverable_id, agency_id, db)
+
+    if delete_from_facebook and deliverable.external_post_id:
+        raw_ext_id = deliverable.external_post_id.strip()
+        fb_post_id: str | None = None
+        if "fb:" in raw_ext_id or "ig:" in raw_ext_id:
+            for part in raw_ext_id.split(","):
+                part = part.strip()
+                if part.startswith("fb:"):
+                    fb_post_id = part.replace("fb:", "").strip()
+        elif "facebook" in (deliverable.publishing_platform or deliverable.platform or "").lower():
+            fb_post_id = raw_ext_id
+
+        if fb_post_id:
+            from app.models.client_social_account import ClientSocialAccount
+            from app.services.meta_publisher import delete_facebook_page_post
+
+            campaign_res = await db.execute(select(Campaign).where(Campaign.id == deliverable.campaign_id))
+            campaign = campaign_res.scalar_one_or_none()
+            if campaign:
+                acc_res = await db.execute(
+                    select(ClientSocialAccount).where(
+                        ClientSocialAccount.client_id == campaign.client_id,
+                        ClientSocialAccount.platform == "facebook",
+                        ClientSocialAccount.is_active.is_(True),
+                    )
+                )
+                fb_account = acc_res.scalar_one_or_none()
+                if fb_account and fb_account.access_token:
+                    try:
+                        await delete_facebook_page_post(
+                            access_token=fb_account.access_token,
+                            post_id=fb_post_id,
+                        )
+                    except Exception as exc:
+                        logger.warning(f"Failed to delete Facebook post {fb_post_id} during deliverable delete: {exc}")
+
+    # Best-effort cleanup of stored media files for content versions
+    versions_res = await db.execute(
+        select(ContentVersion).where(ContentVersion.deliverable_id == deliverable_id)
+    )
+    for version in versions_res.scalars().all():
+        if getattr(version, "storage_key", None):
+            try:
+                delete_file(version.storage_key)
+            except Exception as exc:
+                logger.warning(f"Could not delete file {version.storage_key}: {exc}")
+
+    await db.delete(deliverable)
+    await db.commit()
+    return Response(status_code=status.HTTP_204_NO_CONTENT)
 

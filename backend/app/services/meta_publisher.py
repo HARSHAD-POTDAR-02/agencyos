@@ -1927,3 +1927,35 @@ async def send_instagram_dm(
         raise MetaPublishingError(f"Meta API error: {err_msg}", std_err or tagged_err)
 
 
+async def delete_facebook_page_post(
+    access_token: str,
+    post_id: str,
+) -> bool:
+    """
+    Delete a published post from a Facebook Page via Meta Graph API
+    (`DELETE /{post-id}`). Requires `pages_manage_posts`.
+
+    Returns True if the post was deleted or was already absent on Meta.
+    Raises MetaPublishingError if Meta rejects the deletion.
+    """
+    version = _get_api_version()
+    url = f"{GRAPH_API_BASE}/{version}/{post_id}"
+    async with httpx.AsyncClient(timeout=20.0) as client:
+        res = await client.delete(url, params={"access_token": access_token})
+        try:
+            data = res.json()
+        except Exception:
+            data = {}
+
+        if res.status_code == 200 and data.get("success") is True:
+            return True
+
+        if _is_meta_post_deleted(data):
+            logger.info(f"Facebook post {post_id} was already deleted on Meta.")
+            return True
+
+        err_msg = format_meta_api_error(data, fallback=f"Failed to delete Facebook post {post_id}.")
+        raise MetaPublishingError(err_msg, data.get("error") if isinstance(data, dict) else None)
+
+
+
