@@ -976,6 +976,7 @@ function ReportsContent() {
   );
 
   const [activeTab, setActiveTab] = useState<"deliverables" | "live_feed" | "benchmarks">("deliverables");
+  const [reportView, setReportView] = useState<"overview" | "audience" | "financials">("overview");
   const [platformFilter, setPlatformFilter] = useState<"all" | "instagram" | "facebook" | "linkedin">("all");
   const [sortBy, setSortBy] = useState<"views" | "likes" | "comments" | "engagement">("views");
   const [showRoiInfo, setShowRoiInfo] = useState(false);
@@ -1555,8 +1556,33 @@ function ReportsContent() {
             </div>
           </div>
 
+          {/* ── REPORT VIEW TABS (De-cluttered Progressive Disclosure) ── */}
+          <div className="flex flex-wrap items-center gap-1.5 border-b border-black/[0.08] dark:border-white/[0.08] pb-3 print:hidden">
+            {[
+              { id: "overview" as const, label: "Overview" },
+              { id: "audience" as const, label: "Audience & Competitors" },
+              { id: "financials" as const, label: "Financials & ROI" },
+            ].map((tab) => {
+              const active = reportView === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  onClick={() => setReportView(tab.id)}
+                  className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                    active
+                      ? "bg-[#191919] text-white dark:bg-[#F2F0F7] dark:text-[#101014] shadow-xs"
+                      : "text-[#6B6A65] dark:text-[#A3A0B0] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] hover:text-[#191919] dark:hover:text-[#F2F0F7]"
+                  }`}
+                >
+                  {tab.label}
+                </button>
+              );
+            })}
+          </div>
+
           {/* ── SECTION 1: LIVE META ACCOUNTS & AUDIENCE TELEMETRY ── */}
-          {hasMetaProfiles && (
+          {reportView === "overview" && hasMetaProfiles && (
             <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-6 space-y-4 shadow-xs">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-black/[0.08] dark:border-white/[0.08]">
                 <div className="flex items-center gap-2.5">
@@ -1718,7 +1744,7 @@ function ReportsContent() {
           )}
 
           {/* ── SECTION 2: INTERACTIVE VISUAL CHARTS SUITE (5 REAL CHARTS) ── */}
-          <div className="space-y-4">
+          <div className={`space-y-4 ${reportView === "financials" ? "hidden print:block" : ""}`}>
             <div className="flex items-center justify-between pb-1">
               <div>
                 <h2 className="text-base font-heading font-bold text-[#191919] dark:text-[#F2F0F7] tracking-tight flex items-center gap-2">
@@ -1732,9 +1758,10 @@ function ReportsContent() {
             </div>
 
             {/* Time-Series Area Chart (Timeline Velocity) */}
-            <EngagementTrendChart posts={chartPosts} />
+            {reportView === "overview" && <EngagementTrendChart posts={chartPosts} />}
 
             {/* 2-Column: Interaction Mix Donut & Best Day to Post */}
+            {reportView === "audience" && (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <EngagementDonutChart
                 likes={report.total_likes}
@@ -1743,9 +1770,10 @@ function ReportsContent() {
               />
               <DayOfWeekEngagementChart posts={chartPosts} />
             </div>
+            )}
 
             {/* 30-Day Instagram Account Insights (Advanced Access) */}
-            {report.instagram_profile?.connected &&
+            {reportView === "overview" && report.instagram_profile?.connected &&
               ((report.instagram_profile.account_reach_30d || 0) > 0 ||
                 (report.instagram_profile.profile_views_30d || 0) > 0 ||
                 (report.instagram_profile.website_clicks_30d || 0) > 0 ||
@@ -1784,10 +1812,10 @@ function ReportsContent() {
               )}
 
             {/* Content Format Comparison Bar Cards */}
-            <FormatPerformanceComparison posts={chartPosts} />
+            {reportView === "audience" && <FormatPerformanceComparison posts={chartPosts} />}
 
             {/* Competitor Benchmark & Audience Insights (Advanced Access) */}
-            {effectiveAgencyId && selectedClientId && token && (
+            {reportView === "audience" && effectiveAgencyId && selectedClientId && token && (
               <div className="space-y-4">
                 <CompetitorBenchmarkCard
                   agencyId={effectiveAgencyId}
@@ -1806,10 +1834,10 @@ function ReportsContent() {
           </div>
 
           {/* ── SECTION 3: ITEMIZED TRANSPARENT FINANCIAL LEDGER ("THE RECEIPT" FOR THE ₹43k) ── */}
-          <ItemizedFinancialReceipt report={report} />
+          {reportView === "financials" && <ItemizedFinancialReceipt report={report} />}
 
           {/* ── SECTION 4: 4 KEY KPI CARDS ── */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div className={`grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 ${reportView === "overview" ? "" : "hidden print:grid"}`}>
             {/* KPI 1: Contract Quota Fulfillment */}
             <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-5 space-y-3.5 shadow-xs">
               <div className="flex items-center justify-between">

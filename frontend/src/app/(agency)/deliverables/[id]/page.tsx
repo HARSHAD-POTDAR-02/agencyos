@@ -1113,30 +1113,11 @@ function DeliverableDetailContent() {
               )}
               <button
                 onClick={openMetricsModal}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/[0.04] hover:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.08] text-[#191919] dark:text-[#F2F0F7] text-xs font-medium rounded-xl transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 px-3 py-1.5 bg-white/[0.04] hover:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.08] text-[#191919] dark:text-[#F2F0F7] text-xs font-medium rounded-xl transition-colors cursor-pointer"
               >
                 <BarChart2 className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-300" />
                 <span>Edit Manual</span>
               </button>
-              <button
-                onClick={handleUnpublish}
-                title="Remove deliverable from Published Live"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-rose-50 hover:bg-rose-100 dark:bg-rose-500/10 dark:hover:bg-rose-500/20 border border-rose-300 dark:border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs font-medium rounded-xl transition-colors cursor-pointer"
-              >
-                <Undo2 className="w-3.5 h-3.5 text-rose-600 dark:text-rose-300" />
-                <span>Unpublish</span>
-              </button>
-              {deliverable.live_post_url && (
-                <a
-                  href={deliverable.live_post_url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold rounded-xl shadow-xs transition-colors"
-                >
-                  <ExternalLink className="w-3.5 h-3.5" />
-                  <span>Open Live Post</span>
-                </a>
-              )}
             </div>
           </div>
 
