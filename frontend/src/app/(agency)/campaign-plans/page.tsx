@@ -664,7 +664,7 @@ function CampaignPlansContent() {
                       const count = res?.saved_facts_count ?? res?.post_campaign_learnings?.length ?? 1;
                       setNotification({
                         type: "success",
-                        text: `Extracted ${count} post-campaign learning(s) into Mind Memory (/cortex) review queue!`,
+                        text: `Saved ${count} post-campaign learning(s) to your Brand library review queue.`,
                       });
                     } catch (err: any) {
                       setNotification({
@@ -679,7 +679,7 @@ function CampaignPlansContent() {
                   title={
                     inProductionCount === 0 && selectedCampaign.status === "planning"
                       ? "Push deliverables to production and publish at least one post before saving learnings"
-                      : "Analyze published metrics and save validated learnings into Cortex memory"
+                      : "Analyze published metrics and save learnings to your Brand library"
                   }
                 >
                   {savingLearnings ? (

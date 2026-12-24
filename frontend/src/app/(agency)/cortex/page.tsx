@@ -226,20 +226,16 @@ export default function CortexMemoryPage() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-black/[0.08] dark:border-white/[0.08]">
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-xs font-mono text-[#6B6A65] dark:text-[#A3A0B0]">
-            <span>System</span>
+            <span>Clients</span>
             <span className="text-black/[0.2] dark:text-white/[0.2]">/</span>
-            <span className="text-[#2383E2] dark:text-[#A78BFA] font-medium">Institutional Memory</span>
-            <span className="px-1.5 py-0.2 rounded bg-black/[0.06] dark:bg-white/[0.06] text-[11px] font-bold text-[#191919] dark:text-white">
-              v2.0 Mind
-            </span>
+            <span className="text-[#2383E2] dark:text-[#A78BFA] font-medium">Brand library</span>
           </div>
           <h1 className="text-2xl font-heading font-bold text-[#191919] dark:text-[#F2F0F7] tracking-tight flex items-center gap-2.5">
             <Brain className="w-6 h-6 text-[#191919] dark:text-white" />
-            Breiva Mind
+            Brand library
           </h1>
           <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0] max-w-2xl leading-relaxed">
-            Deterministic brand guardrails, negative taboo enforcement, and pgvector semantic playbooks.
-            Ensures zero brand drift across multi-agent campaign generation.
+            Approved brand facts, tone rules, and do-not-say guidelines used automatically across every campaign draft.
           </p>
         </div>
 

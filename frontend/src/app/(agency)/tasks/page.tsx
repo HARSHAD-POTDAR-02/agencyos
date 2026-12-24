@@ -795,7 +795,7 @@ function TasksContent() {
           </div>
           <h1 className="text-2xl font-heading font-bold text-[#191919] dark:text-[#F2F0F7] tracking-tight flex items-center gap-2.5">
             <CheckCircle2 className="w-6 h-6 text-[#191919] dark:text-white" />
-            <span>Production Tasks & Pipeline</span>
+            <span>Tasks</span>
           </h1>
           <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0] max-w-2xl leading-relaxed">
             Actionable breakdown of all monthly deliverables across Scripting, Footage Prep, Video Editing, and Client Approvals.
@@ -1137,7 +1137,7 @@ function TasksContent() {
       {loading ? (
         <div className="p-16 text-center text-xs font-mono text-[#6B6A65] dark:text-[#A3A0B0]">
           <RefreshCw className="w-5 h-5 text-[#A78BFA] animate-spin mx-auto mb-2" />
-          <span>Syncing production pipeline...</span>
+          <span>Loading tasks...</span>
         </div>
       ) : tasks.length === 0 ? (
         <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-16 text-center">

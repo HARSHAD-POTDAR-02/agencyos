@@ -749,25 +749,27 @@ function EngagementContent() {
             conversations.length === 0 ? (
               <div className="p-6 text-center text-[#71717A] text-xs flex flex-col items-center gap-3">
                 <Send className="w-8 h-8 opacity-30 text-purple-400" />
-                <p className="font-semibold text-white">No direct messages loaded yet</p>
-                <div className="p-3.5 rounded-xl bg-purple-950/20 border border-purple-800/40 text-left text-[11px] text-[#A1A1AA] flex flex-col gap-1.5 leading-relaxed w-full">
-                  <div className="flex items-center gap-1.5 font-semibold text-purple-300">
-                    <AlertCircle className="w-3.5 h-3.5 text-purple-400" />
-                    <span>How to enable Instagram DM access:</span>
+                <p className="font-semibold text-[#191919] dark:text-white">No direct messages loaded yet</p>
+                <details className="w-full rounded-xl bg-purple-50/70 dark:bg-purple-950/20 border border-purple-200 dark:border-purple-800/40 text-left text-[11px] text-[#6B6A65] dark:text-[#A1A1AA]">
+                  <summary className="p-3 cursor-pointer font-semibold text-purple-700 dark:text-purple-300 flex items-center gap-1.5 select-none">
+                    <AlertCircle className="w-3.5 h-3.5 text-purple-600 dark:text-purple-400 shrink-0" />
+                    <span>How to enable Instagram DM access</span>
+                  </summary>
+                  <div className="px-3.5 pb-3.5 flex flex-col gap-1.5 leading-relaxed">
+                    <p>
+                      By default, Instagram requires you to enable third-party app message access on your phone:
+                    </p>
+                    <ol className="list-decimal pl-4 space-y-1">
+                      <li>Open the <strong className="text-[#191919] dark:text-white">Instagram App</strong> on your phone.</li>
+                      <li>Go to <strong className="text-[#191919] dark:text-white">Settings and privacy</strong> &gt; <strong className="text-[#191919] dark:text-white">Messages and story replies</strong>.</li>
+                      <li>Tap <strong className="text-[#191919] dark:text-white">Message controls</strong> &gt; <strong className="text-[#191919] dark:text-white">Connected tools</strong>.</li>
+                      <li>Toggle <strong className="text-purple-700 dark:text-purple-300">&quot;Allow access to messages&quot;</strong> to <strong className="text-emerald-700 dark:text-emerald-400">ON</strong>.</li>
+                    </ol>
+                    <p className="pt-1 text-[11px] text-purple-700/80 dark:text-purple-300/80">
+                      Once enabled, click <strong>&quot;Sync Live Feed&quot;</strong> above to import incoming DMs.
+                    </p>
                   </div>
-                  <p className="text-[#8A8797]">
-                    By default, Instagram requires you to enable third-party app message access on your phone:
-                  </p>
-                  <ol className="list-decimal pl-4 space-y-1 text-[#8A8797]">
-                    <li>Open the <strong className="text-white">Instagram App</strong> on your phone.</li>
-                    <li>Go to <strong className="text-white">Settings and privacy</strong> &gt; <strong className="text-white">Messages and story replies</strong>.</li>
-                    <li>Tap <strong className="text-white">Message controls</strong> &gt; <strong className="text-white">Connected tools</strong>.</li>
-                    <li>Toggle <strong className="text-purple-300">"Allow access to messages"</strong> to <strong className="text-emerald-400">ON</strong>.</li>
-                  </ol>
-                  <p className="pt-1 text-[11px] text-purple-300/80">
-                    Once enabled, click <strong>"Sync Live Feed"</strong> above to import incoming DMs.
-                  </p>
-                </div>
+                </details>
               </div>
             ) : (
               conversations.map((conv) => {
