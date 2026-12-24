@@ -1220,7 +1220,7 @@ function TasksContent() {
                             draggedTaskId === t.id
                               ? "opacity-30 border-dashed border-[#A78BFA]"
                               : "border-black/[0.08] dark:border-white/[0.08] hover:border-white/[0.18]"
-                          } ${t.is_locked ? "cursor-default" : "cursor-grab active:cursor-grabbing"}`}
+                          } ${t.is_locked ? "cursor-default opacity-60 grayscale-[0.4] border-dashed hover:opacity-85" : "cursor-grab active:cursor-grabbing"}`}
                         >
                           {/* Top Badges Row */}
                           <div className="flex items-center justify-between gap-1">
@@ -1278,7 +1278,9 @@ function TasksContent() {
                           {/* Task Title */}
                           <Link
                             href={`/tasks/${t.id}`}
-                            className="text-xs font-heading font-medium text-[#191919] dark:text-[#F2F0F7] group-hover:text-[#A78BFA] transition-colors leading-snug line-clamp-2 block"
+                            className={`text-xs font-heading font-medium text-[#191919] dark:text-[#F2F0F7] group-hover:text-[#A78BFA] transition-[color,filter] leading-snug line-clamp-2 block ${
+                              t.is_locked ? "blur-[1.2px] group-hover:blur-0" : ""
+                            }`}
                           >
                             {t.title}
                           </Link>
@@ -1422,16 +1424,21 @@ function TasksContent() {
                 <th className="py-2.5 px-4 font-medium">Stage</th>
                 <th className="py-2.5 px-4 font-medium">Priority</th>
                 <th className="py-2.5 px-4 font-medium">Assignee</th>
-                <th className="py-2.5 px-4 font-medium">SLA / Deadline</th>
-                <th className="py-2.5 px-4 font-medium">Status LED</th>
+                <th className="py-2.5 px-4 font-medium">Due</th>
+                <th className="py-2.5 px-4 font-medium">Status</th>
                 <th className="py-2.5 px-4 text-right font-medium">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.04] text-[#191919] dark:text-[#F2F0F7]">
+            <tbody className="divide-y divide-black/[0.06] dark:divide-white/[0.04] text-[#191919] dark:text-[#F2F0F7]">
               {filteredTasks.map((t) => {
                 const sla = getSlaStatus(t.due_date);
                 return (
-                  <tr key={t.id} className="hover:bg-white/[0.02] transition-colors group">
+                  <tr
+                    key={t.id}
+                    className={`hover:bg-black/[0.02] dark:hover:bg-white/[0.02] transition-[background-color,opacity] group ${
+                      t.is_locked ? "opacity-55 grayscale-[0.35] hover:opacity-85" : ""
+                    }`}
+                  >
                     <td className="py-2.5 px-4">
                       <div className="flex items-center gap-2">
                         {t.client_name && (
@@ -1450,7 +1457,9 @@ function TasksContent() {
                         )}
                         <Link
                           href={`/tasks/${t.id}`}
-                          className="font-medium text-[#191919] dark:text-[#F2F0F7] group-hover:text-[#A78BFA] transition-colors leading-snug line-clamp-1"
+                          className={`font-medium text-[#191919] dark:text-[#F2F0F7] group-hover:text-[#A78BFA] transition-[color,filter] leading-snug line-clamp-1 ${
+                            t.is_locked ? "blur-[1px] group-hover:blur-0" : ""
+                          }`}
                         >
                           {t.title}
                         </Link>
