@@ -262,6 +262,12 @@ export function CopilotDrawer() {
         },
       }));
       window.dispatchEvent(new CustomEvent("agencyos:badge-refresh"));
+      window.dispatchEvent(
+        new CustomEvent("agencyos:copilot-executed", {
+          detail: { action_type: act.action_type, navigate_to: res.navigate_to },
+        })
+      );
+      router.refresh();
     } catch (err: any) {
       setActionStatus((prev) => ({
         ...prev,
