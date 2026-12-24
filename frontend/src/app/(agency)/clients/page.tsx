@@ -399,7 +399,7 @@ export default function ClientsPage() {
                   <th className="py-3 px-4 font-semibold">Industry & Location</th>
                   <th className="py-3 px-4 font-semibold">Status</th>
                   <th className="py-3 px-4 font-semibold">Retainer Scope</th>
-                  <th className="py-3 px-4 w-48 font-semibold">Delivery SLA</th>
+                  <th className="py-3 px-4 w-48 font-semibold">Monthly quota</th>
                   <th className="py-3 px-4 text-right font-semibold">Actions</th>
                 </tr>
               </thead>

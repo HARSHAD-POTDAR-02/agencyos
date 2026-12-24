@@ -1591,9 +1591,9 @@ function ReportsContent() {
                   </div>
                   <div>
                     <h3 className="text-sm font-heading font-bold text-[#191919] dark:text-[#F2F0F7] tracking-tight flex items-center gap-2">
-                      <span>Live Meta Social Accounts & Audience Telemetry</span>
+                      <span>Connected accounts</span>
                       <span className="text-[11px] font-mono px-2 py-0.5 rounded-md bg-[#45B88A]/10 text-[#45B88A] border border-[#45B88A]/30 font-bold">
-                        Verified Graph API v22.0
+                        Synced with Instagram
                       </span>
                     </h3>
                     <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0]">
@@ -1749,7 +1749,7 @@ function ReportsContent() {
               <div>
                 <h2 className="text-base font-heading font-bold text-[#191919] dark:text-[#F2F0F7] tracking-tight flex items-center gap-2">
                   <BarChart3 className="w-5 h-5 text-[#A78BFA]" />
-                  <span>Audience Telemetry & Visual Analytics</span>
+                  <span>Performance &amp; insights</span>
                 </h2>
                 <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0]">
                   Real-time curves and distribution computed from live Meta Graph API telemetry
@@ -1785,7 +1785,7 @@ function ReportsContent() {
                       <span>Instagram Account Insights (Last 30 Days)</span>
                     </h3>
                     <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 font-semibold">
-                      LIVE META API
+                      LIVE INSIGHTS
                     </span>
                   </div>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -1842,7 +1842,7 @@ function ReportsContent() {
             <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-5 space-y-3.5 shadow-xs">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-mono font-medium uppercase tracking-wider text-[#6B6A65] dark:text-[#A3A0B0]">
-                  Retainer Quota SLA
+                  Monthly quota
                 </span>
                 <span
                   className={`p-2 rounded-xl border ${

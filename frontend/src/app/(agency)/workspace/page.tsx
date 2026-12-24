@@ -391,7 +391,7 @@ export default function EmployeeWorkspacePage() {
               ? "text-[#6B6A65] dark:text-[#A78BFA]/60 group-hover:text-[#191919] dark:group-hover:text-[#A78BFA] font-medium"
               : "text-[#6B6A65] dark:text-[#A78BFA]/40 group-hover:text-[#191919] dark:group-hover:text-[#A78BFA]/80 font-medium"
           }`}>
-            <span>To Execute</span>
+            <span>To do</span>
             <CheckSquare className={`w-3.5 h-3.5 transition-colors ${
               activeTab === "action_required"
                 ? "text-[#2383E2] dark:text-[#A78BFA]"
@@ -434,7 +434,7 @@ export default function EmployeeWorkspacePage() {
               ? "text-[#6B6A65] dark:text-[#E5AA58]/60 group-hover:text-[#9A6700] dark:group-hover:text-[#E5AA58] font-medium"
               : "text-[#6B6A65] dark:text-[#E5AA58]/40 group-hover:text-[#9A6700] dark:group-hover:text-[#E5AA58]/80 font-medium"
           }`}>
-            <span>Needs Update</span>
+            <span>Needs changes</span>
             <AlertTriangle className={`w-3.5 h-3.5 transition-colors ${
               activeTab === "revisions"
                 ? "text-[#9A6700] dark:text-[#FBBF24]"
@@ -477,7 +477,7 @@ export default function EmployeeWorkspacePage() {
               ? "text-[#6B6A65] dark:text-[#69A9D8]/60 group-hover:text-[#0B6E99] dark:group-hover:text-[#69A9D8] font-medium"
               : "text-[#6B6A65] dark:text-[#69A9D8]/40 group-hover:text-[#0B6E99] dark:group-hover:text-[#69A9D8]/80 font-medium"
           }`}>
-            <span>In Inspection</span>
+            <span>In review</span>
             <Clock className={`w-3.5 h-3.5 transition-colors ${
               activeTab === "in_review"
                 ? "text-[#0B6E99] dark:text-[#93C5FD]"
