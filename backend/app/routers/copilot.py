@@ -1049,6 +1049,7 @@ def _enrich_action_fields(act: CopilotPendingAction) -> CopilotPendingAction:
             _f("title", "Deliverable Title", "text", True, "e.g. Weekend Drop Story"),
             _f("deliverable_type", "Type", "select", True, options=["story", "reel", "carousel", "static_post", "graphic"]),
             _f("platform", "Platform", "select", True, options=["instagram", "facebook", "linkedin"]),
+            _f("status", "Initial Stage", "select", False, options=["client_review", "approved", "in_production", "not_started"]),
             _f("planned_date", "Planned Date", "date", False),
         ],
         "send_review_email": [
@@ -1908,6 +1909,9 @@ async def copilot_execute(
         dtype = str(data.get("deliverable_type") or "story").lower().strip()
         plat = str(data.get("platform") or "instagram").lower().strip()
         pdate = date.fromisoformat(str(data["planned_date"])) if data.get("planned_date") else None
+        raw_st = str(data.get("status") or "approved").lower().strip()
+        allowed_init = {"client_review", "approved", "in_production", "not_started"}
+        init_status = DeliverableStatus(raw_st) if raw_st in allowed_init else DeliverableStatus.approved
         deliv = Deliverable(
             id=uuid.uuid4(),
             campaign_id=camp.id,
@@ -1915,15 +1919,15 @@ async def copilot_execute(
             deliverable_type=dtype,
             platform=plat,
             planned_date=pdate,
-            status=DeliverableStatus.not_started,
+            status=init_status,
         )
         db.add(deliv)
         await db.commit()
         await db.refresh(deliv)
         return CopilotExecuteResponse(
             success=True,
-            message=f"Created {dtype} deliverable '{deliv.title}' on {plat} under '{camp.name}'.",
-            navigate_to=f"/deliverables/{deliv.id}",
+            message=f"Created {dtype} deliverable '{deliv.title}' on {plat} ({init_status.value.replace('_', ' ')}) under '{camp.name}'.",
+            navigate_to=f"/approvals" if init_status in (DeliverableStatus.client_review, DeliverableStatus.approved) else f"/deliverables/{deliv.id}",
             result={"deliverable_id": str(deliv.id)},
         )
 
