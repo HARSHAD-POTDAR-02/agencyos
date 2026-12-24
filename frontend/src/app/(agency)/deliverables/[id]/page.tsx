@@ -2374,6 +2374,7 @@ function DeliverableDetailContent() {
           open={shareModalState.open}
           onClose={() => setShareModalState((prev) => ({ ...prev, open: false }))}
           agencyId={effectiveAgencyId}
+          clientId={deliverable.client_id}
           deliverableId={deliverable.id}
           deliverableTitle={deliverable.title}
           token={token}

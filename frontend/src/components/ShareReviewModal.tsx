@@ -2,12 +2,19 @@
 
 import React, { useState, useEffect } from "react";
 import { Mail, Copy, Check, ExternalLink, X, Send, Loader2, AlertCircle, CheckCircle2 } from "lucide-react";
-import { reviewApi, SendReviewEmailData } from "@/lib/api";
+import { reviewApi, reviewerApi, SendReviewEmailData } from "@/lib/api";
+
+interface ReviewerOption {
+  id?: string;
+  email: string;
+  full_name?: string | null;
+}
 
 interface ShareReviewModalProps {
   open: boolean;
   onClose: () => void;
   agencyId: string;
+  clientId?: string | null;
   deliverableId: string;
   deliverableTitle: string;
   token: string;
@@ -21,6 +28,7 @@ export function ShareReviewModal({
   open,
   onClose,
   agencyId,
+  clientId,
   deliverableId,
   deliverableTitle,
   token,
@@ -30,6 +38,7 @@ export function ShareReviewModal({
   onEmailSent,
 }: ShareReviewModalProps) {
   const [recipientEmail, setRecipientEmail] = useState(suggestedEmail || "");
+  const [reviewers, setReviewers] = useState<ReviewerOption[]>([]);
   const [customNote, setCustomNote] = useState("");
   const [moveToClientReview, setMoveToClientReview] = useState(true);
   const [copied, setCopied] = useState(false);
@@ -38,13 +47,29 @@ export function ShareReviewModal({
   const [sendError, setSendError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (open) {
-      setRecipientEmail(suggestedEmail || "");
-      setSendResult(null);
-      setSendError(null);
-      setCopied(false);
+    if (!open) return;
+    setRecipientEmail(suggestedEmail || "");
+    setSendResult(null);
+    setSendError(null);
+    setCopied(false);
+
+    if (clientId && agencyId && token) {
+      reviewerApi
+        .list(agencyId, clientId, token)
+        .then((res) => {
+          const list = Array.isArray(res) ? (res as ReviewerOption[]).filter((r) => Boolean(r?.email)) : [];
+          setReviewers(list);
+          if (list.length === 1) {
+            setRecipientEmail(list[0].email);
+          }
+        })
+        .catch(() => {
+          setReviewers([]);
+        });
+    } else {
+      setReviewers([]);
     }
-  }, [open, suggestedEmail]);
+  }, [open, suggestedEmail, clientId, agencyId, token]);
 
   useEffect(() => {
     if (!open) return;
@@ -168,6 +193,32 @@ export function ShareReviewModal({
               onChange={(e) => setRecipientEmail(e.target.value)}
               className="w-full text-xs bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] rounded-xl px-3 py-2 text-[#191919] dark:text-[#F2F0F7] focus:outline-none focus:border-violet-500/60"
             />
+            {reviewers.length > 1 && (
+              <div className="mt-2 space-y-1">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[#6B6A65] dark:text-[#A3A0B0] block">
+                  Choose a saved reviewer email:
+                </span>
+                <div className="flex flex-wrap gap-1.5">
+                  {reviewers.map((r) => {
+                    const isSelected = recipientEmail.trim().toLowerCase() === r.email.trim().toLowerCase();
+                    return (
+                      <button
+                        key={r.email}
+                        type="button"
+                        onClick={() => setRecipientEmail(r.email)}
+                        className={`px-2.5 py-1 rounded-lg text-[11px] font-medium border transition-colors cursor-pointer ${
+                          isSelected
+                            ? "bg-[#191919] text-white border-[#191919] dark:bg-[#A78BFA] dark:text-[#101014] dark:border-[#A78BFA]"
+                            : "bg-[#F7F6F3] hover:bg-[#EFEFED] text-[#191919] border-black/[0.08] dark:bg-[#17171E] dark:hover:bg-[#20202A] dark:text-[#F2F0F7] dark:border-white/[0.08]"
+                        }`}
+                      >
+                        {r.full_name ? `${r.full_name} · ${r.email}` : r.email}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
           </div>
 
           <div>
