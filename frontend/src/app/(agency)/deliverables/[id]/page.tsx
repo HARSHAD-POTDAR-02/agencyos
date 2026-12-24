@@ -339,7 +339,11 @@ function DeliverableDetailContent() {
     fetchDeliverable();
   }, [fetchDeliverable]);
 
-  useLiveRefresh(fetchDeliverable, 15000, Boolean(token && effectiveAgencyId && id));
+  useLiveRefresh(
+    fetchDeliverable,
+    60000,
+    Boolean(token && effectiveAgencyId && id && !uploading && !showUploadModal && !showPublishModal && !submittingReview && !submittingComment)
+  );
 
   useEffect(() => {
     if (taskIdParam) {
@@ -834,7 +838,7 @@ function DeliverableDetailContent() {
                   setIsRescheduling(false);
                   setShowPublishModal(true);
                 }}
-                className="inline-flex items-center gap-1.5 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-semibold px-3.5 py-1.5 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
+                className="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 border border-emerald-700/20 text-white dark:bg-emerald-500/20 dark:hover:bg-emerald-500/30 dark:border-emerald-500/40 dark:text-emerald-200 text-xs font-semibold px-3.5 py-1.5 rounded-xl shadow-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>{deliverable.status === "partially_published" ? "Publish Remaining Live" : "Publish Live"}</span>
@@ -1605,7 +1609,7 @@ function DeliverableDetailContent() {
                 type="button"
                 disabled={submittingReview || !currentPreviewVersion}
                 onClick={() => handleSubmitApproval("changes_requested")}
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 text-xs font-semibold rounded-xl border border-rose-500/30 transition-colors disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-300 dark:bg-rose-500/10 dark:hover:bg-rose-500/20 dark:text-rose-300 dark:border-rose-500/30 text-xs font-semibold rounded-xl transition-colors disabled:opacity-50 cursor-pointer"
               >
                 <AlertCircle className="w-3.5 h-3.5" />
                 <span>Request Changes</span>
@@ -1614,7 +1618,7 @@ function DeliverableDetailContent() {
                 type="button"
                 disabled={submittingReview || !currentPreviewVersion}
                 onClick={() => handleSubmitApproval("approved")}
-                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 text-xs font-semibold rounded-xl border border-emerald-500/30 transition-colors disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 px-3 py-2 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-300 dark:bg-emerald-500/15 dark:hover:bg-emerald-500/25 dark:text-emerald-300 dark:border-emerald-500/30 text-xs font-semibold rounded-xl transition-colors disabled:opacity-50 cursor-pointer"
               >
                 <CheckCircle2 className="w-3.5 h-3.5" />
                 <span>Approve Cut</span>
@@ -1624,8 +1628,8 @@ function DeliverableDetailContent() {
             {/* If approved, show Publish and Schedule triggers */}
             {deliverable.status === "approved" && (
               <div className="pt-3 border-t border-black/[0.08] dark:border-white/[0.08] space-y-2">
-                <div className="flex items-center gap-1.5 text-emerald-300 text-xs font-semibold">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                <div className="flex items-center gap-1.5 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                   <span>Approved &amp; Ready for Delivery</span>
                 </div>
                 <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] leading-tight">
@@ -1651,7 +1655,7 @@ function DeliverableDetailContent() {
                       setIsRescheduling(false);
                       setShowPublishModal(true);
                     }}
-                    className="inline-flex items-center justify-center gap-1.5 py-2 px-3 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-semibold rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 py-2 px-3 bg-emerald-600 hover:bg-emerald-700 border border-emerald-700/20 text-white dark:bg-emerald-500/20 dark:hover:bg-emerald-500/30 dark:border-emerald-500/40 dark:text-emerald-200 text-xs font-semibold rounded-xl shadow-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
                   >
                     <Send className="w-3.5 h-3.5" />
                     <span>Publish Now</span>
