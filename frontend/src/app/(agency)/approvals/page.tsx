@@ -582,7 +582,7 @@ function ApprovalsContent() {
 
                   {/* Published Performance Metrics */}
                   {(item.status === "published" || item.status === "partially_published") && (
-                    <div className="flex flex-wrap items-center gap-2.5 mt-2 pt-2 border-t border-white/[0.06] text-[11px] font-mono font-semibold">
+                    <div className="flex flex-wrap items-center gap-2.5 mt-2 text-[11px] font-mono font-semibold">
                       <span className="flex items-center gap-1 text-[#6B6A65] dark:text-[#A3A0B0] bg-[#EFEFED] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] px-2 py-0.5 rounded-md">
                         <Eye className="w-3 h-3 text-[#6B6A65] dark:text-[#71717A]" />
                         <span>{item.views_count?.toLocaleString() || 0} views</span>
