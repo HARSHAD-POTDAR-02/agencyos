@@ -361,6 +361,8 @@ export function DeliverableEditorModal({
 
             <button
               onClick={onClose}
+              aria-label="Close modal"
+              title="Close"
               className="p-1.5 rounded-lg text-[#A3A0B0] hover:text-[#F2F0F7] hover:bg-[#20202A] cursor-pointer transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]"
             >
               <X className="w-5 h-5" />

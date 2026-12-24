@@ -1337,7 +1337,7 @@ function CalendarContent() {
                     <button
                       onClick={handleSaveModalChanges}
                       disabled={savingModalChanges}
-                      className="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white text-xs font-medium transition-colors flex items-center gap-1.5 shadow-xs"
+                      className="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 disabled:opacity-50 disabled:cursor-not-allowed text-white text-xs font-medium transition-colors flex items-center gap-1.5 shadow-xs cursor-pointer"
                     >
                       {savingModalChanges ? <RefreshCw className="w-3 h-3 animate-spin" /> : <Check className="w-3 h-3" />}
                       Save Updates

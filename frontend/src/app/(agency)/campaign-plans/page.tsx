@@ -769,7 +769,7 @@ function CampaignPlansContent() {
                   <button
                     onClick={handleDeleteCampaign}
                     disabled={deleting}
-                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#E16F7B] hover:bg-[#e8818c] text-[#101014] text-xs font-bold transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer shadow-xs"
+                    className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-[#E16F7B] hover:bg-[#e8818c] disabled:opacity-50 disabled:cursor-not-allowed text-[#101014] text-xs font-bold transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer shadow-xs"
                   >
                     {deleting ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Trash2 className="w-3.5 h-3.5" />}
                     <span>Confirm Delete</span>

@@ -120,6 +120,8 @@ export function GoogleDrivePickerModal({
           <button
             type="button"
             onClick={onClose}
+            aria-label="Close modal"
+            title="Close"
             className="p-1 rounded-lg text-[#71717A] hover:text-[#F2F0F7] cursor-pointer"
           >
             <X className="w-4 h-4" />

@@ -241,6 +241,8 @@ export function ExportPreviewModal({
           <button
             type="button"
             onClick={onClose}
+            aria-label="Close modal"
+            title="Close"
             className="p-1.5 rounded-lg text-[#A3A0B0] hover:text-[#F2F0F7] hover:bg-white/[0.04] transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
