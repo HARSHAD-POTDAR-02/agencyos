@@ -40,7 +40,6 @@ export const metadata: Metadata = {
     "client approval portal",
     "Instagram scheduler for agencies",
     "AI campaign planning",
-    "white label client reports",
   ],
   alternates: {
     canonical: "/",
@@ -48,7 +47,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Breiva — The AI Operating System for Marketing Agencies",
     description:
-      "Manage multiple clients, AI campaign planning, zero-login client approvals, scheduling, and white-label reports in one workspace.",
+      "Draft on-brand campaign strategies, reel scripts, and carousels, then send them to clients to approve from one link.",
     url: "https://breiva.in",
     siteName: "Breiva",
     type: "website",
@@ -58,7 +57,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Breiva — The AI Operating System for Marketing Agencies",
     description:
-      "Manage multiple clients, AI campaign planning, zero-login client approvals, scheduling, and white-label reports in one workspace.",
+      "Draft on-brand campaign strategies, reel scripts, and carousels, then send them to clients to approve from one link.",
   },
   robots: {
     index: true,

@@ -210,7 +210,7 @@ export default function LandingPage() {
                 style={{ "--enter-delay": "0ms" } as React.CSSProperties}
               >
                 <span className="inline-flex items-center px-3 py-1 rounded-full bg-[#FFFFFF] border border-[#EAE7DF] text-[11px] font-mono uppercase tracking-wider font-semibold text-[#111114]">
-                  THE OPERATING SYSTEM FOR MODERN MARKETING AGENCIES
+                  For social media agencies
                 </span>
               </div>
 
@@ -218,14 +218,14 @@ export default function LandingPage() {
                 className="font-heading text-4xl sm:text-5xl lg:text-[56px] font-bold tracking-[-0.04em] text-[#111114] leading-[1.06] hero-enter"
                 style={{ "--enter-delay": "50ms" } as React.CSSProperties}
               >
-                On-brand campaigns, approved by your clients from one link.
+                Keep your current one.
               </h1>
 
               <p
                 className="text-base sm:text-lg text-[#6B6A65] max-w-xl leading-[1.6] font-sans hero-enter"
                 style={{ "--enter-delay": "95ms" } as React.CSSProperties}
               >
-                Plan campaigns, enforce brand rules, coordinate tasks, and collect client approvals—with a built-in AI operator that asks permission before every change.
+                Breiva drafts campaign strategy, reel scripts and carousels from each client's brand rules, then sends them to your client to approve. No login needed.
               </p>
 
               <div
@@ -236,15 +236,15 @@ export default function LandingPage() {
                   href="/waitlist"
                   className="min-h-[44px] px-6 py-3 rounded-full text-sm font-medium bg-[#111114] text-white hover:bg-[#2F2E2B] btn-press flex items-center gap-2 font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] focus-visible:ring-offset-2"
                 >
-                  <span>Join waitlist</span>
+                  <span>Get early access</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
 
                 <a
-                  href="#copilot"
+                  href="#brand-intelligence"
                   className="min-h-[44px] px-6 py-3 rounded-full text-sm font-medium bg-[#FFFFFF] border border-[#EAE7DF] text-[#111114] hover:bg-[#F3F1EC] btn-press flex items-center gap-2 font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] focus-visible:ring-offset-2"
                 >
-                  <span>Try Copilot demo</span>
+                  <span>See brand guardrails</span>
                   <ChevronRight className="w-4 h-4 text-[#8C8A84]" />
                 </a>
 
@@ -394,7 +394,7 @@ export default function LandingPage() {
                     <span className="truncate">{activeHeroRow.stage}</span>
                   </span>
                   <a
-                    href="#platform"
+                    href="#brand-intelligence"
                     onClick={() => setWorkspaceClient(activeHeroRow.key)}
                     className="nav-link-underline text-[#111114] font-semibold hover:text-[#0F7B6C] transition-colors shrink-0 inline-flex items-center gap-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] rounded-sm"
                   >
@@ -404,151 +404,6 @@ export default function LandingPage() {
                 </div>
               </div>
             </div>
-          </div>
-        </section>
-
-        {/* ═══════════════════════════════════════════════════════════════════════
-            03. THE PROBLEM
-           ═══════════════════════════════════════════════════════════════════════ */}
-        <section
-          id="problem"
-          style={STONE_GRAIN_STYLE}
-          className="bg-[#F3F1EC] border-b border-[#EAE7DF] relative"
-        >
-          <div className="absolute -top-2.5 -left-2.5 select-none font-mono text-xs text-[#8C8A84] pointer-events-none">+</div>
-          <div className="absolute -top-2.5 -right-2.5 select-none font-mono text-xs text-[#8C8A84] pointer-events-none">+</div>
-
-          <div className="px-6 sm:px-10 lg:px-12 pt-16 pb-10 border-b border-[#EAE7DF] space-y-4">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-[#C93B2B] font-semibold">
-              01 // THE WAY AGENCIES WORK IS BROKEN
-            </span>
-            <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111114] max-w-3xl">
-              Your agency shouldn&apos;t run on ten different tools.
-            </h2>
-            <p className="text-sm sm:text-base text-[#6B6A65] max-w-3xl leading-relaxed">
-              Client briefs in docs, feedback in WhatsApp, tasks in spreadsheets—the problem isn&apos;t a lack of tools, it&apos;s that they don&apos;t work together.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#EAE7DF]">
-            {[
-              {
-                num: "01",
-                title: "Disconnected workflows",
-                desc: "Constant tab-switching to ship a single campaign.",
-                bg: "",
-              },
-              {
-                num: "02",
-                title: "Scattered client context",
-                desc: "Brand rules and history buried across drives.",
-                bg: "bg-[#FFFFFF]/60",
-              },
-              {
-                num: "03",
-                title: "Manual planning",
-                desc: "Research, strategy, and QA eat up hours.",
-                bg: "md:border-t md:border-[#EAE7DF]",
-              },
-              {
-                num: "04",
-                title: "Operational overhead",
-                desc: "Every new client adds coordination chaos.",
-                bg: "md:border-t md:border-[#EAE7DF] bg-[#FFFFFF]/60",
-              },
-            ].map((item) => (
-              <div key={item.num} className={`p-8 sm:p-10 space-y-3 ${item.bg}`}>
-                <span className="inline-block font-mono text-[11px] font-semibold text-[#C93B2B] tracking-wider">
-                  {item.num}
-                </span>
-                <h3 className="font-heading font-bold text-lg text-[#111114] tracking-tight">
-                  {item.title}
-                </h3>
-                <p className="text-sm text-[#6B6A65] leading-relaxed max-w-md">
-                  {item.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-
-          <div className="px-6 sm:px-10 lg:px-12 py-16 sm:py-24 border-t border-[#EAE7DF] bg-[#101014] text-center relative overflow-hidden">
-            <div className="max-w-4xl mx-auto space-y-4">
-              <span className="inline-block font-mono text-[11px] uppercase tracking-[0.2em] text-emerald-400 font-semibold">
-                THE SHIFT
-              </span>
-              <p className="font-heading text-2xl sm:text-4xl lg:text-[42px] font-bold tracking-[-0.03em] leading-[1.15] text-white">
-                Your agency needs more than another tool.{" "}
-                <span className="text-emerald-400">It needs a system that connects the work.</span>
-              </p>
-            </div>
-          </div>
-        </section>
-
-        {/* ═══════════════════════════════════════════════════════════════════════
-            04. PRODUCT INTRODUCTION + LIVE INTERACTIVE WORKSPACE
-           ═══════════════════════════════════════════════════════════════════════ */}
-        <section id="platform" className="py-20 px-6 sm:px-10 lg:px-12 bg-[#FFFFFF] border-b border-[#EAE7DF] relative">
-          <div className="absolute -top-2.5 -left-2.5 select-none font-mono text-xs text-[#8C8A84] pointer-events-none">+</div>
-          <div className="absolute -top-2.5 -right-2.5 select-none font-mono text-xs text-[#8C8A84] pointer-events-none">+</div>
-
-          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-10">
-            <div className="space-y-3 max-w-2xl">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-[#0F7B6C] font-semibold">
-                02 // INTRODUCING BREIVA
-              </span>
-              <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111114]">
-                One workspace. Your entire agency.
-              </h2>
-              <p className="text-sm sm:text-base text-[#6B6A65] font-sans leading-relaxed">
-                Manage clients, strategy, content, approvals, and delivery from one shared operating environment.
-              </p>
-            </div>
-
-            <div className="shrink-0">
-              <a
-                href="#brand-intelligence"
-                className="min-h-[44px] px-6 py-3 rounded-full text-sm font-medium bg-[#111114] text-white hover:bg-[#2F2E2B] btn-press inline-flex items-center gap-2 font-sans"
-              >
-                <span>Discover the platform</span>
-                <ArrowRight className="w-4 h-4" />
-              </a>
-            </div>
-          </div>
-
-          <div id="preview">
-            <InteractiveWorkspace
-              externalRoute={workspaceRoute}
-              externalClient={workspaceClient}
-              onTriggerCommandPalette={() => setIsCommandPaletteOpen(true)}
-            />
-          </div>
-        </section>
-
-        {/* ═══════════════════════════════════════════════════════════════════════
-            03. MEET BREIVA COPILOT
-           ═══════════════════════════════════════════════════════════════════════ */}
-        <section
-          id="copilot"
-          style={STONE_GRAIN_STYLE}
-          className="py-20 px-6 sm:px-10 lg:px-12 bg-[#F3F1EC] border-b border-[#EAE7DF] relative"
-        >
-          <div className="absolute -top-2.5 -left-2.5 select-none font-mono text-xs text-[#8C8A84] pointer-events-none">+</div>
-          <div className="absolute -top-2.5 -right-2.5 select-none font-mono text-xs text-[#8C8A84] pointer-events-none">+</div>
-
-          <div className="space-y-8">
-            <div className="max-w-2xl space-y-3">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-[#0F7B6C] font-semibold">
-                03 // MEET BREIVA COPILOT
-              </span>
-              <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111114]">
-                Tell Breiva what to do. Approve with one click.
-              </h2>
-              <p className="text-sm sm:text-base text-[#6B6A65] leading-relaxed">
-                Press <kbd className="px-1.5 py-0.5 rounded bg-[#FFFFFF] border border-[#EAE7DF] text-[11px] font-mono text-[#111114]">⌘J</kbd> on any page to inspect overdue work, lock brand guidelines, create contracts, assign tasks, or schedule posts—with full conversation memory and zero silent edits.
-              </p>
-            </div>
-
-            <CopilotShowcase />
           </div>
         </section>
 
@@ -705,7 +560,6 @@ export default function LandingPage() {
                 </div>
 
                 <div className="pt-4 border-t border-[#EAE7DF] flex flex-wrap items-center justify-between gap-2 text-xs font-heading font-semibold text-[#111114]">
-                  <span>Create for the brand, not just the prompt.</span>
                 </div>
               </div>
             </div>
@@ -724,7 +578,7 @@ export default function LandingPage() {
                   05 // THINK BEYOND THE PROMPT
                 </span>
                 <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.035em] text-white leading-[1.08]">
-                  Turn market insights into campaign strategies.
+                  A campaign plan you can show your client.
                 </h2>
                 <p className="text-sm sm:text-base text-white/75 font-sans leading-relaxed">
                   Turn market research and past performance into clear campaign strategy—not generic captions.
@@ -775,9 +629,6 @@ export default function LandingPage() {
               ))}
             </div>
 
-            <p className="text-xs font-mono uppercase tracking-wider text-emerald-400">
-              Less guesswork. More structured campaign thinking.
-            </p>
           </div>
         </section>
 
@@ -791,7 +642,7 @@ export default function LandingPage() {
                 06 // FROM STRATEGY TO CREATIVE DIRECTION
               </span>
               <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111114]">
-                Turn campaign ideas into content your team can execute.
+                Scripts your team can shoot.
               </h2>
               <p className="text-sm sm:text-base text-[#6B6A65] leading-relaxed">
                 Transform strategy into captions, Reels scripts, and storyboards ready for production.
@@ -1191,56 +1042,37 @@ export default function LandingPage() {
               </div>
             </div>
 
-            <div className="pt-2 border-l-2 border-[#0F7B6C] pl-4">
-              <p className="text-base sm:text-lg font-heading font-bold text-[#111114]">
-                Less chasing. Clearer feedback.{" "}
-                <span className="text-[#0F7B6C]">Smoother delivery.</span>
-              </p>
-            </div>
           </div>
         </section>
 
         {/* ═══════════════════════════════════════════════════════════════════════
-            09. BUILT FOR MARKETING AGENCIES
+            03. MEET BREIVA COPILOT
            ═══════════════════════════════════════════════════════════════════════ */}
-        <section id="solutions" className="py-16 px-6 sm:px-10 lg:px-12 bg-[#FFFFFF] border-b border-[#EAE7DF] relative">
+        <section
+          id="copilot"
+          style={STONE_GRAIN_STYLE}
+          className="py-20 px-6 sm:px-10 lg:px-12 bg-[#F3F1EC] border-b border-[#EAE7DF] relative"
+        >
+          <div className="absolute -top-2.5 -left-2.5 select-none font-mono text-xs text-[#8C8A84] pointer-events-none">+</div>
+          <div className="absolute -top-2.5 -right-2.5 select-none font-mono text-xs text-[#8C8A84] pointer-events-none">+</div>
+
           <div className="space-y-8">
-            <div className="max-w-3xl space-y-2">
-              <span className="text-[11px] font-mono uppercase tracking-wider text-[#6B6A65]">
-                09 // BUILT FOR MARKETING AGENCIES
+            <div className="max-w-2xl space-y-3">
+              <span className="text-[11px] font-mono uppercase tracking-wider text-[#0F7B6C] font-semibold">
+                03 // MEET BREIVA COPILOT
               </span>
-              <h2 className="font-heading text-2xl sm:text-3xl font-bold tracking-[-0.03em] text-[#111114]">
-                Spend less time coordinating the work. More time creating it.
+              <h2 className="font-heading text-3xl sm:text-4xl font-bold tracking-[-0.03em] text-[#111114]">
+                Tell Breiva what to do. Approve with one click.
               </h2>
+              <p className="text-sm sm:text-base text-[#6B6A65] leading-relaxed">
+                Press <kbd className="px-1.5 py-0.5 rounded bg-[#FFFFFF] border border-[#EAE7DF] text-[11px] font-mono text-[#111114]">⌘J</kbd> on any page to inspect overdue work, lock brand guidelines, create contracts, assign tasks, or schedule posts—with full conversation memory and zero silent edits.
+              </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 border border-[#EAE7DF] divide-y md:divide-y-0 md:divide-x divide-[#EAE7DF] bg-[#FAF9F6] rounded-2xl overflow-hidden">
-              {[
-                {
-                  title: "Social Media Agencies",
-                  desc: "Plan sprints, enforce quotas, collect client sign-off, and publish to Meta.",
-                },
-                {
-                  title: "Digital Agencies",
-                  desc: "Bring strategy, client reviews, and reporting into one shared workspace.",
-                },
-                {
-                  title: "Creative & Content Teams",
-                  desc: "Turn briefs into teleprompter scripts, carousels, and clean task queues.",
-                },
-                {
-                  title: "Growing Rosters",
-                  desc: "Delegate routine ops to Breiva Copilot with role-safe permissions.",
-                },
-              ].map((card) => (
-                <div key={card.title} className="p-6 space-y-2">
-                  <h3 className="font-heading font-bold text-sm text-[#111114]">{card.title}</h3>
-                  <p className="text-xs text-[#6B6A65] leading-relaxed">{card.desc}</p>
-                </div>
-              ))}
-            </div>
+            <CopilotShowcase />
           </div>
         </section>
+
 
         {/* ═══════════════════════════════════════════════════════════════════════
             10. PRICING INTRODUCTION
@@ -1291,7 +1123,7 @@ export default function LandingPage() {
                 <p className="text-2xl font-heading font-bold text-[#111114]">$50 / mo</p>
                 <p className="text-[11px] font-mono text-[#6B6A65]">Approx. ₹4,200 / month</p>
                 <p className="text-xs text-[#6B6A65] leading-relaxed">
-                  Unlimited team members, up to 5 client workspaces, Breiva Copilot (⌘J), 1,500 AI credits/mo, client review links, and Meta publishing.
+                  Unlimited team members, up to 5 client workspaces, Breiva Copilot (⌘J), 1,500 AI credits/mo (roughly 10–15 full campaigns; coordinate for free if credits run out), client review links, and Meta publishing.
                 </p>
               </div>
             </div>
@@ -1301,7 +1133,7 @@ export default function LandingPage() {
                 href="/waitlist"
                 className="min-h-[44px] px-6 py-3 rounded-full text-sm font-medium bg-[#111114] text-white hover:bg-[#2F2E2B] btn-press inline-flex items-center gap-2 font-sans"
               >
-                <span>Join waitlist</span>
+                <span>Get early access</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <p className="text-[11px] font-mono text-[#6B6A65]">
@@ -1365,7 +1197,7 @@ export default function LandingPage() {
               YOUR AGENCY. ONE CONNECTED WORKSPACE.
             </span>
             <h2 className="font-heading text-3xl sm:text-4xl lg:text-5xl font-bold tracking-[-0.035em] text-[#111114] leading-[1.08]">
-              It&apos;s time to rethink how your agency works.
+              Try Breiva on one real client.
             </h2>
             <p className="text-sm sm:text-base text-[#6B6A65] max-w-2xl mx-auto leading-relaxed font-sans">
               Bring campaign intelligence, content production, team operations and client delivery together. Stop managing disconnected workflows. Start running your agency with Breiva.
@@ -1376,11 +1208,11 @@ export default function LandingPage() {
                 href="/waitlist"
                 className="min-h-[44px] px-6 py-3 rounded-full text-sm font-medium bg-[#111114] text-white hover:bg-[#2F2E2B] btn-press flex items-center gap-2 font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] focus-visible:ring-offset-2"
               >
-                <span>Join waitlist</span>
+                <span>Get early access</span>
                 <ArrowRight className="w-4 h-4" />
               </Link>
               <a
-                href="#platform"
+                href="#brand-intelligence"
                 className="min-h-[44px] px-6 py-3 rounded-full text-sm font-medium bg-[#FFFFFF] border border-[#EAE7DF] text-[#111114] hover:bg-[#F3F1EC] btn-press flex items-center font-sans focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111114] focus-visible:ring-offset-2"
               >
                 Explore Breiva
@@ -1406,7 +1238,7 @@ export default function LandingPage() {
 
             <div className="space-y-1.5 font-sans">
               <p className="font-semibold text-[#111114]">Platform</p>
-              <p><a href="#platform" className="nav-link-underline hover:text-[#111114]">Overview</a></p>
+              <p><a href="#brand-intelligence" className="nav-link-underline hover:text-[#111114]">Overview</a></p>
               <p><a href="#campaign-intelligence" className="nav-link-underline hover:text-[#111114]">Campaign Intelligence</a></p>
               <p><a href="#campaign-studio" className="nav-link-underline hover:text-[#111114]">Campaign Studio</a></p>
               <p><a href="#operations" className="nav-link-underline hover:text-[#111114]">Agency Operations</a></p>

@@ -28,8 +28,8 @@ const SCRIPT_PRESETS: Record<TeleprompterClientKey, ClientScriptPreset> = {
       {
         marker: "Scene 1 · [00:00 - 00:06]",
         cue: "Visual Hook & Entrance",
-        copy: "This is what happens when you shave black winter truffles directly over handmade burrata gnocchi.",
-        directorNote: "Elena (Video Producer): Hold eye contact on the word 'burrata'. Cut to tabletop slow-mo shaving at second 3.",
+        copy: "Watch the truffle hit the gnocchi.",
+        directorNote: "Elena (Video Producer): Cut to tabletop slow-mo shaving at second 3, then back to the host for the finish.",
       },
       {
         marker: "Scene 2 · [00:07 - 00:12]",
@@ -39,9 +39,9 @@ const SCRIPT_PRESETS: Record<TeleprompterClientKey, ClientScriptPreset> = {
       },
       {
         marker: "Scene 3 · [00:13 - 00:21]",
-        cue: "Limited Harvest & Signature Rule",
-        copy: "We only prepare thirty portions every Friday evening. Once the kitchen clears the nightly harvest, it is gone until next week.",
-        directorNote: "Enforces RULE-04: Never mention markdowns or discounts. Emphasize culinary rarity and seasonal allocation.",
+        cue: "Limited Allocation & Signature Rule",
+        copy: "We only prepare thirty portions every Friday evening. Once they're spoken for, it's back next week.",
+        directorNote: "Enforces RULE-04: Never mention markdowns or discounts. Emphasize Friday-only availability.",
       },
       {
         marker: "Scene 4 · [00:22 - 00:28]",
