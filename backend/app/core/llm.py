@@ -233,7 +233,7 @@ def _is_transient_error(exc: Exception) -> bool:
 
 
 MODEL_CASCADE = [
-    "nvidia/nemotron-3-ultra-550b-a55b",
+    "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "nvidia/nemotron-3.5-super-vl-120b-a12b",
     "openai/gpt-oss-120b",
     "nvidia/nemotron-3.5-bolt-e4b",
@@ -241,12 +241,12 @@ MODEL_CASCADE = [
 
 CAMPAIGN_MODELS: dict[str, dict[str, Any]] = {
     "strategy": {
-        "model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
         "temperature": 0.55,
         "max_tokens": 5000,
     },
     "content_creation": {
-        "model": "nvidia/nemotron-3-ultra-550b-a55b",
+        "model": "nvidia/nemotron-3.5-super-vl-120b-a12b",
         "temperature": 0.70,
         "max_tokens": 7000,
     },
