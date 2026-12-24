@@ -2205,7 +2205,7 @@ function DeliverableDetailContent() {
                 <button
                   type="button"
                   onClick={() => setShowGenerateVisualModal(false)}
-                  className="px-4 py-2 text-xs font-medium text-[#6B6A65] dark:text-[#A3A0B0] hover:text-white cursor-pointer"
+                  className="px-4 py-2 text-xs font-medium text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#191919] dark:hover:text-white cursor-pointer"
                 >
                   Cancel
                 </button>

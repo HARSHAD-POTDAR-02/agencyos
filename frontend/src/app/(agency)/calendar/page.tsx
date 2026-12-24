@@ -1278,10 +1278,10 @@ function CalendarContent() {
                   <div className="px-3.5 py-2.5 flex items-center justify-between border-t border-[#1C1C24] text-[#D4D4D8]">
                     <div className="flex items-center gap-3">
                       <Heart className="w-4 h-4 hover:text-rose-500 cursor-pointer transition-colors" />
-                      <MessageSquare className="w-4 h-4 hover:text-white cursor-pointer transition-colors" />
-                      <Share2 className="w-4 h-4 hover:text-white cursor-pointer transition-colors" />
+                      <MessageSquare className="w-4 h-4 hover:text-[#191919] dark:hover:text-white cursor-pointer transition-colors" />
+                      <Share2 className="w-4 h-4 hover:text-[#191919] dark:hover:text-white cursor-pointer transition-colors" />
                     </div>
-                    <Bookmark className="w-4 h-4 hover:text-white cursor-pointer transition-colors" />
+                    <Bookmark className="w-4 h-4 hover:text-[#191919] dark:hover:text-white cursor-pointer transition-colors" />
                   </div>
 
                   {/* Social Caption Snippet */}

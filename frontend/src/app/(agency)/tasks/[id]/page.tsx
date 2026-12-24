@@ -2228,7 +2228,7 @@ function TaskWorkspaceContent() {
                             href={renderedAsset.media_url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-[#6B6A65] dark:text-[#A3A0B0] hover:text-white inline-flex items-center gap-1"
+                            className="text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#191919] dark:hover:text-white inline-flex items-center gap-1"
                           >
                             <ExternalLink className="w-3 h-3" /> Open Full
                           </a>
