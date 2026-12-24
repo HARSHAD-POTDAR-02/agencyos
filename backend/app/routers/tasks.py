@@ -1781,19 +1781,28 @@ async def task_ai_assist_endpoint(
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Task not found.")
 
     deliverable = task.deliverable
-    campaign = deliverable.campaign
-    client = campaign.client
-    if client.agency_id != agency_id:
-        raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Access denied.")
+    campaign = deliverable.campaign if deliverable else None
+    client = campaign.client if campaign else None
+    if client is not None:
+        if client.agency_id != agency_id:
+            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Access denied.")
+    else:
+        if task.agency_id != agency_id:
+            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Access denied.")
+        if task.client_id:
+            client = await db.get(Client, task.client_id)
 
     # Determine Brand Profile context
     brand_voice = (
         client.brand_voice
-        if hasattr(client, "brand_voice") and client.brand_voice
+        if client is not None and hasattr(client, "brand_voice") and client.brand_voice
         else "Authoritative, engaging, data-backed and concise"
     )
-    client_name = client.business_name
-    deliv_type = deliverable.deliverable_type or "reel"
+    client_name = client.business_name if client is not None else "Agency Client"
+    deliv_type = (deliverable.deliverable_type if deliverable else None) or task.task_type or "reel"
+    deliv_title = deliverable.title if deliverable else task.title
+    deliv_platform = (deliverable.platform if deliverable else None) or "general"
+    camp_objective = (campaign.objective if campaign else None) or "Drive high-converting engagement and qualified leads"
     t_type = (task.task_type or "scripting").lower()
 
     agent_name = (
@@ -1802,11 +1811,11 @@ async def task_ai_assist_endpoint(
         else "Creative Director & Storyboard Lead"
     )
 
-    system_prompt = f"""You are the {agent_name} at AgencyOS.
+    system_prompt = f"""You are the {agent_name} at Breiva.
 You are assisting a creative specialist working on the task: '{task.title}'
-Parent Deliverable: '{deliverable.title}' (Format: {deliv_type}, Platform: {deliverable.platform or 'general'})
+Parent Deliverable: '{deliv_title}' (Format: {deliv_type}, Platform: {deliv_platform})
 Client: {client_name}
-Campaign Objective: {campaign.objective or 'Drive high-converting engagement and qualified leads'}
+Campaign Objective: {camp_objective}
 Brand Voice: {brand_voice}
 
 Your role is to provide surgical, high-converting creative suggestions, sharp hooks, and structured dialogue improvements based on the user's creative instruction.
