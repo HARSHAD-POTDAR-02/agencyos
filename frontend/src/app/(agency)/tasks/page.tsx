@@ -1080,23 +1080,23 @@ function TasksContent() {
             <button
               onClick={() => setViewMode("kanban")}
               title="Kanban view (Press K)"
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 whitespace-nowrap px-2.5 py-1 rounded-md text-xs font-semibold transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer ${
                 viewMode === "kanban"
-                  ? "bg-white/[0.08] text-[#191919] dark:text-[#F2F0F7] shadow-xs font-semibold"
-                  : "text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#F2F0F7]"
+                  ? "bg-white text-[#191919] dark:bg-white/[0.12] dark:text-[#F2F0F7] shadow-xs"
+                  : "text-[#6B6A65] hover:text-[#191919] dark:text-[#A3A0B0] dark:hover:text-[#F2F0F7]"
               }`}
             >
               <Kanban className="w-3.5 h-3.5" />
               <span>Kanban</span>
-              <kbd className="text-[11px] font-mono px-1 rounded bg-black/40 text-[#71717A]">K</kbd>
+              <kbd className="text-[11px] font-mono px-1 rounded bg-black/[0.06] text-[#37352F] dark:bg-black/40 dark:text-[#A3A0B0]">K</kbd>
             </button>
             <button
               onClick={() => setViewMode("list")}
               title="List table view (Press L)"
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 whitespace-nowrap px-2.5 py-1 rounded-md text-xs font-semibold transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer ${
                 viewMode === "list"
-                  ? "bg-white/[0.08] text-[#191919] dark:text-[#F2F0F7] shadow-xs font-semibold"
-                  : "text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#F2F0F7]"
+                  ? "bg-white text-[#191919] dark:bg-white/[0.12] dark:text-[#F2F0F7] shadow-xs"
+                  : "text-[#6B6A65] hover:text-[#191919] dark:text-[#A3A0B0] dark:hover:text-[#F2F0F7]"
               }`}
             >
               <List className="w-3.5 h-3.5" />
