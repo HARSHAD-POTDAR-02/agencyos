@@ -892,7 +892,7 @@ function DeliverableDetailContent() {
               href={deliverable.live_post_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-indigo-300 text-xs font-semibold px-3.5 py-1.5 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150"
+              className="inline-flex items-center gap-2 bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-500/15 dark:hover:bg-indigo-500/25 border border-indigo-300 dark:border-indigo-500/30 text-indigo-700 dark:text-indigo-300 text-xs font-semibold px-3.5 py-1.5 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150"
             >
               <ExternalLink className="w-3.5 h-3.5" />
               <span>Live Post</span>
@@ -904,9 +904,9 @@ function DeliverableDetailContent() {
             <button
               onClick={handleUnpublish}
               title="Remove from Published Live"
-              className="inline-flex items-center gap-1.5 bg-white/[0.04] hover:bg-rose-500/15 text-rose-300 border border-black/[0.08] dark:border-white/[0.08] text-xs font-medium px-3.5 py-1.5 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
+              className="inline-flex items-center gap-1.5 bg-rose-50 hover:bg-rose-100 dark:bg-white/[0.04] dark:hover:bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-300 dark:border-white/[0.08] text-xs font-medium px-3.5 py-1.5 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
             >
-              <Undo2 className="w-3.5 h-3.5 text-rose-400" />
+              <Undo2 className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
               <span>Unpublish</span>
             </button>
           )}
@@ -1047,9 +1047,9 @@ function DeliverableDetailContent() {
                   onClick={handleSyncLiveMetrics}
                   disabled={syncingMetrics}
                   title="Query Meta Graph API for real-time likes, views, comments"
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-500/15 hover:bg-indigo-500/25 border border-indigo-500/30 text-indigo-300 text-xs font-semibold rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer shadow-xs disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-500/15 dark:hover:bg-indigo-500/25 border border-indigo-300 dark:border-indigo-500/30 text-indigo-700 dark:text-indigo-300 text-xs font-semibold rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer shadow-xs disabled:opacity-50"
                 >
-                  <RefreshCw className={`w-3.5 h-3.5 text-indigo-300 ${syncingMetrics ? "animate-spin" : ""}`} />
+                  <RefreshCw className={`w-3.5 h-3.5 text-indigo-600 dark:text-indigo-300 ${syncingMetrics ? "animate-spin" : ""}`} />
                   <span>{syncingMetrics ? "Syncing..." : "Sync Live Stats"}</span>
                 </button>
               )}
@@ -1057,15 +1057,15 @@ function DeliverableDetailContent() {
                 onClick={openMetricsModal}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white/[0.04] hover:bg-white/[0.08] border border-black/[0.08] dark:border-white/[0.08] text-[#191919] dark:text-[#F2F0F7] text-xs font-medium rounded-xl transition-colors cursor-pointer"
               >
-                <BarChart2 className="w-3.5 h-3.5 text-indigo-300" />
+                <BarChart2 className="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-300" />
                 <span>Edit Manual</span>
               </button>
               <button
                 onClick={handleUnpublish}
                 title="Remove deliverable from Published Live"
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/30 text-rose-300 text-xs font-medium rounded-xl transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-rose-50 hover:bg-rose-100 dark:bg-rose-500/10 dark:hover:bg-rose-500/20 border border-rose-300 dark:border-rose-500/30 text-rose-700 dark:text-rose-300 text-xs font-medium rounded-xl transition-colors cursor-pointer"
               >
-                <Undo2 className="w-3.5 h-3.5 text-rose-300" />
+                <Undo2 className="w-3.5 h-3.5 text-rose-600 dark:text-rose-300" />
                 <span>Unpublish</span>
               </button>
               {deliverable.live_post_url && (
