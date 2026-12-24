@@ -689,7 +689,7 @@ html:not(.dark):not([data-marketing="true"]) .bg-\[\#A78BFA\]:not([class*="/"]):
   background-color: #191919 !important;
   color: #FFFFFF !important;
 }
-html:not(.dark):not([data-marketing="true"]) .bg-\[\#A78BFA\]:not([class*="/"]):not([class*="group-hover"]) * {
+html:not(.dark):not([data-marketing="true"]) .bg-\[\#A78BFA\]:not([class*="/"]):not([class*="group-hover"]) *:not(kbd):not(.kbd-pill) {
   color: #FFFFFF !important;
   stroke: #FFFFFF !important;
 }
@@ -836,11 +836,11 @@ html:not(.dark):not([data-marketing="true"]) .surface-card h5.text-white {
 
 /* Enforce pure white text and icon strokes for solid dark primary buttons in light mode */
 html:not(.dark):not([data-marketing="true"]) .bg-\[\#191919\],
-html:not(.dark):not([data-marketing="true"]) .bg-\[\#191919\] *,
+html:not(.dark):not([data-marketing="true"]) .bg-\[\#191919\] *:not(kbd):not(.kbd-pill),
 html:not(.dark):not([data-marketing="true"]) button.bg-\[\#191919\],
-html:not(.dark):not([data-marketing="true"]) button.bg-\[\#191919\] *,
+html:not(.dark):not([data-marketing="true"]) button.bg-\[\#191919\] *:not(kbd):not(.kbd-pill),
 html:not(.dark):not([data-marketing="true"]) a.bg-\[\#191919\],
-html:not(.dark):not([data-marketing="true"]) a.bg-\[\#191919\] * {
+html:not(.dark):not([data-marketing="true"]) a.bg-\[\#191919\] *:not(kbd):not(.kbd-pill) {
   color: #FFFFFF !important;
 }
 
