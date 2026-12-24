@@ -858,7 +858,7 @@ function DeliverableDetailContent() {
           <button
             onClick={handleCopyMagicReviewLink}
             disabled={generatingReviewLink}
-            className="inline-flex items-center gap-1.5 bg-[#A78BFA]/10 hover:bg-[#A78BFA]/20 border border-[#A78BFA]/30 text-[#A78BFA] hover:text-[#c4b5fd] text-xs font-semibold px-3 py-1.5 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer shadow-xs"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 bg-[#A78BFA]/10 hover:bg-[#A78BFA]/20 border border-[#A78BFA]/30 text-[#A78BFA] hover:text-[#c4b5fd] text-xs font-semibold px-3 py-1.5 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer shadow-xs"
             title="Generate & copy zero-login client review link"
           >
             {generatingReviewLink ? (
@@ -940,7 +940,7 @@ function DeliverableDetailContent() {
               href={deliverable.live_post_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-500/15 dark:hover:bg-indigo-500/25 border border-indigo-300 dark:border-indigo-500/30 text-indigo-700 dark:text-indigo-300 text-xs font-semibold px-3.5 py-1.5 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-500/15 dark:hover:bg-indigo-500/25 border border-indigo-300 dark:border-indigo-500/30 text-indigo-700 dark:text-indigo-300 text-xs font-semibold px-3 py-1.5 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150"
             >
               <ExternalLink className="w-3.5 h-3.5" />
               <span>Live Post</span>
@@ -952,7 +952,7 @@ function DeliverableDetailContent() {
             <button
               onClick={handleUnpublish}
               title="Remove from Published Live"
-              className="inline-flex items-center gap-1.5 bg-rose-50 hover:bg-rose-100 dark:bg-white/[0.04] dark:hover:bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-300 dark:border-white/[0.08] text-xs font-medium px-3.5 py-1.5 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
+              className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 bg-rose-50 hover:bg-rose-100 dark:bg-white/[0.04] dark:hover:bg-rose-500/15 text-rose-700 dark:text-rose-300 border border-rose-300 dark:border-white/[0.08] text-xs font-medium px-3 py-1.5 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
             >
               <Undo2 className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
               <span>Unpublish</span>
@@ -965,7 +965,7 @@ function DeliverableDetailContent() {
               setVisualJobNotice(null);
               setShowGenerateVisualModal(true);
             }}
-            className="inline-flex items-center gap-2 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 text-xs font-semibold px-3.5 py-1.5 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 border border-emerald-500/30 text-xs font-semibold px-3 py-1.5 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>Generate Visual</span>
@@ -977,7 +977,7 @@ function DeliverableDetailContent() {
               setUploadTaskId(selectedTaskId !== "all" ? selectedTaskId : "none");
               setShowUploadModal(true);
             }}
-            className="inline-flex items-center gap-2 bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] text-xs font-semibold px-3.5 py-1.5 rounded-xl shadow-[0_0_12px_rgba(167,139,250,0.25)] transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 bg-[#A78BFA] hover:bg-[#B69BFF] text-[#101014] text-xs font-semibold px-3 py-1.5 rounded-xl shadow-[0_0_12px_rgba(167,139,250,0.25)] transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
           >
             <Upload className="w-3.5 h-3.5" />
             <span>Upload Custom</span>
@@ -987,7 +987,7 @@ function DeliverableDetailContent() {
           <button
             onClick={handleDeleteDeliverable}
             title="Permanently delete this deliverable"
-            className="inline-flex items-center gap-1.5 bg-rose-50 hover:bg-rose-100 dark:bg-rose-500/10 dark:hover:bg-rose-500/20 text-rose-700 dark:text-rose-300 border border-rose-300 dark:border-rose-500/30 text-xs font-semibold px-3 py-1.5 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
+            className="inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 bg-rose-50 hover:bg-rose-100 dark:bg-rose-500/10 dark:hover:bg-rose-500/20 text-rose-700 dark:text-rose-300 border border-rose-300 dark:border-rose-500/30 text-xs font-semibold px-3 py-1.5 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
           >
             <Trash2 className="w-3.5 h-3.5 text-rose-600 dark:text-rose-400" />
             <span>Delete</span>
