@@ -505,6 +505,88 @@ async def publish_instagram_photo(
         }
 
 
+async def publish_instagram_story(
+    access_token: str,
+    instagram_business_id: str,
+    media_url: str,
+    is_video: bool = False,
+) -> dict[str, Any]:
+    """
+    Publish an Instagram Story (image or video) via Meta Graph API.
+    Step 1: POST /{ig_user_id}/media with media_type=STORIES + image_url or video_url -> creation_id
+    Step 2: Poll /{creation_id}?fields=status_code,status until FINISHED
+    Step 3: POST /{ig_user_id}/media_publish (creation_id) -> media_id
+    """
+    if any(h in media_url.lower() for h in ("localhost", "127.0.0.1", "0.0.0.0")):
+        raise MetaPublishingError(
+            f"Cannot publish story to Instagram: Meta servers cannot reach localhost ({media_url}). "
+            "Instagram requires a publicly accessible HTTPS media URL."
+        )
+
+    version = _get_api_version()
+    timeout = 60.0 if is_video else 30.0
+    async with httpx.AsyncClient(timeout=timeout) as client:
+        container_url = f"{GRAPH_API_BASE}/{version}/{instagram_business_id}/media"
+        container_payload: dict[str, Any] = {
+            "media_type": "STORIES",
+            "access_token": access_token,
+        }
+        if is_video:
+            container_payload["video_url"] = media_url
+        else:
+            container_payload["image_url"] = media_url
+
+        res1 = await client.post(container_url, data=container_payload)
+        data1 = res1.json()
+        if res1.status_code != 200 or "id" not in data1:
+            err_msg = format_meta_api_error("Instagram story container creation", data1.get("error"), media_url=media_url)
+            raise MetaPublishingError(err_msg, data1.get("error"))
+
+        creation_id = data1["id"]
+
+        status_url = f"{GRAPH_API_BASE}/{version}/{creation_id}"
+        waited = 0
+        poll_interval = 3 if is_video else 2
+        max_wait = 120 if is_video else 30
+        while waited < max_wait:
+            status_res = await client.get(
+                status_url,
+                params={"fields": "status_code,status", "access_token": access_token},
+            )
+            status_data = status_res.json()
+            status_code = status_data.get("status_code", "").upper()
+            if status_code == "FINISHED":
+                break
+            elif status_code == "ERROR":
+                err_msg = status_data.get("status") or format_meta_api_error(
+                    "Instagram story processing", status_data.get("error"), media_url=media_url
+                )
+                raise MetaPublishingError(f"Instagram story processing error: {err_msg}", status_data)
+            await asyncio.sleep(poll_interval)
+            waited += poll_interval
+
+        publish_url = f"{GRAPH_API_BASE}/{version}/{instagram_business_id}/media_publish"
+        publish_payload = {
+            "creation_id": creation_id,
+            "access_token": access_token,
+        }
+        res2 = await client.post(publish_url, data=publish_payload)
+        data2 = res2.json()
+        if res2.status_code != 200 or "id" not in data2:
+            err_msg = format_meta_api_error("Instagram story publishing", data2.get("error"), media_url=media_url)
+            raise MetaPublishingError(err_msg, data2.get("error"))
+
+        media_id = data2["id"]
+        permalink = await _fetch_permalink(client, version, media_id, access_token)
+        return {
+            "media_id": media_id,
+            "permalink": permalink,
+            "creation_id": creation_id,
+            "platform": "instagram",
+            "media_type": "STORIES",
+        }
+
+
 async def publish_instagram_carousel(
     access_token: str,
     instagram_business_id: str,

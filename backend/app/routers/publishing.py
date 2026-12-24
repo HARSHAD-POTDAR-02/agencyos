@@ -55,6 +55,7 @@ from app.services.meta_publisher import (
     publish_instagram_carousel,
     publish_instagram_photo,
     publish_instagram_reel,
+    publish_instagram_story,
     sync_facebook_metrics,
     sync_instagram_metrics,
     ensure_instagram_compatible_image,
@@ -400,7 +401,23 @@ async def publish_deliverable(
                                 detail="Instagram Business ID is missing from the connected social account.",
                             )
 
-                        if len(carousel_items) >= 2:
+                        is_story = "story" in (deliverable.deliverable_type or "").lower()
+                        if is_story:
+                            story_url = media_url
+                            if not is_video:
+                                _, ig_storage_key = ensure_instagram_compatible_image(
+                                    local_file_str, latest_version.storage_key
+                                )
+                                story_url = payload.media_url_override or (
+                                    get_effective_media_url(ig_storage_key) if ig_storage_key else media_url
+                                )
+                            result = await publish_instagram_story(
+                                access_token=social_account.access_token,
+                                instagram_business_id=social_account.instagram_business_id,
+                                media_url=story_url,
+                                is_video=is_video,
+                            )
+                        elif len(carousel_items) >= 2:
                             result = await publish_instagram_carousel(
                                 access_token=social_account.access_token,
                                 instagram_business_id=social_account.instagram_business_id,
@@ -549,7 +566,23 @@ async def publish_deliverable(
                     }
                 elif ig_account and ig_account.instagram_business_id:
                     try:
-                        if len(carousel_items) >= 2:
+                        is_story = "story" in (deliverable.deliverable_type or "").lower()
+                        if is_story:
+                            story_url = media_url
+                            if not is_video:
+                                _, ig_storage_key = ensure_instagram_compatible_image(
+                                    local_file_str, latest_version.storage_key
+                                )
+                                story_url = payload.media_url_override or (
+                                    get_effective_media_url(ig_storage_key) if ig_storage_key else media_url
+                                )
+                            ig_result = await publish_instagram_story(
+                                access_token=ig_account.access_token,
+                                instagram_business_id=ig_account.instagram_business_id,
+                                media_url=story_url,
+                                is_video=is_video,
+                            )
+                        elif len(carousel_items) >= 2:
                             ig_result = await publish_instagram_carousel(
                                 access_token=ig_account.access_token,
                                 instagram_business_id=ig_account.instagram_business_id,

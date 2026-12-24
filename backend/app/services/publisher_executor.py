@@ -24,6 +24,7 @@ from app.services.meta_publisher import (
     publish_instagram_carousel,
     publish_instagram_photo,
     publish_instagram_reel,
+    publish_instagram_story,
     ensure_instagram_compatible_image,
 )
 
@@ -270,7 +271,21 @@ async def execute_publication_job(
                     if not still_valid:
                         raise StaleWorkerError("Worker lost claim lease during Instagram video processing.")
 
-                if is_video:
+                is_story = "story" in ((deliverable.deliverable_type if deliverable else "") or "").lower()
+                if is_story:
+                    if not is_video:
+                        _, ig_storage_key = ensure_instagram_compatible_image(
+                            local_file_path, version.storage_key if version else None
+                        )
+                        if ig_storage_key:
+                            media_url = get_effective_media_url(ig_storage_key)
+                    result = await publish_instagram_story(
+                        access_token=social_acc.access_token,
+                        instagram_business_id=social_acc.instagram_business_id,
+                        media_url=media_url,
+                        is_video=is_video,
+                    )
+                elif is_video:
                     async with _video_upload_lock:
                         result = await publish_instagram_reel(
                             access_token=social_acc.access_token,
@@ -313,6 +328,7 @@ async def execute_publication_job(
                     media_url.lower().endswith((".mp4", ".mov", ".m4v"))
                     or (file_type and "video" in file_type)
                 )
+                is_story = "story" in ((deliverable.deliverable_type if deliverable else "") or "").lower()
                 if is_video:
                     async with _video_upload_lock:
                         result = await publish_facebook_page_post(
