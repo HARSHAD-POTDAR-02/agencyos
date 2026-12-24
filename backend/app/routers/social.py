@@ -4,12 +4,13 @@ import uuid
 from datetime import datetime, timedelta, timezone
 
 from fastapi import APIRouter, Depends, HTTPException, Response, status
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.core.database import get_db
 from app.dependencies import require_agency_member
 from app.models.client_social_account import ClientSocialAccount
+from app.models.publication_job import PublicationJob
 from app.models.user import Membership
 from app.schemas.social import (
     ClientSocialAccountCreate,
@@ -228,6 +229,11 @@ async def delete_client_social_account(
     account = result.scalar_one_or_none()
     if account is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Social account not found.")
+    # publication_jobs.social_account_id uses ON DELETE RESTRICT, so remove
+    # linked jobs first to avoid a ForeignKeyViolationError (deliverables stay intact).
+    await db.execute(
+        delete(PublicationJob).where(PublicationJob.social_account_id == account.id)
+    )
     await db.delete(account)
     await db.commit()
     return Response(status_code=status.HTTP_204_NO_CONTENT)
