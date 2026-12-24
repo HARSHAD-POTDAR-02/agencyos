@@ -186,7 +186,7 @@ export function Sidebar() {
           badge: null,
         },
         {
-          name: "My Workspace",
+          name: "My tasks",
           href: "/workspace",
           icon: Briefcase,
           badge: null,
@@ -203,7 +203,7 @@ export function Sidebar() {
           badge: null,
         },
         {
-          name: "Mind Memory",
+          name: "Brand library",
           href: "/cortex",
           icon: Brain,
           badge: null,
@@ -223,13 +223,13 @@ export function Sidebar() {
       ],
     },
     {
-      group: "CAMPAIGN PIPELINE",
+      group: "CAMPAIGNS",
       items: [
         {
           name: "Campaign Studio",
           href: "/campaigns",
           icon: Sparkles,
-          badge: "AI",
+          badge: null,
         },
         {
           name: "Campaign Plans",
@@ -252,16 +252,16 @@ export function Sidebar() {
       ],
     },
     {
-      group: "ENGAGEMENT & ROI",
+      group: "INSIGHTS",
       items: [
         {
           name: "Community Inbox",
           href: "/engagement",
           icon: MessagesSquare,
-          badge: "Live",
+          badge: null,
         },
         {
-          name: "Reports & ROI",
+          name: "Reports",
           href: "/reports",
           icon: BarChart3,
           badge: null,

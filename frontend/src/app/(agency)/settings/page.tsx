@@ -34,7 +34,8 @@ export default function SettingsPage() {
   const [brandColor, setBrandColor] = useState("#7C3AED");
   const [storageInfo, setStorageInfo] = useState<{ used_bytes: number; quota_bytes: number; file_count: number; used_percent: number } | null>(null);
   const [currency, setCurrency] = useState("INR (₹)");
-  const [primaryModel, setPrimaryModel] = useState("claude-3-5-sonnet");
+  const [primaryModel, setPrimaryModel] = useState("nvidia/nemotron-3.5-super-vl-120b-a12b");
+  const [settingsTab, setSettingsTab] = useState<"general" | "integrations" | "danger">("general");
   const [strictBrandEnforcement, setStrictBrandEnforcement] = useState(true);
   const [autoFlagTaboos, setAutoFlagTaboos] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -195,7 +196,36 @@ export default function SettingsPage() {
         </div>
       )}
 
+      {/* Settings navigation tabs */}
+      <div className="flex items-center gap-1.5 border-b border-black/[0.08] dark:border-white/[0.08] pb-3">
+        {[
+          { id: "general" as const, label: "General" },
+          { id: "integrations" as const, label: "Integrations" },
+          { id: "danger" as const, label: "Danger Zone" },
+        ].map((tab) => {
+          const active = settingsTab === tab.id;
+          return (
+            <button
+              key={tab.id}
+              type="button"
+              onClick={() => setSettingsTab(tab.id)}
+              className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                active
+                  ? tab.id === "danger"
+                    ? "bg-rose-600 text-white shadow-xs"
+                    : "bg-[#191919] text-white dark:bg-[#F2F0F7] dark:text-[#101014] shadow-xs"
+                  : "text-[#6B6A65] dark:text-[#A3A0B0] hover:bg-black/[0.04] dark:hover:bg-white/[0.06] hover:text-[#191919] dark:hover:text-[#F2F0F7]"
+              }`}
+            >
+              {tab.label}
+            </button>
+          );
+        })}
+      </div>
+
       {/* ── Section 1: General Workspace Profile ── */}
+      {settingsTab === "general" && (
+      <>
       <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-6 shadow-xs bg-white dark:bg-[#17171E] space-y-4">
         <div className="border-b border-black/[0.06] dark:border-white/[0.06] pb-3 flex items-center gap-2">
           <Building2 className="w-4 h-4 text-purple-600 dark:text-[#A78BFA]" />
@@ -425,8 +455,11 @@ export default function SettingsPage() {
           </div>
         </div>
       </div>
+      </>
+      )}
 
       {/* ── Section 3.5: Connected Integrations (Google Drive) ── */}
+      {settingsTab === "integrations" && (
       <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-6 shadow-xs bg-white dark:bg-[#17171E] space-y-4">
         <div className="border-b border-black/[0.06] dark:border-white/[0.06] pb-3 flex items-center gap-2">
           <HardDrive className="w-4 h-4 text-purple-600 dark:text-[#A78BFA]" />
@@ -515,8 +548,10 @@ export default function SettingsPage() {
           </div>
         </div>
       </div>
+      )}
 
       {/* ── Section 4: Danger Zone (Account Deletion) ── */}
+      {settingsTab === "danger" && (
       <div className="surface-card rounded-2xl border border-rose-500/30 p-6 shadow-xs bg-white dark:bg-[#17171E] space-y-4">
         <div className="border-b border-rose-500/20 pb-3 flex items-center gap-2">
           <Trash2 className="w-4 h-4 text-rose-500" />
@@ -556,20 +591,21 @@ export default function SettingsPage() {
                 Permanently delete <strong>{currentAgency.agency_name}</strong> and all clients, contracts, campaigns, and tasks inside it. This cannot be undone.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => {
-                setConfirmAgencyName("");
-                setDeleteAgencyError(null);
-                setShowDeleteAgencyModal(true);
-              }}
-              className="px-4 py-2 rounded-xl border border-rose-500/40 bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold btn-press cursor-pointer shrink-0"
-            >
-              Delete Workspace
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() => {
+              setConfirmAgencyName("");
+              setDeleteAgencyError(null);
+              setShowDeleteAgencyModal(true);
+            }}
+            className="px-4 py-2 rounded-xl border border-rose-500/40 bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold btn-press cursor-pointer shrink-0"
+          >
+            Delete Workspace
+          </button>
+        </div>
         )}
       </div>
+      )}
 
       {showDeleteAgencyModal && currentAgency && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4">

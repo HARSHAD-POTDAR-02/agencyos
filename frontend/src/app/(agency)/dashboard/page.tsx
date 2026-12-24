@@ -201,10 +201,10 @@ export default function DashboardPage() {
           </div>
           <h1 className="text-2xl font-heading font-bold text-[#191919] dark:text-[#F2F0F7] tracking-tight flex items-center gap-2.5">
             <Activity className="w-6 h-6 text-[#191919] dark:text-white" />
-            <span>Agency Command Centre</span>
+            <span>Home</span>
           </h1>
           <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0] mt-0.5">
-            Operational telemetry across client retainers, deliverable velocity, and specialist pipelines.
+            Your clients, active work, and upcoming approvals at a glance.
           </p>
         </div>
 
@@ -243,6 +243,42 @@ export default function DashboardPage() {
         <div className="p-3.5 rounded-xl bg-[rgba(225,111,123,0.12)] border border-[#E16F7B]/30 text-[#E16F7B] text-xs flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>Error loading live dashboard metrics: {error}</span>
+        </div>
+      )}
+
+      {/* First-run friendly 3-step onboarding card */}
+      {!loading && stats && stats.clients_total === 0 && (
+        <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-6 space-y-4 shadow-xs">
+          <div>
+            <h2 className="text-base font-heading font-bold text-[#191919] dark:text-[#F2F0F7]">
+              Welcome to Breiva — set up your first client in 3 steps
+            </h2>
+            <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0] mt-0.5">
+              Start with one client to unlock brand rules, AI campaign drafting, and zero-login client approvals.
+            </p>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {[
+              { step: "1", title: "Add your first client", desc: "Create a client workspace and monthly quota.", href: "/clients" },
+              { step: "2", title: "Lock brand rules", desc: "Save voice, tone, and facts so drafts stay on-brand.", href: "/clients" },
+              { step: "3", title: "Draft a campaign", desc: "Generate strategy, scripts, and posts in minutes.", href: "/campaigns" },
+            ].map((item) => (
+              <Link
+                key={item.step}
+                href={item.href}
+                className="p-4 rounded-xl bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] hover:border-[#191919]/30 dark:hover:border-[#A78BFA]/40 transition-colors space-y-1 group"
+              >
+                <span className="inline-flex w-6 h-6 rounded-full bg-[#191919] text-white dark:bg-[#A78BFA] dark:text-[#101014] text-xs font-bold items-center justify-center">
+                  {item.step}
+                </span>
+                <div className="text-sm font-semibold text-[#191919] dark:text-[#F2F0F7] flex items-center gap-1 pt-1">
+                  <span>{item.title}</span>
+                  <ArrowRight className="w-3.5 h-3.5 opacity-60 group-hover:translate-x-0.5 transition-transform" />
+                </div>
+                <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0]">{item.desc}</p>
+              </Link>
+            ))}
+          </div>
         </div>
       )}
 
