@@ -563,56 +563,18 @@ function CampaignPlansContent() {
                     {selectedCampaign.status === "in_production" ? "In Production" : "AI Draft • Pending Approval"}
                   </span>
 
-                  {inProductionCount > 0 && (
-                    <span className="px-2.5 py-0.5 text-[11px] font-mono font-bold rounded-md bg-[#45B88A]/10 text-[#45B88A] border border-[#45B88A]/30">
-                      ✓ {inProductionCount} in Production
-                    </span>
-                  )}
-
                   {rejectedCount > 0 && (
-                    <span className="px-2.5 py-0.5 text-[11px] font-mono font-bold rounded-md bg-[#E16F7B]/10 text-[#E16F7B] border border-[#E16F7B]/30">
-                      ✕ {rejectedCount} Rejected
+                    <span className="px-2.5 py-0.5 text-[11px] font-mono font-bold rounded-md bg-rose-50 text-rose-700 border border-rose-300 dark:bg-[#E16F7B]/10 dark:text-[#E16F7B] dark:border-[#E16F7B]/30">
+                      {rejectedCount} Rejected
                     </span>
                   )}
 
                   {quality && (
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      <span className="px-2.5 py-0.5 text-[11px] font-mono font-bold rounded-md bg-[#A78BFA]/10 text-[#A78BFA] border border-[#A78BFA]/30">
-                        🛡️ {typeof quality.compliance_score === "number" && !isNaN(quality.compliance_score)
-                          ? (quality.compliance_score <= 1 ? Math.round(quality.compliance_score * 100) : Math.round(quality.compliance_score))
-                          : 95}% Overall Ready
-                      </span>
-                      {typeof quality.brand_compliance_score === "number" && (
-                        <span className="px-2 py-0.5 text-[11px] font-mono rounded-md bg-white/[0.04] text-[#6B6A65] dark:text-[#A3A0B0] border border-black/[0.08] dark:border-white/[0.08]">
-                          Brand {Math.round(quality.brand_compliance_score * 100)}%
-                        </span>
-                      )}
-                      {typeof quality.completeness_score === "number" && (
-                        <span className="px-2 py-0.5 text-[11px] font-mono rounded-md bg-white/[0.04] text-[#6B6A65] dark:text-[#A3A0B0] border border-black/[0.08] dark:border-white/[0.08]">
-                          Complete {Math.round(quality.completeness_score * 100)}%
-                        </span>
-                      )}
-                      {typeof quality.marketing_effectiveness_score === "number" && (
-                        <span className="px-2 py-0.5 text-[11px] font-mono rounded-md bg-white/[0.04] text-[#6B6A65] dark:text-[#A3A0B0] border border-black/[0.08] dark:border-white/[0.08]">
-                          Impact {Math.round(quality.marketing_effectiveness_score * 100)}%
-                        </span>
-                      )}
-                      {Array.isArray(quality.hard_gates) && quality.hard_gates.length > 0 && (
-                        <span className="px-2 py-0.5 text-[11px] font-mono rounded-md bg-[#E16F7B]/10 text-[#E16F7B] border border-[#E16F7B]/30">
-                          {quality.hard_gates.length} Gate{quality.hard_gates.length === 1 ? "" : "s"}
-                        </span>
-                      )}
-                      {Array.isArray(quality.soft_signals) && quality.soft_signals.length > 0 && (
-                        <span
-                          title={quality.soft_signals
-                            .map((s) => (typeof s === "string" ? s : s.message || s.signal || JSON.stringify(s)))
-                            .join(" | ")}
-                          className="px-2 py-0.5 text-[11px] font-mono rounded-md bg-[#E5AA58]/10 text-[#E5AA58] border border-[#E5AA58]/30 cursor-help"
-                        >
-                          {quality.soft_signals.length} Advisory
-                        </span>
-                      )}
-                    </div>
+                    <span className="px-2.5 py-0.5 text-[11px] font-mono font-semibold rounded-md bg-indigo-50 text-indigo-700 border border-indigo-200 dark:bg-[#A78BFA]/10 dark:text-[#A78BFA] dark:border-[#A78BFA]/30">
+                      {typeof quality.compliance_score === "number" && !isNaN(quality.compliance_score)
+                        ? (quality.compliance_score <= 1 ? Math.round(quality.compliance_score * 100) : Math.round(quality.compliance_score))
+                        : 95}% Ready
+                    </span>
                   )}
                 </div>
                 {strategy?.campaign_theme && (
