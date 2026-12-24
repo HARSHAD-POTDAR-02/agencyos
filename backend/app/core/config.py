@@ -111,6 +111,9 @@ class Settings(BaseSettings):
     # Google Drive OAuth Integration
     GOOGLE_CLIENT_ID: str = ""
     GOOGLE_CLIENT_SECRET: str = ""
+    # Optional separate OAuth client for Google Sign-In only (avoids Drive warning on login)
+    GOOGLE_LOGIN_CLIENT_ID: str = ""
+    GOOGLE_LOGIN_CLIENT_SECRET: str = ""
 
     # Outbound Email Automation (SMTP or Resend)
     SMTP_HOST: str = ""

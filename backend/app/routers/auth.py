@@ -168,7 +168,7 @@ def _google_redirect_uri(request: Request) -> str:
 @router.get("/google/login")
 async def google_login(request: Request) -> RedirectResponse:
     """Redirect the user to Google OAuth for one-click sign-in."""
-    client_id = (settings.GOOGLE_CLIENT_ID or "").strip()
+    client_id = (settings.GOOGLE_LOGIN_CLIENT_ID or settings.GOOGLE_CLIENT_ID or "").strip()
     if not client_id:
         raise HTTPException(
             status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
@@ -198,8 +198,8 @@ async def google_callback(
     if error or not code:
         return RedirectResponse(url=f"{frontend}/login?google_error=cancelled")
 
-    client_id = (settings.GOOGLE_CLIENT_ID or "").strip()
-    client_secret = (settings.GOOGLE_CLIENT_SECRET or "").strip()
+    client_id = (settings.GOOGLE_LOGIN_CLIENT_ID or settings.GOOGLE_CLIENT_ID or "").strip()
+    client_secret = (settings.GOOGLE_LOGIN_CLIENT_SECRET or settings.GOOGLE_CLIENT_SECRET or "").strip()
     redirect_uri = _google_redirect_uri(request)
 
     try:
