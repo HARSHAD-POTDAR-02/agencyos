@@ -1310,6 +1310,10 @@ export interface InstagramProfileTelemetry {
   media_count: number;
   biography?: string | null;
   website?: string | null;
+  account_reach_30d?: number;
+  profile_views_30d?: number;
+  website_clicks_30d?: number;
+  accounts_engaged_30d?: number;
 }
 
 export interface FacebookProfileTelemetry {

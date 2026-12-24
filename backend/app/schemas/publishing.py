@@ -124,6 +124,10 @@ class InstagramProfileTelemetry(BaseModel):
     media_count: int = 0
     biography: str | None = None
     website: str | None = None
+    account_reach_30d: int = 0
+    profile_views_30d: int = 0
+    website_clicks_30d: int = 0
+    accounts_engaged_30d: int = 0
 
 
 class FacebookProfileTelemetry(BaseModel):

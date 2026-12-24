@@ -441,52 +441,63 @@ function DayOfWeekEngagementChart({ posts }: { posts: LiveMetaPostItem[] }) {
 // ─────────────────────────────────────────────────────────────────────────────
 function FormatPerformanceComparison({ posts }: { posts: LiveMetaPostItem[] }) {
   const stats = useMemo(() => {
-    let videoLikes = 0, videoComments = 0, videoCount = 0;
-    let photoLikes = 0, photoComments = 0, photoCount = 0;
-    let carouselLikes = 0, carouselComments = 0, carouselCount = 0;
+    let videoLikes = 0, videoComments = 0, videoSaves = 0, videoShares = 0, videoReach = 0, videoCount = 0;
+    let photoLikes = 0, photoComments = 0, photoSaves = 0, photoShares = 0, photoReach = 0, photoCount = 0;
+    let carouselLikes = 0, carouselComments = 0, carouselSaves = 0, carouselShares = 0, carouselReach = 0, carouselCount = 0;
 
     posts.forEach((p) => {
       const type = (p.media_type || "IMAGE").toUpperCase();
+      const l = p.likes_count || 0;
+      const c = p.comments_count || 0;
+      const sv = p.saved_count || 0;
+      const sh = p.shares_count || 0;
+      const r = p.reach_count || 0;
+
       if (type.includes("VIDEO") || type.includes("REEL")) {
-        videoLikes += p.likes_count || 0;
-        videoComments += p.comments_count || 0;
+        videoLikes += l;
+        videoComments += c;
+        videoSaves += sv;
+        videoShares += sh;
+        videoReach += r;
         videoCount += 1;
       } else if (type.includes("CAROUSEL")) {
-        carouselLikes += p.likes_count || 0;
-        carouselComments += p.comments_count || 0;
+        carouselLikes += l;
+        carouselComments += c;
+        carouselSaves += sv;
+        carouselShares += sh;
+        carouselReach += r;
         carouselCount += 1;
       } else {
-        photoLikes += p.likes_count || 0;
-        photoComments += p.comments_count || 0;
+        photoLikes += l;
+        photoComments += c;
+        photoSaves += sv;
+        photoShares += sh;
+        photoReach += r;
         photoCount += 1;
       }
     });
 
+    const build = (name: string, count: number, likes: number, comments: number, saves: number, shares: number, reach: number, color: string) => {
+      const totalEng = likes + comments + saves + shares;
+      return {
+        name,
+        count,
+        likes,
+        comments,
+        saves,
+        shares,
+        reach,
+        avgReach: count > 0 ? Math.round(reach / count) : 0,
+        errPct: reach > 0 ? ((totalEng / reach) * 100).toFixed(1) : null,
+        avg: count > 0 ? (totalEng / count).toFixed(1) : "0.0",
+        color,
+      };
+    };
+
     return [
-      {
-        name: "Reels & Videos",
-        count: videoCount,
-        likes: videoLikes,
-        comments: videoComments,
-        avg: videoCount > 0 ? ((videoLikes + videoComments) / videoCount).toFixed(1) : "0.0",
-        color: "#A78BFA",
-      },
-      {
-        name: "Single Photos & Graphics",
-        count: photoCount,
-        likes: photoLikes,
-        comments: photoComments,
-        avg: photoCount > 0 ? ((photoLikes + photoComments) / photoCount).toFixed(1) : "0.0",
-        color: "#69A9D8",
-      },
-      {
-        name: "Carousels & Decks",
-        count: carouselCount,
-        likes: carouselLikes,
-        comments: carouselComments,
-        avg: carouselCount > 0 ? ((carouselLikes + carouselComments) / carouselCount).toFixed(1) : "0.0",
-        color: "#45B88A",
-      },
+      build("Reels & Videos", videoCount, videoLikes, videoComments, videoSaves, videoShares, videoReach, "#A78BFA"),
+      build("Single Photos & Graphics", photoCount, photoLikes, photoComments, photoSaves, photoShares, photoReach, "#69A9D8"),
+      build("Carousels & Decks", carouselCount, carouselLikes, carouselComments, carouselSaves, carouselShares, carouselReach, "#45B88A"),
     ];
   }, [posts]);
 
@@ -497,8 +508,8 @@ function FormatPerformanceComparison({ posts }: { posts: LiveMetaPostItem[] }) {
           <BarChart3 className="w-4 h-4 text-[#A78BFA]" />
           <span>Content Format Effectiveness</span>
         </h3>
-        <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#45B88A]/10 text-[#45B88A] border border-[#45B88A]/30 font-bold">
-          Average Engagement / Post
+        <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-[#45B88A]/10 text-[#0F7B6C] dark:text-[#45B88A] border border-[#45B88A]/30 font-bold">
+          Avg Interactions, Reach &amp; Saves
         </span>
       </div>
 
@@ -507,18 +518,38 @@ function FormatPerformanceComparison({ posts }: { posts: LiveMetaPostItem[] }) {
           <div key={s.name} className="p-3.5 rounded-xl bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-xs font-bold text-[#191919] dark:text-[#F2F0F7]">{s.name}</span>
-              <span className="text-[11px] font-mono px-1.5 py-0.2 rounded bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0]">
+              <span className="text-[11px] font-mono px-1.5 py-0.5 rounded bg-black/[0.05] dark:bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0]">
                 {s.count} posts
               </span>
             </div>
-            <div className="flex items-baseline gap-1.5 font-mono">
-              <span className="text-2xl font-bold text-[#191919] dark:text-[#F2F0F7]">{s.avg}</span>
-              <span className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0]">avg interactions</span>
+            <div className="flex items-baseline justify-between gap-2 font-mono">
+              <div className="flex items-baseline gap-1.5">
+                <span className="text-2xl font-bold text-[#191919] dark:text-[#F2F0F7]">{s.avg}</span>
+                <span className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0]">avg eng</span>
+              </div>
+              {s.errPct !== null && (
+                <span className="text-[11px] font-bold px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20">
+                  {s.errPct}% ERR
+                </span>
+              )}
             </div>
-            <div className="flex items-center gap-2 text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] pt-1 border-t border-white/[0.04]">
-              <span className="text-[#E16F7B]">♥ {s.likes} likes</span>
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] pt-1.5 border-t border-black/[0.06] dark:border-white/[0.06]">
+              <span className="text-rose-600 dark:text-[#E16F7B]">♥ {s.likes}</span>
               <span>&bull;</span>
-              <span className="text-[#69A9D8]">💬 {s.comments} cmts</span>
+              <span className="text-sky-700 dark:text-[#69A9D8]">💬 {s.comments}</span>
+              <span>&bull;</span>
+              <span className="text-violet-700 dark:text-[#A78BFA]">🔖 {s.saves}</span>
+              {s.shares > 0 && (
+                <>
+                  <span>&bull;</span>
+                  <span className="text-emerald-700 dark:text-[#45B88A]">↗ {s.shares}</span>
+                </>
+              )}
+              {s.avgReach > 0 && (
+                <span className="w-full text-[10px] text-[#6B6A65] dark:text-[#A3A0B0]">
+                  Avg reach: <strong className="text-[#191919] dark:text-[#F2F0F7]">{s.avgReach.toLocaleString()}</strong> / post
+                </span>
+              )}
             </div>
           </div>
         ))}
@@ -1459,6 +1490,45 @@ function ReportsContent() {
               />
               <DayOfWeekEngagementChart posts={chartPosts} />
             </div>
+
+            {/* 30-Day Instagram Account Insights (Advanced Access) */}
+            {report.instagram_profile?.connected &&
+              ((report.instagram_profile.account_reach_30d || 0) > 0 ||
+                (report.instagram_profile.profile_views_30d || 0) > 0 ||
+                (report.instagram_profile.website_clicks_30d || 0) > 0 ||
+                (report.instagram_profile.accounts_engaged_30d || 0) > 0) && (
+                <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-5 space-y-3 shadow-xs">
+                  <div className="flex items-center justify-between gap-2 pb-2 border-b border-black/[0.06] dark:border-white/[0.06]">
+                    <h3 className="text-sm font-heading font-bold text-[#191919] dark:text-[#F2F0F7] tracking-tight flex items-center gap-2">
+                      <TrendingUp className="w-4 h-4 text-[#0F7B6C] dark:text-[#45B88A]" />
+                      <span>Instagram Account Insights (Last 30 Days)</span>
+                    </h3>
+                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-500/20 font-semibold">
+                      LIVE META API
+                    </span>
+                  </div>
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    {[
+                      { label: "Accounts Reached", value: report.instagram_profile.account_reach_30d || 0 },
+                      { label: "Accounts Engaged", value: report.instagram_profile.accounts_engaged_30d || 0 },
+                      { label: "Profile Views", value: report.instagram_profile.profile_views_30d || 0 },
+                      { label: "Website Clicks", value: report.instagram_profile.website_clicks_30d || 0 },
+                    ].map((metric) => (
+                      <div
+                        key={metric.label}
+                        className="p-3 rounded-xl bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08]"
+                      >
+                        <div className="text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">
+                          {metric.label}
+                        </div>
+                        <div className="text-xl font-heading font-bold text-[#191919] dark:text-[#F2F0F7] mt-0.5 font-mono">
+                          {metric.value.toLocaleString()}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
 
             {/* Content Format Comparison Bar Cards */}
             <FormatPerformanceComparison posts={chartPosts} />

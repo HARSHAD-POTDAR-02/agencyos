@@ -11,6 +11,7 @@ Supports:
 from __future__ import annotations
 
 import asyncio
+from datetime import datetime, timezone
 import json
 import logging
 from pathlib import Path
@@ -1503,8 +1504,46 @@ async def fetch_live_meta_telemetry(
                         "media_count": int(ig_data.get("media_count") or 0),
                         "biography": ig_data.get("biography"),
                         "website": ig_data.get("website"),
+                        "account_reach_30d": 0,
+                        "profile_views_30d": 0,
+                        "website_clicks_30d": 0,
+                        "accounts_engaged_30d": 0,
                     }
                     result["total_audience"] += followers
+
+                    # Fetch 30-day account-level Instagram Insights (unlocked by instagram_manage_insights)
+                    try:
+                        now_ts = int(datetime.now(timezone.utc).timestamp())
+                        since_ts = now_ts - (30 * 86400)
+                        acc_ins_res = await client.get(
+                            f"{GRAPH_API_BASE}/{version}/{instagram_business_id}/insights",
+                            params={
+                                "metric": "reach,profile_views,website_clicks,accounts_engaged",
+                                "metric_type": "total_value",
+                                "period": "day",
+                                "since": since_ts,
+                                "until": now_ts,
+                                "access_token": access_token,
+                            },
+                        )
+                        if acc_ins_res.status_code == 200:
+                            for m in acc_ins_res.json().get("data", []):
+                                name = m.get("name")
+                                val = 0
+                                if isinstance(m.get("total_value"), dict):
+                                    val = int(m["total_value"].get("value") or 0)
+                                elif m.get("values"):
+                                    val = sum(int(v.get("value") or 0) for v in m["values"])
+                                if name == "reach":
+                                    result["instagram"]["account_reach_30d"] = val
+                                elif name == "profile_views":
+                                    result["instagram"]["profile_views_30d"] = val
+                                elif name == "website_clicks":
+                                    result["instagram"]["website_clicks_30d"] = val
+                                elif name == "accounts_engaged":
+                                    result["instagram"]["accounts_engaged_30d"] = val
+                    except Exception as ins_err:
+                        logger.info(f"Account-level Instagram insights unavailable: {ins_err}")
             except Exception as e:
                 logger.warning(f"Error fetching Instagram profile telemetry: {e}")
 
@@ -1514,7 +1553,7 @@ async def fetch_live_meta_telemetry(
                     params={
                         "fields": "id,caption,media_type,media_url,thumbnail_url,permalink,timestamp,like_count,comments_count",
                         "access_token": access_token,
-                        "limit": 20,
+                        "limit": 50,
                     },
                 )
                 if media_res.status_code == 200:
@@ -1522,26 +1561,27 @@ async def fetch_live_meta_telemetry(
 
                     # Concurrently fetch real-time post insights from Meta v22.0
                     async def _fetch_post_insights(p_id: str, m_type: str) -> dict[str, int]:
-                        metrics_list = "reach,saved,total_interactions"
-                        if m_type == "VIDEO":
-                            metrics_list += ",views"
-                        try:
-                            ins_resp = await client.get(
-                                f"{GRAPH_API_BASE}/{version}/{p_id}/insights",
-                                params={"metric": metrics_list, "access_token": access_token},
-                            )
-                            if ins_resp.status_code == 200:
-                                d_list = ins_resp.json().get("data", [])
-                                return {
-                                    m["name"]: (
-                                        m.get("values", [{}])[0].get("value", 0)
-                                        if m.get("values")
-                                        else 0
-                                    )
-                                    for m in d_list
-                                }
-                        except Exception:
-                            pass
+                        base_metrics = "reach,saved,shares,total_interactions"
+                        metrics_list = base_metrics + (",views" if m_type == "VIDEO" else "")
+                        fallback_list = "reach,saved,total_interactions" + (",views" if m_type == "VIDEO" else "")
+                        for m_query in (metrics_list, fallback_list):
+                            try:
+                                ins_resp = await client.get(
+                                    f"{GRAPH_API_BASE}/{version}/{p_id}/insights",
+                                    params={"metric": m_query, "access_token": access_token},
+                                )
+                                if ins_resp.status_code == 200:
+                                    d_list = ins_resp.json().get("data", [])
+                                    return {
+                                        m["name"]: (
+                                            m.get("values", [{}])[0].get("value", 0)
+                                            if m.get("values")
+                                            else 0
+                                        )
+                                        for m in d_list
+                                    }
+                            except Exception:
+                                pass
                         return {}
 
                     insights_results = await asyncio.gather(
@@ -1568,10 +1608,12 @@ async def fetch_live_meta_telemetry(
                         p_reach = int(post_ins.get("reach", 0))
                         p_views = int(post_ins.get("views", 0))
                         p_saved = int(post_ins.get("saved", 0))
+                        p_shares = int(post_ins.get("shares", 0))
 
                         result["total_reach"] += p_reach
                         result["total_views"] += p_views
                         result["total_saves"] += p_saved
+                        result["total_shares"] += p_shares
 
                         thumb = item.get("thumbnail_url") or item.get("media_url")
                         result["posts"].append({
@@ -1584,7 +1626,7 @@ async def fetch_live_meta_telemetry(
                             "timestamp": item.get("timestamp"),
                             "likes_count": likes,
                             "comments_count": comments,
-                            "shares_count": 0,
+                            "shares_count": p_shares,
                             "reach_count": p_reach,
                             "views_count": p_views,
                             "saved_count": p_saved,
@@ -1624,9 +1666,9 @@ async def fetch_live_meta_telemetry(
                 feed_res = await client.get(
                     f"{GRAPH_API_BASE}/{version}/{facebook_page_id}/feed",
                     params={
-                        "fields": "id,message,created_time,permalink_url,shares,reactions.summary(true),comments.summary(true)",
+                        "fields": "id,message,created_time,permalink_url,full_picture,shares,reactions.summary(true),comments.summary(true)",
                         "access_token": access_token,
-                        "limit": 20,
+                        "limit": 50,
                     },
                 )
                 if feed_res.status_code == 200:
@@ -1645,7 +1687,7 @@ async def fetch_live_meta_telemetry(
                             "platform": "facebook",
                             "caption": post.get("message"),
                             "media_type": "STATUS",
-                            "media_url": None,
+                            "media_url": post.get("full_picture"),
                             "permalink": post.get("permalink_url") or f"https://www.facebook.com/{post.get('id')}",
                             "timestamp": post.get("created_time"),
                             "likes_count": reactions,

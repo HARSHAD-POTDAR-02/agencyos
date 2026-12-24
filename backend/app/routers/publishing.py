@@ -1192,6 +1192,10 @@ async def get_client_monthly_delivery_report(
                 media_count=ig_p.get("media_count", 0),
                 biography=ig_p.get("biography"),
                 website=ig_p.get("website"),
+                account_reach_30d=int(ig_p.get("account_reach_30d") or 0),
+                profile_views_30d=int(ig_p.get("profile_views_30d") or 0),
+                website_clicks_30d=int(ig_p.get("website_clicks_30d") or 0),
+                accounts_engaged_30d=int(ig_p.get("accounts_engaged_30d") or 0),
             )
         if meta_telemetry.get("facebook"):
             fb_p = meta_telemetry["facebook"]
