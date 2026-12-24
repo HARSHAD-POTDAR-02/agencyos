@@ -1841,9 +1841,9 @@ Deliver your recommendations structured with:
 
     try:
         llm_result: LLMOutputSchema = await invoke_structured_llm(
-            system_prompt=system_prompt,
-            user_prompt=user_prompt,
+            prompt=f"{system_prompt}\n\n{user_prompt}",
             schema_class=LLMOutputSchema,
+            model=settings.CAMPAIGN_CONTENT_MODEL,
         )
         return TaskAIAssistResponse(
             agent_name=agent_name,
@@ -1852,7 +1852,8 @@ Deliver your recommendations structured with:
             recommended_script=llm_result.recommended_script,
             hook_variations=llm_result.hook_variations,
         )
-    except Exception:
+    except Exception as exc:
+        logger.warning(f"task_ai_assist_endpoint LLM error: {exc}")
         # Resilient fallback if LLM is unconfigured / rate limited
         critique = f"Analyzed against {client_name}'s {brand_voice.lower()} brand voice: "
         if payload.current_hook:
