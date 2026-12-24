@@ -1537,17 +1537,28 @@ function TaskWorkspaceContent() {
               <CheckCircle2 className="w-4 h-4 shrink-0" />
               <span>This task step is approved and locked. No further review or revision is required.</span>
             </div>
-            {isManagerOrOwner && (
-              <button
-                type="button"
-                disabled={revertingApproval}
-                onClick={handleUndoApproval}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#191919] dark:hover:text-[#F2F0F7] bg-[#EFEFED] dark:bg-[#20202A] border border-black/[0.08] dark:border-white/[0.08] cursor-pointer shrink-0 disabled:opacity-50"
-              >
-                <RotateCcw className="w-3 h-3" />
-                <span>{revertingApproval ? "Reverting..." : "Undo Approval / Move Back"}</span>
-              </button>
-            )}
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              {isManagerOrOwner && (
+                <Link
+                  href="/approvals"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-semibold bg-[#191919] hover:bg-[#2F2E2B] text-white dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] dark:text-[#101014] cursor-pointer shrink-0"
+                >
+                  <Send className="w-3 h-3" />
+                  <span>Go to Publish</span>
+                </Link>
+              )}
+              {isManagerOrOwner && (
+                <button
+                  type="button"
+                  disabled={revertingApproval}
+                  onClick={handleUndoApproval}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-[#6B6A65] dark:text-[#A3A0B0] hover:text-[#191919] dark:hover:text-[#F2F0F7] bg-[#EFEFED] dark:bg-[#20202A] border border-black/[0.08] dark:border-white/[0.08] cursor-pointer shrink-0 disabled:opacity-50"
+                >
+                  <RotateCcw className="w-3 h-3" />
+                  <span>{revertingApproval ? "Reverting..." : "Undo Approval / Move Back"}</span>
+                </button>
+              )}
+            </div>
           </div>
         )}
 
