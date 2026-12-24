@@ -529,7 +529,13 @@ html:not(.dark):not([data-marketing="true"]) .text-\[\#F2F0F7\]\/60,
 html:not(.dark):not([data-marketing="true"]) .text-\[\#E4E4E7\],
 html:not(.dark):not([data-marketing="true"]) .text-\[\#D4D4D8\],
 html:not(.dark):not([data-marketing="true"]) .text-zinc-100,
-html:not(.dark):not([data-marketing="true"]) .text-zinc-200 {
+html:not(.dark):not([data-marketing="true"]) .text-zinc-200,
+html:not(.dark):not([data-marketing="true"]) .hover\:text-\[\#F2F0F7\]:hover,
+html:not(.dark):not([data-marketing="true"]) .hover\:text-\[\#E4E4E7\]:hover,
+html:not(.dark):not([data-marketing="true"]) .hover\:text-\[\#D4D4D8\]:hover,
+html:not(.dark):not([data-marketing="true"]) .hover\:text-zinc-100:hover,
+html:not(.dark):not([data-marketing="true"]) .hover\:text-zinc-200:hover,
+html:not(.dark):not([data-marketing="true"]) .group:hover .group-hover\:text-\[\#F2F0F7\] {
   color: #37352F !important;
 }
 

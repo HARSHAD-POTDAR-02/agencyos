@@ -1446,7 +1446,7 @@ function DeliverableDetailContent() {
                           await agencyApi.deleteVersionMedia(effectiveAgencyId, currentPreviewVersion.id, token);
                           window.location.reload();
                         }}
-                        className="text-[10px] font-mono text-rose-400 hover:text-rose-300 underline cursor-pointer"
+                        className="text-[10px] font-mono text-rose-600 hover:text-rose-700 dark:text-rose-400 dark:hover:text-rose-300 underline cursor-pointer"
                         title="Delete uploaded file from B2 storage to free space"
                       >
                         Delete Media
