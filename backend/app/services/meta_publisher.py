@@ -1395,13 +1395,14 @@ async def sync_instagram_metrics(
     }
 
     async with httpx.AsyncClient(timeout=15.0) as client:
-        # 1. Basic node fields (likes & comments count)
+        # 1. Basic node fields (likes & comments count + detect Story media type)
+        is_story = False
         try:
             url = f"{GRAPH_API_BASE}/{version}/{media_id}"
             res = await client.get(
                 url,
                 params={
-                    "fields": "like_count,comments_count,media_type",
+                    "fields": "like_count,comments_count,media_type,media_product_type",
                     "access_token": access_token,
                 },
             )
@@ -1409,6 +1410,7 @@ async def sync_instagram_metrics(
             if res.status_code == 200:
                 metrics["likes_count"] = int(data.get("like_count") or 0)
                 metrics["comments_count"] = int(data.get("comments_count") or 0)
+                is_story = str(data.get("media_product_type") or "").upper() == "STORY"
             elif _is_meta_post_deleted(data):
                 raise MetaPostNotFoundError(f"Instagram media {media_id} was deleted.")
         except MetaPostNotFoundError:
@@ -1416,35 +1418,52 @@ async def sync_instagram_metrics(
         except Exception as e:
             logger.warning(f"Error fetching basic media fields for {media_id}: {e}")
 
-        # 2. Insights fields (views, shares)
+        # 2. Insights fields (Stories reject `total_interactions` and use `replies` / `reach` / `views` / `shares`)
+        metric_candidates = (
+            ("reach,views,replies,shares", "reach,replies,shares", "reach,impressions,replies")
+            if is_story
+            else ("views,shares,total_interactions", "reach,views,shares", "reach,impressions,replies")
+        )
         try:
             insights_url = f"{GRAPH_API_BASE}/{version}/{media_id}/insights"
-            ins_res = await client.get(
-                insights_url,
-                params={
-                    "metric": "views,shares,total_interactions",
-                    "access_token": access_token,
-                },
-            )
-            if ins_res.status_code == 200:
-                ins_data = ins_res.json()
-                total_interactions = 0
-                for item in ins_data.get("data", []):
-                    name = item.get("name")
-                    values = item.get("values", [])
-                    val = values[0].get("value", 0) if values else 0
-                    if name == "views":
-                        metrics["views_count"] = int(val or 0)
-                    elif name == "shares":
-                        metrics["shares_count"] = int(val or 0)
-                    elif name == "total_interactions":
-                        total_interactions = int(val or 0)
+            for m_query in metric_candidates:
+                ins_res = await client.get(
+                    insights_url,
+                    params={
+                        "metric": m_query,
+                        "access_token": access_token,
+                    },
+                )
+                if ins_res.status_code == 200:
+                    ins_data = ins_res.json()
+                    total_interactions = 0
+                    found_views = 0
+                    found_reach = 0
+                    for item in ins_data.get("data", []):
+                        name = item.get("name")
+                        values = item.get("values", [])
+                        val = int((values[0].get("value", 0) if values else 0) or 0)
+                        if name == "views":
+                            found_views = val
+                        elif name == "impressions" and found_views == 0:
+                            found_views = val
+                        elif name == "reach":
+                            found_reach = val
+                        elif name == "shares":
+                            metrics["shares_count"] = val
+                        elif name == "replies":
+                            metrics["comments_count"] = max(metrics["comments_count"], val)
+                        elif name == "total_interactions":
+                            total_interactions = val
 
-                # If Meta insights hasn't completed granular aggregation for shares yet,
-                # deduce remaining interaction counts from total_interactions:
-                if total_interactions > (metrics["likes_count"] + metrics["comments_count"]):
-                    deduced = total_interactions - (metrics["likes_count"] + metrics["comments_count"])
-                    metrics["shares_count"] = max(metrics["shares_count"], deduced)
+                    metrics["views_count"] = found_views or found_reach
+
+                    # If Meta insights hasn't completed granular aggregation for shares yet,
+                    # deduce remaining interaction counts from total_interactions:
+                    if not is_story and total_interactions > (metrics["likes_count"] + metrics["comments_count"]):
+                        deduced = total_interactions - (metrics["likes_count"] + metrics["comments_count"])
+                        metrics["shares_count"] = max(metrics["shares_count"], deduced)
+                    break
         except Exception as e:
             logger.info(f"Insights not available yet for {media_id}: {e}")
 
