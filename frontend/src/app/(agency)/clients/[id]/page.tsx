@@ -1001,71 +1001,71 @@ function ClientWorkspaceContent() {
             onClick={() => setActiveTab("brand")}
             className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer whitespace-nowrap ${
               activeTab === "brand"
-                ? "bg-[#EFEFED] dark:bg-[#20202A] text-[#191919] dark:text-[#F2F0F7] border border-black/[0.1] dark:border-white/[0.1] shadow-xs font-semibold"
+                ? "bg-[#191919] text-white dark:bg-[#F2F0F7] dark:text-[#101014] shadow-xs font-semibold"
                 : "text-[#6B6A65] dark:text-[#A3A0B0] hover:bg-black/[0.04] dark:hover:bg-white/[0.04] hover:text-[#191919] dark:hover:text-[#F2F0F7]"
             }`}
           >
-            <ShieldCheck className="w-3.5 h-3.5 text-[#A78BFA]" />
+            <ShieldCheck className={`w-3.5 h-3.5 ${activeTab === "brand" ? "text-white dark:text-[#101014]" : "text-[#A78BFA]"}`} />
             <span>Brand Voice & Parameters</span>
-            {isConfirmed && <CheckCircle2 className="w-3 h-3 text-emerald-600 dark:text-[#45B88A]" />}
+            {isConfirmed && <CheckCircle2 className={`w-3 h-3 ${activeTab === "brand" ? "text-emerald-400 dark:text-emerald-600" : "text-emerald-600 dark:text-[#45B88A]"}`} />}
           </button>
           <button
             onClick={() => setActiveTab("contracts")}
             className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer whitespace-nowrap ${
               activeTab === "contracts"
-                ? "bg-[#EFEFED] dark:bg-[#20202A] text-[#191919] dark:text-[#F2F0F7] border border-black/[0.1] dark:border-white/[0.1] shadow-xs font-semibold"
+                ? "bg-[#191919] text-white dark:bg-[#F2F0F7] dark:text-[#101014] shadow-xs font-semibold"
                 : "text-[#6B6A65] dark:text-[#A3A0B0] hover:bg-black/[0.04] dark:hover:bg-white/[0.04] hover:text-[#191919] dark:hover:text-[#F2F0F7]"
             }`}
           >
-            <Layers className="w-3.5 h-3.5 text-[#69A9D8]" />
+            <Layers className={`w-3.5 h-3.5 ${activeTab === "contracts" ? "text-white dark:text-[#101014]" : "text-[#69A9D8]"}`} />
             <span>Contracts &amp; Limits</span>
-            <span className="px-1.5 py-0.2 rounded font-mono text-[11px] bg-black/[0.05] dark:bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0]">
+            <span className={`px-1.5 py-0.2 rounded font-mono text-[11px] ${activeTab === "contracts" ? "bg-white/20 text-white dark:bg-black/15 dark:text-[#101014]" : "bg-black/[0.05] dark:bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0]"}`}>
               {contracts.length}
             </span>
-            {contracts.length > 0 && <CheckCircle2 className="w-3 h-3 text-emerald-600 dark:text-[#45B88A]" />}
-          </button>
-          <button
-            onClick={() => setActiveTab("campaigns")}
-            className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer whitespace-nowrap ${
-              activeTab === "campaigns"
-                ? "bg-[#EFEFED] dark:bg-[#20202A] text-[#191919] dark:text-[#F2F0F7] border border-black/[0.1] dark:border-white/[0.1] shadow-xs font-semibold"
-                : "text-[#6B6A65] dark:text-[#A3A0B0] hover:bg-black/[0.04] dark:hover:bg-white/[0.04] hover:text-[#191919] dark:hover:text-[#F2F0F7]"
-            }`}
-          >
-            <Calendar className="w-3.5 h-3.5 text-[#E5AA58]" />
-            <span>Campaign Sprints</span>
-            <span className="px-1.5 py-0.2 rounded font-mono text-[11px] bg-black/[0.05] dark:bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0]">
-              {campaigns.length}
-            </span>
-          </button>
-          <button
-            onClick={() => setActiveTab("reviewers")}
-            className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer whitespace-nowrap ${
-              activeTab === "reviewers"
-                ? "bg-[#EFEFED] dark:bg-[#20202A] text-[#191919] dark:text-[#F2F0F7] border border-black/[0.1] dark:border-white/[0.1] shadow-xs font-semibold"
-                : "text-[#6B6A65] dark:text-[#A3A0B0] hover:bg-black/[0.04] dark:hover:bg-white/[0.04] hover:text-[#191919] dark:hover:text-[#F2F0F7]"
-            }`}
-          >
-            <UserCheck className="w-3.5 h-3.5 text-[#45B88A]" />
-            <span>Reviewers</span>
-            <span className="px-1.5 py-0.2 rounded font-mono text-[11px] bg-black/[0.05] dark:bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0]">
-              {reviewers.length}
-            </span>
+            {contracts.length > 0 && <CheckCircle2 className={`w-3 h-3 ${activeTab === "contracts" ? "text-emerald-400 dark:text-emerald-600" : "text-emerald-600 dark:text-[#45B88A]"}`} />}
           </button>
           <button
             onClick={() => setActiveTab("social")}
             className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer whitespace-nowrap ${
               activeTab === "social"
-                ? "bg-[#EFEFED] dark:bg-[#20202A] text-[#191919] dark:text-[#F2F0F7] border border-black/[0.1] dark:border-white/[0.1] shadow-xs font-semibold"
+                ? "bg-[#191919] text-white dark:bg-[#F2F0F7] dark:text-[#101014] shadow-xs font-semibold"
                 : "text-[#6B6A65] dark:text-[#A3A0B0] hover:bg-black/[0.04] dark:hover:bg-white/[0.04] hover:text-[#191919] dark:hover:text-[#F2F0F7]"
             }`}
           >
-            <Share2 className="w-3.5 h-3.5 text-[#A78BFA]" />
+            <Share2 className={`w-3.5 h-3.5 ${activeTab === "social" ? "text-white dark:text-[#101014]" : "text-[#A78BFA]"}`} />
             <span>Social & Publishing</span>
-            <span className="px-1.5 py-0.2 rounded font-mono text-[11px] bg-black/[0.05] dark:bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0]">
+            <span className={`px-1.5 py-0.2 rounded font-mono text-[11px] ${activeTab === "social" ? "bg-white/20 text-white dark:bg-black/15 dark:text-[#101014]" : "bg-black/[0.05] dark:bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0]"}`}>
               {socialAccounts.length}
             </span>
-            {socialAccounts.length > 0 && <CheckCircle2 className="w-3 h-3 text-emerald-600 dark:text-[#45B88A]" />}
+            {socialAccounts.length > 0 && <CheckCircle2 className={`w-3 h-3 ${activeTab === "social" ? "text-emerald-400 dark:text-emerald-600" : "text-emerald-600 dark:text-[#45B88A]"}`} />}
+          </button>
+          <button
+            onClick={() => setActiveTab("reviewers")}
+            className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer whitespace-nowrap ${
+              activeTab === "reviewers"
+                ? "bg-[#191919] text-white dark:bg-[#F2F0F7] dark:text-[#101014] shadow-xs font-semibold"
+                : "text-[#6B6A65] dark:text-[#A3A0B0] hover:bg-black/[0.04] dark:hover:bg-white/[0.04] hover:text-[#191919] dark:hover:text-[#F2F0F7]"
+            }`}
+          >
+            <UserCheck className={`w-3.5 h-3.5 ${activeTab === "reviewers" ? "text-white dark:text-[#101014]" : "text-[#45B88A]"}`} />
+            <span>Reviewers</span>
+            <span className={`px-1.5 py-0.2 rounded font-mono text-[11px] ${activeTab === "reviewers" ? "bg-white/20 text-white dark:bg-black/15 dark:text-[#101014]" : "bg-black/[0.05] dark:bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0]"}`}>
+              {reviewers.length}
+            </span>
+          </button>
+          <button
+            onClick={() => setActiveTab("campaigns")}
+            className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer whitespace-nowrap ${
+              activeTab === "campaigns"
+                ? "bg-[#191919] text-white dark:bg-[#F2F0F7] dark:text-[#101014] shadow-xs font-semibold"
+                : "text-[#6B6A65] dark:text-[#A3A0B0] hover:bg-black/[0.04] dark:hover:bg-white/[0.04] hover:text-[#191919] dark:hover:text-[#F2F0F7]"
+            }`}
+          >
+            <Calendar className={`w-3.5 h-3.5 ${activeTab === "campaigns" ? "text-white dark:text-[#101014]" : "text-[#E5AA58]"}`} />
+            <span>Campaign Sprints</span>
+            <span className={`px-1.5 py-0.2 rounded font-mono text-[11px] ${activeTab === "campaigns" ? "bg-white/20 text-white dark:bg-black/15 dark:text-[#101014]" : "bg-black/[0.05] dark:bg-white/[0.06] text-[#6B6A65] dark:text-[#A3A0B0]"}`}>
+              {campaigns.length}
+            </span>
           </button>
           <button
             onClick={() => {
@@ -1074,11 +1074,11 @@ function ClientWorkspaceContent() {
             }}
             className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer whitespace-nowrap ${
               activeTab === "reports"
-                ? "bg-[#EFEFED] dark:bg-[#20202A] text-[#191919] dark:text-[#F2F0F7] border border-black/[0.1] dark:border-white/[0.1] shadow-xs font-semibold"
+                ? "bg-[#191919] text-white dark:bg-[#F2F0F7] dark:text-[#101014] shadow-xs font-semibold"
                 : "text-[#6B6A65] dark:text-[#A3A0B0] hover:bg-black/[0.04] dark:hover:bg-white/[0.04] hover:text-[#191919] dark:hover:text-[#F2F0F7]"
             }`}
           >
-            <BarChart3 className="w-3.5 h-3.5 text-[#69A9D8]" />
+            <BarChart3 className={`w-3.5 h-3.5 ${activeTab === "reports" ? "text-white dark:text-[#101014]" : "text-[#69A9D8]"}`} />
             <span>Performance Audit</span>
           </button>
         </div>
