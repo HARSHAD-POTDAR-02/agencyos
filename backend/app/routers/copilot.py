@@ -71,6 +71,7 @@ ALLOWED_ACTION_TYPES = {
     # Approvals, Calendar & Comments
     "schedule_deliverable",
     "update_deliverable_status",
+    "create_deliverable",
     "send_review_email",
     "add_deliverable_comment",
     # Community Inbox
@@ -104,6 +105,7 @@ MANAGER_ONLY_ACTIONS = {
     "delete_task",
     "schedule_deliverable",
     "update_deliverable_status",
+    "create_deliverable",
     "send_review_email",
     "add_deliverable_comment",
     "mark_comment_status",
@@ -294,6 +296,7 @@ class CopilotPendingAction(BaseModel):
         "generate_task_metadata",
         "schedule_deliverable",
         "update_deliverable_status",
+        "create_deliverable",
         "send_review_email",
         "add_deliverable_comment",
         "mark_comment_status",
@@ -396,6 +399,7 @@ class CopilotLLMPendingAction(BaseModel):
         "generate_task_metadata",
         "schedule_deliverable",
         "update_deliverable_status",
+        "create_deliverable",
         "send_review_email",
         "add_deliverable_comment",
         "mark_comment_status",
@@ -1041,6 +1045,12 @@ def _enrich_action_fields(act: CopilotPendingAction) -> CopilotPendingAction:
             _f("due_date", "Due Date", "date", False),
             _f("notes", "Notes", "textarea", False),
         ],
+        "create_deliverable": [
+            _f("title", "Deliverable Title", "text", True, "e.g. Weekend Drop Story"),
+            _f("deliverable_type", "Type", "select", True, options=["story", "reel", "carousel", "static_post", "graphic"]),
+            _f("platform", "Platform", "select", True, options=["instagram", "facebook", "linkedin"]),
+            _f("planned_date", "Planned Date", "date", False),
+        ],
         "send_review_email": [
             _f("recipient_email", "Recipient Email", "email", True, "client@company.com"),
             _f("custom_note", "Optional Note for Client", "textarea", False, "Add any quick context for the reviewer..."),
@@ -1127,6 +1137,7 @@ async def copilot_chat(
         "- delete_task (tier2 high-risk): {task_id}\n"
         "- generate_task_metadata: {task_id}\n"
         "APPROVALS, COMMENTS & SETTINGS:\n"
+        "- create_deliverable (use this to create a story/reel/carousel/post deliverable): {campaign_id, title, deliverable_type (story|reel|carousel|static_post|graphic), platform (instagram|facebook|linkedin), planned_date?}\n"
         "- schedule_deliverable: {deliverable_id, scheduled_at (ISO datetime)}\n"
         "- update_deliverable_status: {deliverable_id, status (client_review|approved|changes_requested|cancelled)}\n"
         "- send_review_email (direct email with magic review link + optional note): {deliverable_id, recipient_email?, custom_note?}\n"
@@ -1881,6 +1892,39 @@ async def copilot_execute(
             success=True,
             message=f"Pushed entire campaign to production ({conv_res.deliverables_created} deliverables, {conv_res.tasks_created} tasks created).",
             navigate_to="/tasks",
+        )
+
+    if action == "create_deliverable":
+        raw_camp_id = data.get("campaign_id")
+        title = str(data.get("title") or "").strip()
+        if not raw_camp_id or not title:
+            raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail="campaign_id and title are required")
+        camp = await db.get(Campaign, uuid.UUID(str(raw_camp_id)))
+        if not camp:
+            raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Campaign not found")
+        client = await db.get(Client, camp.client_id)
+        if not client or client.agency_id != agency_id:
+            raise HTTPException(status_code=status.HTTP_403_FORBIDDEN, detail="Access denied")
+        dtype = str(data.get("deliverable_type") or "story").lower().strip()
+        plat = str(data.get("platform") or "instagram").lower().strip()
+        pdate = date.fromisoformat(str(data["planned_date"])) if data.get("planned_date") else None
+        deliv = Deliverable(
+            id=uuid.uuid4(),
+            campaign_id=camp.id,
+            title=title[:255],
+            deliverable_type=dtype,
+            platform=plat,
+            planned_date=pdate,
+            status=DeliverableStatus.not_started,
+        )
+        db.add(deliv)
+        await db.commit()
+        await db.refresh(deliv)
+        return CopilotExecuteResponse(
+            success=True,
+            message=f"Created {dtype} deliverable '{deliv.title}' on {plat} under '{camp.name}'.",
+            navigate_to=f"/deliverables/{deliv.id}",
+            result={"deliverable_id": str(deliv.id)},
         )
 
     if action == "send_review_email":
