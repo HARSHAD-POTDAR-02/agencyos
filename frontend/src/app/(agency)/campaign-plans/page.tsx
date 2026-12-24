@@ -1146,12 +1146,7 @@ function CampaignPlansContent() {
                                 Rejected
                               </span>
                             ) : null}
-                            {item.hero_entity && (
-                              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-100 text-amber-900 border border-amber-300 dark:bg-amber-500/10 dark:text-amber-300 dark:border-amber-500/30">
-                                <span>⭐ Hero:</span>
-                                <span>{item.hero_entity}</span>
-                              </span>
-                            )}
+                            {item.hero_entity && null}
                             {(item as any).artifact_status === "stale" && (
                               <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-semibold bg-amber-100 text-amber-900 border border-amber-300 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/40">
                                 Stale • Blueprint Updated
@@ -1277,16 +1272,9 @@ function CampaignPlansContent() {
                           {item.caption || "Caption pending generation."}
                         </p>
                         {item.hashtags && item.hashtags.length > 0 && (
-                          <div className="flex flex-wrap gap-1.5 mt-2">
-                            {item.hashtags.map((tag, tIdx) => (
-                              <span
-                                key={tIdx}
-                                className="px-2 py-0.5 rounded-md bg-[#A78BFA]/10 border border-[#A78BFA]/20 text-[#A78BFA] font-mono text-[11px]"
-                              >
-                                {tag.startsWith("#") ? tag : `#${tag}`}
-                              </span>
-                            ))}
-                          </div>
+                          <p className="mt-2 font-mono text-[11px] text-[#2383E2] dark:text-[#A78BFA] leading-relaxed">
+                            {item.hashtags.map((tag) => (tag.startsWith("#") ? tag : `#${tag}`)).join(" ")}
+                          </p>
                         )}
                         {item.cta && (
                           <p className="mt-2 text-[#45B88A] font-semibold text-xs">
@@ -1312,36 +1300,29 @@ function CampaignPlansContent() {
                             <span>Edit Scenes with AI</span>
                           </button>
                         </div>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        <div className="space-y-2">
                           {item.reel_scenes.map((scene) => (
                             <div
                               key={scene.scene_number}
-                              className="p-3 rounded-xl bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] text-[11px] space-y-1.5"
+                              className="p-3 rounded-xl bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] text-xs grid grid-cols-1 md:grid-cols-12 gap-2 md:gap-4"
                             >
-                              <div className="flex items-center justify-between font-bold text-[#191919] dark:text-[#F2F0F7]">
-                                <span className="font-mono text-xs">Scene {scene.scene_number}</span>
+                              <div className="md:col-span-2 flex md:flex-col items-center md:items-start justify-between md:justify-start gap-1">
+                                <span className="font-mono font-bold text-[#191919] dark:text-[#F2F0F7]">Scene {scene.scene_number}</span>
                                 <span className="font-mono text-[#6B6A65] dark:text-[#A3A0B0] text-[11px]">{scene.timestamp_range}</span>
                               </div>
-                              <p className="text-[#191919] dark:text-[#F2F0F7]">
-                                <strong className="text-[#6B6A65] dark:text-[#A3A0B0]">Visual:</strong> {scene.visual_action}
-                              </p>
-                              {scene.on_screen_text && (
-                                <p className="text-[#69A9D8] font-medium">
-                                  <strong>Text Overlay:</strong> &ldquo;{scene.on_screen_text}&rdquo;
+                              <div className="md:col-span-10 space-y-1">
+                                <p className="text-[#191919] dark:text-[#F2F0F7]">
+                                  <strong className="text-[#6B6A65] dark:text-[#A3A0B0]">Visual:</strong> {scene.visual_action}
                                 </p>
-                              )}
-                              <p className="text-[#6B6A65] dark:text-[#A3A0B0] italic">
-                                <strong>Voiceover:</strong> &ldquo;{scene.spoken_audio_or_voiceover}&rdquo;
-                              </p>
-                              {scene.hero_focus && scene.hero_focus.length > 0 && (
-                                <div className="flex flex-wrap gap-1 pt-1 border-t border-black/[0.08] dark:border-white/[0.04]">
-                                  {scene.hero_focus.map((hf, hfIdx) => (
-                                    <span key={hfIdx} className="px-1.5 py-0.5 rounded text-[11px] font-semibold bg-amber-100 text-amber-900 border border-amber-300 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30">
-                                      ⭐ {hf}
-                                    </span>
-                                  ))}
-                                </div>
-                              )}
+                                {scene.on_screen_text && (
+                                  <p className="text-[#2383E2] dark:text-[#69A9D8] font-medium">
+                                    <strong>On-screen:</strong> &ldquo;{scene.on_screen_text}&rdquo;
+                                  </p>
+                                )}
+                                <p className="text-[#6B6A65] dark:text-[#A3A0B0] italic">
+                                  <strong>Voiceover:</strong> &ldquo;{scene.spoken_audio_or_voiceover}&rdquo;
+                                </p>
+                              </div>
                             </div>
                           ))}
                         </div>
