@@ -1877,7 +1877,7 @@ Deliver your recommendations structured with:
         variations = [
             f"The #1 mistake brands make when scaling with {client_name}.",
             f"If you're still doing this manually in 2026, stop immediately.",
-            f"Here's what 99% of competitors don't know about {deliverable.title}.",
+            f"Here's what 99% of competitors don't know about {deliv_title}.",
         ]
 
         return TaskAIAssistResponse(
