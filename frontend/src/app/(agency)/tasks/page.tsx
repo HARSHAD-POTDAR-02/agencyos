@@ -1174,7 +1174,7 @@ function TasksContent() {
                   if (dragOverColId === col.id) setDragOverColId(null);
                 }}
                 onDrop={(e) => handleCardDrop(col.id, e)}
-                className={`bg-[#121217] rounded-xl p-3 border min-h-[520px] flex flex-col shadow-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] ${
+                className={`bg-[#121217] rounded-xl p-3 border min-h-[140px] flex flex-col shadow-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] ${
                   dragOverColId === col.id
                     ? "border-[#A78BFA] bg-[#161622] ring-1 ring-[#A78BFA]/30"
                     : "border-black/[0.06] dark:border-white/[0.06]"
