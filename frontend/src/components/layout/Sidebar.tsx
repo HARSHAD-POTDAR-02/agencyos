@@ -333,7 +333,7 @@ export function Sidebar() {
     )}
     <aside 
       className={cn(
-        "shrink-0 bg-[#17171E] text-[#A3A0B0] border-r border-white/[0.08] flex flex-col h-screen select-none transition-[width,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
+        "shrink-0 bg-[#17171E] text-[#A3A0B0] border-r border-black/[0.08] dark:border-white/[0.08] flex flex-col h-screen select-none transition-[width,transform] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)]",
         "fixed inset-y-0 left-0 z-50 w-[260px] md:static md:z-30 md:translate-x-0",
         mobileOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full md:translate-x-0",
         isCollapsed ? "md:w-[72px]" : "md:w-[240px]"
@@ -343,7 +343,7 @@ export function Sidebar() {
       <div 
         ref={agencyDropdownRef}
         className={cn(
-          "border-b border-white/[0.08] p-3 flex flex-col justify-center relative",
+          "border-b border-black/[0.08] dark:border-white/[0.08] p-3 flex flex-col justify-center relative",
           isCollapsed ? "h-14 items-center px-2" : "h-14"
         )}
       >
@@ -357,7 +357,7 @@ export function Sidebar() {
               showAgencyDropdown ? "bg-white/[0.06]" : "hover:bg-white/[0.04]"
             )}
           >
-            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#262630] to-[#17171E] border border-white/[0.1] shadow-inner flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#262630] to-[#17171E] border border-black/[0.08] dark:border-white/[0.1] shadow-inner flex items-center justify-center shrink-0">
               <span className="text-[#A78BFA] font-bold text-xs tracking-wider font-mono">
                 {currentAgency?.agency_name?.charAt(0).toUpperCase() || "A"}
               </span>
@@ -393,7 +393,7 @@ export function Sidebar() {
         {/* Workspace Switcher Popover (Arc / Raycast Style) */}
         {showAgencyDropdown && (
           <div className={cn(
-            "absolute top-full mt-1 surface-card rounded-xl shadow-2xl border border-white/[0.1] p-1.5 z-50 origin-top-left animate-in fade-in zoom-in-95 duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
+            "absolute top-full mt-1 surface-card rounded-xl shadow-2xl border border-black/[0.08] dark:border-white/[0.1] p-1.5 z-50 origin-top-left animate-in fade-in zoom-in-95 duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]",
             isCollapsed ? "left-2 w-56" : "left-3 right-3"
           )}>
             <div className="px-2 py-1 text-[11px] font-mono font-semibold uppercase tracking-wider text-[#A3A0B0]/60 flex items-center justify-between">
@@ -419,7 +419,7 @@ export function Sidebar() {
                     )}
                   >
                     <div className="flex items-center gap-2 min-w-0">
-                      <div className="w-5 h-5 rounded bg-[#20202A] border border-white/[0.08] flex items-center justify-center font-mono text-[11px] text-[#A78BFA] shrink-0">
+                      <div className="w-5 h-5 rounded bg-[#20202A] border border-black/[0.08] dark:border-white/[0.08] flex items-center justify-center font-mono text-[11px] text-[#A78BFA] shrink-0">
                         {agency.agency_name.charAt(0).toUpperCase()}
                       </div>
                       <span className="truncate">{agency.agency_name}</span>
@@ -430,7 +430,7 @@ export function Sidebar() {
               })}
             </div>
 
-            <div className="mt-1 pt-1 border-t border-white/[0.06]">
+            <div className="mt-1 pt-1 border-t border-black/[0.08] dark:border-white/[0.06]">
               <button
                 onClick={() => {
                   setShowAgencyDropdown(false);
@@ -519,7 +519,7 @@ export function Sidebar() {
 
                     {/* Floating Tooltip for Collapsed Sidebar */}
                     {isCollapsed && (
-                      <div className="absolute left-full ml-2 top-1/2 -translate-y-1/2 px-2 py-1 bg-[#262630] text-[#F2F0F7] text-xs font-medium rounded-md shadow-xl border border-white/[0.1] whitespace-nowrap z-50 pointer-events-none opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-[opacity,transform] duration-125 ease-[cubic-bezier(0.23,1,0.32,1)]">
+                      <div className="absolute left-full ml-2 top-1/2 -translate-y-1/2 px-2 py-1 bg-[#262630] text-[#F2F0F7] text-xs font-medium rounded-md shadow-xl border border-black/[0.08] dark:border-white/[0.1] whitespace-nowrap z-50 pointer-events-none opacity-0 -translate-x-1 group-hover:opacity-100 group-hover:translate-x-0 transition-[opacity,transform] duration-125 ease-[cubic-bezier(0.23,1,0.32,1)]">
                         <span>{item.name}</span>
                         {item.badge && (
                           <span className="ml-1.5 text-[11px] text-[#A78BFA] font-mono font-bold">

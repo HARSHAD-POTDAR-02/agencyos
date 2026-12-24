@@ -362,7 +362,7 @@ export default function TeamManagementPage() {
       {/* ── Linear 4-Segment Telemetry Strip ── */}
       <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-4 shadow-sm grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-[#E5E5E2] dark:divide-white/[0.06]">
         {/* Metric 1 */}
-        <div className="flex flex-col justify-between pt-2 md:pt-0 md:px-3 first:px-0">
+        <div className="flex flex-col justify-between pt-2 md:pt-0 md:px-3 first:pl-0">
           <div className="flex items-center justify-between text-[#6B6A65] dark:text-[#A3A0B0] text-[11px] font-semibold uppercase tracking-wider">
             <span>Total Members</span>
             <Users className="w-3.5 h-3.5 text-[#2383E2] dark:text-[#A78BFA]" />

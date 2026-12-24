@@ -834,7 +834,7 @@ function ClientWorkspaceContent() {
 
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-5 relative z-10">
           <div className="flex items-start md:items-center gap-4">
-            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#262630] to-[#17171E] border border-white/[0.12] text-[#191919] dark:text-[#F2F0F7] font-mono font-bold text-xl flex items-center justify-center shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
+            <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-[#262630] to-[#17171E] border border-black/[0.08] dark:border-white/[0.12] text-[#191919] dark:text-[#F2F0F7] font-mono font-bold text-xl flex items-center justify-center shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.1)]">
               {client.business_name.charAt(0).toUpperCase()}
             </div>
             <div className="space-y-1">

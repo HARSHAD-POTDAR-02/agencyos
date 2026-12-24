@@ -1628,16 +1628,16 @@ function ReportsContent() {
                       </a>
                     </div>
 
-                    <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/[0.04] text-center font-mono">
-                      <div className="p-2 rounded-lg bg-white dark:bg-[#17171E] border border-white/[0.04]">
+                    <div className="grid grid-cols-3 gap-2 pt-2 border-t border-black/[0.08] dark:border-white/[0.04] text-center font-mono">
+                      <div className="p-2 rounded-lg bg-white dark:bg-[#17171E] border border-black/[0.08] dark:border-white/[0.04]">
                         <span className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] block uppercase tracking-wider">Followers</span>
                         <strong className="text-sm text-[#191919] dark:text-[#F2F0F7] mt-0.5 block">{report.instagram_profile.followers_count.toLocaleString()}</strong>
                       </div>
-                      <div className="p-2 rounded-lg bg-white dark:bg-[#17171E] border border-white/[0.04]">
+                      <div className="p-2 rounded-lg bg-white dark:bg-[#17171E] border border-black/[0.08] dark:border-white/[0.04]">
                         <span className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] block uppercase tracking-wider">Following</span>
                         <strong className="text-sm text-[#191919] dark:text-[#F2F0F7] mt-0.5 block">{report.instagram_profile.follows_count.toLocaleString()}</strong>
                       </div>
-                      <div className="p-2 rounded-lg bg-white dark:bg-[#17171E] border border-white/[0.04]">
+                      <div className="p-2 rounded-lg bg-white dark:bg-[#17171E] border border-black/[0.08] dark:border-white/[0.04]">
                         <span className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] block uppercase tracking-wider">Media</span>
                         <strong className="text-sm text-[#191919] dark:text-[#F2F0F7] mt-0.5 block">{report.instagram_profile.media_count.toLocaleString()}</strong>
                       </div>
@@ -1693,16 +1693,16 @@ function ReportsContent() {
                       )}
                     </div>
 
-                    <div className="grid grid-cols-3 gap-2 pt-2 border-t border-white/[0.04] text-center font-mono">
-                      <div className="p-2 rounded-lg bg-white dark:bg-[#17171E] border border-white/[0.04]">
+                    <div className="grid grid-cols-3 gap-2 pt-2 border-t border-black/[0.08] dark:border-white/[0.04] text-center font-mono">
+                      <div className="p-2 rounded-lg bg-white dark:bg-[#17171E] border border-black/[0.08] dark:border-white/[0.04]">
                         <span className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] block uppercase tracking-wider">Followers</span>
                         <strong className="text-sm text-[#191919] dark:text-[#F2F0F7] mt-0.5 block">{report.facebook_profile.followers_count.toLocaleString()}</strong>
                       </div>
-                      <div className="p-2 rounded-lg bg-white dark:bg-[#17171E] border border-white/[0.04]">
+                      <div className="p-2 rounded-lg bg-white dark:bg-[#17171E] border border-black/[0.08] dark:border-white/[0.04]">
                         <span className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] block uppercase tracking-wider">Page Fans</span>
                         <strong className="text-sm text-[#191919] dark:text-[#F2F0F7] mt-0.5 block">{report.facebook_profile.fan_count.toLocaleString()}</strong>
                       </div>
-                      <div className="p-2 rounded-lg bg-white dark:bg-[#17171E] border border-white/[0.04]">
+                      <div className="p-2 rounded-lg bg-white dark:bg-[#17171E] border border-black/[0.08] dark:border-white/[0.04]">
                         <span className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] block uppercase tracking-wider">Talking About</span>
                         <strong className="text-sm text-[#191919] dark:text-[#F2F0F7] mt-0.5 block">{report.facebook_profile.talking_about_count.toLocaleString()}</strong>
                       </div>
@@ -2348,7 +2348,7 @@ function ReportsContent() {
                             </p>
                           </div>
 
-                          <div className="pt-2 border-t border-white/[0.04] flex items-center justify-between text-xs font-mono">
+                          <div className="pt-2 border-t border-black/[0.08] dark:border-white/[0.04] flex items-center justify-between text-xs font-mono">
                             <div className="flex items-center gap-2.5">
                               <span className="inline-flex items-center gap-1 text-[#191919] dark:text-[#F2F0F7]" title="Likes">
                                 <Heart className="w-3 h-3 text-[#E16F7B]" />

@@ -24,7 +24,7 @@ export function CarouselPanel({ payload }: CarouselPanelProps) {
   return (
     <div className="space-y-6">
       {/* ── 1. Carousel Metadata Header ── */}
-      <div className="surface-card p-5 rounded-2xl border border-white/[0.08] shadow-xs space-y-3">
+      <div className="surface-card p-5 rounded-2xl border border-black/[0.08] dark:border-white/[0.08] shadow-xs space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-[#A78BFA]/10 text-[#A78BFA] border border-[#A78BFA]/20 flex items-center justify-center shrink-0">
@@ -35,7 +35,7 @@ export function CarouselPanel({ payload }: CarouselPanelProps) {
                 <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#A78BFA]/15 text-[#A78BFA] border border-[#A78BFA]/30 font-semibold">
                   Instagram / LinkedIn Carousel
                 </span>
-                <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#20202A] text-[#A3A0B0] border border-white/[0.08]">
+                <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#20202A] text-[#A3A0B0] border border-black/[0.08] dark:border-white/[0.08]">
                   1:1 Square Deck
                 </span>
               </div>
@@ -59,7 +59,7 @@ export function CarouselPanel({ payload }: CarouselPanelProps) {
             <h4 className="text-xs uppercase font-bold tracking-wider text-[#F2F0F7] font-mono">
               1:1 Carousel Slide Deck Flow
             </h4>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/[0.06] text-[#A3A0B0] border border-white/[0.08]">
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/[0.06] text-[#A3A0B0] border border-black/[0.08] dark:border-white/[0.08]">
               {slides.length} Slides
             </span>
           </div>
@@ -87,11 +87,11 @@ export function CarouselPanel({ payload }: CarouselPanelProps) {
                 className={`w-80 shrink-0 surface-card rounded-2xl border transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer flex flex-col justify-between p-4 space-y-3 relative overflow-hidden ${
                   isSelected
                     ? "border-[#A78BFA] shadow-[0_0_16px_rgba(167,139,250,0.15)] ring-1 ring-[#A78BFA]/50"
-                    : "border-white/[0.08] hover:border-white/[0.18]"
+                    : "border-black/[0.08] dark:border-white/[0.08] hover:border-white/[0.18]"
                 }`}
               >
                 {/* Slide Card Header */}
-                <div className="flex items-center justify-between pb-2 border-b border-white/[0.08]">
+                <div className="flex items-center justify-between pb-2 border-b border-black/[0.08] dark:border-white/[0.08]">
                   <div className="flex items-center gap-2">
                     <span className="w-6 h-6 rounded-full bg-[#A78BFA]/20 text-[#A78BFA] font-mono font-bold text-xs flex items-center justify-center border border-[#A78BFA]/30">
                       {slide.slide_number || idx + 1}
@@ -106,7 +106,7 @@ export function CarouselPanel({ payload }: CarouselPanelProps) {
                         ? "bg-[#E5AA58]/15 text-[#E5AA58] border border-[#E5AA58]/30"
                         : isClosing
                         ? "bg-[#45B88A]/15 text-[#45B88A] border border-[#45B88A]/30"
-                        : "bg-[#20202A] text-[#A3A0B0] border border-white/[0.08]"
+                        : "bg-[#20202A] text-[#A3A0B0] border border-black/[0.08] dark:border-white/[0.08]"
                     }`}
                   >
                     {isCover ? "Hook Cover" : isClosing ? "Save & Share" : "Value"}
@@ -135,7 +135,7 @@ export function CarouselPanel({ payload }: CarouselPanelProps) {
                   </div>
 
                   {/* Slide Footer */}
-                  <div className="pt-2 border-t border-white/[0.06] flex items-center justify-between text-[10px] font-mono text-[#6E6D7A]">
+                  <div className="pt-2 border-t border-black/[0.08] dark:border-white/[0.06] flex items-center justify-between text-[10px] font-mono text-[#6E6D7A]">
                     <span>Swipe next</span>
                     <ChevronRight className="w-3 h-3 text-[#A78BFA]" />
                   </div>
@@ -143,7 +143,7 @@ export function CarouselPanel({ payload }: CarouselPanelProps) {
 
                 {/* Visual Layout & Composition Notes */}
                 {slide.visual_layout_note && (
-                  <div className="text-xs space-y-1 pt-1 border-t border-white/[0.08]">
+                  <div className="text-xs space-y-1 pt-1 border-t border-black/[0.08] dark:border-white/[0.08]">
                     <span className="text-[9.5px] uppercase font-bold text-[#A3A0B0] tracking-wider font-mono">
                       Design &amp; Layout Guidance
                     </span>
@@ -160,7 +160,7 @@ export function CarouselPanel({ payload }: CarouselPanelProps) {
 
       {/* ── 3. Caption & Off-Ramp ── */}
       {(payload.full_caption || payload.call_to_action) && (
-        <div className="surface-card p-5 rounded-2xl border border-white/[0.08] shadow-xs space-y-4">
+        <div className="surface-card p-5 rounded-2xl border border-black/[0.08] dark:border-white/[0.08] shadow-xs space-y-4">
           <div className="flex items-center justify-between">
             <h4 className="text-xs uppercase font-bold tracking-wider text-[#A3A0B0] flex items-center gap-1.5 font-mono">
               <Share2 className="w-3.5 h-3.5 text-[#A78BFA]" />

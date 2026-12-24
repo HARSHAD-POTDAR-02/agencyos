@@ -45,7 +45,7 @@ export function StoryboardPanel({ payload, pinnedEntities = [] }: StoryboardPane
   return (
     <div className="space-y-6">
       {/* ── 1. Editorial Storyboard Header ── */}
-      <div className="surface-card p-5 rounded-2xl border border-white/[0.08] relative overflow-hidden shadow-xs space-y-4">
+      <div className="surface-card p-5 rounded-2xl border border-black/[0.08] dark:border-white/[0.08] relative overflow-hidden shadow-xs space-y-4">
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div className="flex items-start gap-3">
             <div className="w-10 h-10 rounded-xl bg-[#A78BFA]/10 text-[#A78BFA] border border-[#A78BFA]/20 flex items-center justify-center shrink-0 mt-0.5">
@@ -56,11 +56,11 @@ export function StoryboardPanel({ payload, pinnedEntities = [] }: StoryboardPane
                 <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#A78BFA]/15 text-[#A78BFA] border border-[#A78BFA]/30 font-semibold">
                   Instagram Reel / TikTok
                 </span>
-                <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#20202A] text-[#A3A0B0] border border-white/[0.08]">
+                <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#20202A] text-[#A3A0B0] border border-black/[0.08] dark:border-white/[0.08]">
                   9:16 Vertical Video
                 </span>
                 {payload.target_duration_seconds && (
-                  <span className="flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#20202A] text-[#F2F0F7] border border-white/[0.08]">
+                  <span className="flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#20202A] text-[#F2F0F7] border border-black/[0.08] dark:border-white/[0.08]">
                     <Clock className="w-3 h-3 text-[#A78BFA]" />
                     <span>{payload.target_duration_seconds}s Runtime</span>
                   </span>
@@ -111,7 +111,7 @@ export function StoryboardPanel({ payload, pinnedEntities = [] }: StoryboardPane
             <h3 className="text-xs uppercase font-bold tracking-wider text-[#F2F0F7] font-mono">
               9:16 Video Storyboard Filmstrip
             </h3>
-            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/[0.06] text-[#A3A0B0] border border-white/[0.08]">
+            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-white/[0.06] text-[#A3A0B0] border border-black/[0.08] dark:border-white/[0.08]">
               {scenes.length} Frames
             </span>
           </div>
@@ -149,11 +149,11 @@ export function StoryboardPanel({ payload, pinnedEntities = [] }: StoryboardPane
                     ? "border-[#A78BFA] shadow-[0_0_16px_rgba(167,139,250,0.15)] ring-1 ring-[#A78BFA]/50"
                     : isHeroScene
                     ? "border-[#E5AA58]/60 shadow-[0_0_14px_rgba(229,170,88,0.12)] hover:border-[#E5AA58]"
-                    : "border-white/[0.08] hover:border-white/[0.18]"
+                    : "border-black/[0.08] dark:border-white/[0.08] hover:border-white/[0.18]"
                 }`}
               >
                 {/* Scene Card Header */}
-                <div className="flex items-center justify-between pb-2.5 border-b border-white/[0.08]">
+                <div className="flex items-center justify-between pb-2.5 border-b border-black/[0.08] dark:border-white/[0.08]">
                   <div className="flex items-center gap-2">
                     <span className="w-6 h-6 rounded-full bg-[#A78BFA]/20 text-[#A78BFA] font-mono font-bold text-xs flex items-center justify-center border border-[#A78BFA]/30">
                       {scene.scene_number || idx + 1}
@@ -255,7 +255,7 @@ export function StoryboardPanel({ payload, pinnedEntities = [] }: StoryboardPane
 
                 {/* AI Visual Prompt Copy */}
                 {scene.ai_visual_prompt && (
-                  <div className="pt-2 border-t border-white/[0.08] text-xs space-y-1.5">
+                  <div className="pt-2 border-t border-black/[0.08] dark:border-white/[0.08] text-xs space-y-1.5">
                     <div className="flex items-center justify-between">
                       <span className="text-[9.5px] uppercase font-bold text-[#A78BFA] tracking-wider flex items-center gap-1 font-mono">
                         <Sparkles className="w-3 h-3 text-[#A78BFA]" />
@@ -295,7 +295,7 @@ export function StoryboardPanel({ payload, pinnedEntities = [] }: StoryboardPane
 
       {/* ── 3. Distribution Copy, Hashtags & Off-Ramp CTA ── */}
       {(payload.full_caption || payload.call_to_action) && (
-        <div className="surface-card p-5 rounded-2xl border border-white/[0.08] shadow-xs space-y-4">
+        <div className="surface-card p-5 rounded-2xl border border-black/[0.08] dark:border-white/[0.08] shadow-xs space-y-4">
           <div className="flex items-center justify-between">
             <h3 className="text-xs uppercase font-bold tracking-wider text-[#A3A0B0] flex items-center gap-1.5 font-mono">
               <Share2 className="w-3.5 h-3.5 text-[#A78BFA]" />

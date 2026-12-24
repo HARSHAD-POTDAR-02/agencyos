@@ -364,15 +364,15 @@ export default function DashboardPage() {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         {/* ── PRIMARY OPERATIONAL HERO: Linear Production Pipeline (8 cols) ── */}
         <div className="lg:col-span-8 space-y-6">
-          <div className="surface-card rounded-2xl overflow-hidden shadow-[0_4px_24px_rgba(0,0,0,0.4)] border border-white/[0.08]">
+          <div className="surface-card rounded-2xl overflow-hidden shadow-[0_4px_24px_rgba(0,0,0,0.4)] border border-black/[0.08] dark:border-white/[0.08]">
             {/* Table Header Controls */}
-            <div className="p-4 md:px-5 border-b border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="p-4 md:px-5 border-b border-black/[0.08] dark:border-white/[0.08] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <div className="flex items-center gap-2">
                   <h2 className="font-heading text-sm font-semibold text-[#F2F0F7] tracking-tight">
                     Production Pipeline
                   </h2>
-                  <span className="px-2 py-0.5 text-[11px] font-mono rounded-md bg-white/[0.04] text-[#A78BFA] border border-white/[0.08] inline-flex items-center gap-1">
+                  <span className="px-2 py-0.5 text-[11px] font-mono rounded-md bg-white/[0.04] text-[#A78BFA] border border-black/[0.08] dark:border-white/[0.08] inline-flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#A78BFA] animate-pulse" />
                     Live Flow
                   </span>
@@ -389,7 +389,7 @@ export default function DashboardPage() {
                   onClick={() => setTaskFilter("all")}
                   className={`px-2.5 py-1 rounded-lg text-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer inline-flex items-center gap-1.5 ${
                     taskFilter === "all" 
-                      ? "bg-[#20202A] text-[#F2F0F7] shadow-xs font-semibold border border-white/[0.08]" 
+                      ? "bg-[#20202A] text-[#F2F0F7] shadow-xs font-semibold border border-black/[0.08] dark:border-white/[0.08]" 
                       : "text-[#A3A0B0] hover:text-[#F2F0F7]"
                   }`}
                 >
@@ -401,7 +401,7 @@ export default function DashboardPage() {
                   onClick={() => setTaskFilter("review")}
                   className={`px-2.5 py-1 rounded-lg text-xs transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer inline-flex items-center gap-1.5 ${
                     taskFilter === "review" 
-                      ? "bg-[#20202A] text-[#F2F0F7] shadow-xs font-semibold border border-white/[0.08]" 
+                      ? "bg-[#20202A] text-[#F2F0F7] shadow-xs font-semibold border border-black/[0.08] dark:border-white/[0.08]" 
                       : "text-[#A3A0B0] hover:text-[#F2F0F7]"
                   }`}
                 >
@@ -521,7 +521,7 @@ export default function DashboardPage() {
                           {/* Assignee */}
                           <td className="py-2.5 px-3 hidden xl:table-cell">
                             <div className="flex items-center gap-1.5">
-                              <span className="w-5 h-5 rounded-full bg-gradient-to-br from-[#262630] to-[#17171E] border border-white/[0.1] text-[#F2F0F7] font-mono text-[11px] font-semibold flex items-center justify-center shrink-0 shadow-inner">
+                              <span className="w-5 h-5 rounded-full bg-gradient-to-br from-[#262630] to-[#17171E] border border-black/[0.08] dark:border-white/[0.1] text-[#F2F0F7] font-mono text-[11px] font-semibold flex items-center justify-center shrink-0 shadow-inner">
                                 {t.assignee_id ? (membersMap[t.assignee_id]?.charAt(0).toUpperCase() || "S") : "—"}
                               </span>
                               <span className="text-[11px] text-[#A3A0B0] truncate max-w-[80px]">
@@ -555,7 +555,7 @@ export default function DashboardPage() {
                                 ? "bg-[rgba(225,111,123,0.12)] text-[#E16F7B] border-[#E16F7B]/30"
                                 : t.priority === "high"
                                 ? "bg-[rgba(229,170,88,0.12)] text-[#E5AA58] border-[#E5AA58]/30"
-                                : "bg-white/[0.04] text-[#A3A0B0] border-white/[0.08]"
+                                : "bg-white/[0.04] text-[#A3A0B0] border-black/[0.08] dark:border-white/[0.08]"
                             }`}>
                               {t.priority}
                             </span>
@@ -602,8 +602,8 @@ export default function DashboardPage() {
         {/* ── CONTEXTUAL SECONDARY PANE: Deadlines Radar & Audit (4 cols) ── */}
         <div className="lg:col-span-4 space-y-6">
           {/* Upcoming Deadlines Radar */}
-          <div className="surface-card rounded-2xl p-5 space-y-3.5 shadow-[0_4px_24px_rgba(0,0,0,0.4)] border border-white/[0.08]">
-            <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
+          <div className="surface-card rounded-2xl p-5 space-y-3.5 shadow-[0_4px_24px_rgba(0,0,0,0.4)] border border-black/[0.08] dark:border-white/[0.08]">
+            <div className="flex items-center justify-between pb-3 border-b border-black/[0.08] dark:border-white/[0.08]">
               <div>
                 <h2 className="font-heading text-sm font-semibold text-[#F2F0F7] tracking-tight">Deadlines Radar</h2>
                 <p className="text-[11px] text-[#A3A0B0]">Next 48h critical deliverables</p>
@@ -622,7 +622,7 @@ export default function DashboardPage() {
               <div className="space-y-2">
                 {stats.upcoming_deadlines.map((deadline) => {
                   let badgeText = `${deadline.days_remaining}d rem`;
-                  let badgeClass = "bg-white/[0.04] text-[#69A9D8] border-white/[0.08]";
+                  let badgeClass = "bg-white/[0.04] text-[#69A9D8] border-black/[0.08] dark:border-white/[0.08]";
                   let borderStyle = "border-l-2 border-l-[#69A9D8]";
 
                   if (deadline.days_remaining < 0) {
@@ -664,7 +664,7 @@ export default function DashboardPage() {
                 })}
               </div>
             ) : (
-              <div className="py-6 px-3 rounded-xl border border-dashed border-white/[0.08] text-center">
+              <div className="py-6 px-3 rounded-xl border border-dashed border-black/[0.08] dark:border-white/[0.08] text-center">
                 <Calendar className="w-5 h-5 text-[#A3A0B0] mx-auto mb-1.5" />
                 <p className="text-xs font-medium text-[#F2F0F7]">All Milestones on Schedule</p>
                 <p className="text-[11px] text-[#A3A0B0] mt-0.5">
@@ -675,8 +675,8 @@ export default function DashboardPage() {
           </div>
 
           {/* Operational Audit Stream */}
-          <div className="surface-card rounded-2xl p-5 space-y-3 shadow-[0_4px_24px_rgba(0,0,0,0.4)] border border-white/[0.08]">
-            <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
+          <div className="surface-card rounded-2xl p-5 space-y-3 shadow-[0_4px_24px_rgba(0,0,0,0.4)] border border-black/[0.08] dark:border-white/[0.08]">
+            <div className="flex items-center justify-between pb-3 border-b border-black/[0.08] dark:border-white/[0.08]">
               <div>
                 <h2 className="font-heading text-sm font-semibold text-[#F2F0F7] tracking-tight">Operational Audit Feed</h2>
                 <p className="text-xs text-[#A3A0B0] mt-0.5">Continuous event log from specialist workflows.</p>
@@ -742,7 +742,7 @@ export default function DashboardPage() {
                 })}
               </div>
             ) : (
-              <div className="py-6 px-3 rounded-xl border border-dashed border-white/[0.08] text-center">
+              <div className="py-6 px-3 rounded-xl border border-dashed border-black/[0.08] dark:border-white/[0.08] text-center">
                 <p className="text-xs font-medium text-[#F2F0F7]">No recent activity</p>
                 <p className="text-[11px] text-[#A3A0B0] mt-0.5">Telemetry logs stream as tasks progress.</p>
               </div>

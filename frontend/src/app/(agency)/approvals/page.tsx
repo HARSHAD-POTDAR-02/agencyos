@@ -346,7 +346,7 @@ function ApprovalsContent() {
   return (
     <main className="flex-1 overflow-y-auto p-6 lg:p-8 max-w-7xl mx-auto space-y-6">
       {/* ── Editorial Header ── */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-white/[0.06]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-black/[0.08] dark:border-white/[0.06]">
         <div className="space-y-1">
           <div className="flex items-center gap-2 text-xs font-mono text-[#A3A0B0]">
             <span>Operations</span>
@@ -366,7 +366,7 @@ function ApprovalsContent() {
             onClick={() => load(true)}
             disabled={refreshing}
             title="Refresh queue (Press R)"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#F2F0F7] surface-card border border-white/[0.08] hover:bg-[#20202A] rounded-xl transition-colors disabled:opacity-50 cursor-pointer shadow-xs"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-[#F2F0F7] surface-card border border-black/[0.08] dark:border-white/[0.08] hover:bg-[#20202A] rounded-xl transition-colors disabled:opacity-50 cursor-pointer shadow-xs"
           >
             <RefreshCw
               className={`w-3.5 h-3.5 ${refreshing ? "animate-spin text-[#A78BFA]" : "text-[#A3A0B0]"}`}
@@ -400,7 +400,7 @@ function ApprovalsContent() {
       )}
 
       {/* ── Linear Filter Toolstrip ── */}
-      <div className="flex flex-wrap items-center gap-1.5 p-1 surface-card border border-white/[0.08] rounded-xl w-fit shadow-xs">
+      <div className="flex flex-wrap items-center gap-1.5 p-1 surface-card border border-black/[0.08] dark:border-white/[0.08] rounded-xl w-fit shadow-xs">
         <button
           onClick={() => handleTabChange("all")}
           className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] cursor-pointer flex items-center gap-1.5 ${
@@ -555,7 +555,7 @@ function ApprovalsContent() {
 
                   <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#A3A0B0]">
                     <span className="flex items-center gap-1 font-medium text-[#F2F0F7]">
-                      <span className="w-4 h-4 rounded-md bg-[#20202A] text-[#A78BFA] text-[8px] font-mono font-bold flex items-center justify-center border border-white/[0.08]">
+                      <span className="w-4 h-4 rounded-md bg-[#20202A] text-[#A78BFA] text-[8px] font-mono font-bold flex items-center justify-center border border-black/[0.08] dark:border-white/[0.08]">
                         {getMonogram(item.client_name)}
                       </span>
                       <span>{item.client_name}</span>
@@ -645,7 +645,7 @@ function ApprovalsContent() {
                         onClick={() => handleSyncMetrics(item)}
                         disabled={syncingId === item.deliverable_id}
                         title="Sync live likes, comments, and views from Meta"
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#F2F0F7] bg-[#20202A] hover:bg-[#262630] border border-white/[0.08] px-2.5 py-1.5 rounded-xl transition-colors disabled:opacity-50 cursor-pointer shadow-xs"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#F2F0F7] bg-[#20202A] hover:bg-[#262630] border border-black/[0.08] dark:border-white/[0.08] px-2.5 py-1.5 rounded-xl transition-colors disabled:opacity-50 cursor-pointer shadow-xs"
                       >
                         <RefreshCw
                           className={`w-3 h-3 ${
@@ -668,7 +668,7 @@ function ApprovalsContent() {
                           }
                           target="_blank"
                           rel="noreferrer"
-                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#F2F0F7] bg-[#20202A] hover:bg-[#262630] border border-white/[0.08] px-2.5 py-1.5 rounded-xl transition-colors cursor-pointer shadow-xs"
+                          className="inline-flex items-center gap-1 text-xs font-semibold text-[#F2F0F7] bg-[#20202A] hover:bg-[#262630] border border-black/[0.08] dark:border-white/[0.08] px-2.5 py-1.5 rounded-xl transition-colors cursor-pointer shadow-xs"
                         >
                           <ExternalLink className="w-3 h-3 text-[#71717A]" />
                           <span className="hidden sm:inline">Live Post</span>
@@ -679,7 +679,7 @@ function ApprovalsContent() {
                         onClick={() => handleUnpublish(item)}
                         disabled={unpublishingId === item.deliverable_id}
                         title="Remove from Published Live"
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#E16F7B] bg-[#20202A] hover:bg-[#E16F7B]/20 border border-white/[0.08] px-2.5 py-1.5 rounded-xl transition-colors disabled:opacity-50 cursor-pointer shadow-xs"
+                        className="inline-flex items-center gap-1 text-xs font-semibold text-[#E16F7B] bg-[#20202A] hover:bg-[#E16F7B]/20 border border-black/[0.08] dark:border-white/[0.08] px-2.5 py-1.5 rounded-xl transition-colors disabled:opacity-50 cursor-pointer shadow-xs"
                       >
                         <Undo2
                           className={`w-3 h-3 ${
@@ -697,7 +697,7 @@ function ApprovalsContent() {
 
                   <Link
                     href={`/deliverables/${item.deliverable_id}?from=approvals&tab=${filter}`}
-                    className="inline-flex items-center gap-1 text-xs font-medium text-[#A78BFA] hover:text-[#B69BFF] bg-[#17171E] hover:bg-[#20202A] border border-white/[0.08] px-3 py-1.5 rounded-xl transition-colors cursor-pointer shadow-xs"
+                    className="inline-flex items-center gap-1 text-xs font-medium text-[#A78BFA] hover:text-[#B69BFF] bg-[#17171E] hover:bg-[#20202A] border border-black/[0.08] dark:border-white/[0.08] px-3 py-1.5 rounded-xl transition-colors cursor-pointer shadow-xs"
                   >
                     <span>Inspect</span>
                     <ChevronRight className="w-3.5 h-3.5" />

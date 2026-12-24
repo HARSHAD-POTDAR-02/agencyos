@@ -443,14 +443,14 @@ function MagicLinkReviewRoomContent() {
               ) : room.script_blocks && room.script_blocks.length > 0 ? (
                 /* Structured Script Beat Teleprompter Card */
                 <div className="p-6 space-y-4 bg-gradient-to-b from-[#14141c] to-[#101014]">
-                  <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
+                  <div className="flex items-center justify-between border-b border-black/[0.08] dark:border-white/[0.06] pb-3">
                     <div className="flex items-center gap-2">
                       <Sparkles className="w-4 h-4 text-[#A78BFA]" />
                       <h3 className="text-sm font-heading font-bold text-[#F2F0F7]">
                         Approved Scene Dialogue & Teleprompter Beats
                       </h3>
                     </div>
-                    <span className="text-[10px] font-mono text-[#A3A0B0] bg-[#20202A] px-2 py-0.5 rounded-md border border-white/[0.06]">
+                    <span className="text-[10px] font-mono text-[#A3A0B0] bg-[#20202A] px-2 py-0.5 rounded-md border border-black/[0.08] dark:border-white/[0.06]">
                       {room.script_blocks.length} Scenes
                     </span>
                   </div>
@@ -459,7 +459,7 @@ function MagicLinkReviewRoomContent() {
                     {room.script_blocks.map((block, idx) => (
                       <div
                         key={block.id || idx}
-                        className="bg-[#0D0D12] p-4 rounded-xl border border-white/[0.06] space-y-2"
+                        className="bg-[#0D0D12] p-4 rounded-xl border border-black/[0.08] dark:border-white/[0.06] space-y-2"
                       >
                         <div className="flex items-center justify-between text-xs font-mono font-bold text-[#A78BFA]">
                           <span className="flex items-center gap-2">
@@ -496,7 +496,7 @@ function MagicLinkReviewRoomContent() {
 
               {/* Caption & Post Details Bar */}
               {(activeVersion?.caption || activeVersion?.notes) && (
-                <div className="p-4 border-t border-white/[0.08] bg-[#0E0E14] space-y-2">
+                <div className="p-4 border-t border-black/[0.08] dark:border-white/[0.08] bg-[#0E0E14] space-y-2">
                   <div className="flex items-center justify-between text-xs font-mono text-[#A3A0B0]">
                     <span className="font-semibold text-[#F2F0F7]">Post Caption & Accompanying Copy</span>
                     <button
@@ -509,7 +509,7 @@ function MagicLinkReviewRoomContent() {
                       <Copy className="w-3 h-3" /> Copy
                     </button>
                   </div>
-                  <p className="text-xs text-[#F2F0F7] leading-relaxed whitespace-pre-wrap font-sans bg-[#14141C] p-3 rounded-xl border border-white/[0.04] select-text">
+                  <p className="text-xs text-[#F2F0F7] leading-relaxed whitespace-pre-wrap font-sans bg-[#14141C] p-3 rounded-xl border border-black/[0.08] dark:border-white/[0.04] select-text">
                     {activeVersion.caption || activeVersion.notes}
                   </p>
                 </div>
@@ -542,7 +542,7 @@ function MagicLinkReviewRoomContent() {
           {/* ── RIGHT COLUMN: DISCUSSION & FEEDBACK FEED (Col 4) ── */}
           <div className="lg:col-span-4 space-y-4">
             <div className="bg-[#121218] border border-white/[0.08] rounded-2xl p-4 sm:p-5 space-y-4 shadow-xl">
-              <div className="flex items-center justify-between border-b border-white/[0.06] pb-3">
+              <div className="flex items-center justify-between border-b border-black/[0.08] dark:border-white/[0.06] pb-3">
                 <div className="flex items-center gap-2">
                   <MessageSquare className="w-4 h-4 text-[#A78BFA]" />
                   <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#F2F0F7]">
@@ -566,7 +566,7 @@ function MagicLinkReviewRoomContent() {
                       className={`p-3 rounded-xl border space-y-1.5 text-xs transition-colors ${
                         comment.author_role === "client"
                           ? "bg-[#171722] border-[#A78BFA]/20 text-[#F2F0F7]"
-                          : "bg-[#14141A] border-white/[0.06] text-[#A3A0B0]"
+                          : "bg-[#14141A] border-black/[0.08] dark:border-white/[0.06] text-[#A3A0B0]"
                       }`}
                     >
                       <div className="flex items-center justify-between">
@@ -612,7 +612,7 @@ function MagicLinkReviewRoomContent() {
               </div>
 
               {/* Add Feedback Input Box */}
-              <form onSubmit={handlePostComment} className="space-y-2.5 pt-3 border-t border-white/[0.06]">
+              <form onSubmit={handlePostComment} className="space-y-2.5 pt-3 border-t border-black/[0.08] dark:border-white/[0.06]">
                 <div className="grid grid-cols-1 gap-2">
                   <input
                     type="text"
@@ -620,7 +620,7 @@ function MagicLinkReviewRoomContent() {
                     value={reviewerName}
                     onChange={(e) => setReviewerName(e.target.value)}
                     required
-                    className="w-full bg-[#0D0D12] text-xs text-[#F2F0F7] placeholder:text-[#71717A] px-3 py-2 rounded-xl border border-white/[0.08] focus:border-[#A78BFA] focus:outline-none font-medium"
+                    className="w-full bg-[#0D0D12] text-xs text-[#F2F0F7] placeholder:text-[#71717A] px-3 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:border-[#A78BFA] focus:outline-none font-medium"
                   />
                 </div>
 
@@ -631,7 +631,7 @@ function MagicLinkReviewRoomContent() {
                     value={commentText}
                     onChange={(e) => setCommentText(e.target.value)}
                     required
-                    className="w-full bg-[#0D0D12] text-xs text-[#F2F0F7] placeholder:text-[#71717A] p-3 rounded-xl border border-white/[0.08] focus:border-[#A78BFA] focus:outline-none resize-none leading-relaxed"
+                    className="w-full bg-[#0D0D12] text-xs text-[#F2F0F7] placeholder:text-[#71717A] p-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:border-[#A78BFA] focus:outline-none resize-none leading-relaxed"
                   />
 
                   {/* Video Timestamp Pin Button */}
@@ -666,7 +666,7 @@ function MagicLinkReviewRoomContent() {
                 <button
                   type="submit"
                   disabled={postingComment || !commentText.trim() || !reviewerName.trim()}
-                  className="w-full py-2 rounded-xl bg-[#20202A] hover:bg-[#2c2c3b] text-[#A78BFA] hover:text-[#c4b5fd] border border-white/[0.08] text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-xs"
+                  className="w-full py-2 rounded-xl bg-[#20202A] hover:bg-[#2c2c3b] text-[#A78BFA] hover:text-[#c4b5fd] border border-black/[0.08] dark:border-white/[0.08] text-xs font-semibold flex items-center justify-center gap-1.5 transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed shadow-xs"
                 >
                   {postingComment ? (
                     <RefreshCw className="w-3.5 h-3.5 animate-spin" />
@@ -731,7 +731,7 @@ function MagicLinkReviewRoomContent() {
       {/* ── DECISION CONFIRMATION MODAL ── */}
       {decisionModalOpen && (
         <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="surface-card bg-[#14141A] border border-white/[0.12] rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl animate-in zoom-in-95">
+          <div className="surface-card bg-[#14141A] border border-black/[0.08] dark:border-white/[0.12] rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl animate-in zoom-in-95">
             <div className="flex items-center gap-3">
               <div
                 className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 border ${
@@ -771,7 +771,7 @@ function MagicLinkReviewRoomContent() {
                   value={reviewerName}
                   onChange={(e) => setReviewerName(e.target.value)}
                   required
-                  className="w-full bg-[#0D0D12] text-xs text-[#F2F0F7] px-3.5 py-2.5 rounded-xl border border-white/[0.08] focus:border-[#A78BFA] focus:outline-none font-medium"
+                  className="w-full bg-[#0D0D12] text-xs text-[#F2F0F7] px-3.5 py-2.5 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:border-[#A78BFA] focus:outline-none font-medium"
                 />
               </div>
 
@@ -791,12 +791,12 @@ function MagicLinkReviewRoomContent() {
                   value={feedbackNotes}
                   onChange={(e) => setFeedbackNotes(e.target.value)}
                   required={selectedDecision === "changes_requested"}
-                  className="w-full bg-[#0D0D12] text-xs text-[#F2F0F7] p-3 rounded-xl border border-white/[0.08] focus:border-[#A78BFA] focus:outline-none resize-none leading-relaxed"
+                  className="w-full bg-[#0D0D12] text-xs text-[#F2F0F7] p-3 rounded-xl border border-black/[0.08] dark:border-white/[0.08] focus:border-[#A78BFA] focus:outline-none resize-none leading-relaxed"
                 />
               </div>
             </div>
 
-            <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-white/[0.06]">
+            <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-black/[0.08] dark:border-white/[0.06]">
               <button
                 type="button"
                 onClick={() => setDecisionModalOpen(false)}

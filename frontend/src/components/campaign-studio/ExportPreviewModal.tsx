@@ -210,7 +210,7 @@ export function ExportPreviewModal({
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-2xl rounded-2xl border border-white/[0.1] bg-[#17171E] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_20px_50px_rgba(0,0,0,0.6)] overflow-hidden flex flex-col max-h-[90vh]"
+        className="relative w-full max-w-2xl rounded-2xl border border-black/[0.08] dark:border-white/[0.1] bg-[#17171E] shadow-[inset_0_1px_0_rgba(255,255,255,0.08),0_20px_50px_rgba(0,0,0,0.6)] overflow-hidden flex flex-col max-h-[90vh]"
         role="dialog"
         aria-modal="true"
         aria-labelledby="export-modal-title"
@@ -269,13 +269,13 @@ export function ExportPreviewModal({
 
               {/* Records Mapping Card */}
               <div className="p-4 rounded-xl border border-white/[0.08] bg-[#101014] text-left space-y-3 max-w-lg mx-auto">
-                <div className="flex items-center justify-between text-xs pb-2 border-b border-white/[0.06]">
+                <div className="flex items-center justify-between text-xs pb-2 border-b border-black/[0.08] dark:border-white/[0.06]">
                   <span className="text-[#A3A0B0] font-medium font-mono text-[11px]">Production Deliverable</span>
                   <span className="font-semibold text-[#F2F0F7] truncate max-w-[240px]">
                     {exportResult.deliverable_title}
                   </span>
                 </div>
-                <div className="flex items-center justify-between text-xs pb-2 border-b border-white/[0.06]">
+                <div className="flex items-center justify-between text-xs pb-2 border-b border-black/[0.08] dark:border-white/[0.06]">
                   <span className="text-[#A3A0B0] font-medium font-mono text-[11px]">Production Task</span>
                   <span className="font-semibold text-[#F2F0F7] truncate max-w-[240px]">
                     {exportResult.task_title}
@@ -302,7 +302,7 @@ export function ExportPreviewModal({
                 )}
                 <Link
                   href="/tasks"
-                  className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#20202A] hover:bg-white/[0.06] border border-white/[0.08] text-[#F2F0F7] font-semibold text-xs transition-colors shadow-2xs font-sans"
+                  className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#20202A] hover:bg-white/[0.06] border border-black/[0.08] dark:border-white/[0.08] text-[#F2F0F7] font-semibold text-xs transition-colors shadow-2xs font-sans"
                 >
                   <span>Go to Production Tasks</span>
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -310,7 +310,7 @@ export function ExportPreviewModal({
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-4 py-2 rounded-xl border border-white/[0.08] hover:bg-[#20202A] text-[#F2F0F7] font-medium text-xs transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] hover:bg-[#20202A] text-[#F2F0F7] font-medium text-xs transition-colors cursor-pointer"
                 >
                   Return to Studio
                 </button>
@@ -466,7 +466,7 @@ export function ExportPreviewModal({
               </div>
 
               {/* Footer controls */}
-              <div className="flex items-center justify-between pt-3 border-t border-white/[0.08]">
+              <div className="flex items-center justify-between pt-3 border-t border-black/[0.08] dark:border-white/[0.08]">
                 <span className="text-[10px] text-[#A3A0B0] font-mono">
                   Idempotency: {idempotencyKey.substring(0, 16)}...
                 </span>
@@ -475,7 +475,7 @@ export function ExportPreviewModal({
                   <button
                     type="button"
                     onClick={onClose}
-                    className="px-4 py-2 rounded-xl border border-white/[0.08] hover:bg-white/[0.04] text-[#F2F0F7] font-medium text-xs transition-colors cursor-pointer"
+                    className="px-4 py-2 rounded-xl border border-black/[0.08] dark:border-white/[0.08] hover:bg-white/[0.04] text-[#F2F0F7] font-medium text-xs transition-colors cursor-pointer"
                   >
                     Cancel
                   </button>

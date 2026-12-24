@@ -688,7 +688,7 @@ function DeliverableDetailContent() {
         );
       case "in_production":
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-amber-500/10 text-amber-300 border border-amber-500/20">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-amber-50 text-amber-700 border border-amber-300 dark:bg-amber-500/10 dark:text-amber-300 dark:border-amber-500/20">
             <Film className="w-3.5 h-3.5 text-amber-400 animate-pulse" />
             In Production
           </span>
@@ -702,21 +702,21 @@ function DeliverableDetailContent() {
         );
       case "client_review":
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-sky-500/10 text-sky-300 border border-sky-500/20">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-sky-50 text-sky-700 border border-sky-300 dark:bg-sky-500/10 dark:text-sky-300 dark:border-sky-500/20">
             <Clock className="w-3.5 h-3.5 text-sky-400" />
             Client Review
           </span>
         );
       case "changes_requested":
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-rose-500/10 text-rose-300 border border-rose-500/20">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-rose-50 text-rose-700 border border-rose-300 dark:bg-rose-500/10 dark:text-rose-300 dark:border-rose-500/20">
             <AlertCircle className="w-3.5 h-3.5 text-rose-400" />
             Changes Requested
           </span>
         );
       case "approved":
         return (
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono font-medium bg-emerald-50 text-emerald-700 border border-emerald-300 dark:bg-emerald-500/10 dark:text-emerald-300 dark:border-emerald-500/20">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
             Approved
           </span>
@@ -907,7 +907,7 @@ function DeliverableDetailContent() {
                   setIsRescheduling(true);
                   setShowPublishModal(true);
                 }}
-                className="inline-flex items-center gap-1.5 bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 hover:bg-indigo-500/25 text-xs font-semibold px-3 py-1.5 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
+                className="inline-flex items-center gap-1.5 bg-indigo-50 border border-indigo-300 text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-500/15 dark:border-indigo-500/30 dark:text-indigo-300 dark:hover:bg-indigo-500/25 text-xs font-semibold px-3 py-1.5 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
               >
                 <Clock className="w-3.5 h-3.5 text-indigo-400" />
                 <span>Reschedule</span>
@@ -918,7 +918,7 @@ function DeliverableDetailContent() {
                   setIsRescheduling(false);
                   setShowPublishModal(true);
                 }}
-                className="inline-flex items-center gap-1.5 bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-300 text-xs font-semibold px-3 py-1.5 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
+                className="inline-flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 border border-emerald-300 text-emerald-700 dark:bg-emerald-500/15 dark:hover:bg-emerald-500/25 dark:border-emerald-500/30 dark:text-emerald-300 text-xs font-semibold px-3 py-1.5 rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
               >
                 <Send className="w-3.5 h-3.5" />
                 <span>Publish Now</span>
@@ -1079,7 +1079,7 @@ function DeliverableDetailContent() {
                     {deliverable.status === "partially_published" ? "Partially Published Live" : "Published Live"}
                   </span>
                   <span className="text-xs text-[#6B6A65] dark:text-[#A3A0B0]">&bull;</span>
-                  <span className="text-xs text-indigo-300 capitalize font-medium">
+                  <span className="text-xs text-indigo-700 dark:text-indigo-300 capitalize font-medium">
                     {deliverable.publishing_platform || deliverable.platform}
                   </span>
                   {deliverable.published_at && (
@@ -1144,7 +1144,7 @@ function DeliverableDetailContent() {
           <div className="grid grid-cols-2 sm:grid-cols-5 gap-3 pt-1">
             <div className="bg-[#101014]/60 border border-black/[0.08] dark:border-white/[0.08] rounded-xl p-3">
               <div className="flex items-center gap-1.5 text-[#6B6A65] dark:text-[#A3A0B0] text-[10px] font-mono font-medium uppercase tracking-wider">
-                <Eye className="w-3 h-3 text-indigo-300" /> Views
+                <Eye className="w-3 h-3 text-indigo-600 dark:text-indigo-300" /> Views
               </div>
               <p className="text-lg font-mono font-bold text-[#191919] dark:text-[#F2F0F7] mt-1">
                 {(deliverable.views_count || 0).toLocaleString()}
@@ -1506,7 +1506,7 @@ function DeliverableDetailContent() {
                   Approved Caption & Copy
                 </span>
                 {currentPreviewVersion?.caption && (
-                  <span className="text-[10px] font-mono font-medium text-emerald-300 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] font-mono font-medium text-emerald-700 bg-emerald-50 border border-emerald-300 dark:text-emerald-300 dark:bg-emerald-500/10 dark:border-emerald-500/20 px-2 py-0.5 rounded-full">
                     Ready to publish
                   </span>
                 )}
@@ -1545,7 +1545,7 @@ function DeliverableDetailContent() {
                 <span className="text-[11px] font-mono font-medium text-[#6B6A65] dark:text-[#A3A0B0] uppercase tracking-wider block mb-1">
                   Editor Revision Notes:
                 </span>
-                <p className="text-xs text-amber-200 bg-amber-500/10 border border-amber-500/20 rounded-xl p-3 font-mono">
+                <p className="text-xs text-amber-800 bg-amber-50 border border-amber-300 dark:text-amber-200 dark:bg-amber-500/10 dark:border-amber-500/20 rounded-xl p-3 font-mono">
                   {currentPreviewVersion.notes}
                 </p>
               </div>
@@ -1731,11 +1731,11 @@ function DeliverableDetailContent() {
             {deliverable.status === "scheduled" && (
               <div className="pt-3 border-t border-black/[0.08] dark:border-white/[0.08] space-y-2.5">
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center gap-1.5 text-indigo-300 text-xs font-semibold">
+                  <div className="flex items-center gap-1.5 text-indigo-700 dark:text-indigo-300 text-xs font-semibold">
                     <Clock className="w-4 h-4 text-indigo-400" />
                     <span>Scheduled for Publication</span>
                   </div>
-                  <span className="text-[10px] font-mono font-medium text-indigo-300 bg-indigo-500/20 border border-indigo-500/30 px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] font-mono font-medium text-indigo-700 bg-indigo-50 border border-indigo-300 dark:text-indigo-300 dark:bg-indigo-500/20 dark:border-indigo-500/30 px-2 py-0.5 rounded-full">
                     Queued
                   </span>
                 </div>
@@ -1756,7 +1756,7 @@ function DeliverableDetailContent() {
                       setIsRescheduling(true);
                       setShowPublishModal(true);
                     }}
-                    className="inline-flex items-center justify-center gap-1.5 py-2 px-2.5 bg-indigo-500/15 border border-indigo-500/30 hover:bg-indigo-500/25 text-indigo-300 text-xs font-medium rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1.5 py-2 px-2.5 bg-indigo-50 border border-indigo-300 hover:bg-indigo-100 text-indigo-700 dark:bg-indigo-500/15 dark:border-indigo-500/30 dark:hover:bg-indigo-500/25 dark:text-indigo-300 text-xs font-medium rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 cursor-pointer"
                   >
                     <Clock className="w-3.5 h-3.5 text-indigo-400" />
                     <span>Reschedule</span>
@@ -1900,7 +1900,7 @@ function DeliverableDetailContent() {
       {/* Upload New Version Modal */}
       {showUploadModal && (
         <div className="fixed inset-0 z-50 bg-[#101014]/80 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="surface-card rounded-2xl border border-white/[0.12] p-6 max-w-lg w-full shadow-2xl space-y-4 animate-in fade-in-50 zoom-in-95 text-[#191919] dark:text-[#F2F0F7]">
+          <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.12] p-6 max-w-lg w-full shadow-2xl space-y-4 animate-in fade-in-50 zoom-in-95 text-[#191919] dark:text-[#F2F0F7]">
             <div className="flex items-center justify-between pb-3 border-b border-black/[0.08] dark:border-white/[0.08]">
               <div className="flex items-center gap-2">
                 <span className="p-1.5 rounded-lg bg-[#A78BFA]/10 text-[#A78BFA] border border-[#A78BFA]/20">
@@ -1919,7 +1919,7 @@ function DeliverableDetailContent() {
             </div>
 
             {uploadError && (
-              <div className="bg-rose-500/10 border border-rose-500/20 text-rose-300 text-xs p-3 rounded-xl flex items-center gap-2">
+              <div className="bg-rose-50 border border-rose-300 text-rose-700 dark:bg-rose-500/10 dark:border-rose-500/20 dark:text-rose-300 text-xs p-3 rounded-xl flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{uploadError}</span>
               </div>
@@ -2134,7 +2134,7 @@ function DeliverableDetailContent() {
       {/* Generate Visual Modal (Flux-3-Image-Klein -> S3/B2) */}
       {showGenerateVisualModal && (
         <div className="fixed inset-0 z-50 bg-[#101014]/80 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="surface-card rounded-2xl border border-white/[0.12] p-6 max-w-lg w-full shadow-2xl space-y-4 text-[#191919] dark:text-[#F2F0F7]">
+          <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.12] p-6 max-w-lg w-full shadow-2xl space-y-4 text-[#191919] dark:text-[#F2F0F7]">
             <div className="flex items-center justify-between pb-3 border-b border-black/[0.08] dark:border-white/[0.08]">
               <div className="flex items-center gap-2">
                 <span className="p-1.5 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
@@ -2159,7 +2159,7 @@ function DeliverableDetailContent() {
 
             <form onSubmit={handleGenerateVisual} className="space-y-4">
               {visualJobNotice?.type === "error" && (
-                <div className="p-3 rounded-lg bg-rose-500/10 border border-rose-500/30 text-xs text-rose-300">
+                <div className="p-3 rounded-lg bg-rose-50 border border-rose-300 text-xs text-rose-700 dark:bg-rose-500/10 dark:border-rose-500/30 dark:text-rose-300">
                   {visualJobNotice.message}
                 </div>
               )}
@@ -2201,7 +2201,7 @@ function DeliverableDetailContent() {
                   value={visualPrompt}
                   onChange={(e) => setVisualPrompt(e.target.value)}
                   placeholder={`Describe the scene for "${deliverable.title}" (lighting, subject, composition). Rendered text and logos are automatically suppressed.`}
-                  className="w-full rounded-xl border border-white/[0.12] bg-[#0D0D11]/60 p-3 text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#6B6A65] focus:outline-none focus:border-emerald-400"
+                  className="w-full rounded-xl border border-black/[0.08] dark:border-white/[0.12] bg-[#0D0D11]/60 p-3 text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#6B6A65] focus:outline-none focus:border-emerald-400"
                 />
               </div>
 
@@ -2216,7 +2216,7 @@ function DeliverableDetailContent() {
                   value={visualSlideIndex}
                   onChange={(e) => setVisualSlideIndex(e.target.value)}
                   placeholder="Leave blank for hero asset, or 1-20 for slide"
-                  className="w-full rounded-xl border border-white/[0.12] bg-[#0D0D11]/60 px-3 py-2 text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#6B6A65] focus:outline-none focus:border-emerald-400"
+                  className="w-full rounded-xl border border-black/[0.08] dark:border-white/[0.12] bg-[#0D0D11]/60 px-3 py-2 text-xs text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#6B6A65] focus:outline-none focus:border-emerald-400"
                 />
               </div>
 
@@ -2252,7 +2252,7 @@ function DeliverableDetailContent() {
       {/* Metrics Modal */}
       {showMetricsModal && (
         <div className="fixed inset-0 z-50 bg-[#101014]/80 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className="surface-card rounded-2xl border border-white/[0.12] p-6 max-w-md w-full shadow-2xl space-y-4 animate-in fade-in-50 zoom-in-95 text-[#191919] dark:text-[#F2F0F7]">
+          <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.12] p-6 max-w-md w-full shadow-2xl space-y-4 animate-in fade-in-50 zoom-in-95 text-[#191919] dark:text-[#F2F0F7]">
             <div className="flex items-center justify-between pb-3 border-b border-black/[0.08] dark:border-white/[0.08]">
               <div className="flex items-center gap-2">
                 <span className="p-1.5 rounded-lg bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">

@@ -889,7 +889,7 @@ function TasksContent() {
       {/* ── 5-Segment Linear Telemetry Strip ── */}
       <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-4 shadow-sm grid grid-cols-2 sm:grid-cols-5 divide-y sm:divide-y-0 sm:divide-x divide-black/[0.08] dark:divide-white/[0.06]">
         {/* Metric 1 */}
-        <div className="flex flex-col justify-between pt-2 sm:pt-0 sm:px-3 first:px-0">
+        <div className="flex flex-col justify-between pt-2 sm:pt-0 sm:px-3 first:pl-0">
           <div className="flex items-center justify-between text-[#6B6A65] dark:text-[#A3A0B0] text-[11px] font-medium uppercase tracking-wider">
             <span>Remaining</span>
             <span className="text-[11px] font-mono text-[#9B9A97] dark:text-[#A3A0B0]/60">{totalCount} total</span>
@@ -1600,7 +1600,7 @@ function TasksContent() {
       {/* ── Create New Task Modal ── */}
       {showNewModal && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-          <div className="surface-card bg-[#14141A] border border-white/[0.12] rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl my-8">
+          <div className="surface-card bg-[#14141A] border border-black/[0.08] dark:border-white/[0.12] rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl my-8">
             <div className="flex items-center justify-between border-b border-black/[0.06] dark:border-white/[0.06] pb-3">
               <div className="flex items-center gap-2.5">
                 <div className="w-8 h-8 rounded-xl bg-[#A78BFA]/10 border border-[#A78BFA]/30 flex items-center justify-center text-[#A78BFA]">
@@ -1788,7 +1788,7 @@ function TasksContent() {
       {/* ── Delete Confirmation Modal ── */}
       {deletingTaskId && (
         <div className="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
-          <div className="surface-card bg-[#14141A] border border-white/[0.12] rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl">
+          <div className="surface-card bg-[#14141A] border border-black/[0.08] dark:border-white/[0.12] rounded-2xl max-w-md w-full p-6 space-y-4 shadow-xl">
             <div className="flex items-center gap-3 text-[#E16F7B]">
               <div className="w-10 h-10 rounded-xl bg-[#E16F7B]/10 border border-[#E16F7B]/30 flex items-center justify-center shrink-0">
                 <Trash2 className="w-5 h-5 text-[#E16F7B]" />

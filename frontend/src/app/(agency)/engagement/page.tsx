@@ -144,19 +144,19 @@ function getSentimentBadge(sentiment: string) {
     case "inquiry":
       return {
         label: "High-Intent Lead",
-        style: "bg-emerald-500/10 text-emerald-300 border-emerald-500/30",
+        style: "bg-emerald-50 text-emerald-700 border-emerald-300 dark:bg-emerald-500/10 dark:text-emerald-300 dark:border-emerald-500/30",
         dot: "bg-emerald-400",
       };
     case "positive":
       return {
         label: "Brand Praise",
-        style: "bg-purple-500/10 text-purple-300 border-purple-500/30",
+        style: "bg-purple-50 text-purple-700 border-purple-300 dark:bg-purple-500/10 dark:text-purple-300 dark:border-purple-500/30",
         dot: "bg-purple-400",
       };
     case "complaint":
       return {
         label: "Support / Issue",
-        style: "bg-rose-500/10 text-rose-300 border-rose-500/30",
+        style: "bg-rose-50 text-rose-700 border-rose-300 dark:bg-rose-500/10 dark:text-rose-300 dark:border-rose-500/30",
         dot: "bg-rose-400",
       };
     case "spam":

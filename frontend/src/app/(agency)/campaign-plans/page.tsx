@@ -1372,7 +1372,7 @@ function CampaignPlansContent() {
                                 <strong>Voiceover:</strong> &ldquo;{scene.spoken_audio_or_voiceover}&rdquo;
                               </p>
                               {scene.hero_focus && scene.hero_focus.length > 0 && (
-                                <div className="flex flex-wrap gap-1 pt-1 border-t border-white/[0.04]">
+                                <div className="flex flex-wrap gap-1 pt-1 border-t border-black/[0.08] dark:border-white/[0.04]">
                                   {scene.hero_focus.map((hf, hfIdx) => (
                                     <span key={hfIdx} className="px-1.5 py-0.5 rounded text-[11px] font-semibold bg-amber-100 text-amber-900 border border-amber-300 dark:bg-amber-500/15 dark:text-amber-300 dark:border-amber-500/30">
                                       ⭐ {hf}

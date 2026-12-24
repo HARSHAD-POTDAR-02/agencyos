@@ -434,7 +434,7 @@ export function Header() {
 
           {/* Quick Workspace Switcher Popover */}
           {showWorkspaceMenu && (
-            <div className="absolute left-0 top-full mt-1.5 w-60 surface-card rounded-xl shadow-2xl border border-white/[0.1] p-1.5 z-50 origin-top-left animate-in fade-in zoom-in-95 duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]">
+            <div className="absolute left-0 top-full mt-1.5 w-60 surface-card rounded-xl shadow-2xl border border-black/[0.08] dark:border-white/[0.1] p-1.5 z-50 origin-top-left animate-in fade-in zoom-in-95 duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]">
               <div className="px-2 py-1 text-[11px] font-mono font-semibold uppercase tracking-wider text-[#A3A0B0]/60 flex items-center justify-between">
                 <span>Select Workspace</span>
                 <span className="text-[11px] font-mono text-[#A3A0B0]/40">{agencies.length} available</span>
@@ -457,7 +457,7 @@ export function Header() {
                       )}
                     >
                       <div className="flex items-center gap-2 min-w-0">
-                        <div className="w-5 h-5 rounded bg-[#20202A] border border-white/[0.08] flex items-center justify-center font-mono text-[11px] text-[#A78BFA] shrink-0">
+                        <div className="w-5 h-5 rounded bg-[#20202A] border border-black/[0.08] dark:border-white/[0.08] flex items-center justify-center font-mono text-[11px] text-[#A78BFA] shrink-0">
                           {agency.agency_name.charAt(0).toUpperCase()}
                         </div>
                         <span className="truncate">{agency.agency_name}</span>
@@ -525,7 +525,7 @@ export function Header() {
             className={cn(
               "hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border text-xs font-medium btn-press cursor-pointer",
               isCurrentMonthActive
-                ? "border-white/[0.08] bg-[#20202A] text-[#F2F0F7] hover:bg-[#262630]"
+                ? "border-black/[0.08] dark:border-white/[0.08] bg-[#20202A] text-[#F2F0F7] hover:bg-[#262630]"
                 : "border-[#A78BFA]/30 bg-[#A78BFA]/10 text-[#A78BFA] hover:bg-[#A78BFA]/20"
             )}
             title="Change reporting & sprint period"
@@ -539,8 +539,8 @@ export function Header() {
 
           {/* Period Selection Popover */}
           {showPeriodModal && (
-            <div className="absolute right-0 mt-2 w-80 surface-card rounded-2xl shadow-2xl border border-white/[0.1] p-4 z-50 origin-top-right animate-in fade-in zoom-in-95 duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]">
-              <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
+            <div className="absolute right-0 mt-2 w-80 surface-card rounded-2xl shadow-2xl border border-black/[0.08] dark:border-white/[0.1] p-4 z-50 origin-top-right animate-in fade-in zoom-in-95 duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]">
+              <div className="flex items-center justify-between pb-3 border-b border-black/[0.08] dark:border-white/[0.08]">
                 <span className="text-xs font-semibold text-[#F2F0F7]">Period & Reporting</span>
                 <span className="text-[11px] text-[#A3A0B0]/60 font-mono">Sprints & Delivery</span>
               </div>
@@ -554,7 +554,7 @@ export function Header() {
                     "px-2 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer",
                     selectedMonth === currentMonthNum && selectedYear === currentYearNum
                       ? "bg-[#A78BFA] text-[#101014] font-bold"
-                      : "bg-[#20202A] hover:bg-[#262630] text-[#A3A0B0] hover:text-[#F2F0F7] border border-white/[0.08]"
+                      : "bg-[#20202A] hover:bg-[#262630] text-[#A3A0B0] hover:text-[#F2F0F7] border border-black/[0.08] dark:border-white/[0.08]"
                   )}
                 >
                   This Month
@@ -571,7 +571,7 @@ export function Header() {
                     selectedMonth === (currentMonthNum === 1 ? 12 : currentMonthNum - 1) &&
                     selectedYear === (currentMonthNum === 1 ? currentYearNum - 1 : currentYearNum)
                       ? "bg-[#A78BFA] text-[#101014] font-bold"
-                      : "bg-[#20202A] hover:bg-[#262630] text-[#A3A0B0] hover:text-[#F2F0F7] border border-white/[0.08]"
+                      : "bg-[#20202A] hover:bg-[#262630] text-[#A3A0B0] hover:text-[#F2F0F7] border border-black/[0.08] dark:border-white/[0.08]"
                   )}
                 >
                   Last Month
@@ -588,7 +588,7 @@ export function Header() {
                     selectedMonth === (currentMonthNum === 12 ? 1 : currentMonthNum + 1) &&
                     selectedYear === (currentMonthNum === 12 ? currentYearNum + 1 : currentYearNum)
                       ? "bg-[#A78BFA] text-[#101014] font-bold"
-                      : "bg-[#20202A] hover:bg-[#262630] text-[#A3A0B0] hover:text-[#F2F0F7] border border-white/[0.08]"
+                      : "bg-[#20202A] hover:bg-[#262630] text-[#A3A0B0] hover:text-[#F2F0F7] border border-black/[0.08] dark:border-white/[0.08]"
                   )}
                 >
                   Next Month
@@ -647,7 +647,7 @@ export function Header() {
               </div>
 
               {/* Direct Quick Links */}
-              <div className="mt-3 pt-3 border-t border-white/[0.08] space-y-1 text-xs">
+              <div className="mt-3 pt-3 border-t border-black/[0.08] dark:border-white/[0.08] space-y-1 text-xs">
                 <Link
                   href={`/reports?month=${selectedMonth}&year=${selectedYear}`}
                   onClick={() => setShowPeriodModal(false)}
@@ -689,8 +689,8 @@ export function Header() {
           </button>
 
           {showNotifications && (
-            <div className="absolute right-0 mt-2 w-88 sm:w-96 surface-card rounded-2xl shadow-2xl border border-white/[0.1] p-4 z-50 origin-top-right animate-in fade-in zoom-in-95 duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]">
-              <div className="flex items-center justify-between pb-3 border-b border-white/[0.08]">
+            <div className="absolute right-0 mt-2 w-88 sm:w-96 surface-card rounded-2xl shadow-2xl border border-black/[0.08] dark:border-white/[0.1] p-4 z-50 origin-top-right animate-in fade-in zoom-in-95 duration-150 ease-[cubic-bezier(0.23,1,0.32,1)]">
+              <div className="flex items-center justify-between pb-3 border-b border-black/[0.08] dark:border-white/[0.08]">
                 <div className="flex items-center gap-2">
                   <span className="text-xs font-semibold text-[#F2F0F7] flex items-center gap-1.5">
                     Activity Notifications
