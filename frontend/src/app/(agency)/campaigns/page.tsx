@@ -161,7 +161,7 @@ export const CAMPAIGN_DIRECTOR: SpecialistAgent = {
   id: "director",
   name: "Campaign Director",
   shortName: "Director",
-  roleTitle: "Sprint Orchestrator & Creative Director",
+  roleTitle: "Campaign Director",
   icon: Sparkles,
   color: "violet",
   badgeBg: "bg-violet-500/15",
@@ -3126,8 +3126,25 @@ function CampaignStudioContent() {
 
               {studioArtifacts.length === 0 ? (
                 <span className="text-[11px] text-[#9B9A97] dark:text-[#A3A0B0]/70 italic px-2">
-                  No artifacts generated yet — launch the engine or request drafts from Director
+                  No drafts yet — ask the Campaign Director to start a campaign.
                 </span>
+              ) : studioArtifacts.length > 4 ? (
+                <select
+                  value={activeArtifact?.id || ""}
+                  onChange={(e) => {
+                    const found = studioArtifacts.find((a) => a.id === e.target.value);
+                    if (found) handleViewOnCanvas(found);
+                    else setActiveArtifact(null);
+                  }}
+                  className="h-8 px-3 rounded-xl text-xs font-medium bg-white dark:bg-[#101014] border border-black/[0.1] dark:border-white/[0.1] text-[#191919] dark:text-[#F2F0F7] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#A78BFA]/40 cursor-pointer max-w-[280px]"
+                >
+                  <option value="">Select draft ({studioArtifacts.length})...</option>
+                  {studioArtifacts.map((art) => (
+                    <option key={`${art.id}-v${art.version}`} value={art.id}>
+                      {art.title || art.type} (v{art.version})
+                    </option>
+                  ))}
+                </select>
               ) : (
                 <div className="flex items-center gap-1.5">
                   {studioArtifacts.map((art) => {
