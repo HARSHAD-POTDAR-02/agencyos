@@ -188,6 +188,28 @@ def _sanitize_copilot_reply(reply: str, has_pending_actions: bool) -> str:
         return text
     # Strip trailing raw "Link: /tasks" style artifacts (rendered as chips separately)
     text = re.sub(r"\s*Link:\s*/[a-zA-Z0-9_/\-{}]+", "", text).strip()
+
+    # Deterministic bullet formatter: if the LLM squashed a list into one dense paragraph
+    # like "4 tasks due 2026-12-18: Task A, Task B, Task C. Plus 13 older tasks...",
+    # split it cleanly into a bold heading + Markdown bullet list.
+    if "\n- " not in text and "\n* " not in text and not re.search(r"(^|\n)\d+\.\s", text):
+        m = re.match(r"^([^:\n]{4,90}):\s+(.+)$", text, flags=re.DOTALL)
+        if m:
+            heading, body = m.group(1).strip(), m.group(2).strip()
+            # Separate trailing "Plus ..." or "Also ..." summary sentence if present
+            trailing = ""
+            parts = re.split(r"\.\s+(?=(?:Plus|Also|Note:|Next:|Additional)\b)", body, maxsplit=1)
+            if len(parts) == 2:
+                body, trailing = parts[0].strip(), parts[1].strip()
+            body = body.rstrip(".")
+            # Split items on commas outside parentheses
+            items = [it.strip() for it in re.split(r",\s*(?![^()]*\))", body) if it.strip()]
+            if len(items) >= 2:
+                bullets = "\n".join(f"- {it}" for it in items)
+                text = f"**{heading}**\n\n{bullets}"
+                if trailing:
+                    text = f"{text}\n\n{trailing}"
+
     if has_pending_actions:
         past_tense = re.search(
             r"^(Created|Rescheduled|Deleted|Assigned|Updated|Moved|Generated|Undid|Approved|Removed|Onboarded|Submitted)\b"
