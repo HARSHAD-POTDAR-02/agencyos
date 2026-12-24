@@ -229,10 +229,10 @@ async def delete_client_social_account(
     account = result.scalar_one_or_none()
     if account is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Social account not found.")
-    # publication_jobs.social_account_id uses ON DELETE RESTRICT, so remove
+    # publication_jobs.client_social_account_id uses ON DELETE RESTRICT, so remove
     # linked jobs first to avoid a ForeignKeyViolationError (deliverables stay intact).
     await db.execute(
-        delete(PublicationJob).where(PublicationJob.social_account_id == account.id)
+        delete(PublicationJob).where(PublicationJob.client_social_account_id == account.id)
     )
     await db.delete(account)
     await db.commit()
