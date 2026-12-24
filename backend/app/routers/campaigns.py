@@ -242,6 +242,31 @@ async def generate_plan_endpoint(
     """Generate an AI-powered campaign plan for a client using the Campaign Intelligence multi-agent engine."""
     client = await get_client_for_agency(client_id, agency_id, db)
 
+    # Mandatory pre-flight setup gate: Brand Guidelines locked + active Contract with quotas
+    from app.models.brand_profile import BrandProfile
+    from app.models.contract import Contract
+    bp_res = await db.execute(
+        select(BrandProfile)
+        .where(BrandProfile.client_id == client_id)
+        .order_by(BrandProfile.version.desc())
+        .limit(1)
+    )
+    latest_bp = bp_res.scalars().first()
+    ct_res = await db.execute(
+        select(Contract).where(Contract.client_id == client_id).limit(1)
+    )
+    has_contract = ct_res.scalars().first() is not None
+    missing_items: list[str] = []
+    if not latest_bp or not latest_bp.is_confirmed:
+        missing_items.append("Lock & Confirm Brand Guidelines")
+    if not has_contract:
+        missing_items.append("Create a Contract with deliverable quotas")
+    if missing_items:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Complete required client setup before generating a campaign: {' and '.join(missing_items)}.",
+        )
+
     # 1. Resolve timeline and construct CampaignBrief
     campaign_id = uuid.uuid4()
     curr_dt = date.today()
@@ -811,6 +836,31 @@ async def execute_chat_turn(
 ) -> ChatBriefResponse:
     """Core turn executor for both synchronous and streaming campaign chat brief endpoints."""
     client = await get_client_for_agency(client_id, agency_id, db)
+
+    # Mandatory pre-flight setup gate: Brand Guidelines locked + active Contract with quotas
+    from app.models.brand_profile import BrandProfile
+    from app.models.contract import Contract
+    bp_res = await db.execute(
+        select(BrandProfile)
+        .where(BrandProfile.client_id == client_id)
+        .order_by(BrandProfile.version.desc())
+        .limit(1)
+    )
+    latest_bp = bp_res.scalars().first()
+    ct_res = await db.execute(
+        select(Contract).where(Contract.client_id == client_id).limit(1)
+    )
+    has_contract = ct_res.scalars().first() is not None
+    missing_items: list[str] = []
+    if not latest_bp or not latest_bp.is_confirmed:
+        missing_items.append("Lock & Confirm Brand Guidelines")
+    if not has_contract:
+        missing_items.append("Create a Contract with deliverable quotas")
+    if missing_items:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Complete required client setup before generating a campaign: {' and '.join(missing_items)}.",
+        )
 
     # 1. Resolve active agent profile & calendar context
     target_agent_id = payload.agent_id if (payload.agent_id and (payload.agent_id in AGENT_SPECS or payload.agent_id in SPECIALIST_REGISTRY)) else "director"
@@ -2020,6 +2070,31 @@ async def revise_campaign_deliverable_ai(
     or hooks while strictly adhering to client brand guidelines.
     """
     client = await get_client_for_agency(client_id, agency_id, db)
+
+    # Mandatory pre-flight setup gate: Brand Guidelines locked + active Contract with quotas
+    from app.models.brand_profile import BrandProfile
+    from app.models.contract import Contract
+    bp_res = await db.execute(
+        select(BrandProfile)
+        .where(BrandProfile.client_id == client_id)
+        .order_by(BrandProfile.version.desc())
+        .limit(1)
+    )
+    latest_bp = bp_res.scalars().first()
+    ct_res = await db.execute(
+        select(Contract).where(Contract.client_id == client_id).limit(1)
+    )
+    has_contract = ct_res.scalars().first() is not None
+    missing_items: list[str] = []
+    if not latest_bp or not latest_bp.is_confirmed:
+        missing_items.append("Lock & Confirm Brand Guidelines")
+    if not has_contract:
+        missing_items.append("Create a Contract with deliverable quotas")
+    if missing_items:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Complete required client setup before generating a campaign: {' and '.join(missing_items)}.",
+        )
     campaign = await assert_campaign_belongs_to_agency(campaign_id, agency_id, db)
     if campaign.client_id != client_id:
         raise HTTPException(
@@ -2577,6 +2652,31 @@ async def sync_campaign_from_run(
 
     # Fetch client
     client = await get_client_for_agency(client_id, agency_id, db)
+
+    # Mandatory pre-flight setup gate: Brand Guidelines locked + active Contract with quotas
+    from app.models.brand_profile import BrandProfile
+    from app.models.contract import Contract
+    bp_res = await db.execute(
+        select(BrandProfile)
+        .where(BrandProfile.client_id == client_id)
+        .order_by(BrandProfile.version.desc())
+        .limit(1)
+    )
+    latest_bp = bp_res.scalars().first()
+    ct_res = await db.execute(
+        select(Contract).where(Contract.client_id == client_id).limit(1)
+    )
+    has_contract = ct_res.scalars().first() is not None
+    missing_items: list[str] = []
+    if not latest_bp or not latest_bp.is_confirmed:
+        missing_items.append("Lock & Confirm Brand Guidelines")
+    if not has_contract:
+        missing_items.append("Create a Contract with deliverable quotas")
+    if missing_items:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail=f"Complete required client setup before generating a campaign: {' and '.join(missing_items)}.",
+        )
 
     # Find or bind campaign directly to this workflow run
     campaign = None

@@ -222,6 +222,14 @@ function ClientWorkspaceContent() {
   const [approvedPhrasesText, setApprovedPhrasesText] = useState("");
   const [verifiedOffersText, setVerifiedOffersText] = useState("");
   const [isConfirmed, setIsConfirmed] = useState(false);
+  const [lockedSnapshot, setLockedSnapshot] = useState<string | null>(null);
+  const currentBrandSnapshot = JSON.stringify({
+    brandVoice,
+    targetAudienceText,
+    prohibitedClaimsText,
+    approvedPhrasesText,
+  });
+  const isBrandLockedClean = isConfirmed && (lockedSnapshot === null || lockedSnapshot === currentBrandSnapshot);
   const [brandJustSaved, setBrandJustSaved] = useState<"draft" | "confirmed" | null>(null);
   const [autoPopulating, setAutoPopulating] = useState(false);
   const [crawlUrlInput, setCrawlUrlInput] = useState("");
@@ -1351,15 +1359,26 @@ function ClientWorkspaceContent() {
                 </button>
                 <button
                   type="button"
-                  disabled={savingBrand}
-                  onClick={() => handleSaveBrandProfile(true)}
-                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold text-white bg-[#191919] hover:bg-[#2e2e2e] dark:text-[#101014] dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 shadow-xs cursor-pointer"
+                  disabled={savingBrand || isBrandLockedClean}
+                  onClick={async () => {
+                    await handleSaveBrandProfile(true);
+                    setLockedSnapshot(currentBrandSnapshot);
+                  }}
+                  className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-xl transition-[transform,background-color,border-color,color,box-shadow,opacity] ease-[cubic-bezier(0.23,1,0.32,1)] duration-150 ${
+                    isBrandLockedClean
+                      ? "bg-emerald-500/15 text-emerald-700 dark:text-[#45B88A] border border-emerald-500/35 cursor-default opacity-95"
+                      : "text-white bg-[#191919] hover:bg-[#2e2e2e] dark:text-[#101014] dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] shadow-xs cursor-pointer"
+                  }`}
                 >
-                  {isConfirmed && !savingBrand ? <CheckCircle2 className="w-3.5 h-3.5" /> : <Save className="w-3.5 h-3.5" />}
+                  {isConfirmed && !savingBrand ? (
+                    <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-[#45B88A]" />
+                  ) : (
+                    <Save className="w-3.5 h-3.5" />
+                  )}
                   <span>
                     {savingBrand
                       ? "Saving..."
-                      : isConfirmed
+                      : isBrandLockedClean
                       ? "Locked & Confirmed"
                       : "Lock & Confirm Guidelines"}
                   </span>
