@@ -3086,15 +3086,27 @@ function CampaignStudioContent() {
             </button>
           )}
 
-          {/* Campaign Plans Link */}
-          <Link
-            href={selectedClientId ? `/campaign-plans?clientId=${selectedClientId}` : "/campaign-plans"}
-            className="flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-lg surface-card hover:bg-white/[0.04] text-[#191919] dark:text-[#F2F0F7] transition-colors"
-          >
-            <CalendarDays className="w-3.5 h-3.5 text-[#A78BFA]" />
-            <span className="hidden md:inline text-[11px]">Plans</span>
-            <ChevronRight className="w-3 h-3 text-[#6B6A65] dark:text-[#A3A0B0]" />
-          </Link>
+          {/* Campaign Plans / Go to Campaign Planner CTA */}
+          {(() => {
+            const hasGeneratedCampaign = Boolean(activeCampaignId) || studioArtifacts.length > 0;
+            const plannerHref = selectedClientId
+              ? `/campaign-plans?clientId=${selectedClientId}${activeCampaignId ? `&campaignId=${activeCampaignId}` : ""}`
+              : "/campaign-plans";
+            return (
+              <Link
+                href={plannerHref}
+                className={
+                  hasGeneratedCampaign
+                    ? "flex items-center gap-1.5 whitespace-nowrap shrink-0 px-3.5 py-1.5 text-xs font-bold rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white dark:bg-[#A78BFA] dark:hover:bg-[#B69BFF] dark:text-[#101014] shadow-sm transition-[transform,background-color,box-shadow] duration-150 hover:scale-[1.02] active:scale-[0.98]"
+                    : "flex items-center gap-1 whitespace-nowrap shrink-0 px-2.5 py-1 text-xs font-semibold rounded-lg surface-card hover:bg-white/[0.04] text-[#191919] dark:text-[#F2F0F7] transition-colors"
+                }
+              >
+                <CalendarDays className={`w-3.5 h-3.5 ${hasGeneratedCampaign ? "text-white dark:text-[#101014]" : "text-[#A78BFA]"}`} />
+                <span className="text-[11px]">{hasGeneratedCampaign ? "Go to Campaign Planner" : "Plans"}</span>
+                <ChevronRight className={`w-3.5 h-3.5 ${hasGeneratedCampaign ? "text-white/90 dark:text-[#101014]" : "text-[#6B6A65] dark:text-[#A3A0B0]"}`} />
+              </Link>
+            );
+          })()}
         </div>
       </div>
 
