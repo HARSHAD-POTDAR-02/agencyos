@@ -1299,6 +1299,41 @@ export interface ScheduledDeliverableItem {
   thumbnail_url?: string | null;
 }
 
+export interface CompetitorBenchmarkData {
+  username: string;
+  name?: string | null;
+  biography?: string | null;
+  website?: string | null;
+  profile_picture_url?: string | null;
+  followers_count: number;
+  follows_count: number;
+  media_count: number;
+  sample_size: number;
+  avg_likes: number;
+  avg_comments: number;
+  avg_engagement: number;
+  estimated_erf_pct: number;
+  recent_posts: Array<{
+    id: string;
+    caption?: string | null;
+    media_type?: string | null;
+    permalink?: string | null;
+    timestamp?: string | null;
+    likes_count: number;
+    comments_count: number;
+  }>;
+}
+
+export interface AudienceInsightsData {
+  available: boolean;
+  demographics_note?: string | null;
+  top_cities: Array<{ label: string; value: number }>;
+  top_countries: Array<{ label: string; value: number }>;
+  age_gender: Array<{ label: string; value: number }>;
+  peak_hours_utc: string[];
+  hourly_activity: Array<{ hour: number; count: number }>;
+}
+
 export interface InstagramProfileTelemetry {
   connected: boolean;
   id?: string | null;
@@ -1509,6 +1544,18 @@ export const publishingApi = {
     const qs = params.toString() ? `?${params.toString()}` : "";
     return apiFetch<MonthlyReport>(`/agencies/${agencyId}/clients/${clientId}/reports/monthly${qs}`, { token });
   },
+
+  competitorBenchmark: (agencyId: string, clientId: string, username: string, token: string) =>
+    apiFetch<CompetitorBenchmarkData>(
+      `/agencies/${agencyId}/clients/${clientId}/reports/competitor?username=${encodeURIComponent(username)}`,
+      { token }
+    ),
+
+  audienceInsights: (agencyId: string, clientId: string, token: string) =>
+    apiFetch<AudienceInsightsData>(
+      `/agencies/${agencyId}/clients/${clientId}/reports/audience-insights`,
+      { token }
+    ),
 
   schedule: (
     agencyId: string,

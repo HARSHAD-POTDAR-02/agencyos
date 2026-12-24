@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 import { useAuth } from "@/lib/auth-context";
 import { useLiveRefresh } from "@/lib/use-live-refresh";
-import { clientApi, publishingApi, analyticsApi, MonthlyReport, LiveMetaPostItem, ClientAnalyticsBenchmarks, ClientAnalyticsOverview } from "@/lib/api";
+import { clientApi, publishingApi, analyticsApi, MonthlyReport, LiveMetaPostItem, ClientAnalyticsBenchmarks, ClientAnalyticsOverview, CompetitorBenchmarkData, AudienceInsightsData } from "@/lib/api";
 import {
   BarChart3,
   TrendingUp,
@@ -432,6 +432,259 @@ function DayOfWeekEngagementChart({ posts }: { posts: LiveMetaPostItem[] }) {
           );
         })}
       </div>
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// COMPETITOR BENCHMARKING CARD (Meta `business_discovery` Advanced Access)
+// ─────────────────────────────────────────────────────────────────────────────
+function CompetitorBenchmarkCard({
+  agencyId,
+  clientId,
+  token,
+  clientFollowers,
+  clientAvgEng,
+}: {
+  agencyId: string;
+  clientId: string;
+  token: string;
+  clientFollowers: number;
+  clientAvgEng: number;
+}) {
+  const [handle, setHandle] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const [data, setData] = useState<CompetitorBenchmarkData | null>(null);
+
+  const handleCompare = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleaned = handle.trim().replace(/^@/, "");
+    if (!cleaned) return;
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await publishingApi.competitorBenchmark(agencyId, clientId, cleaned, token);
+      setData(res);
+    } catch (err: unknown) {
+      setData(null);
+      setError(err instanceof Error ? err.message : "Could not load competitor profile.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-5 space-y-4 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-black/[0.06] dark:border-white/[0.06]">
+        <div>
+          <h3 className="text-sm font-heading font-bold text-[#191919] dark:text-[#F2F0F7] tracking-tight flex items-center gap-2">
+            <Target className="w-4 h-4 text-[#A78BFA]" />
+            <span>Competitor Benchmark</span>
+          </h3>
+          <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] mt-0.5">
+            Compare this client against any public Instagram Business or Creator handle via live Meta Business Discovery.
+          </p>
+        </div>
+        <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-violet-500/10 text-violet-700 dark:text-violet-300 border border-violet-500/20 font-semibold">
+          ADVANCED ACCESS
+        </span>
+      </div>
+
+      <form onSubmit={handleCompare} className="flex flex-wrap items-center gap-2">
+        <input
+          type="text"
+          value={handle}
+          onChange={(e) => setHandle(e.target.value)}
+          placeholder="Enter public IG handle (e.g. nike)"
+          className="flex-1 min-w-[200px] px-3 py-2 rounded-xl text-xs bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] text-[#191919] dark:text-[#F2F0F7] placeholder:text-[#8C8A84] focus:outline-none focus:ring-2 focus:ring-[#A78BFA]/40"
+        />
+        <button
+          type="submit"
+          disabled={loading || !handle.trim()}
+          className="px-4 py-2 rounded-xl text-xs font-semibold bg-[#191919] dark:bg-[#A78BFA] text-white dark:text-[#101014] hover:opacity-90 disabled:opacity-50 cursor-pointer"
+        >
+          {loading ? "Loading..." : "Compare"}
+        </button>
+      </form>
+
+      {error && (
+        <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 text-xs text-rose-700 dark:text-rose-300">
+          {error}
+        </div>
+      )}
+
+      {data && (
+        <div className="space-y-4">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div className="p-3 rounded-xl bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08]">
+              <div className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">@{data.username} Followers</div>
+              <div className="text-lg font-mono font-bold text-[#191919] dark:text-[#F2F0F7]">{data.followers_count.toLocaleString()}</div>
+              <div className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0]">vs {clientFollowers.toLocaleString()} client</div>
+            </div>
+            <div className="p-3 rounded-xl bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08]">
+              <div className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">Total Posts</div>
+              <div className="text-lg font-mono font-bold text-[#191919] dark:text-[#F2F0F7]">{data.media_count.toLocaleString()}</div>
+              <div className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0]">sampled last {data.sample_size}</div>
+            </div>
+            <div className="p-3 rounded-xl bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08]">
+              <div className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">Avg Engagement</div>
+              <div className="text-lg font-mono font-bold text-[#191919] dark:text-[#F2F0F7]">{data.avg_engagement}</div>
+              <div className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0]">vs {clientAvgEng} client</div>
+            </div>
+            <div className="p-3 rounded-xl bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08]">
+              <div className="text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">Est. ERF</div>
+              <div className="text-lg font-mono font-bold text-emerald-700 dark:text-emerald-400">{data.estimated_erf_pct}%</div>
+              <div className="text-[10px] text-[#6B6A65] dark:text-[#A3A0B0]">avg eng / followers</div>
+            </div>
+          </div>
+
+          {data.recent_posts.length > 0 && (
+            <div className="space-y-2">
+              <div className="text-[11px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase">
+                Recent @{data.username} Posts
+              </div>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                {data.recent_posts.map((p) => (
+                  <a
+                    key={p.id}
+                    href={p.permalink || "#"}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="p-3 rounded-xl bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] hover:border-[#A78BFA]/50 transition-colors space-y-1.5"
+                  >
+                    <div className="flex items-center justify-between text-[10px] font-mono text-[#6B6A65] dark:text-[#A3A0B0]">
+                      <span>{p.media_type}</span>
+                      <span>♥ {p.likes_count.toLocaleString()} · 💬 {p.comments_count.toLocaleString()}</span>
+                    </div>
+                    <p className="text-xs text-[#191919] dark:text-[#F2F0F7] line-clamp-2">
+                      {p.caption || "(No caption)"}
+                    </p>
+                  </a>
+                ))}
+              </div>
+            </div>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// AUDIENCE DEMOGRAPHICS & BEST TIME TO POST (`instagram_manage_insights`)
+// ─────────────────────────────────────────────────────────────────────────────
+function AudienceInsightsCard({
+  agencyId,
+  clientId,
+  token,
+}: {
+  agencyId: string;
+  clientId: string;
+  token: string;
+}) {
+  const [loading, setLoading] = useState(false);
+  const [data, setData] = useState<AudienceInsightsData | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  const load = async () => {
+    setLoading(true);
+    setError(null);
+    try {
+      const res = await publishingApi.audienceInsights(agencyId, clientId, token);
+      setData(res);
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : "Could not load audience insights.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  return (
+    <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-5 space-y-4 shadow-xs">
+      <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-black/[0.06] dark:border-white/[0.06]">
+        <div>
+          <h3 className="text-sm font-heading font-bold text-[#191919] dark:text-[#F2F0F7] tracking-tight flex items-center gap-2">
+            <Users className="w-4 h-4 text-[#0F7B6C] dark:text-[#45B88A]" />
+            <span>Audience Demographics &amp; Best Time to Post</span>
+          </h3>
+          <p className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] mt-0.5">
+            Top cities, countries, age/gender split, and peak follower activity hours from Meta Insights.
+          </p>
+        </div>
+        <button
+          onClick={load}
+          disabled={loading}
+          className="px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 hover:bg-emerald-100 dark:bg-emerald-500/15 dark:hover:bg-emerald-500/25 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/30 cursor-pointer disabled:opacity-50"
+        >
+          {loading ? "Loading..." : data ? "Refresh Insights" : "Load Insights"}
+        </button>
+      </div>
+
+      {error && (
+        <div className="p-3 rounded-xl bg-rose-50 dark:bg-rose-500/10 border border-rose-200 dark:border-rose-500/30 text-xs text-rose-700 dark:text-rose-300">
+          {error}
+        </div>
+      )}
+
+      {data && !data.available && (
+        <div className="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 text-xs text-amber-800 dark:text-amber-200">
+          {data.demographics_note || "Audience insights are not available yet for this account."}
+        </div>
+      )}
+
+      {data && data.available && (
+        <div className="space-y-4">
+          {data.peak_hours_utc.length > 0 && (
+            <div className="p-3.5 rounded-xl bg-emerald-50/70 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30">
+              <div className="text-[10px] font-mono uppercase font-semibold text-emerald-700 dark:text-emerald-300">
+                Best Hours to Post (Peak Online Followers)
+              </div>
+              <div className="flex flex-wrap gap-2 mt-1.5">
+                {data.peak_hours_utc.map((hr) => (
+                  <span
+                    key={hr}
+                    className="px-2.5 py-1 rounded-lg bg-white dark:bg-[#101014] border border-emerald-300 dark:border-emerald-500/30 text-xs font-mono font-bold text-[#191919] dark:text-[#F2F0F7]"
+                  >
+                    {hr}
+                  </span>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            {[
+              { title: "Top Cities", items: data.top_cities },
+              { title: "Top Countries", items: data.top_countries },
+              { title: "Age & Gender", items: data.age_gender },
+            ].map((group) => (
+              <div
+                key={group.title}
+                className="p-3.5 rounded-xl bg-[#F7F6F3] dark:bg-[#101014] border border-black/[0.08] dark:border-white/[0.08] space-y-2"
+              >
+                <div className="text-[11px] font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0] uppercase">
+                  {group.title}
+                </div>
+                {group.items.length === 0 ? (
+                  <div className="text-xs text-[#8C8A84] italic">No breakdown returned</div>
+                ) : (
+                  <div className="space-y-1.5">
+                    {group.items.map((item) => (
+                      <div key={item.label} className="flex items-center justify-between text-xs gap-2">
+                        <span className="truncate text-[#191919] dark:text-[#F2F0F7]">{item.label}</span>
+                        <span className="font-mono font-semibold text-[#6B6A65] dark:text-[#A3A0B0]">
+                          {item.value.toLocaleString()}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -1532,6 +1785,24 @@ function ReportsContent() {
 
             {/* Content Format Comparison Bar Cards */}
             <FormatPerformanceComparison posts={chartPosts} />
+
+            {/* Competitor Benchmark & Audience Insights (Advanced Access) */}
+            {effectiveAgencyId && selectedClientId && token && (
+              <div className="space-y-4">
+                <CompetitorBenchmarkCard
+                  agencyId={effectiveAgencyId}
+                  clientId={selectedClientId}
+                  token={token}
+                  clientFollowers={report.instagram_profile?.followers_count || 0}
+                  clientAvgEng={report.engagement_rate_metrics?.avg_engagements_per_post || 0}
+                />
+                <AudienceInsightsCard
+                  agencyId={effectiveAgencyId}
+                  clientId={selectedClientId}
+                  token={token}
+                />
+              </div>
+            )}
           </div>
 
           {/* ── SECTION 3: ITEMIZED TRANSPARENT FINANCIAL LEDGER ("THE RECEIPT" FOR THE ₹43k) ── */}

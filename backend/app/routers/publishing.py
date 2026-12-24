@@ -50,6 +50,8 @@ from app.services.meta_publisher import (
     MetaPublishingError,
     MetaPostNotFoundError,
     delete_facebook_page_post,
+    fetch_instagram_audience_insights,
+    fetch_instagram_competitor_profile,
     fetch_live_meta_telemetry,
     publish_facebook_carousel,
     publish_facebook_page_post,
@@ -1953,5 +1955,79 @@ async def list_scheduled_deliverables(
         )
 
     return items
+
+
+@router.get("/clients/{client_id}/reports/competitor")
+async def get_competitor_benchmark(
+    agency_id: uuid.UUID,
+    client_id: uuid.UUID,
+    username: str = Query(..., min_length=1, description="Public Instagram Business/Creator handle"),
+    _: Membership = Depends(require_agency_member),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    """
+    Compare a client against any public Instagram Business/Creator competitor
+    using Meta Graph API `business_discovery` (Advanced Access).
+    """
+    client = await get_client_for_agency(client_id, agency_id, db)
+    acc_res = await db.execute(
+        select(ClientSocialAccount).where(
+            ClientSocialAccount.client_id == client.id,
+            ClientSocialAccount.platform == "instagram",
+            ClientSocialAccount.is_active.is_(True),
+        )
+    )
+    ig_account = acc_res.scalar_one_or_none()
+    if not ig_account or not ig_account.instagram_business_id or not ig_account.access_token:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Connect an Instagram Business account for this client first to run competitor benchmarking.",
+        )
+
+    try:
+        return await fetch_instagram_competitor_profile(
+            access_token=ig_account.access_token,
+            instagram_business_id=ig_account.instagram_business_id,
+            target_username=username,
+        )
+    except MetaPublishingError as exc:
+        raise HTTPException(status_code=status.HTTP_400_BAD_REQUEST, detail=str(exc))
+
+
+@router.get("/clients/{client_id}/reports/audience-insights")
+async def get_audience_insights(
+    agency_id: uuid.UUID,
+    client_id: uuid.UUID,
+    _: Membership = Depends(require_agency_member),
+    db: AsyncSession = Depends(get_db),
+) -> dict[str, Any]:
+    """
+    Fetch audience demographics (cities, countries, age/gender) and peak online
+    follower hours (best time to post) using `instagram_manage_insights`.
+    """
+    client = await get_client_for_agency(client_id, agency_id, db)
+    acc_res = await db.execute(
+        select(ClientSocialAccount).where(
+            ClientSocialAccount.client_id == client.id,
+            ClientSocialAccount.platform == "instagram",
+            ClientSocialAccount.is_active.is_(True),
+        )
+    )
+    ig_account = acc_res.scalar_one_or_none()
+    if not ig_account or not ig_account.instagram_business_id or not ig_account.access_token:
+        return {
+            "available": False,
+            "demographics_note": "Connect an Instagram Business account to view audience demographics and best posting times.",
+            "top_cities": [],
+            "top_countries": [],
+            "age_gender": [],
+            "peak_hours_utc": [],
+            "hourly_activity": [],
+        }
+
+    return await fetch_instagram_audience_insights(
+        access_token=ig_account.access_token,
+        instagram_business_id=ig_account.instagram_business_id,
+    )
 
 

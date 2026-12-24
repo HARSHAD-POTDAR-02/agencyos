@@ -2000,4 +2000,192 @@ async def delete_facebook_page_post(
         raise MetaPublishingError(err_msg, data.get("error") if isinstance(data, dict) else None)
 
 
+async def fetch_instagram_competitor_profile(
+    access_token: str,
+    instagram_business_id: str,
+    target_username: str,
+) -> dict[str, Any]:
+    """
+    Use Meta Graph API `business_discovery` (via `instagram_basic` Advanced Access)
+    to fetch public stats and recent posts for any public Instagram Business/Creator handle.
+    """
+    clean_handle = target_username.strip().lstrip("@").lower()
+    if not clean_handle:
+        raise MetaPublishingError("Please enter a valid Instagram username.")
+
+    version = _get_api_version()
+    fields = (
+        f"business_discovery.username({clean_handle})"
+        "{id,username,name,biography,website,profile_picture_url,followers_count,follows_count,media_count,"
+        "media.limit(12){id,caption,media_type,permalink,timestamp,like_count,comments_count}}"
+    )
+    async with httpx.AsyncClient(timeout=20.0) as client:
+        res = await client.get(
+            f"{GRAPH_API_BASE}/{version}/{instagram_business_id}",
+            params={"fields": fields, "access_token": access_token},
+        )
+        try:
+            data = res.json()
+        except Exception:
+            data = {}
+
+        if res.status_code != 200 or "error" in data:
+            err_msg = format_meta_api_error(
+                data,
+                fallback=f"Could not find public Business/Creator profile @{clean_handle}.",
+            )
+            raise MetaPublishingError(err_msg, data.get("error") if isinstance(data, dict) else None)
+
+        bd = data.get("business_discovery")
+        if not bd:
+            raise MetaPublishingError(f"No public Business/Creator data returned for @{clean_handle}.")
+
+        followers = int(bd.get("followers_count") or 0)
+        media_items = (bd.get("media") or {}).get("data") or []
+        total_likes = 0
+        total_comments = 0
+        recent_posts: list[dict[str, Any]] = []
+        for item in media_items:
+            likes = int(item.get("like_count") or 0)
+            comments = int(item.get("comments_count") or 0)
+            total_likes += likes
+            total_comments += comments
+            recent_posts.append({
+                "id": item.get("id"),
+                "caption": (item.get("caption") or "")[:180],
+                "media_type": item.get("media_type") or "IMAGE",
+                "permalink": item.get("permalink"),
+                "timestamp": item.get("timestamp"),
+                "likes_count": likes,
+                "comments_count": comments,
+            })
+
+        post_count = len(recent_posts)
+        avg_likes = round(total_likes / post_count, 1) if post_count > 0 else 0.0
+        avg_comments = round(total_comments / post_count, 1) if post_count > 0 else 0.0
+        avg_eng = round((total_likes + total_comments) / post_count, 1) if post_count > 0 else 0.0
+        est_erf = round((avg_eng / followers) * 100, 2) if followers > 0 and avg_eng > 0 else 0.0
+
+        return {
+            "username": bd.get("username") or clean_handle,
+            "name": bd.get("name"),
+            "biography": bd.get("biography"),
+            "website": bd.get("website"),
+            "profile_picture_url": bd.get("profile_picture_url"),
+            "followers_count": followers,
+            "follows_count": int(bd.get("follows_count") or 0),
+            "media_count": int(bd.get("media_count") or 0),
+            "sample_size": post_count,
+            "avg_likes": avg_likes,
+            "avg_comments": avg_comments,
+            "avg_engagement": avg_eng,
+            "estimated_erf_pct": est_erf,
+            "recent_posts": recent_posts[:6],
+        }
+
+
+async def fetch_instagram_audience_insights(
+    access_token: str,
+    instagram_business_id: str,
+) -> dict[str, Any]:
+    """
+    Fetch Instagram audience demographics (city, country, age/gender) and
+    `online_followers` peak activity hours via `instagram_manage_insights`.
+    Meta requires 100+ followers for demographic breakdowns.
+    """
+    version = _get_api_version()
+    out: dict[str, Any] = {
+        "available": False,
+        "demographics_note": None,
+        "top_cities": [],
+        "top_countries": [],
+        "age_gender": [],
+        "peak_hours_utc": [],
+        "hourly_activity": [],
+    }
+
+    async with httpx.AsyncClient(timeout=20.0) as client:
+        # 1. Follower demographics (city, country, age,gender)
+        def _extract_breakdown(payload: dict[str, Any]) -> list[dict[str, Any]]:
+            items: list[dict[str, Any]] = []
+            for metric_obj in payload.get("data", []):
+                tv = metric_obj.get("total_value") or {}
+                for br in tv.get("breakdowns", []):
+                    for res_item in br.get("results", []):
+                        keys = res_item.get("dimension_values") or []
+                        label = " · ".join(str(k) for k in keys if k)
+                        val = int(res_item.get("value") or 0)
+                        if label and val > 0:
+                            items.append({"label": label, "value": val})
+            items.sort(key=lambda x: x["value"], reverse=True)
+            return items
+
+        for key_name, breakdown in (
+            ("top_cities", "city"),
+            ("top_countries", "country"),
+            ("age_gender", "age,gender"),
+        ):
+            try:
+                res = await client.get(
+                    f"{GRAPH_API_BASE}/{version}/{instagram_business_id}/insights",
+                    params={
+                        "metric": "follower_demographics",
+                        "period": "lifetime",
+                        "metric_type": "total_value",
+                        "breakdown": breakdown,
+                        "access_token": access_token,
+                    },
+                )
+                if res.status_code == 200:
+                    parsed = _extract_breakdown(res.json())
+                    if parsed:
+                        out[key_name] = parsed[:6]
+                        out["available"] = True
+            except Exception as exc:
+                logger.info(f"follower_demographics ({breakdown}) unavailable: {exc}")
+
+        # 2. Online followers (best time to post)
+        try:
+            of_res = await client.get(
+                f"{GRAPH_API_BASE}/{version}/{instagram_business_id}/insights",
+                params={
+                    "metric": "online_followers",
+                    "period": "lifetime",
+                    "access_token": access_token,
+                },
+            )
+            if of_res.status_code == 200:
+                data_list = of_res.json().get("data", [])
+                if data_list and data_list[0].get("values"):
+                    # Meta returns a dict mapping "0".."23" (UTC hours) -> follower count
+                    latest_val = data_list[0]["values"][-1].get("value") or {}
+                    if isinstance(latest_val, dict) and latest_val:
+                        hourly = []
+                        for h_str, cnt in latest_val.items():
+                            try:
+                                h = int(h_str)
+                                hourly.append({"hour": h, "count": int(cnt or 0)})
+                            except Exception:
+                                continue
+                        hourly.sort(key=lambda x: x["hour"])
+                        out["hourly_activity"] = hourly
+                        top_sorted = sorted(hourly, key=lambda x: x["count"], reverse=True)[:3]
+                        out["peak_hours_utc"] = [
+                            f"{t['hour']:02d}:00 UTC" for t in top_sorted if t["count"] > 0
+                        ]
+                        if out["peak_hours_utc"]:
+                            out["available"] = True
+        except Exception as exc:
+            logger.info(f"online_followers unavailable: {exc}")
+
+        if not out["available"]:
+            out["demographics_note"] = (
+                "Meta unlocks audience demographics and online follower hours once an "
+                "Instagram Business account reaches 100+ followers and has enough activity."
+            )
+
+    return out
+
+
+
 
