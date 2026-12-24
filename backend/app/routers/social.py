@@ -306,16 +306,16 @@ async def get_meta_oauth_url(
     scopes = [
         "pages_show_list",
         "pages_read_engagement",
-        "pages_read_user_content",
+        # "pages_read_user_content",     # Not approved in Meta App Review yet
         "pages_manage_posts",
-        "pages_manage_engagement",
+        # "pages_manage_engagement",     # Not approved in Meta App Review yet
         "instagram_basic",
         "instagram_content_publish",
-        # "instagram_manage_comments",  # Re-enable after Meta App Review approval
-        # "instagram_manage_messages",  # Re-enable after Meta App Review approval
+        # "instagram_manage_comments",   # Re-enable after Meta App Review approval
+        # "instagram_manage_messages",   # Re-enable after Meta App Review approval
         "instagram_manage_insights",
-        "instagram_manage_engagement",
-        "business_management",
+        # "instagram_manage_engagement", # Not approved in Meta App Review yet
+        # "business_management",         # Not approved in Meta App Review yet
     ]
     scope_str = ",".join(scopes)
     import urllib.parse
