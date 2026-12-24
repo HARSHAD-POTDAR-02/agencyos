@@ -382,7 +382,7 @@ export default function EmployeeWorkspacePage() {
         {/* Metric 1: To Execute */}
         <div 
           onClick={() => setActiveTab("action_required")}
-          className="flex flex-col justify-between pt-2 sm:pt-0 sm:px-3 first:px-0 cursor-pointer transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group"
+          className="flex flex-col justify-between pt-2 sm:pt-0 sm:px-3 first:pl-0 cursor-pointer transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] group"
         >
           <div className={`flex items-center justify-between text-[11px] font-mono uppercase tracking-wider transition-colors ${
             activeTab === "action_required"
