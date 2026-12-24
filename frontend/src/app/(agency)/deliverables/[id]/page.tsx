@@ -249,19 +249,24 @@ function DeliverableDetailContent() {
 
   const fileInputRef = useRef<HTMLInputElement>(null);
   const commentInputRef = useRef<HTMLInputElement>(null);
+  const hasLoadedRef = useRef(false);
 
   const fetchDeliverable = useCallback(async () => {
     if (!effectiveAgencyId || !token || !id) return;
+    const isInitial = !hasLoadedRef.current;
     try {
-      setLoading(true);
-      setError(null);
+      if (isInitial) {
+        setLoading(true);
+        setError(null);
+      }
       const res = (await deliverableApi.get(effectiveAgencyId, id, token)) as DeliverableDetail;
       // Sort versions ascending
       res.content_versions.sort((a, b) => a.version_number - b.version_number);
       setDeliverable(res);
+      hasLoadedRef.current = true;
 
-      // Default selected to latest version
-      if (res.content_versions.length > 0) {
+      // Default selected to latest version only on initial load
+      if (isInitial && res.content_versions.length > 0) {
         setSelectedVersionId(res.content_versions[res.content_versions.length - 1].id);
       }
 
