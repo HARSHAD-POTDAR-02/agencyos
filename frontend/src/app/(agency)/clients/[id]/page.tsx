@@ -222,6 +222,7 @@ function ClientWorkspaceContent() {
   const [approvedPhrasesText, setApprovedPhrasesText] = useState("");
   const [verifiedOffersText, setVerifiedOffersText] = useState("");
   const [isConfirmed, setIsConfirmed] = useState(false);
+  const [brandExpanded, setBrandExpanded] = useState(false);
   const [lockedSnapshot, setLockedSnapshot] = useState<string | null>(null);
   const currentBrandSnapshot = JSON.stringify({
     brandVoice,
@@ -1101,7 +1102,12 @@ function ClientWorkspaceContent() {
             )}
             <span>{notification.text}</span>
           </div>
-          <button onClick={() => setNotification(null)} className="opacity-70 hover:opacity-100 p-1 cursor-pointer">
+          <button
+            onClick={() => setNotification(null)}
+            aria-label="Dismiss notification"
+            title="Dismiss"
+            className="opacity-70 hover:opacity-100 p-1 cursor-pointer"
+          >
             <X className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -1112,7 +1118,43 @@ function ClientWorkspaceContent() {
       ────────────────────────────────────────────── */}
       {activeTab === "brand" && (
         <div className="space-y-5">
-          {/* Autonomous Brand Intelligence Crawler Card */}
+          {/* Calm summary card when brand rules are already locked */}
+          {isConfirmed && !brandExpanded ? (
+            <div className="surface-card rounded-2xl border border-emerald-500/30 bg-emerald-50/40 dark:bg-emerald-500/5 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+              <div className="flex items-start gap-3">
+                <div className="w-9 h-9 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-700 dark:text-emerald-400 shrink-0">
+                  <CheckCircle2 className="w-4 h-4" />
+                </div>
+                <div>
+                  <h4 className="font-heading text-sm font-bold text-[#191919] dark:text-[#F2F0F7]">
+                    Brand guidelines are locked and ready
+                  </h4>
+                  <p className="text-xs text-[#6B6A65] dark:text-[#A3A0B0] mt-0.5">
+                    Every campaign draft and post uses these approved rules automatically.
+                  </p>
+                </div>
+              </div>
+              <div className="flex items-center gap-2 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setBrandExpanded(true)}
+                  className="px-3.5 py-2 rounded-xl border border-black/[0.1] dark:border-white/[0.1] bg-white dark:bg-[#17171E] hover:bg-black/[0.03] dark:hover:bg-white/[0.06] text-xs font-semibold text-[#191919] dark:text-[#F2F0F7] cursor-pointer whitespace-nowrap"
+                >
+                  Edit rules
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab("contracts")}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold text-white bg-[#191919] hover:bg-[#2F2E2B] dark:bg-[#F2F0F7] dark:hover:bg-white dark:text-[#101014] rounded-xl cursor-pointer transition-colors shadow-xs whitespace-nowrap"
+                >
+                  <span>Next Step: Contracts</span>
+                  <ArrowLeft className="w-3.5 h-3.5 rotate-180" />
+                </button>
+              </div>
+            </div>
+          ) : (
+          <>
+          {/* Auto-fill brand details from website Card */}
           <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-5 md:p-6 bg-white dark:bg-[#13131A] shadow-xs space-y-4">
             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
               <div className="flex items-start gap-3">
@@ -1122,7 +1164,7 @@ function ClientWorkspaceContent() {
                 <div>
                   <div className="flex items-center gap-2">
                     <h4 className="font-heading text-xs font-semibold text-[#191919] dark:text-[#F2F0F7]">
-                      Autonomous Brand Intelligence Crawler
+                      Auto-fill brand details from website
                     </h4>
                     <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-[#45B88A]/10 text-[#45B88A] border border-[#45B88A]/20 font-semibold">
                       Live Grounding
@@ -1394,6 +1436,8 @@ function ClientWorkspaceContent() {
               </div>
             </div>
           </div>
+          </>
+          )}
 
           {/* ── Mind Continuous Brand Memory ("Taste Capture") Card ── */}
           <div className="surface-card rounded-2xl border border-black/[0.08] dark:border-white/[0.08] p-5 md:p-6 shadow-[0_4px_24px_rgba(0,0,0,0.4)] space-y-5">
