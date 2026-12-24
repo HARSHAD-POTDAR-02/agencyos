@@ -1240,170 +1240,56 @@ function TasksContent() {
                               )}
                               {isChangesReq && (
                                 <span className="text-[11px] font-mono font-bold text-[#E5AA58] bg-[#E5AA58]/10 border border-[#E5AA58]/30 px-1.5 py-0.2 rounded uppercase">
-                                  Revision Needed
-                                </span>
-                              )}
-                              {isReview && (
-                                <span className="text-[11px] font-mono font-bold text-[#69A9D8] bg-[#69A9D8]/10 border border-[#69A9D8]/30 px-1.5 py-0.2 rounded uppercase">
-                                  In Review
+                                  Revision
                                 </span>
                               )}
                             </div>
                             {getPriorityBadge(t.priority)}
                           </div>
 
-                          {/* Client & Campaign Plan Tag */}
-                          {(t.client_name || t.campaign_title) && (
-                            <div className="space-y-1">
-                              {t.client_name && (
-                                <div className="flex items-center gap-1 text-[11px] font-mono text-[#6B6A65] dark:text-[#A3A0B0] truncate">
-                                  <Building2 className="w-2.5 h-2.5 text-[#71717A] shrink-0" />
-                                  <span className="truncate">{t.client_name}</span>
-                                </div>
-                              )}
-                              {t.campaign_title && (
-                                <Link
-                                  href={`/campaign-plans?campaignId=${t.campaign_id}`}
-                                  onClick={(e) => e.stopPropagation()}
-                                  title={`Campaign Plan: ${t.campaign_title}`}
-                                  className="inline-flex items-center gap-1 max-w-full px-1.5 py-0.5 rounded bg-[#A78BFA]/10 border border-[#A78BFA]/25 text-[11px] font-mono text-[#C4B5FD] hover:bg-[#A78BFA]/20 transition-colors"
-                                >
-                                  <Layers className="w-2.5 h-2.5 shrink-0 text-[#A78BFA]" />
-                                  <span className="truncate">{t.campaign_title}</span>
-                                </Link>
-                              )}
-                            </div>
-                          )}
-
-                          {/* Task Title */}
+                          {/* Task Title (Primary Focus) */}
                           <Link
                             href={`/tasks/${t.id}`}
-                            className={`text-xs font-heading font-medium text-[#191919] dark:text-[#F2F0F7] group-hover:text-[#A78BFA] transition-[color,filter] leading-snug line-clamp-2 block ${
+                            className={`text-xs font-heading font-semibold text-[#191919] dark:text-[#F2F0F7] group-hover:text-[#A78BFA] transition-[color,filter] leading-snug line-clamp-2 block ${
                               t.is_locked ? "blur-[1.2px] group-hover:blur-0" : ""
                             }`}
                           >
                             {t.title}
                           </Link>
 
-                          {/* SLA / Due Date & Quick Links */}
-                          <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] pt-0.5">
+                          {/* Client Name (Subtle) */}
+                          {t.client_name && (
+                            <div className="flex items-center gap-1 text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] truncate">
+                              <Building2 className="w-3 h-3 text-[#71717A] shrink-0" />
+                              <span className="truncate">{t.client_name}</span>
+                            </div>
+                          )}
+
+                          {/* Bottom Row: Due Date + Assignee Initials */}
+                          <div className="flex items-center justify-between gap-2 pt-2 border-t border-black/[0.06] dark:border-white/[0.06] text-[11px]">
                             {sla ? (
                               <span
-                                className={`font-mono text-[11px] flex items-center gap-1 ${
+                                className={`font-mono flex items-center gap-1 truncate ${
                                   sla.tone === "critical"
-                                    ? "text-[#E16F7B] font-bold"
+                                    ? "text-[#E03E3E] dark:text-[#E16F7B] font-semibold"
                                     : sla.tone === "urgent" || sla.tone === "warning"
-                                    ? "text-[#E5AA58] font-medium"
+                                    ? "text-amber-700 dark:text-[#E5AA58] font-medium"
                                     : "text-[#6B6A65] dark:text-[#A3A0B0]"
                                 }`}
                               >
-                                <Calendar className="w-2.5 h-2.5" />
-                                <span>{sla.text}</span>
+                                <Calendar className="w-3 h-3 shrink-0" />
+                                <span className="truncate">{sla.text}</span>
                               </span>
                             ) : (
-                              <span className="text-[#71717A] font-mono text-[11px]">No deadline</span>
+                              <span className="text-[#8C8A84] font-mono">No deadline</span>
                             )}
 
-                            <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                              {t.deliverable_id && (
-                                <button
-                                  type="button"
-                                  onClick={(e) => {
-                                    e.preventDefault();
-                                    e.stopPropagation();
-                                    openQuickUpload({
-                                      id: t.id,
-                                      title: t.title,
-                                      deliverable_id: t.deliverable_id!,
-                                    });
-                                  }}
-                                  className="text-[#A78BFA] hover:text-[#B69BFF] flex items-center gap-0.5 font-medium transition-colors cursor-pointer"
-                                  title="Upload file or import from Google Drive"
-                                >
-                                  <Upload className="w-2.5 h-2.5" />
-                                  <span>Upload / Drive</span>
-                                </button>
-                              )}
-                              {t.deliverable_id && (
-                                <Link
-                                  href={`/deliverables/${t.deliverable_id}?task_id=${t.id}&from=tasks`}
-                                  className="text-[#71717A] hover:text-[#F2F0F7] flex items-center gap-0.5 transition-colors"
-                                  title="View connected deliverable media"
-                                >
-                                  <Film className="w-2.5 h-2.5" />
-                                  <span>Media</span>
-                                </Link>
-                              )}
-                              <Link
-                                href={`/tasks/${t.id}`}
-                                className="inline-flex items-center gap-0.5 font-medium text-[#A78BFA] hover:text-[#B69BFF] transition-colors"
-                              >
-                                <span>Workbench</span>
-                                <ExternalLink className="w-2.5 h-2.5" />
-                              </Link>
-                              {!isSpecialist && (
-                                <button
-                                  type="button"
-                                  onClick={(e) => {
-                                    e.preventDefault();
-                                    e.stopPropagation();
-                                    setDeletingTaskId(t.id);
-                                    setDeletingTaskTitle(t.title);
-                                  }}
-                                  title="Delete task"
-                                  className="text-[#71717A] hover:text-[#E16F7B] p-0.5 rounded transition-colors cursor-pointer"
-                                >
-                                  <Trash2 className="w-2.5 h-2.5" />
-                                </button>
-                              )}
-                            </div>
-                          </div>
-
-                          {/* Assignee & Status Transition Selectors */}
-                          <div className="pt-2 border-t border-black/[0.06] dark:border-white/[0.06] space-y-1.5">
-                            {/* Assignee Row */}
-                            <div className="flex items-center justify-between gap-1">
-                              <span className="text-[11px] text-[#6B6A65] dark:text-[#A3A0B0] flex items-center gap-1 shrink-0">
-                                <span className="w-4 h-4 rounded-full bg-[#EFEFED] dark:bg-[#20202A] text-[#A78BFA] text-[8px] font-mono font-bold flex items-center justify-center border border-black/[0.08] dark:border-white/[0.08]">
-                                  {getMonogram(t.assignee_name, t.assignee_id)}
-                                </span>
-                                <span className="text-[#71717A]">Assign:</span>
-                              </span>
-                              <select
-                                value={t.assignee_id || ""}
-                                disabled={updatingTaskId === t.id}
-                                onChange={(e) => handleUpdateAssignee(t.id, e.target.value || null)}
-                                className="text-[11px] font-medium bg-[#F7F6F3] dark:bg-[#101014] text-[#191919] dark:text-[#F2F0F7] px-1.5 py-0.5 rounded border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]/50 flex-1 min-w-0 max-w-full truncate cursor-pointer transition-colors"
-                              >
-                                <option value="">Unassigned</option>
-                                {members.map((m) => (
-                                  <option key={m.user_id} value={m.user_id}>
-                                    {m.user_full_name || m.user_email?.split("@")[0]} ({m.role})
-                                  </option>
-                                ))}
-                              </select>
-                            </div>
-
-                            {/* Move Stage Row */}
-                            <div className="flex items-center justify-between gap-1">
-                              <span className="text-[11px] text-[#71717A]">Move:</span>
-                              <select
-                                value={t.status}
-                                disabled={updatingTaskId === t.id || t.is_locked}
-                                onChange={(e) => handleUpdateStatus(t.id, e.target.value as Task["status"])}
-                                className={`text-[11px] font-medium bg-[#F7F6F3] dark:bg-[#101014] text-[#191919] dark:text-[#F2F0F7] px-1.5 py-0.5 rounded border border-black/[0.08] dark:border-white/[0.08] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#2383E2]/40 dark:focus-visible:ring-[#A78BFA]/40 focus:border-[#A78BFA]/50 max-w-[125px] transition-colors ${
-                                  t.is_locked ? "opacity-50 cursor-not-allowed" : "cursor-pointer"
-                                }`}
-                              >
-                                <option value="backlog">Backlog</option>
-                                <option value="todo">To Do</option>
-                                <option value="in_progress">In Progress</option>
-                                <option value="internal_review">Internal Review</option>
-                                <option value="client_review">Client Review</option>
-                                <option value="approved">Approved</option>
-                                <option value="done">Done</option>
-                              </select>
-                            </div>
+                            <span
+                              title={t.assignee_name || "Unassigned"}
+                              className="w-6 h-6 rounded-full bg-[#EFEFED] dark:bg-[#20202A] text-[#37352F] dark:text-[#A78BFA] text-[10px] font-mono font-bold flex items-center justify-center border border-black/[0.08] dark:border-white/[0.08] shrink-0"
+                            >
+                              {getMonogram(t.assignee_name, t.assignee_id)}
+                            </span>
                           </div>
                         </div>
                       );
